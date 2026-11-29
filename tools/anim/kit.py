@@ -1090,9 +1090,23 @@ def render(out_path, frames, res=(540, 960), samples=8, step=None):
     sc.frame_step = step
     sc.render.fps = FPS
     sc.render.fps_base = step  # output fps = 30/step, same timing
-    sc.eevee.use_soft_shadows = False
-    sc.eevee.shadow_cube_size = "512"
-    sc.eevee.shadow_cascade_size = "1024"
+    import os as _os
+    if _os.environ.get("ITT_HQ") == "1":          # better graphics: soft shadows, motion blur, reflections, AO
+        ee = sc.eevee
+        ee.use_soft_shadows = True
+        ee.shadow_cube_size = "1024"
+        ee.shadow_cascade_size = "2048"
+        ee.use_motion_blur = True
+        ee.motion_blur_shutter = 0.45
+        ee.use_ssr = True
+        ee.ssr_quality = 0.5
+        ee.use_gtao = True
+        ee.gtao_distance = 2.5
+        ee.gtao_factor = 1.2
+    else:
+        sc.eevee.use_soft_shadows = False
+        sc.eevee.shadow_cube_size = "512"
+        sc.eevee.shadow_cascade_size = "1024"
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
     sc.eevee.taa_render_samples = samples

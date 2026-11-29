@@ -152,14 +152,18 @@ class Char:
                 self.arm(s, f, rnd.uniform(-4, 6) * amt, rnd.uniform(0, 5) * amt)
             f += STEP * 2
 
-    def walk(self, f0, f1, to, swing=30, arms=True):
+    def walk(self, f0, f1, to, swing=30, arms=True, stride=8, bob=0.16, lean=6):
+        """Walk cycle: a step every `stride` frames with a vertical bounce, a slight forward lean,
+        arms swinging against the legs; constant ground speed (linear x/y)."""
         start = self.pos.copy()
         self.key_root(f0, start)
         self.key_root(f1, to)
         for fc in self.root.animation_data.action.fcurves:
-            if fc.data_path == "location":
+            if fc.data_path == "location" and fc.array_index < 2:
                 for kp in fc.keyframe_points:
                     kp.interpolation = "LINEAR"
+        z0 = start.z
+        z1 = to[2] if len(to) > 2 else self.S.ground(to[0], to[1])
         k, f = 0, f0
         while f <= f1:
             a = swing if k % 2 else -swing
@@ -168,17 +172,31 @@ class Char:
             if arms:
                 self.arm("L", f, -a * 0.8)
                 self.arm("R", f, a * 0.8)
-            f += STEP
+            t = (f - f0) / max(1, f1 - f0)
+            zb = z0 + (z1 - z0) * t
+            self.root.location.z = zb                               # foot plant: down
+            self.root.keyframe_insert("location", index=2, frame=f)
+            mid = f + stride // 2
+            if bob and mid < f1:
+                self.root.location.z = zb + bob                     # passing pose: up
+                self.root.keyframe_insert("location", index=2, frame=mid)
+            f += stride
             k += 1
+        self.root.location.z = z1
+        self.root.keyframe_insert("location", index=2, frame=f1)
+        if lean:
+            self.lean(f0, 0)
+            self.lean(min(f1, f0 + stride), lean)
+            self.lean(f1, lean)
+            self.lean(f1 + stride, 0)
         self.leg("L", f1 + 1, 0)
         self.leg("R", f1 + 1, 0)
+        if arms:
+            self.arm("L", f1 + 2, 0)
+            self.arm("R", f1 + 2, 0)
 
     def run(self, f0, f1, to):
-        self.walk(f0, f1, to, swing=55)
-        f = f0
-        while f <= f1:
-            self.lean(f, 12)
-            f += STEP
+        self.walk(f0, f1, to, swing=55, stride=5, bob=0.35, lean=16)
 
     def point(self, f, side="R", up=0):
         self.arm(side, f, 90 + up)
