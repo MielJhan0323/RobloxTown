@@ -12,6 +12,7 @@ import bpy
 from mathutils import Vector
 
 import kit
+import props
 import rblx
 from cast import C, place
 from rblx import kf
@@ -58,8 +59,8 @@ def _char_objs(c):
     return [o for o in objs if o.type == "MESH"]
 
 
-def stage(light="day"):
-    S = rblx.Stage(PACK, light)
+def stage(light="day", sets=("SETS",)):
+    S = rblx.Stage(PACK, light, sets=sets)
     S.post_hooks = [lambda: _no_real_shadows(S)]
     S.shadows = []
     S.allow_close = set()
@@ -224,9 +225,7 @@ AUTUMN = [(0.95, 0.45, 0.12), (0.9, 0.25, 0.12), (0.98, 0.7, 0.18), (0.75, 0.35,
 
 
 def autumn_tree(loc, s=1.0, k=0):
-    kit.cyl(0.35 * s, 3.2 * s, (loc[0], loc[1], loc[2] + 1.6 * s), kit.mat("trunk2", (0.38, 0.24, 0.14), 0.9), verts=10)
-    kit.sphere(2.0 * s, (loc[0], loc[1], loc[2] + 4.3 * s), kit.mat("aleaf%d" % (k % 4), AUTUMN[k % 4], 0.9),
-               scale=(1, 1, 0.9), seg=10)
+    props.tree(loc[0], loc[1], loc[2], s * 1.1, seed=k)
 
 
 def bunting(y, z=10.5, x0=-13.5, x1=13.5):
@@ -250,20 +249,21 @@ def shop_sign(word, y, color, side=1):
 
 
 def street_props():
-    kit.box((0.9, 0.9, 1.6), (8.4, -3513, 1.4), kit.mat("mailbox", (0.15, 0.3, 0.75)), 0.12)
-    kit.box((1.1, 1.1, 0.25), (8.4, -3513, 2.3), kit.mat("mailbox", (0.15, 0.3, 0.75)), 0.12)
-    kit.cyl(0.35, 1.2, (8.4, -3556, 1.2), kit.mat("hydrant", (0.85, 0.12, 0.1)), verts=12)
-    kit.sphere(0.36, (8.4, -3556, 1.85), kit.mat("hydrant", (0.85, 0.12, 0.1)), seg=10)
-    for k2, (x, y) in enumerate(((-12.5, -3500), (-12.5, -3518), (-12.5, -3538), (-12.5, -3560), (-12.5, -3480))):
-        autumn_tree((x, y, 0.6), 1.25, k2)
-    for k2, y in enumerate((-3512, -3528, -3544, -3560)):      # leaf piles against the shop fronts
-        kit.sphere(0.9, (13.0, y, 0.6), kit.mat("aleaf%d" % (k2 % 4), AUTUMN[k2 % 4], 0.9), scale=(1, 1.6, 0.35), seg=8)
+    """Dressing on the hand-built Main Street (props.street_block): bunting, trees, benches, planters..."""
     for y in (-3506, -3526, -3546):
         bunting(y)
-    shop_sign("BAKERY", -3520, (1, 0.85, 0.5))
-    shop_sign("ARCADE", -3566, (0.5, 0.9, 1.0))
-    shop_sign("COMICS", -3500, (1, 0.5, 0.75))
-    shop_sign("PIZZA", -3530, (1, 0.6, 0.3), side=-1)
+    for k2, y in enumerate((-3560, -3538, -3518, -3500, -3480)):        # far (west) sidewalk trees
+        props.tree(-11.8, y, 0.6, 1.15, seed=k2)
+    props.mailbox(8.6, -3513)
+    props.hydrant(8.6, -3556)
+    props.bench(13.0, -3562, 0.6, yaw=90)
+    props.bench(-13.0, -3528, 0.6, yaw=-90)
+    props.planter(13.0, -3509)
+    props.planter(-13.0, -3546)
+    props.bin_(8.7, -3566)
+    props.bike_rack(-13.2, -3505)
+    for k2, y in enumerate((-3512, -3570)):                               # leaf piles against shop fronts
+        kit.sphere(0.9, (13.1, y, 0.6), kit.mat("aleaf%d" % (k2 % 4), AUTUMN[k2 % 4], 0.9), scale=(1, 1.6, 0.35), seg=8)
 
 
 def falling_leaves(center, F, n=45, radius=10):
@@ -271,7 +271,9 @@ def falling_leaves(center, F, n=45, radius=10):
 
 
 def street(light="sunset"):
-    S = stage(light)
+    S = stage(light, sets=())                      # our own detailed street instead of the exported town
+    props.street_block(lamps=[-3600, -3576, -3488, -3464, -3440])
+    S.ground = lambda x, y, z0=200.0: 0.6 if abs(x) >= 8.0 else 0.2
     sc = bpy.context.scene
     sc.world.node_tree.nodes["Background"].inputs[1].default_value *= 1.25       # golden hour, not dusk
     for o in bpy.data.objects:
@@ -287,16 +289,19 @@ def crack(y):
 
 def bedroom(S, lamp=True):
     x, y = BED.x, BED.y
-    wall = kit.mat("bwall", (0.55, 0.6, 0.78), rough=0.9)
-    kit.box((16, 16, 0.3), (x, y, -0.15), kit.mat("bfloor", (0.5, 0.36, 0.24), rough=0.7), 0)
+    wall = props.tex("stripes", (0.5, 0.58, 0.8), 3.0, (0.45, 0.52, 0.74), rough=0.9)
+    props.box((16, 16, 0.3), (x, y, -0.15), props.tex("plank", (0.6, 0.42, 0.26), 1.0), 0)
     kit.box((16, 0.6, 11), (x, y + 6.3, 5.5), wall, 0)        # back wall (the shadow lives here), faces -Y
     for wx in (-8.3, 8.3):
         kit.box((0.6, 16, 11), (x + wx, y, 5.5), wall, 0)
     kit.box((16.6, 0.6, 11), (x, y - 8.3, 5.5), wall, 0)
     kit.box((16.6, 16.6, 0.4), (x, y, 11.2), kit.mat("bceil", (0.85, 0.85, 0.88)), 0)
     # bed against the right wall, foot toward -Y
-    kit.box((4.6, 8.0, 1.6), (x + 5.4, y + 1.5, 0.8), kit.mat("bedframe", (0.45, 0.3, 0.2)), 0.05)
-    kit.box((4.4, 7.6, 0.8), (x + 5.4, y + 1.5, 1.9), kit.mat("blanket", (0.25, 0.45, 0.75), rough=0.9), 0.15)
+    frame = props.tex("wood", (0.5, 0.33, 0.2), 2.0)
+    props.box((4.6, 8.0, 1.6), (x + 5.4, y + 1.5, 0.8), frame, 0.05)
+    props.box((4.8, 0.4, 3.6), (x + 5.4, y + 5.6, 1.8), frame, 0.08)                     # headboard
+    props.box((4.4, 7.6, 0.8), (x + 5.4, y + 1.5, 1.9), props.tex("fabric", (0.3, 0.5, 0.82)), 0.15)
+    props.box((4.5, 2.2, 0.85), (x + 5.4, y - 1.5, 1.95), props.tex("fabric", (0.95, 0.75, 0.3)), 0.15)   # folded quilt
     kit.box((3.2, 1.6, 0.7), (x + 5.4, y + 4.6, 2.5), kit.mat("pillow", (0.95, 0.95, 0.95)), 0.2)
     # window with night sky on the left wall, nightstand + lamp
     kit.box((0.1, 4, 3.6), (x - 7.95, y + 0.5, 6.2), kit.mat("bwin", (0.08, 0.1, 0.25), emit=0.8, emit_color=(0.15, 0.2, 0.5)), 0)
@@ -313,7 +318,7 @@ def bedroom(S, lamp=True):
     kit.point((x - 1, y + 5, 9.5), (1, 0.7, 0.5), 90, 3.0)
     for k2, (sx, sy) in enumerate(((-5, -4), (-2, 2), (1, -1), (4, 3), (-4, 4), (2, -5), (5, -2))):
         kit.sphere(0.15, (x + sx, y + sy, 10.98), kit.mat("gstar", (0.7, 1, 0.7), emit=4, emit_color=(0.6, 1, 0.6)), seg=5)
-    kit.cyl(3.2, 0.06, (x - 2, y - 1, 0.04), kit.mat("rug", (0.85, 0.45, 0.3), rough=1.0), verts=24)
+    kit.cyl(2.4, 0.06, (x + 1.0, y + 2.5, 0.04), props.tex("fabric", (0.85, 0.45, 0.3)), verts=24)
     shelf = kit.mat("shelf", (0.6, 0.45, 0.3))
     kit.box((0.6, 4, 0.25), (x - 7.7, y - 3.5, 5.5), shelf, 0.02)
     for k2, (dy, col) in enumerate(((-4.8, (0.9, 0.2, 0.2)), (-3.9, (0.2, 0.6, 0.95)), (-3.0, (1, 0.8, 0.2)), (-2.2, (0.3, 0.8, 0.4)))):
@@ -322,14 +327,35 @@ def bedroom(S, lamp=True):
     kit.box((0.1, 2.0, 2.6), (x - 4.6 + 8.6, y + 5.95, 6.8), kit.mat("poster2", (0.3, 0.5, 0.95)), 0.02)
     # a poster + desk so the room reads as a kid's room
     kit.box((2.6, 0.1, 3.4), (x - 4.5, y + 5.95, 6.5), kit.mat("poster", (0.9, 0.4, 0.2)), 0.02)
-    kit.box((4.2, 2.2, 0.3), (x - 5.4, y - 3.0, 3.0), kit.mat("desk", (0.6, 0.45, 0.3)), 0.03)
+    dw = props.tex("wood", (0.62, 0.45, 0.28), 2.0)
+    props.box((4.2, 2.2, 0.3), (x - 5.4, y - 3.0, 3.0), dw, 0.03)
+    for dx in (-1.9, 1.9):
+        props.box((0.25, 2.0, 2.9), (x - 5.4 + dx, y - 3.0, 1.45), dw, 0.02)
+    props.box((1.6, 1.4, 0.2), (x - 4.6, y - 1.2, 1.8), dw, 0.03)                         # chair
+    props.box((1.6, 0.2, 1.8), (x - 4.6, y - 0.5, 2.8), dw, 0.03)
+    props.box((1.2, 0.6, 0.9), (x - 5.6, y - 3.2, 3.6), kit.mat("laptop", (0.2, 0.2, 0.24), emit=0.6, emit_color=(0.4, 0.6, 1)), 0.03)
+    # bookshelf full of books on the left wall
+    props.box((0.9, 4.0, 5.6), (x - 7.5, y + 3.2, 2.8), dw, 0.03)
+    rnd = __import__("random").Random(4)
+    for shelf in range(3):
+        zz = 0.9 + shelf * 1.8
+        props.box((0.85, 3.8, 0.15), (x - 7.45, y + 3.2, zz - 0.3), dw, 0)
+        yy = y + 1.5
+        while yy < y + 4.9:
+            bw = rnd.uniform(0.18, 0.35)
+            col = rnd.choice([(0.8, 0.2, 0.2), (0.2, 0.4, 0.8), (0.9, 0.75, 0.2), (0.2, 0.6, 0.35), (0.55, 0.3, 0.6)])
+            props.box((0.6, bw, rnd.uniform(0.9, 1.3)), (x - 7.4, yy + bw / 2, zz + 0.25), kit.mat("book" + str(col), col), 0.01)
+            yy += bw + 0.03
+    # curtains beside the window
+    for dy in (-2.6, 3.6):
+        props.box((0.15, 1.2, 4.6), (x - 7.85, y + dy, 6.0), props.tex("fabric", (0.85, 0.35, 0.35)), 0.05)
 
 
 def tracks(S):
     x, y = TR.x, TR.y
-    kit.box((260, 160, 0.4), (x, y, -0.2), kit.mat("tgrass", (0.5, 0.66, 0.34), rough=0.95), 0)
-    kit.box((260, 7, 0.5), (x, y, 0.05), kit.mat("gravel", (0.62, 0.58, 0.54), rough=1.0), 0)
-    wood = kit.mat("sleeper", (0.35, 0.25, 0.18), rough=0.9)
+    kit.box((260, 160, 0.4), (x, y, -0.2), props.tex("grass", (0.5, 0.66, 0.3), 1.0, (0.4, 0.55, 0.22)), 0)
+    kit.box((260, 7, 0.5), (x, y, 0.05), props.tex("gravel", (0.62, 0.58, 0.54), 1.0), 0)
+    wood = props.tex("wood", (0.4, 0.28, 0.18), 3.0)
     for i in range(-80, 81):
         kit.box((0.7, 5.2, 0.25), (x + i * 1.6, y, 0.42), wood, 0)
     steel = kit.mat("rail", (0.6, 0.6, 0.62), metal=0.9, rough=0.3)
@@ -349,6 +375,18 @@ def tracks(S):
     kit.box((4.6, 0.25, 3.0), (x + 11, y - 7.1, 5.6), kit.mat("board", (0.12, 0.2, 0.32)), 0.04)
     text("NEXT TRAIN", (x + 11, y - 7.25, 6.3), size=0.6, color=(1, 1, 1), emit=1.0)
     text("4:15", (x + 11, y - 7.25, 4.75), size=1.2, color=(1, 0.8, 0.2), emit=2.5)
+    # small station platform + shelter on the far side, barrier arm at the crossing
+    props.box((40, 5, 1.0), (x + 22, y + 6.5, 0.5), props.tex("concrete", (0.7, 0.68, 0.65)), 0.03)
+    props.box((40, 0.4, 0.06), (x + 22, y + 4.25, 1.02), kit.mat("platline", (0.95, 0.85, 0.2)), 0)
+    sh = props.tex("plank", (0.55, 0.3, 0.2), 1.5)
+    props.box((8, 0.3, 4.5), (x + 25, y + 8.8, 3.25), sh, 0.03)
+    for dx in (-3.8, 3.8):
+        props.box((0.3, 0.3, 4.5), (x + 25 + dx, y + 5.0, 3.25), kit.mat("tpost", (0.85, 0.85, 0.85)), 0)
+    props.box((9, 4.6, 0.3), (x + 25, y + 7.0, 5.6), props.tex("shingle", (0.3, 0.32, 0.38)), 0.03, rot=(-8, 0, 0))
+    props.bench(x + 25, y + 7.6, 1.0, yaw=0)
+    text("WILLOW CREEK", (x + 25, y + 8.6, 4.6), size=0.7, color=(1, 1, 1), emit=1.2)
+    arm = props.box((9, 0.25, 0.25), (x + 9.5, y - 4.2, 3.0), props.tex("stripes", (0.95, 0.1, 0.1), 2.0, (0.98, 0.98, 0.98)), 0.03)
+    props.box((0.6, 0.6, 3.2), (x + 5.2, y - 4.2, 1.6), kit.mat("tpost", (0.85, 0.85, 0.85)), 0.03)
     # fence far side + autumn trees
     kit.fence(x - 40, x + 40, y + 12, 1.2)
     for k2, tx in enumerate((-24, -9, 14, 30)):
@@ -370,7 +408,7 @@ def tracks(S):
     kit.sphere(0.3, (x - 14, y - 4.5, 5.7), kit.mat("siglight", (1, 0.15, 0.1), emit=10, emit_color=(1, 0.15, 0.1)), seg=10)
     for k2 in range(9):
         h = 6 + (k2 * 7) % 9
-        kit.box((6, 4, h), (x - 60 + k2 * 15, y + 70, h / 2), kit.mat("farcity", (0.42, 0.33, 0.45), 1.0), 0)
+        kit.box((6, 4, h), (x - 60 + k2 * 15, y + 70, h / 2), kit.mat("farcity", (0.36, 0.32, 0.5), 1.0, emit=0.15, emit_color=(0.5, 0.4, 0.6)), 0)
 
 
 # ---------------------------------------------------------------- shots
@@ -454,6 +492,33 @@ def s04(k, F):  # Hide and seek? Impossible. Your shadow always peeks out first.
 
 def kitchen_dress():
     x, y = KIT.x, KIT.y
+    plaster = props.tex("plaster", (0.98, 0.92, 0.78))
+    for o in bpy.data.objects:                       # textured walls + countertop
+        if o.type == "MESH" and o.active_material and o.active_material.name.startswith(("kwall", "ktop")):
+            o.data.materials.clear()
+            o.data.materials.append(plaster if o.active_material is None or True else None)
+    top = props.tex("concrete", (0.35, 0.35, 0.4), 2.0)
+    props.box((16.2, 2.8, 0.3), (x, y + 6.8, 3.52), top, 0.02)
+    cab = props.tex("plank", (0.5, 0.78, 0.68), 1.5)
+    handle = kit.mat("handle", (0.8, 0.8, 0.82), metal=0.9, rough=0.25)
+    for k in range(7):                               # lower cabinet doors + handles
+        cx = x - 6.6 + k * 2.2
+        props.box((2.0, 0.1, 2.8), (cx, y + 5.45, 1.75), cab, 0.03)
+        props.box((0.12, 0.12, 0.6), (cx + 0.7, y + 5.35, 2.4), handle, 0.02)
+    for k in range(5):                               # upper cabinets
+        cx = x - 6.2 + k * 2.2
+        if abs(cx - x) < 2.8:
+            continue
+        props.box((2.0, 1.4, 2.4), (cx, y + 7.3, 8.6), cab, 0.04)
+        props.box((0.12, 0.12, 0.5), (cx + 0.7, y + 6.55, 8.0), handle, 0.02)
+    props.box((2.4, 1.6, 0.3), (x, y + 6.7, 3.55), kit.mat("sink", (0.8, 0.82, 0.85), metal=0.7, rough=0.2), 0.05)
+    kit.cyl(0.08, 1.2, (x, y + 7.6, 4.2), handle, verts=8)
+    props.box((0.12, 0.8, 0.12), (x, y + 7.25, 4.8), handle, 0.02)
+    stove = kit.mat("stove", (0.15, 0.15, 0.17), rough=0.4)
+    props.box((2.6, 2.6, 0.2), (x - 4.4, y + 6.8, 3.75), stove, 0.03)
+    for dx, dy in ((-0.6, -0.5), (0.6, -0.5), (-0.6, 0.5), (0.6, 0.5)):
+        kit.cyl(0.4, 0.06, (x - 4.4 + dx, y + 6.8 + dy, 3.88), kit.mat("burner", (0.3, 0.3, 0.32), metal=0.6), verts=16)
+    kit.cyl(0.7, 0.8, (x - 4.0, y + 6.3, 4.3), kit.mat("pot2", (0.85, 0.25, 0.2), rough=0.35), verts=16)
     for m, col in (("kcab", (0.55, 0.85, 0.75)), ("kwall", (0.98, 0.93, 0.8))):   # mint cabinets, cream walls
         for mm in bpy.data.materials:
             if mm.name.startswith(m) and mm.node_tree:
@@ -632,13 +697,20 @@ def s13(k, F):  # It wasn't ten seconds ahead anymore. It was doing tomorrow.
 
 
 def table(S):
-    m = kit.mat("ktable", (0.6, 0.45, 0.3))
+    m = props.tex("wood", (0.66, 0.45, 0.26), 2.0)
     kit.box((5, 3.4, 0.3), (KIT.x + 1, KIT.y - 1, 2.6), m, 0.04)
     for dx in (-2.2, 2.2):
         for dy in (-1.4, 1.4):
             kit.box((0.25, 0.25, 2.5), (KIT.x + 1 + dx, KIT.y - 1 + dy, 1.25), m, 0)
     kit.cyl(0.7, 0.5, (KIT.x - 0.2, KIT.y - 1, 3.0), kit.mat("bowl", (0.95, 0.95, 0.95)), verts=16)
     kit.box((1.2, 0.5, 1.8), (KIT.x + 2.2, KIT.y - 1.6, 3.65), kit.mat("cereal", (0.95, 0.3, 0.2)), 0.03)
+    wood = props.tex("wood", (0.62, 0.42, 0.25), 2.0)
+    for cx in (KIT.x + 4.2,):
+        props.box((1.6, 1.6, 0.2), (cx, KIT.y - 1, 1.7), wood, 0.04)
+        props.box((0.2, 1.6, 2.0), (cx + 0.75, KIT.y - 1, 2.8), wood, 0.04)
+        for dx in (-0.65, 0.65):
+            for dy in (-0.65, 0.65):
+                props.box((0.18, 0.18, 1.6), (cx + dx, KIT.y - 1 + dy, 0.8), wood, 0)
     text("CRUNCH", (KIT.x + 2.2, KIT.y - 1.86, 3.85), size=0.28, color=(1, 0.95, 0.4), emit=0.6)
 
 
