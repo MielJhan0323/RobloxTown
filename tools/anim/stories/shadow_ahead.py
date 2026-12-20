@@ -435,7 +435,7 @@ def s01(k, F):  # In this town, your shadow moves ten seconds before you do.
     sh = make_shadow(S, (STREET_X, -3538, 0.6), 0, ST, ("ground", 0.6))
     sh.walk(kf(F * 0.3), F, (STREET_X - 0.4, -3547, 0.6))
     milo.look(kf(F * 0.45), 15, -30)
-    milo.face(kf(F * 0.55), "shocked")
+    milo.take(kf(F * 0.5), "shocked", 0.7)
     S.drone([(1, cam, V((STREET_X, -3541, 1))), (F, V((STREET_X - 5, -3531, 6)), V((STREET_X, -3544, 1.0)))], lens=26)
     falling_leaves((STREET_X - 2, -3540, 9), F)
     return S
@@ -446,8 +446,8 @@ def s02(k, F):  # So nobody ever trips. Your shadow trips first,
     crack(-3536)
     stop = kf(F * 0.55)
     dev = walker(S, "Dev", (STREET_X, -3527), (STREET_X, -3533.5), 1, stop)
-    dev.face(stop, "shocked")
-    dev.look(stop, 0, -30)
+    dev.take(stop, "shocked", 0.8)
+    dev.look(stop + 4, 0, -30)
 
     def trip(sh):
         t = kf(F * 0.3)
@@ -594,8 +594,12 @@ def s08(k, F):  # I waved. My shadow didn't.
     cam = V((STREET_X - 6, -3547, 4.6))
     milo = place(S, "Milo", (STREET_X, -3535), 0, "smile")
     face(milo, cam)
-    wave(milo, kf(F * 0.2), F, side="R")
+    milo.squash(kf(F * 0.12), 1.06, 0.95)
+    milo.squash(kf(F * 0.2), 0.96, 1.05)
+    milo.squash(kf(F * 0.3), 1, 1)
+    wave(milo, kf(F * 0.2), F, side="R", every=5, base=165, amp=28)
     milo.face(kf(F * 0.6), "worried")
+    milo.lean(kf(F * 0.6), -6)
     stuck_shadow(S, STREET_X, -3531)
     S.cam_at(cam, V((STREET_X, -3533, 1.6)), lens=30)
     return S
@@ -606,11 +610,10 @@ def s09(k, F):  # I jumped. It just stood there... like it was waiting for somet
     cam = V((STREET_X - 8, -3549, 6))
     milo = place(S, "Milo", (STREET_X, -3535), 0, "worried")
     face(milo, cam)
-    p = milo.pos
-    for f, z in ((kf(F * 0.15), 0), (kf(F * 0.25), 2.2), (kf(F * 0.35), 0)):
-        milo.key_root(f, (p.x, p.y, p.z + z))
+    milo.jump(kf(F * 0.12), height=2.8, dur=14)
     stuck_shadow(S, STREET_X, -3531)
-    milo.look(kf(F * 0.5), 20, -30)
+    milo.look(kf(F * 0.62), 20, -35)
+    milo.face(kf(F * 0.62), "scared")
     S.drone([(1, cam, V((STREET_X, -3533, 1.2))), (F, V((STREET_X - 6, -3544, 4.2)), V((STREET_X, -3532, 1.0)))], lens=30)
     return S
 
@@ -629,6 +632,7 @@ def s10(k, F):  # My best friend Rio poked it with his shoe. "Bro. Is it broken?
     rio.look(1, -20, -30)
     rio.look(kf(F * 0.55), -45, 0)
     rio.talk(kf(F * 0.55), kf(F * 0.9), base="laugh")
+    rio.laugh_bounce(kf(F * 0.55), F)
     allow(S, "Narrator", "Crowd3")
     S.cam_at(cam, V((STREET_X - 1.0, -3532, 1.4)), lens=28)
     return S
@@ -675,7 +679,7 @@ def s11(k, F):  # That night, I saw it on my bedroom wall. Brushing its teeth.
 def s12(k, F):  # But I'd already brushed mine.
     S = bed_set()
     milo = bed_milo(S, sit=True, expr="tired")
-    milo.face(kf(F * 0.3), "shocked")
+    milo.take(kf(F * 0.3), "shocked", 0.5)
     milo.look(kf(F * 0.3), 40, 0)
     sh = wall_milo_shadow(S)
     brushing(sh, 1, F)
@@ -737,8 +741,12 @@ def s15(k, F):  # Same shoelaces. Same sneeze.
     for sd in "LR":
         milo.arm(sd, sneeze - 10, 0)
     milo.lean(sneeze, -14)
+    milo.squash(sneeze - 6, 1, 1)
+    milo.squash(sneeze, 0.92, 1.12)              # inhale stretch
     milo.lean(sneeze + 4, 24)
+    milo.squash(sneeze + 4, 1.14, 0.86)          # ACHOO squash
     milo.lean(sneeze + 10, 0)
+    milo.squash(sneeze + 10, 1, 1)
     milo.face(sneeze + 4, "embarrassed")
     follow(S, milo, KL, KW, lead=8)
     pip = place(S, "Pip", (KIT.x + 2.5, KIT.y - 2.5, 0), 300, "neutral")
@@ -764,7 +772,8 @@ def s17(k, F):  # Then, after school, my shadow started running.
     sh = make_shadow(S, (STREET_X, -3508, 0.6), 0, ST, ("ground", 0.6))
     go = kf(F * 0.15)
     sh.run(go, F, (STREET_X, -3536, 0.6))
-    milo.arm("R", kf(F * 0.4), 90)
+    milo.take(go, "shocked", 0.8)
+    milo.arm("R", kf(F * 0.45), 95)
     S.drone([(1, V((STREET_X - 6, -3499, 6)), V((STREET_X, -3512, 1))),
              (F, V((STREET_X - 6, -3503, 9)), V((STREET_X, -3530, 0.5)))], lens=26)
     falling_leaves((STREET_X - 2, -3515, 9), F)
@@ -846,6 +855,10 @@ def s23(k, F):  # My little sister Pip grabbed my hand. "Milo... where's your sh
     pip.look(kf(F * 0.4), 0, -35)
     pip.talk(kf(F * 0.45), kf(F * 0.9), base="worried")
     milo.look(kf(F * 0.3), 30, -10)
+    pip.lean(kf(F * 0.2), 12)
+    pip.lean(kf(F * 0.35), 0)
+    milo.squash(kf(F * 0.22), 0.96, 1.05)
+    milo.squash(kf(F * 0.3), 1, 1)
     follow(S, rio, TL, ("ground", 0.0), lead=6)
     follow(S, pip, TL, ("ground", 0.0), lead=6)
     S.cam_at(V((TR.x - 6, TR.y - 21, 4.5)), V((TR.x - 3, TR.y - 9.5, 2.6)), lens=32)
