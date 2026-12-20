@@ -1,15 +1,15 @@
 {
   "slug": "shadow-ahead",
   "title": "The Shadow Ahead (Part 1)",
-  "timing": "estimated",
-  "voice": null,
-  "duration": 89.085,
+  "timing": "voice",
+  "voice": "output/cache/shadow-ahead/voice_fx.wav",
+  "duration": 63.644,
   "shots": [
     {
       "n": 1,
       "text": "In this town, your shadow moves ten seconds before you do.",
       "start": 0.0,
-      "end": 4.457,
+      "end": 3.06,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -17,13 +17,13 @@
       "grade": "warm",
       "placeholder": "Main Street, sunny | Milo | Milo still; his shadow on the pavement already walking off | wide, drone down to the shadow | long afternoon shadows",
       "override": {},
-      "dur": 4.457
+      "dur": 3.06
     },
     {
       "n": 2,
       "text": "So nobody ever trips. Your shadow trips first,",
-      "start": 4.457,
-      "end": 7.681,
+      "start": 3.06,
+      "end": 5.36,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -31,13 +31,13 @@
       "grade": "warm",
       "placeholder": "sidewalk | Dev (Wren far in background) | Dev's shadow trips on a crack; Dev stares | medium, low angle | crack",
       "override": {},
-      "dur": 3.224
+      "dur": 2.3
     },
     {
       "n": 3,
       "text": "and you just step over it.",
-      "start": 7.681,
-      "end": 9.857,
+      "start": 5.36,
+      "end": 6.58,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -45,13 +45,13 @@
       "grade": "warm",
       "placeholder": "sidewalk | Dev | steps over the crack, smug | medium",
       "override": {},
-      "dur": 2.176
+      "dur": 1.22
     },
     {
       "n": 4,
       "text": "Hide and seek? Impossible. Your shadow always peeks out first.",
-      "start": 9.857,
-      "end": 14.311,
+      "start": 6.58,
+      "end": 9.89,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -59,13 +59,13 @@
       "grade": "warm",
       "placeholder": "park | Rio, Juno | Rio behind a tree, his shadow peeking out; Juno points, laughing | wide | tree",
       "override": {},
-      "dur": 4.454
+      "dur": 3.31
     },
     {
       "n": 5,
       "text": "And my mom catches me at the cookie jar before I even get there.",
-      "start": 14.311,
-      "end": 19.154,
+      "start": 9.89,
+      "end": 12.63,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -73,13 +73,13 @@
       "grade": "warm",
       "placeholder": "kitchen | Milo, Mom | Mom grabs the shadow's hand on the wall; Milo freezes mid-reach | medium | cookie jar",
       "override": {},
-      "dur": 4.843
+      "dur": 2.74
     },
     {
       "n": 6,
       "text": "My shadow was normal. Ten seconds ahead. Always ten.",
-      "start": 19.154,
-      "end": 23.119,
+      "start": 12.63,
+      "end": 15.8,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -87,13 +87,13 @@
       "grade": "neutral",
       "placeholder": "street | Milo | walking, shadow one step ahead | medium tracking",
       "override": {},
-      "dur": 3.965
+      "dur": 3.17
     },
     {
       "n": 7,
       "text": "Until Tuesday.",
-      "start": 23.119,
-      "end": 24.169,
+      "start": 15.8,
+      "end": 17.34,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -101,13 +101,13 @@
       "grade": "neutral",
       "placeholder": "street | Milo | Milo stops; his shadow stops too - then stays put when he moves on | close on feet + shadow",
       "override": {},
-      "dur": 1.05
+      "dur": 1.54
     },
     {
       "n": 8,
       "text": "I waved. My shadow didn't.",
-      "start": 24.169,
-      "end": 26.372,
+      "start": 17.34,
+      "end": 19.06,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -115,13 +115,13 @@
       "grade": "neutral",
       "placeholder": "street | Milo | waves; shadow motionless | medium",
       "override": {},
-      "dur": 2.203
+      "dur": 1.72
     },
     {
       "n": 9,
       "text": "I jumped. It just stood there... like it was waiting for something.",
-      "start": 26.372,
-      "end": 31.3,
+      "start": 19.06,
+      "end": 22.32,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -129,13 +129,13 @@
       "grade": "neutral",
       "placeholder": "street | Milo | jumps; shadow perfectly still | wide, slow push-in",
       "override": {},
-      "dur": 4.928
+      "dur": 3.26
     },
     {
       "n": 10,
       "text": "My best friend Rio poked it with his shoe. \"Bro. Is it broken?\"",
-      "start": 31.3,
-      "end": 36.052,
+      "start": 22.32,
+      "end": 25.45,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -143,13 +143,13 @@
       "grade": "neutral",
       "placeholder": "street | Rio, Milo | Rio crouched, poking the shadow with his sneaker, laughing | close",
       "override": {},
-      "dur": 4.752
+      "dur": 3.13
     },
     {
       "n": 11,
       "text": "That night, I saw it on my bedroom wall. Brushing its teeth.",
-      "start": 36.052,
-      "end": 40.681,
+      "start": 25.45,
+      "end": 28.81,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -157,13 +157,13 @@
       "grade": "cool",
       "placeholder": "bedroom | Milo | Milo in bed; shadow on the wall brushing its teeth | wide, slow push-in | lamp",
       "override": {},
-      "dur": 4.629
+      "dur": 3.36
     },
     {
       "n": 12,
       "text": "But I'd already brushed mine.",
-      "start": 40.681,
-      "end": 42.754,
+      "start": 28.81,
+      "end": 30.13,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -171,13 +171,13 @@
       "grade": "cool",
       "placeholder": "bedroom | Milo | Milo sits up slowly, shocked | close",
       "override": {},
-      "dur": 2.073
+      "dur": 1.32
     },
     {
       "n": 13,
       "text": "It wasn't ten seconds ahead anymore. It was doing tomorrow.",
-      "start": 42.754,
-      "end": 46.898,
+      "start": 30.13,
+      "end": 33.31,
       "src": null,
       "src_dur": null,
       "motion": "punch",
@@ -185,13 +185,13 @@
       "grade": "cool",
       "placeholder": "bedroom | the shadow on the wall turns its head toward camera | close, punch-in",
       "override": {},
-      "dur": 4.144
+      "dur": 3.18
     },
     {
       "n": 14,
       "text": "The next morning, I copied everything it did. Same cereal.",
-      "start": 46.898,
-      "end": 51.083,
+      "start": 33.31,
+      "end": 36.0,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -199,13 +199,13 @@
       "grade": "warm",
       "placeholder": "kitchen | Milo | shadow spoons cereal on the wall; Milo copies a beat later | medium | cereal bowl",
       "override": {},
-      "dur": 4.185
+      "dur": 2.69
     },
     {
       "n": 15,
       "text": "Same shoelaces. Same sneeze.",
-      "start": 51.083,
-      "end": 53.154,
+      "start": 36.0,
+      "end": 37.92,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -213,13 +213,13 @@
       "grade": "warm",
       "placeholder": "kitchen | Milo, Pip | Milo ties laces like the shadow; both sneeze; Pip stares | medium",
       "override": {},
-      "dur": 2.071
+      "dur": 1.92
     },
     {
       "n": 16,
       "text": "It was right. Every single time.",
-      "start": 53.154,
-      "end": 55.728,
+      "start": 37.92,
+      "end": 39.94,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -227,13 +227,13 @@
       "grade": "neutral",
       "placeholder": "kitchen | Milo | Milo looking at his shadow, half impressed, half scared | close",
       "override": {},
-      "dur": 2.574
+      "dur": 2.02
     },
     {
       "n": 17,
       "text": "Then, after school, my shadow started running.",
-      "start": 55.728,
-      "end": 58.83,
+      "start": 39.94,
+      "end": 42.36,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -241,13 +241,13 @@
       "grade": "neutral",
       "placeholder": "school gate / street | Milo | the shadow sprints off down the street | wide",
       "override": {},
-      "dur": 3.102
+      "dur": 2.42
     },
     {
       "n": 18,
       "text": "Rio and I chased it across town, all the way to the train tracks.",
-      "start": 58.83,
-      "end": 63.772,
+      "start": 42.36,
+      "end": 44.92,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -255,13 +255,13 @@
       "grade": "neutral",
       "placeholder": "street -> park -> tracks | Milo, Rio | running hard, quick drone cuts | tracking drone",
       "override": {},
-      "dur": 4.942
+      "dur": 2.56
     },
     {
       "n": 19,
       "text": "There, it stopped. It turned around.",
-      "start": 63.772,
-      "end": 66.535,
+      "start": 44.92,
+      "end": 46.95,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -269,13 +269,13 @@
       "grade": "neutral",
       "placeholder": "tracks | the shadow stops on the gravel, turns | medium | rails, crossing sign",
       "override": {},
-      "dur": 2.763
+      "dur": 2.03
     },
     {
       "n": 20,
       "text": "And it waved goodbye.",
-      "start": 66.535,
-      "end": 68.178,
+      "start": 46.95,
+      "end": 48.21,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -283,13 +283,13 @@
       "grade": "neutral",
       "placeholder": "tracks | Milo | the shadow waves slowly; Milo frozen | close on shadow",
       "override": {},
-      "dur": 1.643
+      "dur": 1.26
     },
     {
       "n": 21,
       "text": "Then it stepped onto the tracks... and faded away.",
-      "start": 68.178,
-      "end": 71.804,
+      "start": 48.21,
+      "end": 50.89,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -297,13 +297,13 @@
       "grade": "neutral",
       "placeholder": "tracks | shadow steps onto the rails and fades out | wide",
       "override": {},
-      "dur": 3.626
+      "dur": 2.68
     },
     {
       "n": 22,
       "text": "Across the tracks, a girl in a white hoodie was waving too.",
-      "start": 71.804,
-      "end": 76.183,
+      "start": 50.89,
+      "end": 53.69,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -311,13 +311,13 @@
       "grade": "neutral",
       "placeholder": "far side of the tracks | Wren | Wren alone, waving slowly | wide, slow push-in",
       "override": {},
-      "dur": 4.379
+      "dur": 2.8
     },
     {
       "n": 23,
       "text": "My little sister Pip grabbed my hand. \"Milo... where's your shadow?\"",
-      "start": 76.183,
-      "end": 80.639,
+      "start": 53.69,
+      "end": 57.25,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -325,13 +325,13 @@
       "grade": "neutral",
       "placeholder": "tracks | Pip, Milo | Pip (behind them) grabs Milo's hand, looking at the ground | medium",
       "override": {},
-      "dur": 4.456
+      "dur": 3.56
     },
     {
       "n": 24,
       "text": "I looked down.",
-      "start": 80.639,
-      "end": 81.881,
+      "start": 57.25,
+      "end": 58.17,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -339,13 +339,13 @@
       "grade": "neutral",
       "placeholder": "tracks | Milo | Milo looks down | close",
       "override": {},
-      "dur": 1.242
+      "dur": 0.92
     },
     {
       "n": 25,
       "text": "I didn't have one.",
-      "start": 81.881,
-      "end": 83.435,
+      "start": 58.17,
+      "end": 59.21,
       "src": null,
       "src_dur": null,
       "motion": "punch",
@@ -353,13 +353,13 @@
       "grade": "neutral",
       "placeholder": "tracks | Milo, Rio, Pip | overhead: Rio and Pip have shadows; Milo has none | top-down, punch-in",
       "override": {},
-      "dur": 1.554
+      "dur": 1.04
     },
     {
       "n": 26,
       "text": "The next train comes tomorrow. Four fifteen.",
-      "start": 83.435,
-      "end": 86.557,
+      "start": 59.21,
+      "end": 61.53,
       "src": null,
       "src_dur": null,
       "motion": "push_in",
@@ -367,13 +367,13 @@
       "grade": "neutral",
       "placeholder": "crossing | schedule board, finger-light on \"4:15\" | close insert | schedule board",
       "override": {},
-      "dur": 3.122
+      "dur": 2.32
     },
     {
       "n": 27,
       "text": "What do I do?",
-      "start": 86.557,
-      "end": 89.085,
+      "start": 61.53,
+      "end": 63.644,
       "src": null,
       "src_dur": null,
       "motion": "pull_out",
@@ -381,1386 +381,1321 @@
       "grade": "neutral",
       "placeholder": "tracks | Milo | Milo alone at the crossing, shadowless | close, slow pull-out",
       "override": {},
-      "dur": 2.528
+      "dur": 2.114
     }
   ],
   "words": [
     {
       "w": "In",
-      "s": 0.3,
-      "e": 0.553,
+      "s": 0.0,
+      "e": 0.22,
       "shot": 1
     },
     {
       "w": "this",
-      "s": 0.581,
-      "e": 0.888,
+      "s": 0.22,
+      "e": 0.4,
       "shot": 1
     },
     {
       "w": "town,",
-      "s": 0.922,
-      "e": 1.229,
+      "s": 0.4,
+      "e": 0.66,
       "shot": 1
     },
     {
       "w": "your",
-      "s": 1.363,
-      "e": 1.67,
+      "s": 0.96,
+      "e": 1.06,
       "shot": 1
     },
     {
       "w": "shadow",
-      "s": 1.704,
-      "e": 2.064,
+      "s": 1.06,
+      "e": 1.26,
       "shot": 1
     },
     {
       "w": "moves",
-      "s": 2.104,
-      "e": 2.437,
+      "s": 1.26,
+      "e": 1.5,
       "shot": 1
     },
     {
       "w": "ten",
-      "s": 2.474,
-      "e": 2.754,
+      "s": 1.5,
+      "e": 1.8,
       "shot": 1
     },
     {
       "w": "seconds",
-      "s": 2.785,
-      "e": 3.172,
+      "s": 1.8,
+      "e": 2.16,
       "shot": 1
     },
     {
       "w": "before",
-      "s": 3.215,
-      "e": 3.575,
+      "s": 2.16,
+      "e": 2.42,
       "shot": 1
     },
     {
       "w": "you",
-      "s": 3.615,
-      "e": 3.895,
+      "s": 2.42,
+      "e": 2.62,
       "shot": 1
     },
     {
       "w": "do.",
-      "s": 3.926,
-      "e": 4.179,
+      "s": 2.62,
+      "e": 2.78,
       "shot": 1
     },
     {
       "w": "So",
-      "s": 4.457,
-      "e": 4.711,
+      "s": 3.06,
+      "e": 3.24,
       "shot": 2
     },
     {
       "w": "nobody",
-      "s": 4.739,
-      "e": 5.099,
+      "s": 3.24,
+      "e": 3.48,
       "shot": 2
     },
     {
       "w": "ever",
-      "s": 5.139,
-      "e": 5.446,
+      "s": 3.48,
+      "e": 3.72,
       "shot": 2
     },
     {
       "w": "trips.",
-      "s": 5.48,
-      "e": 5.813,
+      "s": 3.72,
+      "e": 3.96,
       "shot": 2
     },
     {
       "w": "Your",
-      "s": 6.1,
-      "e": 6.407,
+      "s": 4.32,
+      "e": 4.44,
       "shot": 2
     },
     {
       "w": "shadow",
-      "s": 6.441,
-      "e": 6.801,
+      "s": 4.44,
+      "e": 4.7,
       "shot": 2
     },
     {
       "w": "trips",
-      "s": 6.841,
-      "e": 7.174,
+      "s": 4.7,
+      "e": 4.94,
       "shot": 2
     },
     {
       "w": "first,",
-      "s": 7.211,
-      "e": 7.544,
+      "s": 4.94,
+      "e": 5.16,
       "shot": 2
     },
     {
       "w": "and",
-      "s": 7.681,
-      "e": 7.961,
+      "s": 5.36,
+      "e": 5.5,
       "shot": 3
     },
     {
       "w": "you",
-      "s": 7.993,
-      "e": 8.273,
+      "s": 5.5,
+      "e": 5.6,
       "shot": 3
     },
     {
       "w": "just",
-      "s": 8.304,
-      "e": 8.61,
+      "s": 5.6,
+      "e": 5.72,
       "shot": 3
     },
     {
       "w": "step",
-      "s": 8.644,
-      "e": 8.951,
+      "s": 5.72,
+      "e": 5.86,
       "shot": 3
     },
     {
       "w": "over",
-      "s": 8.985,
-      "e": 9.292,
+      "s": 5.86,
+      "e": 6.06,
       "shot": 3
     },
     {
       "w": "it.",
-      "s": 9.326,
-      "e": 9.579,
+      "s": 6.06,
+      "e": 6.26,
       "shot": 3
     },
     {
       "w": "Hide",
-      "s": 9.857,
-      "e": 10.164,
+      "s": 6.58,
+      "e": 6.64,
       "shot": 4
     },
     {
       "w": "and",
-      "s": 10.198,
-      "e": 10.478,
+      "s": 6.64,
+      "e": 6.76,
       "shot": 4
     },
     {
       "w": "seek?",
-      "s": 10.509,
-      "e": 10.816,
+      "s": 6.76,
+      "e": 6.94,
       "shot": 4
     },
     {
       "w": "Impossible.",
-      "s": 11.1,
-      "e": 11.567,
+      "s": 7.23,
+      "e": 7.65,
       "shot": 4
     },
     {
       "w": "Your",
-      "s": 11.869,
-      "e": 12.175,
+      "s": 8.17,
+      "e": 8.21,
       "shot": 4
     },
     {
       "w": "shadow",
-      "s": 12.209,
-      "e": 12.569,
+      "s": 8.21,
+      "e": 8.49,
       "shot": 4
     },
     {
       "w": "always",
-      "s": 12.609,
-      "e": 12.969,
+      "s": 8.49,
+      "e": 8.85,
       "shot": 4
     },
     {
       "w": "peeks",
-      "s": 13.009,
-      "e": 13.343,
+      "s": 8.85,
+      "e": 9.11,
       "shot": 4
     },
     {
       "w": "out",
-      "s": 13.38,
-      "e": 13.66,
+      "s": 9.11,
+      "e": 9.25,
       "shot": 4
     },
     {
       "w": "first.",
-      "s": 13.691,
-      "e": 14.024,
+      "s": 9.25,
+      "e": 9.49,
       "shot": 4
     },
     {
       "w": "And",
-      "s": 14.311,
-      "e": 14.591,
+      "s": 9.89,
+      "e": 9.99,
       "shot": 5
     },
     {
       "w": "my",
-      "s": 14.622,
-      "e": 14.876,
+      "s": 9.99,
+      "e": 10.09,
       "shot": 5
     },
     {
       "w": "mom",
-      "s": 14.904,
-      "e": 15.184,
+      "s": 10.09,
+      "e": 10.23,
       "shot": 5
     },
     {
       "w": "catches",
-      "s": 15.215,
-      "e": 15.601,
+      "s": 10.23,
+      "e": 10.47,
       "shot": 5
     },
     {
       "w": "me",
-      "s": 15.644,
-      "e": 15.898,
+      "s": 10.47,
+      "e": 10.63,
       "shot": 5
     },
     {
       "w": "at",
-      "s": 15.926,
-      "e": 16.179,
+      "s": 10.63,
+      "e": 10.69,
       "shot": 5
     },
     {
       "w": "the",
-      "s": 16.207,
-      "e": 16.487,
+      "s": 10.69,
+      "e": 10.79,
       "shot": 5
     },
     {
       "w": "cookie",
-      "s": 16.519,
-      "e": 16.879,
+      "s": 10.79,
+      "e": 10.97,
       "shot": 5
     },
     {
       "w": "jar",
-      "s": 16.919,
-      "e": 17.199,
+      "s": 10.97,
+      "e": 11.17,
       "shot": 5
     },
     {
       "w": "before",
-      "s": 17.23,
-      "e": 17.59,
+      "s": 11.17,
+      "e": 11.45,
       "shot": 5
     },
     {
       "w": "I",
-      "s": 17.63,
-      "e": 17.856,
+      "s": 11.45,
+      "e": 11.59,
       "shot": 5
     },
     {
       "w": "even",
-      "s": 17.881,
-      "e": 18.188,
+      "s": 11.59,
+      "e": 11.75,
       "shot": 5
     },
     {
       "w": "get",
-      "s": 18.222,
-      "e": 18.502,
+      "s": 11.75,
+      "e": 11.97,
       "shot": 5
     },
     {
       "w": "there.",
-      "s": 18.533,
-      "e": 18.867,
+      "s": 11.97,
+      "e": 12.21,
       "shot": 5
     },
     {
       "w": "My",
-      "s": 19.154,
-      "e": 19.407,
+      "s": 12.63,
+      "e": 12.77,
       "shot": 6
     },
     {
       "w": "shadow",
-      "s": 19.435,
-      "e": 19.795,
+      "s": 12.77,
+      "e": 12.99,
       "shot": 6
     },
     {
       "w": "was",
-      "s": 19.835,
-      "e": 20.115,
+      "s": 12.99,
+      "e": 13.15,
       "shot": 6
     },
     {
       "w": "normal.",
-      "s": 20.146,
-      "e": 20.506,
+      "s": 13.15,
+      "e": 13.41,
       "shot": 6
     },
     {
       "w": "Ten",
-      "s": 20.796,
-      "e": 21.076,
+      "s": 13.81,
+      "e": 13.93,
       "shot": 6
     },
     {
       "w": "seconds",
-      "s": 21.107,
-      "e": 21.494,
+      "s": 13.93,
+      "e": 14.17,
       "shot": 6
     },
     {
       "w": "ahead.",
-      "s": 21.537,
-      "e": 21.87,
+      "s": 14.17,
+      "e": 14.43,
       "shot": 6
     },
     {
       "w": "Always",
-      "s": 22.157,
-      "e": 22.517,
+      "s": 14.87,
+      "e": 15.03,
       "shot": 6
     },
     {
       "w": "ten.",
-      "s": 22.557,
-      "e": 22.837,
+      "s": 15.03,
+      "e": 15.35,
       "shot": 6
     },
     {
       "w": "Until",
-      "s": 23.119,
-      "e": 23.452,
+      "s": 15.8,
+      "e": 16.16,
       "shot": 7
     },
     {
       "w": "Tuesday.",
-      "s": 23.489,
-      "e": 23.876,
+      "s": 16.16,
+      "e": 16.58,
       "shot": 7
     },
     {
       "w": "I",
-      "s": 24.169,
-      "e": 24.395,
+      "s": 17.34,
+      "e": 17.36,
       "shot": 8
     },
     {
       "w": "waved.",
-      "s": 24.42,
-      "e": 24.754,
+      "s": 17.36,
+      "e": 17.62,
       "shot": 8
     },
     {
       "w": "My",
-      "s": 25.041,
-      "e": 25.294,
+      "s": 18.04,
+      "e": 18.12,
       "shot": 8
     },
     {
       "w": "shadow",
-      "s": 25.322,
-      "e": 25.682,
+      "s": 18.12,
+      "e": 18.36,
       "shot": 8
     },
     {
       "w": "didn't.",
-      "s": 25.722,
-      "e": 26.082,
+      "s": 18.36,
+      "e": 18.78,
       "shot": 8
     },
     {
       "w": "I",
-      "s": 26.372,
-      "e": 26.599,
+      "s": 19.06,
+      "e": 19.14,
       "shot": 9
     },
     {
       "w": "jumped.",
-      "s": 26.624,
-      "e": 26.984,
+      "s": 19.14,
+      "e": 19.38,
       "shot": 9
     },
     {
       "w": "It",
-      "s": 27.274,
-      "e": 27.527,
+      "s": 19.82,
+      "e": 19.88,
       "shot": 9
     },
     {
       "w": "just",
-      "s": 27.556,
-      "e": 27.862,
+      "s": 19.88,
+      "e": 20.0,
       "shot": 9
     },
     {
       "w": "stood",
-      "s": 27.896,
-      "e": 28.23,
+      "s": 20.0,
+      "e": 20.24,
       "shot": 9
     },
     {
       "w": "there...",
-      "s": 28.267,
-      "e": 28.6,
+      "s": 20.24,
+      "e": 20.48,
       "shot": 9
     },
     {
       "w": "like",
-      "s": 28.887,
-      "e": 29.194,
+      "s": 20.76,
+      "e": 20.84,
       "shot": 9
     },
     {
       "w": "it",
-      "s": 29.228,
-      "e": 29.481,
+      "s": 20.84,
+      "e": 20.92,
       "shot": 9
     },
     {
       "w": "was",
-      "s": 29.509,
-      "e": 29.789,
+      "s": 20.92,
+      "e": 21.04,
       "shot": 9
     },
     {
       "w": "waiting",
-      "s": 29.82,
-      "e": 30.207,
+      "s": 21.04,
+      "e": 21.24,
       "shot": 9
     },
     {
       "w": "for",
-      "s": 30.25,
-      "e": 30.53,
+      "s": 21.24,
+      "e": 21.44,
       "shot": 9
     },
     {
       "w": "something.",
-      "s": 30.561,
-      "e": 31.001,
+      "s": 21.44,
+      "e": 21.7,
       "shot": 9
     },
     {
       "w": "My",
-      "s": 31.3,
-      "e": 31.553,
+      "s": 22.32,
+      "e": 22.44,
       "shot": 10
     },
     {
       "w": "best",
-      "s": 31.581,
-      "e": 31.888,
+      "s": 22.44,
+      "e": 22.64,
       "shot": 10
     },
     {
       "w": "friend",
-      "s": 31.922,
-      "e": 32.282,
+      "s": 22.64,
+      "e": 22.84,
       "shot": 10
     },
     {
       "w": "Rio",
-      "s": 32.322,
-      "e": 32.602,
+      "s": 22.84,
+      "e": 23.08,
       "shot": 10
     },
     {
       "w": "poked",
-      "s": 32.633,
-      "e": 32.967,
+      "s": 23.08,
+      "e": 23.32,
       "shot": 10
     },
     {
       "w": "it",
-      "s": 33.004,
-      "e": 33.257,
+      "s": 23.32,
+      "e": 23.44,
       "shot": 10
     },
     {
       "w": "with",
-      "s": 33.285,
-      "e": 33.592,
+      "s": 23.44,
+      "e": 23.54,
       "shot": 10
     },
     {
       "w": "his",
-      "s": 33.626,
-      "e": 33.906,
+      "s": 23.54,
+      "e": 23.66,
       "shot": 10
     },
     {
       "w": "shoe.",
-      "s": 33.937,
-      "e": 34.244,
+      "s": 23.66,
+      "e": 23.9,
       "shot": 10
     },
     {
       "w": "\"Bro.",
-      "s": 34.528,
-      "e": 34.808,
+      "s": 24.26,
+      "e": 24.38,
       "shot": 10
     },
     {
       "w": "Is",
-      "s": 35.089,
-      "e": 35.342,
+      "s": 24.73,
+      "e": 24.81,
       "shot": 10
     },
     {
       "w": "it",
-      "s": 35.37,
-      "e": 35.624,
+      "s": 24.81,
+      "e": 24.86,
       "shot": 10
     },
     {
       "w": "broken?\"",
-      "s": 35.652,
-      "e": 36.012,
+      "s": 24.81,
+      "e": 25.09,
       "shot": 10
     },
     {
       "w": "That",
-      "s": 36.052,
-      "e": 36.359,
+      "s": 25.45,
+      "e": 25.75,
       "shot": 11
     },
     {
       "w": "night,",
-      "s": 36.393,
-      "e": 36.726,
+      "s": 25.75,
+      "e": 25.99,
       "shot": 11
     },
     {
       "w": "I",
-      "s": 36.863,
-      "e": 37.09,
+      "s": 26.25,
+      "e": 26.33,
       "shot": 11
     },
     {
       "w": "saw",
-      "s": 37.115,
-      "e": 37.395,
+      "s": 26.33,
+      "e": 26.53,
       "shot": 11
     },
     {
       "w": "it",
-      "s": 37.426,
-      "e": 37.679,
+      "s": 26.53,
+      "e": 26.61,
       "shot": 11
     },
     {
       "w": "on",
-      "s": 37.707,
-      "e": 37.961,
+      "s": 26.61,
+      "e": 26.69,
       "shot": 11
     },
     {
       "w": "my",
-      "s": 37.989,
-      "e": 38.242,
+      "s": 26.69,
+      "e": 26.79,
       "shot": 11
     },
     {
       "w": "bedroom",
-      "s": 38.27,
-      "e": 38.657,
+      "s": 26.79,
+      "e": 27.01,
       "shot": 11
     },
     {
       "w": "wall.",
-      "s": 38.7,
-      "e": 39.007,
+      "s": 27.01,
+      "e": 27.39,
       "shot": 11
     },
     {
       "w": "Brushing",
-      "s": 39.291,
-      "e": 39.704,
+      "s": 27.77,
+      "e": 27.91,
       "shot": 11
     },
     {
       "w": "its",
-      "s": 39.75,
-      "e": 40.03,
+      "s": 27.91,
+      "e": 28.09,
       "shot": 11
     },
     {
       "w": "teeth.",
-      "s": 40.061,
-      "e": 40.394,
+      "s": 28.09,
+      "e": 28.39,
       "shot": 11
     },
     {
       "w": "But",
-      "s": 40.681,
-      "e": 40.961,
+      "s": 28.81,
+      "e": 28.89,
       "shot": 12
     },
     {
       "w": "I'd",
-      "s": 40.993,
-      "e": 41.273,
+      "s": 28.89,
+      "e": 29.01,
       "shot": 12
     },
     {
       "w": "already",
-      "s": 41.304,
-      "e": 41.69,
+      "s": 29.01,
+      "e": 29.23,
       "shot": 12
     },
     {
       "w": "brushed",
-      "s": 41.733,
-      "e": 42.12,
+      "s": 29.23,
+      "e": 29.47,
       "shot": 12
     },
     {
       "w": "mine.",
-      "s": 42.163,
-      "e": 42.47,
+      "s": 29.47,
+      "e": 29.75,
       "shot": 12
     },
     {
       "w": "It",
-      "s": 42.754,
-      "e": 43.007,
+      "s": 30.13,
+      "e": 30.25,
       "shot": 13
     },
     {
       "w": "wasn't",
-      "s": 43.035,
-      "e": 43.395,
+      "s": 30.25,
+      "e": 30.51,
       "shot": 13
     },
     {
       "w": "ten",
-      "s": 43.435,
-      "e": 43.715,
+      "s": 30.51,
+      "e": 30.67,
       "shot": 13
     },
     {
       "w": "seconds",
-      "s": 43.746,
-      "e": 44.133,
+      "s": 30.67,
+      "e": 30.95,
       "shot": 13
     },
     {
       "w": "ahead",
-      "s": 44.176,
-      "e": 44.509,
+      "s": 30.95,
+      "e": 31.15,
       "shot": 13
     },
     {
       "w": "anymore.",
-      "s": 44.546,
-      "e": 44.933,
+      "s": 31.15,
+      "e": 31.37,
       "shot": 13
     },
     {
       "w": "It",
-      "s": 45.226,
-      "e": 45.479,
+      "s": 31.81,
+      "e": 31.93,
       "shot": 13
     },
     {
       "w": "was",
-      "s": 45.507,
-      "e": 45.787,
+      "s": 31.93,
+      "e": 32.05,
       "shot": 13
     },
     {
       "w": "doing",
-      "s": 45.819,
-      "e": 46.152,
+      "s": 32.05,
+      "e": 32.27,
       "shot": 13
     },
     {
       "w": "tomorrow.",
-      "s": 46.189,
-      "e": 46.602,
+      "s": 32.27,
+      "e": 32.69,
       "shot": 13
     },
     {
       "w": "The",
-      "s": 46.898,
-      "e": 47.178,
+      "s": 33.31,
+      "e": 33.39,
       "shot": 14
     },
     {
       "w": "next",
-      "s": 47.209,
-      "e": 47.516,
+      "s": 33.39,
+      "e": 33.49,
       "shot": 14
     },
     {
       "w": "morning,",
-      "s": 47.55,
-      "e": 47.937,
+      "s": 33.49,
+      "e": 33.77,
       "shot": 14
     },
     {
       "w": "I",
-      "s": 48.08,
-      "e": 48.306,
+      "s": 33.99,
+      "e": 34.05,
       "shot": 14
     },
     {
       "w": "copied",
-      "s": 48.331,
-      "e": 48.691,
+      "s": 34.05,
+      "e": 34.31,
       "shot": 14
     },
     {
       "w": "everything",
-      "s": 48.731,
-      "e": 49.198,
+      "s": 34.53,
+      "e": 34.73,
       "shot": 14
     },
     {
       "w": "it",
-      "s": 49.25,
-      "e": 49.503,
+      "s": 34.73,
+      "e": 34.87,
       "shot": 14
     },
     {
       "w": "did.",
-      "s": 49.531,
-      "e": 49.811,
+      "s": 34.87,
+      "e": 35.09,
       "shot": 14
     },
     {
       "w": "Same",
-      "s": 50.093,
-      "e": 50.399,
+      "s": 35.31,
+      "e": 35.51,
       "shot": 14
     },
     {
       "w": "cereal.",
-      "s": 50.433,
-      "e": 50.793,
+      "s": 35.51,
+      "e": 35.89,
       "shot": 14
     },
     {
       "w": "Same",
-      "s": 51.083,
-      "e": 51.39,
+      "s": 36.0,
+      "e": 36.2,
       "shot": 15
     },
     {
       "w": "shoelaces.",
-      "s": 51.424,
-      "e": 51.864,
+      "s": 36.2,
+      "e": 36.72,
       "shot": 15
     },
     {
       "w": "Same",
-      "s": 52.163,
-      "e": 52.47,
+      "s": 36.94,
+      "e": 37.12,
       "shot": 15
     },
     {
       "w": "sneeze.",
-      "s": 52.504,
-      "e": 52.864,
+      "s": 37.12,
+      "e": 37.62,
       "shot": 15
     },
     {
       "w": "It",
-      "s": 53.154,
-      "e": 53.407,
+      "s": 37.92,
+      "e": 37.98,
       "shot": 16
     },
     {
       "w": "was",
-      "s": 53.435,
-      "e": 53.715,
+      "s": 37.98,
+      "e": 38.08,
       "shot": 16
     },
     {
       "w": "right.",
-      "s": 53.746,
-      "e": 54.08,
+      "s": 38.08,
+      "e": 38.38,
       "shot": 16
     },
     {
       "w": "Every",
-      "s": 54.367,
-      "e": 54.7,
+      "s": 38.6,
+      "e": 38.9,
       "shot": 16
     },
     {
       "w": "single",
-      "s": 54.737,
-      "e": 55.097,
+      "s": 38.9,
+      "e": 39.16,
       "shot": 16
     },
     {
       "w": "time.",
-      "s": 55.137,
-      "e": 55.444,
+      "s": 39.16,
+      "e": 39.52,
       "shot": 16
     },
     {
       "w": "Then,",
-      "s": 55.728,
-      "e": 56.034,
+      "s": 39.94,
+      "e": 40.1,
       "shot": 17
     },
     {
       "w": "after",
-      "s": 56.169,
-      "e": 56.502,
+      "s": 40.14,
+      "e": 40.42,
       "shot": 17
     },
     {
       "w": "school,",
-      "s": 56.539,
-      "e": 56.899,
+      "s": 40.42,
+      "e": 40.72,
       "shot": 17
     },
     {
       "w": "my",
-      "s": 57.039,
-      "e": 57.292,
+      "s": 40.94,
+      "e": 41.0,
       "shot": 17
     },
     {
       "w": "shadow",
-      "s": 57.32,
-      "e": 57.68,
+      "s": 41.0,
+      "e": 41.24,
       "shot": 17
     },
     {
       "w": "started",
-      "s": 57.72,
-      "e": 58.107,
+      "s": 41.24,
+      "e": 41.54,
       "shot": 17
     },
     {
       "w": "running.",
-      "s": 58.15,
-      "e": 58.537,
+      "s": 41.54,
+      "e": 41.86,
       "shot": 17
     },
     {
       "w": "Rio",
-      "s": 58.83,
-      "e": 59.11,
+      "s": 42.36,
+      "e": 42.4,
       "shot": 18
     },
     {
       "w": "and",
-      "s": 59.141,
-      "e": 59.421,
+      "s": 42.4,
+      "e": 42.52,
       "shot": 18
     },
     {
       "w": "I",
-      "s": 59.452,
-      "e": 59.679,
+      "s": 42.52,
+      "e": 42.68,
       "shot": 18
     },
     {
       "w": "chased",
-      "s": 59.704,
-      "e": 60.064,
+      "s": 42.68,
+      "e": 42.86,
       "shot": 18
     },
     {
       "w": "it",
-      "s": 60.104,
-      "e": 60.357,
+      "s": 42.86,
+      "e": 43.04,
       "shot": 18
     },
     {
       "w": "across",
-      "s": 60.385,
-      "e": 60.745,
+      "s": 43.04,
+      "e": 43.2,
       "shot": 18
     },
     {
       "w": "town,",
-      "s": 60.785,
-      "e": 61.092,
+      "s": 43.2,
+      "e": 43.46,
       "shot": 18
     },
     {
       "w": "all",
-      "s": 61.226,
-      "e": 61.506,
+      "s": 43.66,
+      "e": 43.74,
       "shot": 18
     },
     {
       "w": "the",
-      "s": 61.537,
-      "e": 61.817,
+      "s": 43.74,
+      "e": 43.84,
       "shot": 18
     },
     {
       "w": "way",
-      "s": 61.848,
-      "e": 62.128,
+      "s": 43.84,
+      "e": 43.92,
       "shot": 18
     },
     {
       "w": "to",
-      "s": 62.159,
-      "e": 62.413,
+      "s": 43.92,
+      "e": 44.0,
       "shot": 18
     },
     {
       "w": "the",
-      "s": 62.441,
-      "e": 62.721,
+      "s": 44.0,
+      "e": 44.1,
       "shot": 18
     },
     {
       "w": "train",
-      "s": 62.752,
-      "e": 63.085,
+      "s": 44.1,
+      "e": 44.26,
       "shot": 18
     },
     {
       "w": "tracks.",
-      "s": 63.122,
-      "e": 63.482,
+      "s": 44.26,
+      "e": 44.56,
       "shot": 18
     },
     {
       "w": "There,",
-      "s": 63.772,
-      "e": 64.106,
+      "s": 44.92,
+      "e": 45.12,
       "shot": 19
     },
     {
       "w": "it",
-      "s": 64.243,
-      "e": 64.496,
+      "s": 45.34,
+      "e": 45.4,
       "shot": 19
     },
     {
       "w": "stopped.",
-      "s": 64.524,
-      "e": 64.911,
+      "s": 45.4,
+      "e": 45.66,
       "shot": 19
     },
     {
       "w": "It",
-      "s": 65.204,
-      "e": 65.457,
+      "s": 46.07,
+      "e": 46.19,
       "shot": 19
     },
     {
       "w": "turned",
-      "s": 65.485,
-      "e": 65.845,
+      "s": 46.19,
+      "e": 46.35,
       "shot": 19
     },
     {
       "w": "around.",
-      "s": 65.885,
-      "e": 66.245,
+      "s": 46.35,
+      "e": 46.65,
       "shot": 19
     },
     {
       "w": "And",
-      "s": 66.535,
-      "e": 66.815,
+      "s": 46.95,
+      "e": 47.05,
       "shot": 20
     },
     {
       "w": "it",
-      "s": 66.846,
-      "e": 67.1,
+      "s": 47.05,
+      "e": 47.11,
       "shot": 20
     },
     {
       "w": "waved",
-      "s": 67.128,
-      "e": 67.461,
+      "s": 47.11,
+      "e": 47.33,
       "shot": 20
     },
     {
       "w": "goodbye.",
-      "s": 67.498,
-      "e": 67.885,
+      "s": 47.33,
+      "e": 47.69,
       "shot": 20
     },
     {
       "w": "Then",
-      "s": 68.178,
-      "e": 68.484,
+      "s": 48.21,
+      "e": 48.35,
       "shot": 21
     },
     {
       "w": "it",
-      "s": 68.519,
-      "e": 68.772,
+      "s": 48.45,
+      "e": 48.61,
       "shot": 21
     },
     {
       "w": "stepped",
-      "s": 68.8,
-      "e": 69.187,
+      "s": 48.61,
+      "e": 48.83,
       "shot": 21
     },
     {
       "w": "onto",
-      "s": 69.23,
-      "e": 69.536,
+      "s": 48.83,
+      "e": 49.03,
       "shot": 21
     },
     {
       "w": "the",
-      "s": 69.57,
-      "e": 69.85,
+      "s": 49.03,
+      "e": 49.17,
       "shot": 21
     },
     {
       "w": "tracks...",
-      "s": 69.881,
-      "e": 70.241,
+      "s": 49.17,
+      "e": 49.43,
       "shot": 21
     },
     {
       "w": "and",
-      "s": 70.531,
-      "e": 70.811,
+      "s": 49.43,
+      "e": 49.85,
       "shot": 21
     },
     {
       "w": "faded",
-      "s": 70.843,
-      "e": 71.176,
+      "s": 49.85,
+      "e": 50.11,
       "shot": 21
     },
     {
       "w": "away.",
-      "s": 71.213,
-      "e": 71.52,
+      "s": 50.11,
+      "e": 50.43,
       "shot": 21
     },
     {
       "w": "Across",
-      "s": 71.804,
-      "e": 72.164,
+      "s": 50.89,
+      "e": 51.13,
       "shot": 22
     },
     {
       "w": "the",
-      "s": 72.204,
-      "e": 72.484,
+      "s": 51.13,
+      "e": 51.31,
       "shot": 22
     },
     {
       "w": "tracks,",
-      "s": 72.515,
-      "e": 72.875,
+      "s": 51.31,
+      "e": 51.53,
       "shot": 22
     },
     {
       "w": "a",
-      "s": 73.015,
-      "e": 73.241,
+      "s": 51.81,
+      "e": 51.91,
       "shot": 22
     },
     {
       "w": "girl",
-      "s": 73.267,
-      "e": 73.573,
+      "s": 51.91,
+      "e": 52.03,
       "shot": 22
     },
     {
       "w": "in",
-      "s": 73.607,
-      "e": 73.861,
+      "s": 52.03,
+      "e": 52.17,
       "shot": 22
     },
     {
       "w": "a",
-      "s": 73.889,
-      "e": 74.116,
+      "s": 52.17,
+      "e": 52.27,
       "shot": 22
     },
     {
       "w": "white",
-      "s": 74.141,
-      "e": 74.474,
+      "s": 52.27,
+      "e": 52.39,
       "shot": 22
     },
     {
       "w": "hoodie",
-      "s": 74.511,
-      "e": 74.871,
+      "s": 52.39,
+      "e": 52.65,
       "shot": 22
     },
     {
       "w": "was",
-      "s": 74.911,
-      "e": 75.191,
+      "s": 52.65,
+      "e": 52.75,
       "shot": 22
     },
     {
       "w": "waving",
-      "s": 75.222,
-      "e": 75.582,
+      "s": 52.75,
+      "e": 52.95,
       "shot": 22
     },
     {
       "w": "too.",
-      "s": 75.622,
-      "e": 75.902,
+      "s": 52.95,
+      "e": 53.21,
       "shot": 22
     },
     {
       "w": "My",
-      "s": 76.183,
-      "e": 76.437,
+      "s": 53.69,
+      "e": 53.85,
       "shot": 23
     },
     {
       "w": "little",
-      "s": 76.465,
-      "e": 76.825,
+      "s": 53.85,
+      "e": 54.01,
       "shot": 23
     },
     {
       "w": "sister",
-      "s": 76.865,
-      "e": 77.225,
+      "s": 54.01,
+      "e": 54.27,
       "shot": 23
     },
     {
       "w": "Pip",
-      "s": 77.265,
-      "e": 77.545,
+      "s": 54.27,
+      "e": 54.45,
       "shot": 23
     },
     {
       "w": "grabbed",
-      "s": 77.576,
-      "e": 77.963,
+      "s": 54.45,
+      "e": 54.67,
       "shot": 23
     },
     {
       "w": "my",
-      "s": 78.006,
-      "e": 78.259,
+      "s": 54.67,
+      "e": 54.85,
       "shot": 23
     },
     {
       "w": "hand.",
-      "s": 78.287,
-      "e": 78.594,
+      "s": 54.85,
+      "e": 55.13,
       "shot": 23
     },
     {
       "w": "\"Milo...",
-      "s": 78.878,
-      "e": 79.184,
+      "s": 55.75,
+      "e": 55.75,
       "shot": 23
     },
     {
       "w": "where's",
-      "s": 79.469,
-      "e": 79.855,
+      "s": 56.17,
+      "e": 56.37,
       "shot": 23
     },
     {
       "w": "your",
-      "s": 79.898,
-      "e": 80.205,
+      "s": 56.37,
+      "e": 56.49,
       "shot": 23
     },
     {
       "w": "shadow?\"",
-      "s": 80.239,
-      "e": 80.599,
+      "s": 56.49,
+      "e": 56.69,
       "shot": 23
     },
     {
       "w": "I",
-      "s": 80.639,
-      "e": 80.866,
+      "s": 57.25,
+      "e": 57.35,
       "shot": 24
     },
     {
       "w": "looked",
-      "s": 80.891,
-      "e": 81.251,
+      "s": 57.35,
+      "e": 57.47,
       "shot": 24
     },
     {
       "w": "down.",
-      "s": 81.291,
-      "e": 81.597,
+      "s": 57.47,
+      "e": 57.71,
       "shot": 24
     },
     {
       "w": "I",
-      "s": 81.881,
-      "e": 82.108,
+      "s": 58.17,
+      "e": 58.25,
       "shot": 25
     },
     {
       "w": "didn't",
-      "s": 82.133,
-      "e": 82.493,
+      "s": 58.25,
+      "e": 58.37,
       "shot": 25
     },
     {
       "w": "have",
-      "s": 82.533,
-      "e": 82.84,
+      "s": 58.37,
+      "e": 58.57,
       "shot": 25
     },
     {
       "w": "one.",
-      "s": 82.874,
-      "e": 83.154,
+      "s": 58.57,
+      "e": 58.75,
       "shot": 25
     },
     {
       "w": "The",
-      "s": 83.435,
-      "e": 83.715,
+      "s": 59.21,
+      "e": 59.29,
       "shot": 26
     },
     {
       "w": "next",
-      "s": 83.746,
-      "e": 84.053,
+      "s": 59.29,
+      "e": 59.45,
       "shot": 26
     },
     {
       "w": "train",
-      "s": 84.087,
-      "e": 84.42,
+      "s": 59.45,
+      "e": 59.65,
       "shot": 26
     },
     {
       "w": "comes",
-      "s": 84.457,
-      "e": 84.791,
+      "s": 59.65,
+      "e": 59.89,
       "shot": 26
     },
     {
       "w": "tomorrow.",
-      "s": 84.828,
-      "e": 85.241,
+      "s": 59.89,
+      "e": 60.23,
       "shot": 26
     },
     {
       "w": "Four",
-      "s": 85.537,
-      "e": 85.844,
+      "s": 60.23,
+      "e": 60.88,
       "shot": 26
     },
     {
       "w": "fifteen.",
-      "s": 85.878,
-      "e": 86.264,
+      "s": 60.88,
+      "e": 61.53,
       "shot": 26
     },
     {
       "w": "What",
-      "s": 86.557,
-      "e": 86.864,
+      "s": 61.53,
+      "e": 61.61,
       "shot": 27
     },
     {
       "w": "do",
-      "s": 86.898,
-      "e": 87.151,
+      "s": 61.61,
+      "e": 61.69,
       "shot": 27
     },
     {
       "w": "I",
-      "s": 87.18,
-      "e": 87.406,
+      "s": 61.69,
+      "e": 61.77,
       "shot": 27
     },
     {
       "w": "do?",
-      "s": 87.431,
-      "e": 87.685,
+      "s": 61.77,
+      "e": 61.99,
       "shot": 27
     }
   ],
-  "music": {
-    "file": "output/stock/music/soft_piano_stock.wav",
-    "db": -7
-  },
-  "ambience": [
-    {
-      "file": "output/stock/sfx/amb_town_stock.wav",
-      "start": 0.0,
-      "end": 89.08500000000001
-    }
-  ],
-  "sfx": [
-    {
-      "file": "output/stock/sfx/boom_stock.wav",
-      "t": 4.457,
-      "shot": 2
-    },
-    {
-      "file": "output/stock/sfx/boom_stock.wav",
-      "t": 14.311,
-      "shot": 5
-    },
-    {
-      "file": "output/stock/sfx/ticks_stock.wav",
-      "t": 19.154,
-      "shot": 6
-    },
-    {
-      "file": "output/stock/sfx/impact_stock.wav",
-      "t": 23.119,
-      "shot": 7
-    },
-    {
-      "file": "output/stock/sfx/heartbeat_stock.wav",
-      "t": 26.372,
-      "shot": 9
-    },
-    {
-      "file": "output/stock/sfx/impact_stock.wav",
-      "t": 40.681,
-      "shot": 12
-    },
-    {
-      "file": "output/stock/sfx/boom_stock.wav",
-      "t": 51.083,
-      "shot": 15
-    },
-    {
-      "file": "output/stock/sfx/whoosh_down_stock.wav",
-      "t": 55.728,
-      "shot": 17
-    },
-    {
-      "file": "output/stock/sfx/heartbeat_stock.wav",
-      "t": 66.535,
-      "shot": 20
-    },
-    {
-      "file": "output/stock/sfx/impact_stock.wav",
-      "t": 81.881,
-      "shot": 25
-    },
-    {
-      "file": "output/stock/sfx/ticks_stock.wav",
-      "t": 83.435,
-      "shot": 26
-    }
-  ],
+  "music": null,
+  "ambience": [],
+  "sfx": [],
   "override": {}
 }

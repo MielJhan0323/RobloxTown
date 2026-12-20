@@ -198,6 +198,69 @@ class Char:
     def run(self, f0, f1, to):
         self.walk(f0, f1, to, swing=55, stride=5, bob=0.35, lean=16)
 
+    # -------------------------------------------------------------- cartoony acting (squash & stretch)
+    def _base_scale(self):
+        if not hasattr(self, "_s0"):
+            self._s0 = tuple(self.root.scale)
+        return self._s0
+
+    def squash(self, f, sx=1.0, sz=1.0):
+        """Squash/stretch the whole body at frame f (sx = width, sz = height, 1 = normal), volume-ish."""
+        b = self._base_scale()
+        self.root.scale = (b[0] * sx, b[1] * sx, b[2] * sz)
+        self.root.keyframe_insert("scale", frame=f)
+
+    def hop(self, f, height=1.0, dur=10):
+        """Root goes up and lands back (relative to where it is at f)."""
+        p = self.pos.copy()
+        self.key_root(f, (p.x, p.y, p.z))
+        self.key_root(f + dur // 2, (p.x, p.y, p.z + height))
+        self.key_root(f + dur, (p.x, p.y, p.z))
+
+    def jump(self, f0, height=2.4, dur=14):
+        """Anticipation crouch -> stretch takeoff -> hang -> squash landing -> settle."""
+        self.squash(f0 - 6, 1, 1)
+        self.squash(f0, 1.15, 0.8)                      # crouch
+        self.lean(f0, 18)
+        for sd in "LR":
+            self.arm(sd, f0, -45, 10)
+        self.hop(f0 + 2, height, dur)
+        self.squash(f0 + 4, 0.88, 1.18)                 # stretch on takeoff
+        for sd in "LR":
+            self.arm(sd, f0 + 5, 165, 25)
+        self.lean(f0 + 5, -6)
+        self.squash(f0 + 2 + dur // 2, 1, 1)
+        self.squash(f0 + 2 + dur, 1.2, 0.78)            # squash on landing
+        self.squash(f0 + 2 + dur + 5, 0.96, 1.05)
+        self.squash(f0 + 2 + dur + 9, 1, 1)
+        for sd in "LR":
+            self.arm(sd, f0 + 2 + dur + 4, 20, 15)
+        self.lean(f0 + 2 + dur + 6, 0)
+
+    def take(self, f, expr="shocked", height=0.9):
+        """Cartoon reaction: small squash, pop up with a stretch + arms flung out, face changes on the pop."""
+        self.squash(f - 4, 1, 1)
+        self.squash(f, 1.12, 0.86)
+        self.hop(f + 1, height, 8)
+        self.squash(f + 3, 0.86, 1.2)
+        self.face(f + 3, expr)
+        for sd in "LR":
+            self.arm(sd, f + 3, 30, 75)
+        self.lean(f + 3, -12)
+        self.squash(f + 9, 1.06, 0.95)
+        self.squash(f + 14, 1, 1)
+        self.lean(f + 14, -4)
+        for sd in "LR":
+            self.arm(sd, f + 16, 10, 25)
+
+    def laugh_bounce(self, f0, f1, every=6):
+        """Laughing: little squash-stretch bounces + head back."""
+        self.face(f0, "laugh")
+        for j, f in enumerate(range(f0, f1, every)):
+            self.squash(f, 1.05, 0.94) if j % 2 else self.squash(f, 0.97, 1.04)
+            self.lean(f, -8 if j % 2 else -3)
+        self.squash(f1, 1, 1)
+
     def point(self, f, side="R", up=0):
         self.arm(side, f, 90 + up)
 

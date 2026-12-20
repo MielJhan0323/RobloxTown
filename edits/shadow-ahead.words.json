@@ -1,0 +1,1096 @@
+{
+ "voice": "voice_fx.wav",
+ "duration": 62.244,
+ "words": [
+  {
+   "word": "In",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "this",
+   "start": 0.22,
+   "end": 0.4
+  },
+  {
+   "word": "town,",
+   "start": 0.4,
+   "end": 0.66
+  },
+  {
+   "word": "your",
+   "start": 0.96,
+   "end": 1.06
+  },
+  {
+   "word": "shadow",
+   "start": 1.06,
+   "end": 1.26
+  },
+  {
+   "word": "moves",
+   "start": 1.26,
+   "end": 1.5
+  },
+  {
+   "word": "ten",
+   "start": 1.5,
+   "end": 1.8
+  },
+  {
+   "word": "seconds",
+   "start": 1.8,
+   "end": 2.16
+  },
+  {
+   "word": "before",
+   "start": 2.16,
+   "end": 2.42
+  },
+  {
+   "word": "you",
+   "start": 2.42,
+   "end": 2.62
+  },
+  {
+   "word": "do.",
+   "start": 2.62,
+   "end": 2.78
+  },
+  {
+   "word": "So",
+   "start": 3.06,
+   "end": 3.24
+  },
+  {
+   "word": "nobody",
+   "start": 3.24,
+   "end": 3.48
+  },
+  {
+   "word": "ever",
+   "start": 3.48,
+   "end": 3.72
+  },
+  {
+   "word": "trips.",
+   "start": 3.72,
+   "end": 3.96
+  },
+  {
+   "word": "Your",
+   "start": 4.32,
+   "end": 4.44
+  },
+  {
+   "word": "shadow",
+   "start": 4.44,
+   "end": 4.7
+  },
+  {
+   "word": "trips",
+   "start": 4.7,
+   "end": 4.94
+  },
+  {
+   "word": "first,",
+   "start": 4.94,
+   "end": 5.16
+  },
+  {
+   "word": "and",
+   "start": 5.36,
+   "end": 5.5
+  },
+  {
+   "word": "you",
+   "start": 5.5,
+   "end": 5.6
+  },
+  {
+   "word": "just",
+   "start": 5.6,
+   "end": 5.72
+  },
+  {
+   "word": "step",
+   "start": 5.72,
+   "end": 5.86
+  },
+  {
+   "word": "over",
+   "start": 5.86,
+   "end": 6.06
+  },
+  {
+   "word": "it.",
+   "start": 6.06,
+   "end": 6.26
+  },
+  {
+   "word": "Hide",
+   "start": 6.58,
+   "end": 6.64
+  },
+  {
+   "word": "and",
+   "start": 6.64,
+   "end": 6.76
+  },
+  {
+   "word": "seek?",
+   "start": 6.76,
+   "end": 6.94
+  },
+  {
+   "word": "impossible.",
+   "start": 7.23,
+   "end": 7.65
+  },
+  {
+   "word": "Your",
+   "start": 8.17,
+   "end": 8.21
+  },
+  {
+   "word": "shadow",
+   "start": 8.21,
+   "end": 8.49
+  },
+  {
+   "word": "always",
+   "start": 8.49,
+   "end": 8.85
+  },
+  {
+   "word": "peeks",
+   "start": 8.85,
+   "end": 9.11
+  },
+  {
+   "word": "out",
+   "start": 9.11,
+   "end": 9.25
+  },
+  {
+   "word": "first.",
+   "start": 9.25,
+   "end": 9.49
+  },
+  {
+   "word": "And",
+   "start": 9.89,
+   "end": 9.99
+  },
+  {
+   "word": "my",
+   "start": 9.99,
+   "end": 10.09
+  },
+  {
+   "word": "mom",
+   "start": 10.09,
+   "end": 10.23
+  },
+  {
+   "word": "catches",
+   "start": 10.23,
+   "end": 10.47
+  },
+  {
+   "word": "me",
+   "start": 10.47,
+   "end": 10.63
+  },
+  {
+   "word": "at",
+   "start": 10.63,
+   "end": 10.69
+  },
+  {
+   "word": "the",
+   "start": 10.69,
+   "end": 10.79
+  },
+  {
+   "word": "cookie",
+   "start": 10.79,
+   "end": 10.97
+  },
+  {
+   "word": "jar",
+   "start": 10.97,
+   "end": 11.17
+  },
+  {
+   "word": "before",
+   "start": 11.17,
+   "end": 11.45
+  },
+  {
+   "word": "I",
+   "start": 11.45,
+   "end": 11.59
+  },
+  {
+   "word": "even",
+   "start": 11.59,
+   "end": 11.75
+  },
+  {
+   "word": "get",
+   "start": 11.75,
+   "end": 11.97
+  },
+  {
+   "word": "there.",
+   "start": 11.97,
+   "end": 12.21
+  },
+  {
+   "word": "My",
+   "start": 12.63,
+   "end": 12.77
+  },
+  {
+   "word": "shadow",
+   "start": 12.77,
+   "end": 12.99
+  },
+  {
+   "word": "was",
+   "start": 12.99,
+   "end": 13.15
+  },
+  {
+   "word": "normal.",
+   "start": 13.15,
+   "end": 13.41
+  },
+  {
+   "word": "Ten",
+   "start": 13.81,
+   "end": 13.93
+  },
+  {
+   "word": "seconds",
+   "start": 13.93,
+   "end": 14.17
+  },
+  {
+   "word": "ahead.",
+   "start": 14.17,
+   "end": 14.43
+  },
+  {
+   "word": "Always",
+   "start": 14.87,
+   "end": 15.03
+  },
+  {
+   "word": "ten.",
+   "start": 15.03,
+   "end": 15.35
+  },
+  {
+   "word": "until",
+   "start": 15.8,
+   "end": 16.16
+  },
+  {
+   "word": "Tuesday.",
+   "start": 16.16,
+   "end": 16.58
+  },
+  {
+   "word": "I",
+   "start": 17.34,
+   "end": 17.36
+  },
+  {
+   "word": "waved.",
+   "start": 17.36,
+   "end": 17.62
+  },
+  {
+   "word": "My",
+   "start": 18.04,
+   "end": 18.12
+  },
+  {
+   "word": "shadow",
+   "start": 18.12,
+   "end": 18.36
+  },
+  {
+   "word": "didn't.",
+   "start": 18.36,
+   "end": 18.78
+  },
+  {
+   "word": "I",
+   "start": 19.06,
+   "end": 19.14
+  },
+  {
+   "word": "jumped.",
+   "start": 19.14,
+   "end": 19.38
+  },
+  {
+   "word": "It",
+   "start": 19.82,
+   "end": 19.88
+  },
+  {
+   "word": "just",
+   "start": 19.88,
+   "end": 20.0
+  },
+  {
+   "word": "stood",
+   "start": 20.0,
+   "end": 20.24
+  },
+  {
+   "word": "there.",
+   "start": 20.24,
+   "end": 20.48
+  },
+  {
+   "word": "Like",
+   "start": 20.76,
+   "end": 20.84
+  },
+  {
+   "word": "it",
+   "start": 20.84,
+   "end": 20.92
+  },
+  {
+   "word": "was",
+   "start": 20.92,
+   "end": 21.04
+  },
+  {
+   "word": "waiting",
+   "start": 21.04,
+   "end": 21.24
+  },
+  {
+   "word": "for",
+   "start": 21.24,
+   "end": 21.44
+  },
+  {
+   "word": "something.",
+   "start": 21.44,
+   "end": 21.7
+  },
+  {
+   "word": "My",
+   "start": 22.32,
+   "end": 22.44
+  },
+  {
+   "word": "best",
+   "start": 22.44,
+   "end": 22.64
+  },
+  {
+   "word": "friend",
+   "start": 22.64,
+   "end": 22.84
+  },
+  {
+   "word": "Rio",
+   "start": 22.84,
+   "end": 23.08
+  },
+  {
+   "word": "poked",
+   "start": 23.08,
+   "end": 23.32
+  },
+  {
+   "word": "it",
+   "start": 23.32,
+   "end": 23.44
+  },
+  {
+   "word": "with",
+   "start": 23.44,
+   "end": 23.54
+  },
+  {
+   "word": "his",
+   "start": 23.54,
+   "end": 23.66
+  },
+  {
+   "word": "shoe.",
+   "start": 23.66,
+   "end": 23.9
+  },
+  {
+   "word": "Bro.",
+   "start": 24.26,
+   "end": 24.38
+  },
+  {
+   "word": "is",
+   "start": 24.73,
+   "end": 24.81
+  },
+  {
+   "word": "broken.",
+   "start": 24.81,
+   "end": 25.09
+  },
+  {
+   "word": "That",
+   "start": 25.45,
+   "end": 25.75
+  },
+  {
+   "word": "night,",
+   "start": 25.75,
+   "end": 25.99
+  },
+  {
+   "word": "I",
+   "start": 26.25,
+   "end": 26.33
+  },
+  {
+   "word": "saw",
+   "start": 26.33,
+   "end": 26.53
+  },
+  {
+   "word": "it",
+   "start": 26.53,
+   "end": 26.61
+  },
+  {
+   "word": "on",
+   "start": 26.61,
+   "end": 26.69
+  },
+  {
+   "word": "my",
+   "start": 26.69,
+   "end": 26.79
+  },
+  {
+   "word": "bedroom",
+   "start": 26.79,
+   "end": 27.01
+  },
+  {
+   "word": "wall.",
+   "start": 27.01,
+   "end": 27.39
+  },
+  {
+   "word": "Brushing",
+   "start": 27.77,
+   "end": 27.91
+  },
+  {
+   "word": "its",
+   "start": 27.91,
+   "end": 28.09
+  },
+  {
+   "word": "teeth.",
+   "start": 28.09,
+   "end": 28.39
+  },
+  {
+   "word": "But",
+   "start": 28.81,
+   "end": 28.89
+  },
+  {
+   "word": "I've",
+   "start": 28.89,
+   "end": 29.01
+  },
+  {
+   "word": "already",
+   "start": 29.01,
+   "end": 29.23
+  },
+  {
+   "word": "brushed",
+   "start": 29.23,
+   "end": 29.47
+  },
+  {
+   "word": "mine.",
+   "start": 29.47,
+   "end": 29.75
+  },
+  {
+   "word": "It",
+   "start": 30.13,
+   "end": 30.25
+  },
+  {
+   "word": "wasn't",
+   "start": 30.25,
+   "end": 30.51
+  },
+  {
+   "word": "ten",
+   "start": 30.51,
+   "end": 30.67
+  },
+  {
+   "word": "seconds",
+   "start": 30.67,
+   "end": 30.95
+  },
+  {
+   "word": "ahead",
+   "start": 30.95,
+   "end": 31.15
+  },
+  {
+   "word": "anymore.",
+   "start": 31.15,
+   "end": 31.37
+  },
+  {
+   "word": "It",
+   "start": 31.81,
+   "end": 31.93
+  },
+  {
+   "word": "was",
+   "start": 31.93,
+   "end": 32.05
+  },
+  {
+   "word": "doing",
+   "start": 32.05,
+   "end": 32.27
+  },
+  {
+   "word": "tomorrow.",
+   "start": 32.27,
+   "end": 32.69
+  },
+  {
+   "word": "The",
+   "start": 33.31,
+   "end": 33.39
+  },
+  {
+   "word": "next",
+   "start": 33.39,
+   "end": 33.49
+  },
+  {
+   "word": "morning,",
+   "start": 33.49,
+   "end": 33.77
+  },
+  {
+   "word": "I",
+   "start": 33.99,
+   "end": 34.05
+  },
+  {
+   "word": "copied",
+   "start": 34.05,
+   "end": 34.31
+  },
+  {
+   "word": "e",
+   "start": 34.31,
+   "end": 34.53
+  },
+  {
+   "word": "everything",
+   "start": 34.53,
+   "end": 34.73
+  },
+  {
+   "word": "it",
+   "start": 34.73,
+   "end": 34.87
+  },
+  {
+   "word": "did,",
+   "start": 34.87,
+   "end": 35.09
+  },
+  {
+   "word": "same",
+   "start": 35.31,
+   "end": 35.51
+  },
+  {
+   "word": "cereal,",
+   "start": 35.51,
+   "end": 35.89
+  },
+  {
+   "word": "Same",
+   "start": 36.0,
+   "end": 36.2
+  },
+  {
+   "word": "shoelaces,",
+   "start": 36.2,
+   "end": 36.72
+  },
+  {
+   "word": "same",
+   "start": 36.94,
+   "end": 37.12
+  },
+  {
+   "word": "sneeze.",
+   "start": 37.12,
+   "end": 37.62
+  },
+  {
+   "word": "It",
+   "start": 37.92,
+   "end": 37.98
+  },
+  {
+   "word": "was",
+   "start": 37.98,
+   "end": 38.08
+  },
+  {
+   "word": "right,",
+   "start": 38.08,
+   "end": 38.38
+  },
+  {
+   "word": "every",
+   "start": 38.6,
+   "end": 38.9
+  },
+  {
+   "word": "single",
+   "start": 38.9,
+   "end": 39.16
+  },
+  {
+   "word": "time.",
+   "start": 39.16,
+   "end": 39.52
+  },
+  {
+   "word": "Then,",
+   "start": 39.94,
+   "end": 40.1
+  },
+  {
+   "word": "after",
+   "start": 40.14,
+   "end": 40.42
+  },
+  {
+   "word": "school,",
+   "start": 40.42,
+   "end": 40.72
+  },
+  {
+   "word": "my",
+   "start": 40.94,
+   "end": 41.0
+  },
+  {
+   "word": "shadow",
+   "start": 41.0,
+   "end": 41.24
+  },
+  {
+   "word": "started",
+   "start": 41.24,
+   "end": 41.54
+  },
+  {
+   "word": "running.",
+   "start": 41.54,
+   "end": 41.86
+  },
+  {
+   "word": "Rio",
+   "start": 42.36,
+   "end": 42.4
+  },
+  {
+   "word": "and",
+   "start": 42.4,
+   "end": 42.52
+  },
+  {
+   "word": "I",
+   "start": 42.52,
+   "end": 42.68
+  },
+  {
+   "word": "chased",
+   "start": 42.68,
+   "end": 42.86
+  },
+  {
+   "word": "it",
+   "start": 42.86,
+   "end": 43.04
+  },
+  {
+   "word": "across",
+   "start": 43.04,
+   "end": 43.2
+  },
+  {
+   "word": "town,",
+   "start": 43.2,
+   "end": 43.46
+  },
+  {
+   "word": "all",
+   "start": 43.66,
+   "end": 43.74
+  },
+  {
+   "word": "the",
+   "start": 43.74,
+   "end": 43.84
+  },
+  {
+   "word": "way",
+   "start": 43.84,
+   "end": 43.92
+  },
+  {
+   "word": "to",
+   "start": 43.92,
+   "end": 44.0
+  },
+  {
+   "word": "the",
+   "start": 44.0,
+   "end": 44.1
+  },
+  {
+   "word": "train",
+   "start": 44.1,
+   "end": 44.26
+  },
+  {
+   "word": "tracks.",
+   "start": 44.26,
+   "end": 44.56
+  },
+  {
+   "word": "There,",
+   "start": 44.92,
+   "end": 45.12
+  },
+  {
+   "word": "it",
+   "start": 45.34,
+   "end": 45.4
+  },
+  {
+   "word": "stopped.",
+   "start": 45.4,
+   "end": 45.66
+  },
+  {
+   "word": "It",
+   "start": 46.07,
+   "end": 46.19
+  },
+  {
+   "word": "turned",
+   "start": 46.19,
+   "end": 46.35
+  },
+  {
+   "word": "around,",
+   "start": 46.35,
+   "end": 46.65
+  },
+  {
+   "word": "and",
+   "start": 46.95,
+   "end": 47.05
+  },
+  {
+   "word": "it",
+   "start": 47.05,
+   "end": 47.11
+  },
+  {
+   "word": "waved",
+   "start": 47.11,
+   "end": 47.33
+  },
+  {
+   "word": "goodbye.",
+   "start": 47.33,
+   "end": 47.69
+  },
+  {
+   "word": "Then,",
+   "start": 48.21,
+   "end": 48.35
+  },
+  {
+   "word": "it",
+   "start": 48.45,
+   "end": 48.61
+  },
+  {
+   "word": "stepped",
+   "start": 48.61,
+   "end": 48.83
+  },
+  {
+   "word": "onto",
+   "start": 48.83,
+   "end": 49.03
+  },
+  {
+   "word": "the",
+   "start": 49.03,
+   "end": 49.17
+  },
+  {
+   "word": "tracks",
+   "start": 49.17,
+   "end": 49.43
+  },
+  {
+   "word": "and",
+   "start": 49.43,
+   "end": 49.85
+  },
+  {
+   "word": "faded",
+   "start": 49.85,
+   "end": 50.11
+  },
+  {
+   "word": "away.",
+   "start": 50.11,
+   "end": 50.43
+  },
+  {
+   "word": "Across",
+   "start": 50.89,
+   "end": 51.13
+  },
+  {
+   "word": "the",
+   "start": 51.13,
+   "end": 51.31
+  },
+  {
+   "word": "tracks,",
+   "start": 51.31,
+   "end": 51.53
+  },
+  {
+   "word": "a",
+   "start": 51.81,
+   "end": 51.91
+  },
+  {
+   "word": "girl",
+   "start": 51.91,
+   "end": 52.03
+  },
+  {
+   "word": "in",
+   "start": 52.03,
+   "end": 52.17
+  },
+  {
+   "word": "a",
+   "start": 52.17,
+   "end": 52.27
+  },
+  {
+   "word": "white",
+   "start": 52.27,
+   "end": 52.39
+  },
+  {
+   "word": "hoodie",
+   "start": 52.39,
+   "end": 52.65
+  },
+  {
+   "word": "was",
+   "start": 52.65,
+   "end": 52.75
+  },
+  {
+   "word": "waving",
+   "start": 52.75,
+   "end": 52.95
+  },
+  {
+   "word": "too.",
+   "start": 52.95,
+   "end": 53.21
+  },
+  {
+   "word": "My",
+   "start": 53.69,
+   "end": 53.85
+  },
+  {
+   "word": "little",
+   "start": 53.85,
+   "end": 54.01
+  },
+  {
+   "word": "sister",
+   "start": 54.01,
+   "end": 54.27
+  },
+  {
+   "word": "Pip",
+   "start": 54.27,
+   "end": 54.45
+  },
+  {
+   "word": "grabbed",
+   "start": 54.45,
+   "end": 54.67
+  },
+  {
+   "word": "my",
+   "start": 54.67,
+   "end": 54.85
+  },
+  {
+   "word": "hand.",
+   "start": 54.85,
+   "end": 55.13
+  },
+  {
+   "word": "Milo,",
+   "start": 55.75,
+   "end": 55.75
+  },
+  {
+   "word": "where's",
+   "start": 56.17,
+   "end": 56.37
+  },
+  {
+   "word": "your",
+   "start": 56.37,
+   "end": 56.49
+  },
+  {
+   "word": "shadow?",
+   "start": 56.49,
+   "end": 56.69
+  },
+  {
+   "word": "I",
+   "start": 57.25,
+   "end": 57.35
+  },
+  {
+   "word": "looked",
+   "start": 57.35,
+   "end": 57.47
+  },
+  {
+   "word": "down.",
+   "start": 57.47,
+   "end": 57.71
+  },
+  {
+   "word": "I",
+   "start": 58.17,
+   "end": 58.25
+  },
+  {
+   "word": "didn't",
+   "start": 58.25,
+   "end": 58.37
+  },
+  {
+   "word": "have",
+   "start": 58.37,
+   "end": 58.57
+  },
+  {
+   "word": "one.",
+   "start": 58.57,
+   "end": 58.75
+  },
+  {
+   "word": "The",
+   "start": 59.21,
+   "end": 59.29
+  },
+  {
+   "word": "next",
+   "start": 59.29,
+   "end": 59.45
+  },
+  {
+   "word": "train",
+   "start": 59.45,
+   "end": 59.65
+  },
+  {
+   "word": "comes",
+   "start": 59.65,
+   "end": 59.89
+  },
+  {
+   "word": "tomorrow.",
+   "start": 59.89,
+   "end": 60.23
+  },
+  {
+   "word": "4",
+   "start": 60.67,
+   "end": 60.71
+  },
+  {
+   "word": ".15.",
+   "start": 60.71,
+   "end": 60.97
+  },
+  {
+   "word": "What",
+   "start": 61.53,
+   "end": 61.61
+  },
+  {
+   "word": "do",
+   "start": 61.61,
+   "end": 61.69
+  },
+  {
+   "word": "I",
+   "start": 61.69,
+   "end": 61.77
+  },
+  {
+   "word": "do?",
+   "start": 61.77,
+   "end": 61.99
+  }
+ ]
+}
