@@ -65,6 +65,11 @@ Style: Word,{font},{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,10
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     words = data["words"]
+    if cfg.get("style") == "phrase":                       # cinematic serif phrases (anime-edit look)
+        out = cache_dir(slug) / "captions.ass"
+        out.write_text(_phrase_ass(words, data, cfg))
+        log(f"captions -> {out.relative_to(out.parents[3])} (phrases)")
+        return out
     lines = []
     for i, w in enumerate(words):
         txt = clean(w["w"], cfg.get("uppercase", False))
@@ -81,6 +86,57 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     out.write_text(head + "\n".join(lines) + "\n")
     log(f"captions -> {out.relative_to(out.parents[3])} ({len(lines)} words)")
     return out
+
+
+def _phrase_ass(words, data, cfg) -> str:
+    """2-3 word phrases in a big serif, cream with a dark outline + drop shadow; emphasis words in gold CAPS, bigger."""
+    font = cfg.get("font", "Linux Libertine O")
+    size = int(cfg.get("size", 92))
+    y = int(H * float(cfg.get("y_pct", 0.62)))
+    maxw, maxc = int(cfg.get("max_words", 3)), int(cfg.get("max_chars", 16))
+    emph = {e.lower() for e in cfg.get("emphasis", [])}
+    head = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: P,{font},{size},&H00D8F4FF,&H00D8F4FF,&H00101828,&H96000000,1,0,0,0,100,100,1,0,1,4,5,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    groups, cur = [], []
+    for w in words:
+        t = w["w"].strip().strip('"“”')
+        if not t:
+            continue
+        cur.append(w)
+        n = sum(len(x["w"].strip()) + 1 for x in cur)
+        if len(cur) >= maxw or n >= maxc or re.search(r"[.,!?;:…]$", t):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    lines = []
+    for i, g in enumerate(groups):
+        start = g[0]["s"]
+        nxt = groups[i + 1][0]["s"] if i + 1 < len(groups) else data["duration"]
+        end = min(nxt, g[-1]["e"] + 0.35)
+        parts = []
+        for w in g:
+            t = re.sub(r"[,;:]+$", "", w["w"].strip().strip('"“”')).replace("{", "").replace("}", "")
+            key = re.sub(r"[^a-z0-9']", "", t.lower())
+            if key in emph:
+                parts.append(r"{\fs%d\1c&H0040C8FF&}%s{\r}" % (int(size * 1.25), t.upper()))
+            else:
+                parts.append(t)
+        anim = r"{\pos(%d,%d)\fad(60,80)\fscx92\fscy92\t(0,110,\fscx100\fscy100)}" % (W // 2, y)
+        lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},P,,0,0,0,,{anim}" + " ".join(parts))
+    return head + "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":

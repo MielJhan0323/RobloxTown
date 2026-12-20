@@ -36,7 +36,11 @@ def mix(slug: str) -> Path:
     # voice (or silence for an animatic)
     if data.get("voice") and (ROOT / data["voice"]).exists():
         vi = add_input(["-i", ROOT / data["voice"]])
-        parts.append(f"[{vi}:a]{AF},apad=whole_dur={D:.3f},atrim=0:{D:.3f},asplit=2[voice][key]")
+        vchain = ""
+        if acfg.get("voice_comp"):     # campaign mix: even, present voice that cuts through loud music
+            vchain = (",highpass=f=90,acompressor=threshold=0.08:ratio=3.5:attack=4:release=120:makeup=2.2,"
+                      f"volume={acfg.get('voice_db', 0)}dB")
+        parts.append(f"[{vi}:a]{AF}{vchain},apad=whole_dur={D:.3f},atrim=0:{D:.3f},asplit=2[voice][key]")
     else:
         vi = add_input(["-f", "lavfi", "-t", f"{D:.3f}", "-i", "anullsrc=r=48000:cl=stereo"])
         parts.append(f"[{vi}:a]{AF},asplit=2[voice][key]")

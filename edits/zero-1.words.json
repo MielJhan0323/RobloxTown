@@ -1,0 +1,1156 @@
+{
+  "voice": "voice_fx.wav",
+  "duration": 62.361,
+  "words": [
+    {
+      "word": "In",
+      "start": 0.0,
+      "end": 0.18
+    },
+    {
+      "word": "this",
+      "start": 0.18,
+      "end": 0.36
+    },
+    {
+      "word": "town,",
+      "start": 0.36,
+      "end": 0.62
+    },
+    {
+      "word": "everyone",
+      "start": 0.96,
+      "end": 1.2
+    },
+    {
+      "word": "gets",
+      "start": 1.2,
+      "end": 1.46
+    },
+    {
+      "word": "a",
+      "start": 1.46,
+      "end": 1.6
+    },
+    {
+      "word": "superpower",
+      "start": 1.6,
+      "end": 1.92
+    },
+    {
+      "word": "on",
+      "start": 1.92,
+      "end": 2.16
+    },
+    {
+      "word": "their",
+      "start": 2.16,
+      "end": 2.3
+    },
+    {
+      "word": "thirteenth",
+      "start": 2.3,
+      "end": 2.66
+    },
+    {
+      "word": "birthday.",
+      "start": 2.66,
+      "end": 3.06
+    },
+    {
+      "word": "But",
+      "start": 3.44,
+      "end": 3.56
+    },
+    {
+      "word": "every",
+      "start": 3.56,
+      "end": 3.72
+    },
+    {
+      "word": "time",
+      "start": 3.72,
+      "end": 3.86
+    },
+    {
+      "word": "you",
+      "start": 3.86,
+      "end": 4.02
+    },
+    {
+      "word": "use",
+      "start": 4.02,
+      "end": 4.2
+    },
+    {
+      "word": "it,",
+      "start": 4.2,
+      "end": 4.48
+    },
+    {
+      "word": "you",
+      "start": 4.64,
+      "end": 4.66
+    },
+    {
+      "word": "forget",
+      "start": 4.66,
+      "end": 4.92
+    },
+    {
+      "word": "something.",
+      "start": 4.92,
+      "end": 5.26
+    },
+    {
+      "word": "Little",
+      "start": 5.82,
+      "end": 5.94
+    },
+    {
+      "word": "powers",
+      "start": 5.94,
+      "end": 6.22
+    },
+    {
+      "word": "cost",
+      "start": 6.22,
+      "end": 6.54
+    },
+    {
+      "word": "little",
+      "start": 6.54,
+      "end": 6.76
+    },
+    {
+      "word": "things.",
+      "start": 6.76,
+      "end": 7.12
+    },
+    {
+      "word": "Your",
+      "start": 7.44,
+      "end": 7.66
+    },
+    {
+      "word": "locker",
+      "start": 7.66,
+      "end": 7.82
+    },
+    {
+      "word": "code.",
+      "start": 7.82,
+      "end": 8.12
+    },
+    {
+      "word": "What",
+      "start": 8.4,
+      "end": 8.48
+    },
+    {
+      "word": "you",
+      "start": 8.48,
+      "end": 8.6
+    },
+    {
+      "word": "had",
+      "start": 8.6,
+      "end": 8.7
+    },
+    {
+      "word": "for",
+      "start": 8.7,
+      "end": 8.82
+    },
+    {
+      "word": "lunch.",
+      "start": 8.82,
+      "end": 9.0
+    },
+    {
+      "word": "Big",
+      "start": 9.58,
+      "end": 9.68
+    },
+    {
+      "word": "powers",
+      "start": 9.68,
+      "end": 10.0
+    },
+    {
+      "word": "cost",
+      "start": 10.0,
+      "end": 10.3
+    },
+    {
+      "word": "big",
+      "start": 10.3,
+      "end": 10.64
+    },
+    {
+      "word": "things.",
+      "start": 10.64,
+      "end": 11.02
+    },
+    {
+      "word": "Mine",
+      "start": 11.58,
+      "end": 11.6
+    },
+    {
+      "word": "is",
+      "start": 11.6,
+      "end": 11.76
+    },
+    {
+      "word": "the",
+      "start": 11.76,
+      "end": 11.9
+    },
+    {
+      "word": "biggest",
+      "start": 11.9,
+      "end": 12.12
+    },
+    {
+      "word": "anyone's",
+      "start": 12.12,
+      "end": 12.7
+    },
+    {
+      "word": "ever",
+      "start": 12.7,
+      "end": 12.84
+    },
+    {
+      "word": "seen.",
+      "start": 12.84,
+      "end": 13.18
+    },
+    {
+      "word": "They",
+      "start": 13.49,
+      "end": 13.61
+    },
+    {
+      "word": "call",
+      "start": 13.61,
+      "end": 13.79
+    },
+    {
+      "word": "me",
+      "start": 13.79,
+      "end": 13.95
+    },
+    {
+      "word": "Zero.",
+      "start": 13.95,
+      "end": 14.25
+    },
+    {
+      "word": "I've",
+      "start": 14.63,
+      "end": 14.79
+    },
+    {
+      "word": "caught",
+      "start": 14.79,
+      "end": 14.89
+    },
+    {
+      "word": "a",
+      "start": 14.89,
+      "end": 15.01
+    },
+    {
+      "word": "falling",
+      "start": 15.01,
+      "end": 15.23
+    },
+    {
+      "word": "plane.",
+      "start": 15.23,
+      "end": 15.55
+    },
+    {
+      "word": "I've",
+      "start": 15.87,
+      "end": 15.93
+    },
+    {
+      "word": "stopped",
+      "start": 15.93,
+      "end": 16.11
+    },
+    {
+      "word": "a",
+      "start": 16.11,
+      "end": 16.27
+    },
+    {
+      "word": "flood",
+      "start": 16.27,
+      "end": 16.49
+    },
+    {
+      "word": "with",
+      "start": 16.49,
+      "end": 16.67
+    },
+    {
+      "word": "one",
+      "start": 16.67,
+      "end": 16.93
+    },
+    {
+      "word": "hand.",
+      "start": 16.93,
+      "end": 17.23
+    },
+    {
+      "word": "Last",
+      "start": 17.61,
+      "end": 17.71
+    },
+    {
+      "word": "week,",
+      "start": 17.71,
+      "end": 17.91
+    },
+    {
+      "word": "I",
+      "start": 18.11,
+      "end": 18.19
+    },
+    {
+      "word": "moved",
+      "start": 18.19,
+      "end": 18.31
+    },
+    {
+      "word": "a",
+      "start": 18.31,
+      "end": 18.45
+    },
+    {
+      "word": "mountain",
+      "start": 18.45,
+      "end": 18.63
+    },
+    {
+      "word": "three",
+      "start": 18.63,
+      "end": 19.01
+    },
+    {
+      "word": "feet",
+      "start": 19.01,
+      "end": 19.19
+    },
+    {
+      "word": "to",
+      "start": 19.19,
+      "end": 19.33
+    },
+    {
+      "word": "the",
+      "start": 19.33,
+      "end": 19.43
+    },
+    {
+      "word": "left.",
+      "start": 19.43,
+      "end": 19.59
+    },
+    {
+      "word": "It",
+      "start": 19.89,
+      "end": 19.95
+    },
+    {
+      "word": "was",
+      "start": 19.95,
+      "end": 20.03
+    },
+    {
+      "word": "in",
+      "start": 20.03,
+      "end": 20.13
+    },
+    {
+      "word": "the",
+      "start": 20.13,
+      "end": 20.19
+    },
+    {
+      "word": "way.",
+      "start": 20.19,
+      "end": 20.33
+    },
+    {
+      "word": "I",
+      "start": 20.53,
+      "end": 20.87
+    },
+    {
+      "word": "don't",
+      "start": 20.87,
+      "end": 21.03
+    },
+    {
+      "word": "remember",
+      "start": 21.03,
+      "end": 21.27
+    },
+    {
+      "word": "my",
+      "start": 21.27,
+      "end": 21.43
+    },
+    {
+      "word": "birthday.",
+      "start": 21.43,
+      "end": 21.75
+    },
+    {
+      "word": "Or",
+      "start": 22.23,
+      "end": 22.35
+    },
+    {
+      "word": "my",
+      "start": 22.35,
+      "end": 22.49
+    },
+    {
+      "word": "mom's",
+      "start": 22.49,
+      "end": 22.75
+    },
+    {
+      "word": "voice.",
+      "start": 22.75,
+      "end": 22.95
+    },
+    {
+      "word": "Or",
+      "start": 23.45,
+      "end": 23.49
+    },
+    {
+      "word": "my",
+      "start": 23.49,
+      "end": 23.61
+    },
+    {
+      "word": "dog's",
+      "start": 23.61,
+      "end": 23.89
+    },
+    {
+      "word": "name.",
+      "start": 23.89,
+      "end": 24.07
+    },
+    {
+      "word": "Heroes",
+      "start": 24.65,
+      "end": 24.85
+    },
+    {
+      "word": "pay.",
+      "start": 24.85,
+      "end": 25.11
+    },
+    {
+      "word": "That's",
+      "start": 25.63,
+      "end": 25.75
+    },
+    {
+      "word": "the",
+      "start": 25.75,
+      "end": 25.83
+    },
+    {
+      "word": "deal.",
+      "start": 25.83,
+      "end": 26.01
+    },
+    {
+      "word": "Then,",
+      "start": 26.65,
+      "end": 26.75
+    },
+    {
+      "word": "one",
+      "start": 26.97,
+      "end": 27.15
+    },
+    {
+      "word": "morning,",
+      "start": 27.15,
+      "end": 27.37
+    },
+    {
+      "word": "I",
+      "start": 27.67,
+      "end": 27.75
+    },
+    {
+      "word": "woke",
+      "start": 27.75,
+      "end": 27.91
+    },
+    {
+      "word": "up...",
+      "start": 27.91,
+      "end": 28.43
+    },
+    {
+      "word": "and",
+      "start": 28.43,
+      "end": 28.49
+    },
+    {
+      "word": "my",
+      "start": 28.49,
+      "end": 28.61
+    },
+    {
+      "word": "power",
+      "start": 28.61,
+      "end": 28.87
+    },
+    {
+      "word": "was",
+      "start": 28.87,
+      "end": 29.13
+    },
+    {
+      "word": "gone.",
+      "start": 29.13,
+      "end": 29.35
+    },
+    {
+      "word": "No",
+      "start": 29.79,
+      "end": 29.91
+    },
+    {
+      "word": "glow.",
+      "start": 29.91,
+      "end": 30.11
+    },
+    {
+      "word": "No",
+      "start": 30.4,
+      "end": 30.6
+    },
+    {
+      "word": "spark.",
+      "start": 30.6,
+      "end": 30.9
+    },
+    {
+      "word": "I",
+      "start": 31.28,
+      "end": 31.34
+    },
+    {
+      "word": "couldn't",
+      "start": 31.34,
+      "end": 31.52
+    },
+    {
+      "word": "even",
+      "start": 31.52,
+      "end": 31.62
+    },
+    {
+      "word": "lift",
+      "start": 31.62,
+      "end": 31.78
+    },
+    {
+      "word": "my",
+      "start": 31.78,
+      "end": 31.94
+    },
+    {
+      "word": "backpack.",
+      "start": 31.94,
+      "end": 32.34
+    },
+    {
+      "word": "In",
+      "start": 32.86,
+      "end": 32.92
+    },
+    {
+      "word": "the",
+      "start": 32.92,
+      "end": 33.0
+    },
+    {
+      "word": "crowd",
+      "start": 33.0,
+      "end": 33.2
+    },
+    {
+      "word": "that",
+      "start": 33.2,
+      "end": 33.36
+    },
+    {
+      "word": "day,",
+      "start": 33.36,
+      "end": 33.6
+    },
+    {
+      "word": "a",
+      "start": 33.9,
+      "end": 33.94
+    },
+    {
+      "word": "man",
+      "start": 33.94,
+      "end": 34.12
+    },
+    {
+      "word": "in",
+      "start": 34.12,
+      "end": 34.24
+    },
+    {
+      "word": "a",
+      "start": 34.24,
+      "end": 34.32
+    },
+    {
+      "word": "long",
+      "start": 34.32,
+      "end": 34.54
+    },
+    {
+      "word": "gray",
+      "start": 34.54,
+      "end": 34.78
+    },
+    {
+      "word": "coat",
+      "start": 34.78,
+      "end": 35.04
+    },
+    {
+      "word": "was",
+      "start": 35.04,
+      "end": 35.18
+    },
+    {
+      "word": "watching",
+      "start": 35.18,
+      "end": 35.44
+    },
+    {
+      "word": "me.",
+      "start": 35.44,
+      "end": 35.7
+    },
+    {
+      "word": "When",
+      "start": 36.0,
+      "end": 36.08
+    },
+    {
+      "word": "I",
+      "start": 36.08,
+      "end": 36.16
+    },
+    {
+      "word": "looked",
+      "start": 36.16,
+      "end": 36.26
+    },
+    {
+      "word": "again,",
+      "start": 36.26,
+      "end": 36.54
+    },
+    {
+      "word": "he",
+      "start": 36.86,
+      "end": 36.92
+    },
+    {
+      "word": "was",
+      "start": 36.92,
+      "end": 37.04
+    },
+    {
+      "word": "gone.",
+      "start": 37.04,
+      "end": 37.26
+    },
+    {
+      "word": "the",
+      "start": 37.77,
+      "end": 37.87
+    },
+    {
+      "word": "second",
+      "start": 37.87,
+      "end": 38.11
+    },
+    {
+      "word": "the",
+      "start": 38.11,
+      "end": 38.29
+    },
+    {
+      "word": "world",
+      "start": 38.29,
+      "end": 38.43
+    },
+    {
+      "word": "found",
+      "start": 38.43,
+      "end": 38.67
+    },
+    {
+      "word": "out",
+      "start": 38.67,
+      "end": 38.83
+    },
+    {
+      "word": "Zero",
+      "start": 38.83,
+      "end": 39.01
+    },
+    {
+      "word": "was",
+      "start": 39.01,
+      "end": 39.23
+    },
+    {
+      "word": "weak,",
+      "start": 39.23,
+      "end": 39.47
+    },
+    {
+      "word": "everyone",
+      "start": 39.71,
+      "end": 39.91
+    },
+    {
+      "word": "I'd",
+      "start": 39.91,
+      "end": 40.19
+    },
+    {
+      "word": "ever",
+      "start": 40.19,
+      "end": 40.39
+    },
+    {
+      "word": "came",
+      "start": 40.26,
+      "end": 40.7
+    },
+    {
+      "word": "looking.",
+      "start": 40.7,
+      "end": 41.14
+    },
+    {
+      "word": "So",
+      "start": 41.5,
+      "end": 41.64
+    },
+    {
+      "word": "I",
+      "start": 41.64,
+      "end": 41.74
+    },
+    {
+      "word": "did",
+      "start": 41.74,
+      "end": 41.86
+    },
+    {
+      "word": "the",
+      "start": 41.86,
+      "end": 42.0
+    },
+    {
+      "word": "only",
+      "start": 42.0,
+      "end": 42.2
+    },
+    {
+      "word": "thing",
+      "start": 42.2,
+      "end": 42.42
+    },
+    {
+      "word": "left.",
+      "start": 42.42,
+      "end": 42.64
+    },
+    {
+      "word": "I",
+      "start": 43.1,
+      "end": 43.1
+    },
+    {
+      "word": "disappeared.",
+      "start": 43.1,
+      "end": 43.52
+    },
+    {
+      "word": "New",
+      "start": 44.12,
+      "end": 44.16
+    },
+    {
+      "word": "name.",
+      "start": 44.16,
+      "end": 44.34
+    },
+    {
+      "word": "New",
+      "start": 44.68,
+      "end": 44.8
+    },
+    {
+      "word": "school.",
+      "start": 44.8,
+      "end": 45.02
+    },
+    {
+      "word": "Back",
+      "start": 45.42,
+      "end": 45.52
+    },
+    {
+      "word": "row.",
+      "start": 45.52,
+      "end": 45.72
+    },
+    {
+      "word": "Middle",
+      "start": 45.92,
+      "end": 45.96
+    },
+    {
+      "word": "seat.",
+      "start": 45.96,
+      "end": 46.22
+    },
+    {
+      "word": "The",
+      "start": 46.6,
+      "end": 46.7
+    },
+    {
+      "word": "kid",
+      "start": 46.7,
+      "end": 46.82
+    },
+    {
+      "word": "next",
+      "start": 46.82,
+      "end": 46.96
+    },
+    {
+      "word": "to",
+      "start": 46.96,
+      "end": 47.1
+    },
+    {
+      "word": "me",
+      "start": 47.1,
+      "end": 47.18
+    },
+    {
+      "word": "asked",
+      "start": 47.18,
+      "end": 47.32
+    },
+    {
+      "word": "if",
+      "start": 47.32,
+      "end": 47.44
+    },
+    {
+      "word": "I",
+      "start": 47.44,
+      "end": 47.54
+    },
+    {
+      "word": "was",
+      "start": 47.54,
+      "end": 47.64
+    },
+    {
+      "word": "new.",
+      "start": 47.64,
+      "end": 47.84
+    },
+    {
+      "word": "I",
+      "start": 48.18,
+      "end": 48.26
+    },
+    {
+      "word": "said",
+      "start": 48.26,
+      "end": 48.44
+    },
+    {
+      "word": "I",
+      "start": 48.44,
+      "end": 48.64
+    },
+    {
+      "word": "was",
+      "start": 48.64,
+      "end": 48.76
+    },
+    {
+      "word": "nobody.",
+      "start": 48.76,
+      "end": 49.0
+    },
+    {
+      "word": "He",
+      "start": 49.9,
+      "end": 50.0
+    },
+    {
+      "word": "said,",
+      "start": 50.0,
+      "end": 50.22
+    },
+    {
+      "word": "cool,",
+      "start": 50.36,
+      "end": 50.62
+    },
+    {
+      "word": "me",
+      "start": 50.92,
+      "end": 51.02
+    },
+    {
+      "word": "too.",
+      "start": 51.02,
+      "end": 51.22
+    },
+    {
+      "word": "His",
+      "start": 51.62,
+      "end": 51.72
+    },
+    {
+      "word": "name",
+      "start": 51.72,
+      "end": 51.92
+    },
+    {
+      "word": "was",
+      "start": 51.92,
+      "end": 52.2
+    },
+    {
+      "word": "Milo.",
+      "start": 52.2,
+      "end": 52.44
+    },
+    {
+      "word": "For",
+      "start": 52.91,
+      "end": 53.09
+    },
+    {
+      "word": "a",
+      "start": 53.09,
+      "end": 53.19
+    },
+    {
+      "word": "week,",
+      "start": 53.19,
+      "end": 53.41
+    },
+    {
+      "word": "it",
+      "start": 53.63,
+      "end": 53.69
+    },
+    {
+      "word": "worked.",
+      "start": 53.69,
+      "end": 53.97
+    },
+    {
+      "word": "Then,",
+      "start": 54.49,
+      "end": 54.61
+    },
+    {
+      "word": "at",
+      "start": 54.75,
+      "end": 54.89
+    },
+    {
+      "word": "lunch,",
+      "start": 54.89,
+      "end": 55.19
+    },
+    {
+      "word": "every",
+      "start": 55.47,
+      "end": 55.65
+    },
+    {
+      "word": "light",
+      "start": 55.65,
+      "end": 55.85
+    },
+    {
+      "word": "in",
+      "start": 55.85,
+      "end": 55.97
+    },
+    {
+      "word": "the",
+      "start": 55.97,
+      "end": 56.05
+    },
+    {
+      "word": "cafeteria",
+      "start": 56.05,
+      "end": 56.39
+    },
+    {
+      "word": "flickered.",
+      "start": 56.39,
+      "end": 56.85
+    },
+    {
+      "word": "The",
+      "start": 57.11,
+      "end": 57.21
+    },
+    {
+      "word": "doors",
+      "start": 57.21,
+      "end": 57.41
+    },
+    {
+      "word": "slammed",
+      "start": 57.41,
+      "end": 57.77
+    },
+    {
+      "word": "open.",
+      "start": 57.77,
+      "end": 58.05
+    },
+    {
+      "word": "They",
+      "start": 58.39,
+      "end": 58.49
+    },
+    {
+      "word": "weren't",
+      "start": 58.49,
+      "end": 58.67
+    },
+    {
+      "word": "looking",
+      "start": 58.67,
+      "end": 58.87
+    },
+    {
+      "word": "for",
+      "start": 58.87,
+      "end": 59.01
+    },
+    {
+      "word": "a",
+      "start": 59.01,
+      "end": 59.13
+    },
+    {
+      "word": "kid.",
+      "start": 59.13,
+      "end": 59.33
+    },
+    {
+      "word": "They",
+      "start": 59.67,
+      "end": 59.75
+    },
+    {
+      "word": "were",
+      "start": 59.75,
+      "end": 59.87
+    },
+    {
+      "word": "looking",
+      "start": 59.87,
+      "end": 60.05
+    },
+    {
+      "word": "for",
+      "start": 60.05,
+      "end": 60.23
+    },
+    {
+      "word": "Zero.",
+      "start": 60.23,
+      "end": 60.51
+    },
+    {
+      "word": "And",
+      "start": 61.01,
+      "end": 61.13
+    },
+    {
+      "word": "Milo",
+      "start": 61.13,
+      "end": 61.35
+    },
+    {
+      "word": "stood",
+      "start": 61.35,
+      "end": 61.65
+    },
+    {
+      "word": "up",
+      "start": 61.65,
+      "end": 61.79
+    },
+    {
+      "word": "in",
+      "start": 61.79,
+      "end": 61.89
+    },
+    {
+      "word": "front",
+      "start": 61.89,
+      "end": 62.01
+    },
+    {
+      "word": "of",
+      "start": 62.01,
+      "end": 62.11
+    },
+    {
+      "word": "me.",
+      "start": 62.11,
+      "end": 62.23
+    }
+  ]
+}

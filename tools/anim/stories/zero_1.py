@@ -34,7 +34,83 @@ SX = 10.6                                  # Main Street right sidewalk
 def stage(light="day", sets=()):
     S = rblx.Stage(PACK, light, sets=sets)
     S.allow_close = set()
+    cinematic(S)
     return S
+
+
+RIMS = [(0.35, 0.65, 1.0), (1.0, 0.35, 0.75), (0.55, 0.45, 1.0)]
+
+
+def cinematic(S):
+    """Anime-edit look: moodier light, deep blue shadows, strong bloom/glow, colour grade.
+    Rim lights + shallow depth of field are added once the camera exists (post hook)."""
+    sc = bpy.context.scene
+    bg = sc.world.node_tree.nodes.get("Background")
+    if bg:
+        bg.inputs[1].default_value *= 0.55
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.energy *= 0.55
+    sc.eevee.use_bloom = True
+    sc.eevee.bloom_intensity = 0.16
+    sc.eevee.bloom_radius = 7.0
+    sc.eevee.bloom_threshold = 0.6
+    nt = sc.node_tree
+    comp = nt.nodes.get("Composite")
+    if comp and comp.inputs["Image"].links:
+        src = comp.inputs["Image"].links[0].from_socket
+        cb = nt.nodes.new("CompositorNodeColorBalance")
+        cb.correction_method = "LIFT_GAMMA_GAIN"
+        cb.lift = (0.9, 0.93, 1.12)                  # blue-purple shadows
+        cb.gain = (1.08, 1.02, 0.95)                 # warm highlights
+        gl = nt.nodes.new("CompositorNodeGlare")
+        gl.glare_type = "FOG_GLOW"
+        gl.quality = "MEDIUM"
+        gl.threshold = 0.75
+        gl.mix = -0.55
+        nt.links.new(src, cb.inputs["Image"])
+        nt.links.new(cb.outputs["Image"], gl.inputs["Image"])
+        nt.links.new(gl.outputs["Image"], comp.inputs["Image"])
+    S.post = getattr(S, "post", []) + [lambda: _rim_and_dof(S)]
+
+
+def _rim_and_dof(S):
+    cam = getattr(S, "camera", None)
+    if cam is None:
+        return
+    bpy.context.scene.frame_set(1)
+    cpos = cam.matrix_world.translation.copy()
+    for i, c in enumerate(S.chars.values()):
+        if c.root.hide_render or bpy.data.collections["CH_" + c.name].hide_render:
+            continue
+        p = c.pos + V((0, 0, 4.0))
+        if (p - cpos).length > 45:
+            continue
+        away = (p - cpos)
+        away.z = 0
+        away = away.normalized() if away.length > 1e-3 else V((0, 1, 0))
+        col = RIMS[i % len(RIMS)]
+        L = kit.spot(tuple(p + away * 5 + V((0, 0, 3.5))), tuple(p), col, 2200, 50, 0.4, 0.3)
+        L.parent = c.root
+        L.matrix_parent_inverse = c.root.matrix_world.inverted()
+    d = cam.data
+    d.dof.use_dof = True
+    d.dof.aperture_fstop = 1.4
+    if d.dof.focus_object is None:
+        tgt = next((con.target for con in cam.constraints if con.type == "TRACK_TO"), None)
+        d.dof.focus_object = tgt
+
+
+_orig2 = rblx.Stage.hide_unused
+
+
+def _hide_unused2(self):
+    _orig2(self)
+    for fn in getattr(self, "post", []):
+        fn()
+
+
+rblx.Stage.hide_unused = _hide_unused2
 
 
 def street(light="sunset"):
@@ -66,6 +142,35 @@ def aura(S, c, f0=1, f1=None, color=(0.45, 0.8, 1.0), power=900, n=14):
     for fc in piv.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
             kp.interpolation = "LINEAR"
+    halo_m = kit.mat("halo", (1.0, 0.6, 0.2), emit=16, emit_color=(1.0, 0.6, 0.2))
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.25, minor_radius=0.05, location=tuple(c.head_pt() + V((0, 0, 0.6))))
+    halo = bpy.context.object
+    halo.data.materials.append(halo_m)
+    halo.rotation_euler = (R(80), 0, c.root.rotation_euler.z)
+    attach(halo, c.neck)
+    S.show(halo, 1, f0 <= 1)
+    S.show(halo, f0, True)
+    for j in range(3):                                   # swirling ribbons of light
+        cu = bpy.data.curves.new("ribbon", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = 0.05
+        sp = cu.splines.new("POLY")
+        pts = 24
+        sp.points.add(pts - 1)
+        for i2 in range(pts):
+            t = i2 / (pts - 1)
+            a = 2 * math.pi * (1.4 * t + j / 3)
+            r = 2.4 + 0.6 * math.sin(6 * t + j)
+            sp.points[i2].co = (math.cos(a) * r, math.sin(a) * r, 0.5 + 5.5 * t, 1)
+        cu.bevel_factor_start = 0.0
+        ob = bpy.data.objects.new("ribbon", cu)
+        bpy.context.scene.collection.objects.link(ob)
+        col = [(1, 1, 1), (1, 0.35, 0.3), (0.5, 0.85, 1)][j]
+        ob.data.materials.append(kit.mat("ribbon%d" % j, col, emit=10, emit_color=col))
+        ob.location = tuple(c.pos)
+        attach(ob, piv)
+        S.show(ob, 1, f0 <= 1)
+        S.show(ob, f0, True)
     L = kit.point(tuple(c.pos + V((0, 0, 3.2))), color, 0, 6.0)
     attach(L, c.root)
     for f, e in ((1, power if f0 <= 1 else 0), (max(1, f0), power)):
