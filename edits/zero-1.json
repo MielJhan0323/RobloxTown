@@ -1,2040 +1,2040 @@
 {
- "slug": "zero-1",
- "title": "ZERO (Episode 1 of 7) \u2014 \"Zero\"",
- "timing": "voice",
- "voice": "output/cache/zero-1/voice_fx.wav",
- "duration": 63.761,
- "shots": [
-  {
-   "n": 1,
-   "text": "In this town, everyone gets a superpower on their thirteenth birthday.",
-   "start": 0.0,
-   "end": 3.44,
-   "src": "output/anim/zero-1/shot_01.mp4",
-   "src_dur": 3.733,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "warm",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.44
-  },
-  {
-   "n": 2,
-   "text": "But every time you use it, you forget something.",
-   "start": 3.44,
-   "end": 5.82,
-   "src": "output/anim/zero-1/shot_02.mp4",
-   "src_dur": 2.867,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.38
-  },
-  {
-   "n": 3,
-   "text": "Little powers cost little things. Your locker code.",
-   "start": 5.82,
-   "end": 8.4,
-   "src": "output/anim/zero-1/shot_03.mp4",
-   "src_dur": 2.933,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.58
-  },
-  {
-   "n": 4,
-   "text": "What you had for lunch.",
-   "start": 8.4,
-   "end": 9.58,
-   "src": "output/anim/zero-1/shot_04.mp4",
-   "src_dur": 1.867,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.18
-  },
-  {
-   "n": 5,
-   "text": "Big powers cost big things.",
-   "start": 9.58,
-   "end": 11.58,
-   "src": "output/anim/zero-1/shot_05.mp4",
-   "src_dur": 1.933,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.0
-  },
-  {
-   "n": 6,
-   "text": "Mine is the biggest anyone's ever seen. They call me Zero.",
-   "start": 11.58,
-   "end": 14.63,
-   "src": "output/anim/zero-1/shot_06.mp4",
-   "src_dur": 3.4,
-   "motion": "push_in",
-   "transition": "flash",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.05
-  },
-  {
-   "n": 7,
-   "text": "I've caught a falling plane.",
-   "start": 14.63,
-   "end": 15.87,
-   "src": "output/anim/zero-1/shot_07.mp4",
-   "src_dur": 1.933,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.24
-  },
-  {
-   "n": 8,
-   "text": "I've stopped a flood with one hand.",
-   "start": 15.87,
-   "end": 17.61,
-   "src": "output/anim/zero-1/shot_08.mp4",
-   "src_dur": 2.333,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.74
-  },
-  {
-   "n": 9,
-   "text": "Last week, I moved a mountain three feet to the left. It was in the way.",
-   "start": 17.61,
-   "end": 20.53,
-   "src": "output/anim/zero-1/shot_09.mp4",
-   "src_dur": 4.4,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.92
-  },
-  {
-   "n": 10,
-   "text": "I don't remember my birthday.",
-   "start": 20.53,
-   "end": 22.23,
-   "src": "output/anim/zero-1/shot_10.mp4",
-   "src_dur": 2.0,
-   "motion": "push_in",
-   "transition": "fog",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.7
-  },
-  {
-   "n": 11,
-   "text": "Or my mom's voice. Or my dog's name.",
-   "start": 22.23,
-   "end": 24.65,
-   "src": "output/anim/zero-1/shot_11.mp4",
-   "src_dur": 2.667,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.42
-  },
-  {
-   "n": 12,
-   "text": "Heroes pay. That's the deal.",
-   "start": 24.65,
-   "end": 26.65,
-   "src": "output/anim/zero-1/shot_12.mp4",
-   "src_dur": 2.133,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.0
-  },
-  {
-   "n": 13,
-   "text": "Then, one morning, I woke up...",
-   "start": 26.65,
-   "end": 28.43,
-   "src": "output/anim/zero-1/shot_13.mp4",
-   "src_dur": 2.2,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.78
-  },
-  {
-   "n": 14,
-   "text": "and my power was gone.",
-   "start": 28.43,
-   "end": 29.79,
-   "src": "output/anim/zero-1/shot_14.mp4",
-   "src_dur": 1.867,
-   "motion": "punch",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.36
-  },
-  {
-   "n": 15,
-   "text": "No glow. No spark. I couldn't even lift my backpack.",
-   "start": 29.79,
-   "end": 32.86,
-   "src": "output/anim/zero-1/shot_15.mp4",
-   "src_dur": 3.333,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.07
-  },
-  {
-   "n": 16,
-   "text": "In the crowd that day, a man in a long gray coat was watching me.",
-   "start": 32.86,
-   "end": 36.0,
-   "src": "output/anim/zero-1/shot_16.mp4",
-   "src_dur": 4.0,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.14
-  },
-  {
-   "n": 17,
-   "text": "When I looked again, he was gone.",
-   "start": 36.0,
-   "end": 37.26,
-   "src": "output/anim/zero-1/shot_17.mp4",
-   "src_dur": 2.333,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.26
-  },
-  {
-   "n": 18,
-   "text": "And the second the world found out Zero was weak,",
-   "start": 37.26,
-   "end": 39.71,
-   "src": "output/anim/zero-1/shot_18.mp4",
-   "src_dur": 2.867,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.45
-  },
-  {
-   "n": 19,
-   "text": "everyone I'd ever beaten came looking.",
-   "start": 39.71,
-   "end": 41.5,
-   "src": "output/anim/zero-1/shot_19.mp4",
-   "src_dur": 2.267,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "cool",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.79
-  },
-  {
-   "n": 20,
-   "text": "So I did the only thing left. I disappeared.",
-   "start": 41.5,
-   "end": 44.12,
-   "src": "output/anim/zero-1/shot_20.mp4",
-   "src_dur": 2.933,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "cool",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.62
-  },
-  {
-   "n": 21,
-   "text": "New name. New school. Back row, middle seat.",
-   "start": 44.12,
-   "end": 46.6,
-   "src": "output/anim/zero-1/shot_21.mp4",
-   "src_dur": 3.0,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "warm",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.48
-  },
-  {
-   "n": 22,
-   "text": "The kid next to me asked if I was new. I said I was nobody.",
-   "start": 46.6,
-   "end": 49.9,
-   "src": "output/anim/zero-1/shot_22.mp4",
-   "src_dur": 3.933,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "warm",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.3
-  },
-  {
-   "n": 23,
-   "text": "He said, \"Cool. Me too.\" His name was Milo.",
-   "start": 49.9,
-   "end": 52.91,
-   "src": "output/anim/zero-1/shot_23.mp4",
-   "src_dur": 2.867,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "warm",
-   "placeholder": null,
-   "override": {},
-   "dur": 3.01
-  },
-  {
-   "n": 24,
-   "text": "For a week, it worked.",
-   "start": 52.91,
-   "end": 54.49,
-   "src": "output/anim/zero-1/shot_24.mp4",
-   "src_dur": 1.867,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "warm",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.58
-  },
-  {
-   "n": 25,
-   "text": "Then, at lunch, every light in the cafeteria flickered.",
-   "start": 54.49,
-   "end": 57.11,
-   "src": "output/anim/zero-1/shot_25.mp4",
-   "src_dur": 3.067,
-   "motion": "push_in",
-   "transition": "flash",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.62
-  },
-  {
-   "n": 26,
-   "text": "The doors slammed open.",
-   "start": 57.11,
-   "end": 58.39,
-   "src": "output/anim/zero-1/shot_26.mp4",
-   "src_dur": 1.733,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 1.28
-  },
-  {
-   "n": 27,
-   "text": "They weren't looking for a kid. They were looking for Zero.",
-   "start": 58.39,
-   "end": 61.01,
-   "src": "output/anim/zero-1/shot_27.mp4",
-   "src_dur": 3.467,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.62
-  },
-  {
-   "n": 28,
-   "text": "And Milo stood up in front of me.",
-   "start": 61.01,
-   "end": 63.761,
-   "src": "output/anim/zero-1/shot_28.mp4",
-   "src_dur": 3.133,
-   "motion": "push_in",
-   "transition": "cut",
-   "grade": "neutral",
-   "placeholder": null,
-   "override": {},
-   "dur": 2.751
-  }
- ],
- "words": [
-  {
-   "w": "In",
-   "s": 0.0,
-   "e": 0.18,
-   "shot": 1
-  },
-  {
-   "w": "this",
-   "s": 0.18,
-   "e": 0.36,
-   "shot": 1
-  },
-  {
-   "w": "town,",
-   "s": 0.36,
-   "e": 0.62,
-   "shot": 1
-  },
-  {
-   "w": "everyone",
-   "s": 0.96,
-   "e": 1.2,
-   "shot": 1
-  },
-  {
-   "w": "gets",
-   "s": 1.2,
-   "e": 1.46,
-   "shot": 1
-  },
-  {
-   "w": "a",
-   "s": 1.46,
-   "e": 1.6,
-   "shot": 1
-  },
-  {
-   "w": "superpower",
-   "s": 1.6,
-   "e": 1.92,
-   "shot": 1
-  },
-  {
-   "w": "on",
-   "s": 1.92,
-   "e": 2.16,
-   "shot": 1
-  },
-  {
-   "w": "their",
-   "s": 2.16,
-   "e": 2.3,
-   "shot": 1
-  },
-  {
-   "w": "thirteenth",
-   "s": 2.3,
-   "e": 2.66,
-   "shot": 1
-  },
-  {
-   "w": "birthday.",
-   "s": 2.66,
-   "e": 3.06,
-   "shot": 1
-  },
-  {
-   "w": "But",
-   "s": 3.44,
-   "e": 3.56,
-   "shot": 2
-  },
-  {
-   "w": "every",
-   "s": 3.56,
-   "e": 3.72,
-   "shot": 2
-  },
-  {
-   "w": "time",
-   "s": 3.72,
-   "e": 3.86,
-   "shot": 2
-  },
-  {
-   "w": "you",
-   "s": 3.86,
-   "e": 4.02,
-   "shot": 2
-  },
-  {
-   "w": "use",
-   "s": 4.02,
-   "e": 4.2,
-   "shot": 2
-  },
-  {
-   "w": "it,",
-   "s": 4.2,
-   "e": 4.48,
-   "shot": 2
-  },
-  {
-   "w": "you",
-   "s": 4.64,
-   "e": 4.66,
-   "shot": 2
-  },
-  {
-   "w": "forget",
-   "s": 4.66,
-   "e": 4.92,
-   "shot": 2
-  },
-  {
-   "w": "something.",
-   "s": 4.92,
-   "e": 5.26,
-   "shot": 2
-  },
-  {
-   "w": "Little",
-   "s": 5.82,
-   "e": 5.94,
-   "shot": 3
-  },
-  {
-   "w": "powers",
-   "s": 5.94,
-   "e": 6.22,
-   "shot": 3
-  },
-  {
-   "w": "cost",
-   "s": 6.22,
-   "e": 6.54,
-   "shot": 3
-  },
-  {
-   "w": "little",
-   "s": 6.54,
-   "e": 6.76,
-   "shot": 3
-  },
-  {
-   "w": "things.",
-   "s": 6.76,
-   "e": 7.12,
-   "shot": 3
-  },
-  {
-   "w": "Your",
-   "s": 7.44,
-   "e": 7.66,
-   "shot": 3
-  },
-  {
-   "w": "locker",
-   "s": 7.66,
-   "e": 7.82,
-   "shot": 3
-  },
-  {
-   "w": "code.",
-   "s": 7.82,
-   "e": 8.12,
-   "shot": 3
-  },
-  {
-   "w": "What",
-   "s": 8.4,
-   "e": 8.48,
-   "shot": 4
-  },
-  {
-   "w": "you",
-   "s": 8.48,
-   "e": 8.6,
-   "shot": 4
-  },
-  {
-   "w": "had",
-   "s": 8.6,
-   "e": 8.7,
-   "shot": 4
-  },
-  {
-   "w": "for",
-   "s": 8.7,
-   "e": 8.82,
-   "shot": 4
-  },
-  {
-   "w": "lunch.",
-   "s": 8.82,
-   "e": 9.0,
-   "shot": 4
-  },
-  {
-   "w": "Big",
-   "s": 9.58,
-   "e": 9.68,
-   "shot": 5
-  },
-  {
-   "w": "powers",
-   "s": 9.68,
-   "e": 10.0,
-   "shot": 5
-  },
-  {
-   "w": "cost",
-   "s": 10.0,
-   "e": 10.3,
-   "shot": 5
-  },
-  {
-   "w": "big",
-   "s": 10.3,
-   "e": 10.64,
-   "shot": 5
-  },
-  {
-   "w": "things.",
-   "s": 10.64,
-   "e": 11.02,
-   "shot": 5
-  },
-  {
-   "w": "Mine",
-   "s": 11.58,
-   "e": 11.6,
-   "shot": 6
-  },
-  {
-   "w": "is",
-   "s": 11.6,
-   "e": 11.76,
-   "shot": 6
-  },
-  {
-   "w": "the",
-   "s": 11.76,
-   "e": 11.9,
-   "shot": 6
-  },
-  {
-   "w": "biggest",
-   "s": 11.9,
-   "e": 12.12,
-   "shot": 6
-  },
-  {
-   "w": "anyone's",
-   "s": 12.12,
-   "e": 12.7,
-   "shot": 6
-  },
-  {
-   "w": "ever",
-   "s": 12.7,
-   "e": 12.84,
-   "shot": 6
-  },
-  {
-   "w": "seen.",
-   "s": 12.84,
-   "e": 13.18,
-   "shot": 6
-  },
-  {
-   "w": "They",
-   "s": 13.49,
-   "e": 13.61,
-   "shot": 6
-  },
-  {
-   "w": "call",
-   "s": 13.61,
-   "e": 13.79,
-   "shot": 6
-  },
-  {
-   "w": "me",
-   "s": 13.79,
-   "e": 13.95,
-   "shot": 6
-  },
-  {
-   "w": "Zero.",
-   "s": 13.95,
-   "e": 14.25,
-   "shot": 6
-  },
-  {
-   "w": "I've",
-   "s": 14.63,
-   "e": 14.79,
-   "shot": 7
-  },
-  {
-   "w": "caught",
-   "s": 14.79,
-   "e": 14.89,
-   "shot": 7
-  },
-  {
-   "w": "a",
-   "s": 14.89,
-   "e": 15.01,
-   "shot": 7
-  },
-  {
-   "w": "falling",
-   "s": 15.01,
-   "e": 15.23,
-   "shot": 7
-  },
-  {
-   "w": "plane.",
-   "s": 15.23,
-   "e": 15.55,
-   "shot": 7
-  },
-  {
-   "w": "I've",
-   "s": 15.87,
-   "e": 15.93,
-   "shot": 8
-  },
-  {
-   "w": "stopped",
-   "s": 15.93,
-   "e": 16.11,
-   "shot": 8
-  },
-  {
-   "w": "a",
-   "s": 16.11,
-   "e": 16.27,
-   "shot": 8
-  },
-  {
-   "w": "flood",
-   "s": 16.27,
-   "e": 16.49,
-   "shot": 8
-  },
-  {
-   "w": "with",
-   "s": 16.49,
-   "e": 16.67,
-   "shot": 8
-  },
-  {
-   "w": "one",
-   "s": 16.67,
-   "e": 16.93,
-   "shot": 8
-  },
-  {
-   "w": "hand.",
-   "s": 16.93,
-   "e": 17.23,
-   "shot": 8
-  },
-  {
-   "w": "Last",
-   "s": 17.61,
-   "e": 17.71,
-   "shot": 9
-  },
-  {
-   "w": "week,",
-   "s": 17.71,
-   "e": 17.91,
-   "shot": 9
-  },
-  {
-   "w": "I",
-   "s": 18.11,
-   "e": 18.19,
-   "shot": 9
-  },
-  {
-   "w": "moved",
-   "s": 18.19,
-   "e": 18.31,
-   "shot": 9
-  },
-  {
-   "w": "a",
-   "s": 18.31,
-   "e": 18.45,
-   "shot": 9
-  },
-  {
-   "w": "mountain",
-   "s": 18.45,
-   "e": 18.63,
-   "shot": 9
-  },
-  {
-   "w": "three",
-   "s": 18.63,
-   "e": 19.01,
-   "shot": 9
-  },
-  {
-   "w": "feet",
-   "s": 19.01,
-   "e": 19.19,
-   "shot": 9
-  },
-  {
-   "w": "to",
-   "s": 19.19,
-   "e": 19.33,
-   "shot": 9
-  },
-  {
-   "w": "the",
-   "s": 19.33,
-   "e": 19.43,
-   "shot": 9
-  },
-  {
-   "w": "left.",
-   "s": 19.43,
-   "e": 19.59,
-   "shot": 9
-  },
-  {
-   "w": "It",
-   "s": 19.89,
-   "e": 19.95,
-   "shot": 9
-  },
-  {
-   "w": "was",
-   "s": 19.95,
-   "e": 20.03,
-   "shot": 9
-  },
-  {
-   "w": "in",
-   "s": 20.03,
-   "e": 20.13,
-   "shot": 9
-  },
-  {
-   "w": "the",
-   "s": 20.13,
-   "e": 20.19,
-   "shot": 9
-  },
-  {
-   "w": "way.",
-   "s": 20.19,
-   "e": 20.33,
-   "shot": 9
-  },
-  {
-   "w": "I",
-   "s": 20.53,
-   "e": 20.87,
-   "shot": 10
-  },
-  {
-   "w": "don't",
-   "s": 20.87,
-   "e": 21.03,
-   "shot": 10
-  },
-  {
-   "w": "remember",
-   "s": 21.03,
-   "e": 21.27,
-   "shot": 10
-  },
-  {
-   "w": "my",
-   "s": 21.27,
-   "e": 21.43,
-   "shot": 10
-  },
-  {
-   "w": "birthday.",
-   "s": 21.43,
-   "e": 21.75,
-   "shot": 10
-  },
-  {
-   "w": "Or",
-   "s": 22.23,
-   "e": 22.35,
-   "shot": 11
-  },
-  {
-   "w": "my",
-   "s": 22.35,
-   "e": 22.49,
-   "shot": 11
-  },
-  {
-   "w": "mom's",
-   "s": 22.49,
-   "e": 22.75,
-   "shot": 11
-  },
-  {
-   "w": "voice.",
-   "s": 22.75,
-   "e": 22.95,
-   "shot": 11
-  },
-  {
-   "w": "Or",
-   "s": 23.45,
-   "e": 23.49,
-   "shot": 11
-  },
-  {
-   "w": "my",
-   "s": 23.49,
-   "e": 23.61,
-   "shot": 11
-  },
-  {
-   "w": "dog's",
-   "s": 23.61,
-   "e": 23.89,
-   "shot": 11
-  },
-  {
-   "w": "name.",
-   "s": 23.89,
-   "e": 24.07,
-   "shot": 11
-  },
-  {
-   "w": "Heroes",
-   "s": 24.65,
-   "e": 24.85,
-   "shot": 12
-  },
-  {
-   "w": "pay.",
-   "s": 24.85,
-   "e": 25.11,
-   "shot": 12
-  },
-  {
-   "w": "That's",
-   "s": 25.63,
-   "e": 25.75,
-   "shot": 12
-  },
-  {
-   "w": "the",
-   "s": 25.75,
-   "e": 25.83,
-   "shot": 12
-  },
-  {
-   "w": "deal.",
-   "s": 25.83,
-   "e": 26.01,
-   "shot": 12
-  },
-  {
-   "w": "Then,",
-   "s": 26.65,
-   "e": 26.75,
-   "shot": 13
-  },
-  {
-   "w": "one",
-   "s": 26.97,
-   "e": 27.15,
-   "shot": 13
-  },
-  {
-   "w": "morning,",
-   "s": 27.15,
-   "e": 27.37,
-   "shot": 13
-  },
-  {
-   "w": "I",
-   "s": 27.67,
-   "e": 27.75,
-   "shot": 13
-  },
-  {
-   "w": "woke",
-   "s": 27.75,
-   "e": 27.91,
-   "shot": 13
-  },
-  {
-   "w": "up...",
-   "s": 27.91,
-   "e": 28.43,
-   "shot": 13
-  },
-  {
-   "w": "and",
-   "s": 28.43,
-   "e": 28.49,
-   "shot": 14
-  },
-  {
-   "w": "my",
-   "s": 28.49,
-   "e": 28.61,
-   "shot": 14
-  },
-  {
-   "w": "power",
-   "s": 28.61,
-   "e": 28.87,
-   "shot": 14
-  },
-  {
-   "w": "was",
-   "s": 28.87,
-   "e": 29.13,
-   "shot": 14
-  },
-  {
-   "w": "gone.",
-   "s": 29.13,
-   "e": 29.35,
-   "shot": 14
-  },
-  {
-   "w": "No",
-   "s": 29.79,
-   "e": 29.91,
-   "shot": 15
-  },
-  {
-   "w": "glow.",
-   "s": 29.91,
-   "e": 30.11,
-   "shot": 15
-  },
-  {
-   "w": "No",
-   "s": 30.4,
-   "e": 30.6,
-   "shot": 15
-  },
-  {
-   "w": "spark.",
-   "s": 30.6,
-   "e": 30.9,
-   "shot": 15
-  },
-  {
-   "w": "I",
-   "s": 31.28,
-   "e": 31.34,
-   "shot": 15
-  },
-  {
-   "w": "couldn't",
-   "s": 31.34,
-   "e": 31.52,
-   "shot": 15
-  },
-  {
-   "w": "even",
-   "s": 31.52,
-   "e": 31.62,
-   "shot": 15
-  },
-  {
-   "w": "lift",
-   "s": 31.62,
-   "e": 31.78,
-   "shot": 15
-  },
-  {
-   "w": "my",
-   "s": 31.78,
-   "e": 31.94,
-   "shot": 15
-  },
-  {
-   "w": "backpack.",
-   "s": 31.94,
-   "e": 32.34,
-   "shot": 15
-  },
-  {
-   "w": "In",
-   "s": 32.86,
-   "e": 32.92,
-   "shot": 16
-  },
-  {
-   "w": "the",
-   "s": 32.92,
-   "e": 33.0,
-   "shot": 16
-  },
-  {
-   "w": "crowd",
-   "s": 33.0,
-   "e": 33.2,
-   "shot": 16
-  },
-  {
-   "w": "that",
-   "s": 33.2,
-   "e": 33.36,
-   "shot": 16
-  },
-  {
-   "w": "day,",
-   "s": 33.36,
-   "e": 33.6,
-   "shot": 16
-  },
-  {
-   "w": "a",
-   "s": 33.9,
-   "e": 33.94,
-   "shot": 16
-  },
-  {
-   "w": "man",
-   "s": 33.94,
-   "e": 34.12,
-   "shot": 16
-  },
-  {
-   "w": "in",
-   "s": 34.12,
-   "e": 34.24,
-   "shot": 16
-  },
-  {
-   "w": "a",
-   "s": 34.24,
-   "e": 34.32,
-   "shot": 16
-  },
-  {
-   "w": "long",
-   "s": 34.32,
-   "e": 34.54,
-   "shot": 16
-  },
-  {
-   "w": "gray",
-   "s": 34.54,
-   "e": 34.78,
-   "shot": 16
-  },
-  {
-   "w": "coat",
-   "s": 34.78,
-   "e": 35.04,
-   "shot": 16
-  },
-  {
-   "w": "was",
-   "s": 35.04,
-   "e": 35.18,
-   "shot": 16
-  },
-  {
-   "w": "watching",
-   "s": 35.18,
-   "e": 35.44,
-   "shot": 16
-  },
-  {
-   "w": "me.",
-   "s": 35.44,
-   "e": 35.7,
-   "shot": 16
-  },
-  {
-   "w": "When",
-   "s": 36.0,
-   "e": 36.08,
-   "shot": 17
-  },
-  {
-   "w": "I",
-   "s": 36.08,
-   "e": 36.16,
-   "shot": 17
-  },
-  {
-   "w": "looked",
-   "s": 36.16,
-   "e": 36.26,
-   "shot": 17
-  },
-  {
-   "w": "again,",
-   "s": 36.26,
-   "e": 36.54,
-   "shot": 17
-  },
-  {
-   "w": "he",
-   "s": 36.86,
-   "e": 36.92,
-   "shot": 17
-  },
-  {
-   "w": "was",
-   "s": 36.92,
-   "e": 37.04,
-   "shot": 17
-  },
-  {
-   "w": "gone.",
-   "s": 37.04,
-   "e": 37.26,
-   "shot": 17
-  },
-  {
-   "w": "And",
-   "s": 37.26,
-   "e": 37.77,
-   "shot": 18
-  },
-  {
-   "w": "the",
-   "s": 37.77,
-   "e": 37.87,
-   "shot": 18
-  },
-  {
-   "w": "second",
-   "s": 37.87,
-   "e": 38.11,
-   "shot": 18
-  },
-  {
-   "w": "the",
-   "s": 38.11,
-   "e": 38.29,
-   "shot": 18
-  },
-  {
-   "w": "world",
-   "s": 38.29,
-   "e": 38.43,
-   "shot": 18
-  },
-  {
-   "w": "found",
-   "s": 38.43,
-   "e": 38.67,
-   "shot": 18
-  },
-  {
-   "w": "out",
-   "s": 38.67,
-   "e": 38.83,
-   "shot": 18
-  },
-  {
-   "w": "Zero",
-   "s": 38.83,
-   "e": 39.01,
-   "shot": 18
-  },
-  {
-   "w": "was",
-   "s": 39.01,
-   "e": 39.23,
-   "shot": 18
-  },
-  {
-   "w": "weak,",
-   "s": 39.23,
-   "e": 39.47,
-   "shot": 18
-  },
-  {
-   "w": "everyone",
-   "s": 39.71,
-   "e": 39.91,
-   "shot": 19
-  },
-  {
-   "w": "I'd",
-   "s": 39.91,
-   "e": 40.19,
-   "shot": 19
-  },
-  {
-   "w": "ever",
-   "s": 40.19,
-   "e": 40.39,
-   "shot": 19
-  },
-  {
-   "w": "beaten",
-   "s": 40.39,
-   "e": 40.44,
-   "shot": 19
-  },
-  {
-   "w": "came",
-   "s": 40.26,
-   "e": 40.7,
-   "shot": 19
-  },
-  {
-   "w": "looking.",
-   "s": 40.7,
-   "e": 41.14,
-   "shot": 19
-  },
-  {
-   "w": "So",
-   "s": 41.5,
-   "e": 41.64,
-   "shot": 20
-  },
-  {
-   "w": "I",
-   "s": 41.64,
-   "e": 41.74,
-   "shot": 20
-  },
-  {
-   "w": "did",
-   "s": 41.74,
-   "e": 41.86,
-   "shot": 20
-  },
-  {
-   "w": "the",
-   "s": 41.86,
-   "e": 42.0,
-   "shot": 20
-  },
-  {
-   "w": "only",
-   "s": 42.0,
-   "e": 42.2,
-   "shot": 20
-  },
-  {
-   "w": "thing",
-   "s": 42.2,
-   "e": 42.42,
-   "shot": 20
-  },
-  {
-   "w": "left.",
-   "s": 42.42,
-   "e": 42.64,
-   "shot": 20
-  },
-  {
-   "w": "I",
-   "s": 43.1,
-   "e": 43.1,
-   "shot": 20
-  },
-  {
-   "w": "disappeared.",
-   "s": 43.1,
-   "e": 43.52,
-   "shot": 20
-  },
-  {
-   "w": "New",
-   "s": 44.12,
-   "e": 44.16,
-   "shot": 21
-  },
-  {
-   "w": "name.",
-   "s": 44.16,
-   "e": 44.34,
-   "shot": 21
-  },
-  {
-   "w": "New",
-   "s": 44.68,
-   "e": 44.8,
-   "shot": 21
-  },
-  {
-   "w": "school.",
-   "s": 44.8,
-   "e": 45.02,
-   "shot": 21
-  },
-  {
-   "w": "Back",
-   "s": 45.42,
-   "e": 45.52,
-   "shot": 21
-  },
-  {
-   "w": "row,",
-   "s": 45.52,
-   "e": 45.72,
-   "shot": 21
-  },
-  {
-   "w": "middle",
-   "s": 45.92,
-   "e": 45.96,
-   "shot": 21
-  },
-  {
-   "w": "seat.",
-   "s": 45.96,
-   "e": 46.22,
-   "shot": 21
-  },
-  {
-   "w": "The",
-   "s": 46.6,
-   "e": 46.7,
-   "shot": 22
-  },
-  {
-   "w": "kid",
-   "s": 46.7,
-   "e": 46.82,
-   "shot": 22
-  },
-  {
-   "w": "next",
-   "s": 46.82,
-   "e": 46.96,
-   "shot": 22
-  },
-  {
-   "w": "to",
-   "s": 46.96,
-   "e": 47.1,
-   "shot": 22
-  },
-  {
-   "w": "me",
-   "s": 47.1,
-   "e": 47.18,
-   "shot": 22
-  },
-  {
-   "w": "asked",
-   "s": 47.18,
-   "e": 47.32,
-   "shot": 22
-  },
-  {
-   "w": "if",
-   "s": 47.32,
-   "e": 47.44,
-   "shot": 22
-  },
-  {
-   "w": "I",
-   "s": 47.44,
-   "e": 47.54,
-   "shot": 22
-  },
-  {
-   "w": "was",
-   "s": 47.54,
-   "e": 47.64,
-   "shot": 22
-  },
-  {
-   "w": "new.",
-   "s": 47.64,
-   "e": 47.84,
-   "shot": 22
-  },
-  {
-   "w": "I",
-   "s": 48.18,
-   "e": 48.26,
-   "shot": 22
-  },
-  {
-   "w": "said",
-   "s": 48.26,
-   "e": 48.44,
-   "shot": 22
-  },
-  {
-   "w": "I",
-   "s": 48.44,
-   "e": 48.64,
-   "shot": 22
-  },
-  {
-   "w": "was",
-   "s": 48.64,
-   "e": 48.76,
-   "shot": 22
-  },
-  {
-   "w": "nobody.",
-   "s": 48.76,
-   "e": 49.0,
-   "shot": 22
-  },
-  {
-   "w": "He",
-   "s": 49.9,
-   "e": 50.0,
-   "shot": 23
-  },
-  {
-   "w": "said,",
-   "s": 50.0,
-   "e": 50.22,
-   "shot": 23
-  },
-  {
-   "w": "\"Cool.",
-   "s": 50.36,
-   "e": 50.62,
-   "shot": 23
-  },
-  {
-   "w": "Me",
-   "s": 50.92,
-   "e": 51.02,
-   "shot": 23
-  },
-  {
-   "w": "too.\"",
-   "s": 51.02,
-   "e": 51.22,
-   "shot": 23
-  },
-  {
-   "w": "His",
-   "s": 51.62,
-   "e": 51.72,
-   "shot": 23
-  },
-  {
-   "w": "name",
-   "s": 51.72,
-   "e": 51.92,
-   "shot": 23
-  },
-  {
-   "w": "was",
-   "s": 51.92,
-   "e": 52.2,
-   "shot": 23
-  },
-  {
-   "w": "Milo.",
-   "s": 52.2,
-   "e": 52.44,
-   "shot": 23
-  },
-  {
-   "w": "For",
-   "s": 52.91,
-   "e": 53.09,
-   "shot": 24
-  },
-  {
-   "w": "a",
-   "s": 53.09,
-   "e": 53.19,
-   "shot": 24
-  },
-  {
-   "w": "week,",
-   "s": 53.19,
-   "e": 53.41,
-   "shot": 24
-  },
-  {
-   "w": "it",
-   "s": 53.63,
-   "e": 53.69,
-   "shot": 24
-  },
-  {
-   "w": "worked.",
-   "s": 53.69,
-   "e": 53.97,
-   "shot": 24
-  },
-  {
-   "w": "Then,",
-   "s": 54.49,
-   "e": 54.61,
-   "shot": 25
-  },
-  {
-   "w": "at",
-   "s": 54.75,
-   "e": 54.89,
-   "shot": 25
-  },
-  {
-   "w": "lunch,",
-   "s": 54.89,
-   "e": 55.19,
-   "shot": 25
-  },
-  {
-   "w": "every",
-   "s": 55.47,
-   "e": 55.65,
-   "shot": 25
-  },
-  {
-   "w": "light",
-   "s": 55.65,
-   "e": 55.85,
-   "shot": 25
-  },
-  {
-   "w": "in",
-   "s": 55.85,
-   "e": 55.97,
-   "shot": 25
-  },
-  {
-   "w": "the",
-   "s": 55.97,
-   "e": 56.05,
-   "shot": 25
-  },
-  {
-   "w": "cafeteria",
-   "s": 56.05,
-   "e": 56.39,
-   "shot": 25
-  },
-  {
-   "w": "flickered.",
-   "s": 56.39,
-   "e": 56.85,
-   "shot": 25
-  },
-  {
-   "w": "The",
-   "s": 57.11,
-   "e": 57.21,
-   "shot": 26
-  },
-  {
-   "w": "doors",
-   "s": 57.21,
-   "e": 57.41,
-   "shot": 26
-  },
-  {
-   "w": "slammed",
-   "s": 57.41,
-   "e": 57.77,
-   "shot": 26
-  },
-  {
-   "w": "open.",
-   "s": 57.77,
-   "e": 58.05,
-   "shot": 26
-  },
-  {
-   "w": "They",
-   "s": 58.39,
-   "e": 58.49,
-   "shot": 27
-  },
-  {
-   "w": "weren't",
-   "s": 58.49,
-   "e": 58.67,
-   "shot": 27
-  },
-  {
-   "w": "looking",
-   "s": 58.67,
-   "e": 58.87,
-   "shot": 27
-  },
-  {
-   "w": "for",
-   "s": 58.87,
-   "e": 59.01,
-   "shot": 27
-  },
-  {
-   "w": "a",
-   "s": 59.01,
-   "e": 59.13,
-   "shot": 27
-  },
-  {
-   "w": "kid.",
-   "s": 59.13,
-   "e": 59.33,
-   "shot": 27
-  },
-  {
-   "w": "They",
-   "s": 59.67,
-   "e": 59.75,
-   "shot": 27
-  },
-  {
-   "w": "were",
-   "s": 59.75,
-   "e": 59.87,
-   "shot": 27
-  },
-  {
-   "w": "looking",
-   "s": 59.87,
-   "e": 60.05,
-   "shot": 27
-  },
-  {
-   "w": "for",
-   "s": 60.05,
-   "e": 60.23,
-   "shot": 27
-  },
-  {
-   "w": "Zero.",
-   "s": 60.23,
-   "e": 60.51,
-   "shot": 27
-  },
-  {
-   "w": "And",
-   "s": 61.01,
-   "e": 61.13,
-   "shot": 28
-  },
-  {
-   "w": "Milo",
-   "s": 61.13,
-   "e": 61.35,
-   "shot": 28
-  },
-  {
-   "w": "stood",
-   "s": 61.35,
-   "e": 61.65,
-   "shot": 28
-  },
-  {
-   "w": "up",
-   "s": 61.65,
-   "e": 61.79,
-   "shot": 28
-  },
-  {
-   "w": "in",
-   "s": 61.79,
-   "e": 61.89,
-   "shot": 28
-  },
-  {
-   "w": "front",
-   "s": 61.89,
-   "e": 62.01,
-   "shot": 28
-  },
-  {
-   "w": "of",
-   "s": 62.01,
-   "e": 62.11,
-   "shot": 28
-  },
-  {
-   "w": "me.",
-   "s": 62.11,
-   "e": 62.23,
-   "shot": 28
-  }
- ],
- "music": {
-  "file": "output/stock/music/soft_piano_stock.wav",
-  "db": -7
- },
- "ambience": [],
- "sfx": [
-  {
-   "file": "output/stock/sfx/riser_stock.wav",
-   "t": 0.0,
-   "shot": 1
-  },
-  {
-   "file": "output/stock/sfx/magic_shimmer_stock.wav",
-   "t": 3.44,
-   "shot": 2
-  },
-  {
-   "file": "output/stock/sfx/boom_stock.wav",
-   "t": 5.82,
-   "shot": 3
-  },
-  {
-   "file": "output/stock/sfx/impact_stock.wav",
-   "t": 9.58,
-   "shot": 5
-  },
-  {
-   "file": "output/stock/sfx/riser_stock.wav",
-   "t": 11.78,
-   "shot": 6
-  },
-  {
-   "file": "output/stock/sfx/impact_stock.wav",
-   "t": 14.63,
-   "shot": 7
-  },
-  {
-   "file": "output/stock/sfx/boom_stock.wav",
-   "t": 15.87,
-   "shot": 8
-  },
-  {
-   "file": "output/stock/sfx/rumble_stock.wav",
-   "t": 17.61,
-   "shot": 9
-  },
-  {
-   "file": "output/stock/sfx/impact_stock.wav",
-   "t": 28.43,
-   "shot": 14
-  },
-  {
-   "file": "output/stock/sfx/boom_stock.wav",
-   "t": 29.79,
-   "shot": 15
-  },
-  {
-   "file": "output/stock/sfx/heartbeat_stock.wav",
-   "t": 32.86,
-   "shot": 16
-  },
-  {
-   "file": "output/stock/sfx/impact_stock.wav",
-   "t": 39.71,
-   "shot": 19
-  },
-  {
-   "file": "output/stock/sfx/pop_stock.wav",
-   "t": 49.9,
-   "shot": 23
-  },
-  {
-   "file": "output/stock/sfx/click_stock.wav",
-   "t": 54.49,
-   "shot": 25
-  },
-  {
-   "file": "output/stock/sfx/impact_stock.wav",
-   "t": 57.11,
-   "shot": 26
-  },
-  {
-   "file": "output/stock/sfx/heartbeat_stock.wav",
-   "t": 58.39,
-   "shot": 27
-  },
-  {
-   "file": "output/stock/sfx/riser_stock.wav",
-   "t": 61.01,
-   "shot": 28
-  }
- ],
- "override": {
-  "captions": {
-   "style": "phrase",
-   "font": "Linux Libertine O",
-   "size": 92,
-   "y_pct": 0.62,
-   "emphasis": [
-    "zero",
-    "gone",
-    "weak",
-    "milo",
-    "forget",
-    "biggest",
-    "plane",
-    "flood",
-    "mountain",
-    "nobody",
-    "disappeared",
-    "gray",
-    "flickered"
-   ]
-  },
-  "audio": {
-   "voice_comp": true,
-   "voice_db": 0,
-   "duck_ratio": 1.6,
-   "ending_swell_db": 3
-  },
+  "slug": "zero-1",
+  "title": "ZERO (Episode 1 of 7) — \"Zero\"",
+  "timing": "voice",
+  "voice": "output/cache/zero-1/voice_fx.wav",
+  "duration": 63.761,
+  "shots": [
+    {
+      "n": 1,
+      "text": "In this town, everyone gets a superpower on their thirteenth birthday.",
+      "start": 0.0,
+      "end": 3.44,
+      "src": "output/anim/zero-1/shot_01.mp4",
+      "src_dur": 4.067,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "warm",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.44
+    },
+    {
+      "n": 2,
+      "text": "But every time you use it, you forget something.",
+      "start": 3.44,
+      "end": 5.82,
+      "src": "output/anim/zero-1/shot_02.mp4",
+      "src_dur": 3.0,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.38
+    },
+    {
+      "n": 3,
+      "text": "Little powers cost little things. Your locker code.",
+      "start": 5.82,
+      "end": 8.4,
+      "src": "output/anim/zero-1/shot_03.mp4",
+      "src_dur": 3.2,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.58
+    },
+    {
+      "n": 4,
+      "text": "What you had for lunch.",
+      "start": 8.4,
+      "end": 9.58,
+      "src": "output/anim/zero-1/shot_04.mp4",
+      "src_dur": 1.8,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.18
+    },
+    {
+      "n": 5,
+      "text": "Big powers cost big things.",
+      "start": 9.58,
+      "end": 11.58,
+      "src": "output/anim/zero-1/shot_05.mp4",
+      "src_dur": 2.6,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.0
+    },
+    {
+      "n": 6,
+      "text": "Mine is the biggest anyone's ever seen. They call me Zero.",
+      "start": 11.58,
+      "end": 14.63,
+      "src": "output/anim/zero-1/shot_06.mp4",
+      "src_dur": 3.667,
+      "motion": "push_in",
+      "transition": "flash",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.05
+    },
+    {
+      "n": 7,
+      "text": "I've caught a falling plane.",
+      "start": 14.63,
+      "end": 15.87,
+      "src": "output/anim/zero-1/shot_07.mp4",
+      "src_dur": 1.867,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.24
+    },
+    {
+      "n": 8,
+      "text": "I've stopped a flood with one hand.",
+      "start": 15.87,
+      "end": 17.61,
+      "src": "output/anim/zero-1/shot_08.mp4",
+      "src_dur": 2.4,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.74
+    },
+    {
+      "n": 9,
+      "text": "Last week, I moved a mountain three feet to the left. It was in the way.",
+      "start": 17.61,
+      "end": 20.53,
+      "src": "output/anim/zero-1/shot_09.mp4",
+      "src_dur": 3.533,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.92
+    },
+    {
+      "n": 10,
+      "text": "I don't remember my birthday.",
+      "start": 20.53,
+      "end": 22.23,
+      "src": "output/anim/zero-1/shot_10.mp4",
+      "src_dur": 2.333,
+      "motion": "push_in",
+      "transition": "fog",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.7
+    },
+    {
+      "n": 11,
+      "text": "Or my mom's voice. Or my dog's name.",
+      "start": 22.23,
+      "end": 24.65,
+      "src": "output/anim/zero-1/shot_11.mp4",
+      "src_dur": 3.067,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.42
+    },
+    {
+      "n": 12,
+      "text": "Heroes pay. That's the deal.",
+      "start": 24.65,
+      "end": 26.65,
+      "src": "output/anim/zero-1/shot_12.mp4",
+      "src_dur": 2.6,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.0
+    },
+    {
+      "n": 13,
+      "text": "Then, one morning, I woke up...",
+      "start": 26.65,
+      "end": 28.43,
+      "src": "output/anim/zero-1/shot_13.mp4",
+      "src_dur": 2.4,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.78
+    },
+    {
+      "n": 14,
+      "text": "and my power was gone.",
+      "start": 28.43,
+      "end": 29.79,
+      "src": "output/anim/zero-1/shot_14.mp4",
+      "src_dur": 2.0,
+      "motion": "punch",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.36
+    },
+    {
+      "n": 15,
+      "text": "No glow. No spark. I couldn't even lift my backpack.",
+      "start": 29.79,
+      "end": 32.86,
+      "src": "output/anim/zero-1/shot_15.mp4",
+      "src_dur": 3.733,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.07
+    },
+    {
+      "n": 16,
+      "text": "In the crowd that day, a man in a long gray coat was watching me.",
+      "start": 32.86,
+      "end": 36.0,
+      "src": "output/anim/zero-1/shot_16.mp4",
+      "src_dur": 3.8,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.14
+    },
+    {
+      "n": 17,
+      "text": "When I looked again, he was gone.",
+      "start": 36.0,
+      "end": 37.26,
+      "src": "output/anim/zero-1/shot_17.mp4",
+      "src_dur": 1.867,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.26
+    },
+    {
+      "n": 18,
+      "text": "And the second the world found out Zero was weak,",
+      "start": 37.26,
+      "end": 39.71,
+      "src": "output/anim/zero-1/shot_18.mp4",
+      "src_dur": 3.067,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.45
+    },
+    {
+      "n": 19,
+      "text": "everyone I'd ever beaten came looking.",
+      "start": 39.71,
+      "end": 41.5,
+      "src": "output/anim/zero-1/shot_19.mp4",
+      "src_dur": 2.4,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "cool",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.79
+    },
+    {
+      "n": 20,
+      "text": "So I did the only thing left. I disappeared.",
+      "start": 41.5,
+      "end": 44.12,
+      "src": "output/anim/zero-1/shot_20.mp4",
+      "src_dur": 3.267,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "cool",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.62
+    },
+    {
+      "n": 21,
+      "text": "New name. New school. Back row, middle seat.",
+      "start": 44.12,
+      "end": 46.6,
+      "src": "output/anim/zero-1/shot_21.mp4",
+      "src_dur": 3.133,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "warm",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.48
+    },
+    {
+      "n": 22,
+      "text": "The kid next to me asked if I was new. I said I was nobody.",
+      "start": 46.6,
+      "end": 49.9,
+      "src": "output/anim/zero-1/shot_22.mp4",
+      "src_dur": 3.933,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "warm",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.3
+    },
+    {
+      "n": 23,
+      "text": "He said, \"Cool. Me too.\" His name was Milo.",
+      "start": 49.9,
+      "end": 52.91,
+      "src": "output/anim/zero-1/shot_23.mp4",
+      "src_dur": 3.667,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "warm",
+      "placeholder": null,
+      "override": {},
+      "dur": 3.01
+    },
+    {
+      "n": 24,
+      "text": "For a week, it worked.",
+      "start": 52.91,
+      "end": 54.49,
+      "src": "output/anim/zero-1/shot_24.mp4",
+      "src_dur": 2.2,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "warm",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.58
+    },
+    {
+      "n": 25,
+      "text": "Then, at lunch, every light in the cafeteria flickered.",
+      "start": 54.49,
+      "end": 57.11,
+      "src": "output/anim/zero-1/shot_25.mp4",
+      "src_dur": 3.267,
+      "motion": "push_in",
+      "transition": "flash",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.62
+    },
+    {
+      "n": 26,
+      "text": "The doors slammed open.",
+      "start": 57.11,
+      "end": 58.39,
+      "src": "output/anim/zero-1/shot_26.mp4",
+      "src_dur": 1.933,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 1.28
+    },
+    {
+      "n": 27,
+      "text": "They weren't looking for a kid. They were looking for Zero.",
+      "start": 58.39,
+      "end": 61.01,
+      "src": "output/anim/zero-1/shot_27.mp4",
+      "src_dur": 3.267,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.62
+    },
+    {
+      "n": 28,
+      "text": "And Milo stood up in front of me.",
+      "start": 61.01,
+      "end": 63.761,
+      "src": "output/anim/zero-1/shot_28.mp4",
+      "src_dur": 3.4,
+      "motion": "push_in",
+      "transition": "cut",
+      "grade": "neutral",
+      "placeholder": null,
+      "override": {},
+      "dur": 2.751
+    }
+  ],
+  "words": [
+    {
+      "w": "In",
+      "s": 0.0,
+      "e": 0.18,
+      "shot": 1
+    },
+    {
+      "w": "this",
+      "s": 0.18,
+      "e": 0.36,
+      "shot": 1
+    },
+    {
+      "w": "town,",
+      "s": 0.36,
+      "e": 0.62,
+      "shot": 1
+    },
+    {
+      "w": "everyone",
+      "s": 0.96,
+      "e": 1.2,
+      "shot": 1
+    },
+    {
+      "w": "gets",
+      "s": 1.2,
+      "e": 1.46,
+      "shot": 1
+    },
+    {
+      "w": "a",
+      "s": 1.46,
+      "e": 1.6,
+      "shot": 1
+    },
+    {
+      "w": "superpower",
+      "s": 1.6,
+      "e": 1.92,
+      "shot": 1
+    },
+    {
+      "w": "on",
+      "s": 1.92,
+      "e": 2.16,
+      "shot": 1
+    },
+    {
+      "w": "their",
+      "s": 2.16,
+      "e": 2.3,
+      "shot": 1
+    },
+    {
+      "w": "thirteenth",
+      "s": 2.3,
+      "e": 2.66,
+      "shot": 1
+    },
+    {
+      "w": "birthday.",
+      "s": 2.66,
+      "e": 3.06,
+      "shot": 1
+    },
+    {
+      "w": "But",
+      "s": 3.44,
+      "e": 3.56,
+      "shot": 2
+    },
+    {
+      "w": "every",
+      "s": 3.56,
+      "e": 3.72,
+      "shot": 2
+    },
+    {
+      "w": "time",
+      "s": 3.72,
+      "e": 3.86,
+      "shot": 2
+    },
+    {
+      "w": "you",
+      "s": 3.86,
+      "e": 4.02,
+      "shot": 2
+    },
+    {
+      "w": "use",
+      "s": 4.02,
+      "e": 4.2,
+      "shot": 2
+    },
+    {
+      "w": "it,",
+      "s": 4.2,
+      "e": 4.48,
+      "shot": 2
+    },
+    {
+      "w": "you",
+      "s": 4.64,
+      "e": 4.66,
+      "shot": 2
+    },
+    {
+      "w": "forget",
+      "s": 4.66,
+      "e": 4.92,
+      "shot": 2
+    },
+    {
+      "w": "something.",
+      "s": 4.92,
+      "e": 5.26,
+      "shot": 2
+    },
+    {
+      "w": "Little",
+      "s": 5.82,
+      "e": 5.94,
+      "shot": 3
+    },
+    {
+      "w": "powers",
+      "s": 5.94,
+      "e": 6.22,
+      "shot": 3
+    },
+    {
+      "w": "cost",
+      "s": 6.22,
+      "e": 6.54,
+      "shot": 3
+    },
+    {
+      "w": "little",
+      "s": 6.54,
+      "e": 6.76,
+      "shot": 3
+    },
+    {
+      "w": "things.",
+      "s": 6.76,
+      "e": 7.12,
+      "shot": 3
+    },
+    {
+      "w": "Your",
+      "s": 7.44,
+      "e": 7.66,
+      "shot": 3
+    },
+    {
+      "w": "locker",
+      "s": 7.66,
+      "e": 7.82,
+      "shot": 3
+    },
+    {
+      "w": "code.",
+      "s": 7.82,
+      "e": 8.12,
+      "shot": 3
+    },
+    {
+      "w": "What",
+      "s": 8.4,
+      "e": 8.48,
+      "shot": 4
+    },
+    {
+      "w": "you",
+      "s": 8.48,
+      "e": 8.6,
+      "shot": 4
+    },
+    {
+      "w": "had",
+      "s": 8.6,
+      "e": 8.7,
+      "shot": 4
+    },
+    {
+      "w": "for",
+      "s": 8.7,
+      "e": 8.82,
+      "shot": 4
+    },
+    {
+      "w": "lunch.",
+      "s": 8.82,
+      "e": 9.0,
+      "shot": 4
+    },
+    {
+      "w": "Big",
+      "s": 9.58,
+      "e": 9.68,
+      "shot": 5
+    },
+    {
+      "w": "powers",
+      "s": 9.68,
+      "e": 10.0,
+      "shot": 5
+    },
+    {
+      "w": "cost",
+      "s": 10.0,
+      "e": 10.3,
+      "shot": 5
+    },
+    {
+      "w": "big",
+      "s": 10.3,
+      "e": 10.64,
+      "shot": 5
+    },
+    {
+      "w": "things.",
+      "s": 10.64,
+      "e": 11.02,
+      "shot": 5
+    },
+    {
+      "w": "Mine",
+      "s": 11.58,
+      "e": 11.6,
+      "shot": 6
+    },
+    {
+      "w": "is",
+      "s": 11.6,
+      "e": 11.76,
+      "shot": 6
+    },
+    {
+      "w": "the",
+      "s": 11.76,
+      "e": 11.9,
+      "shot": 6
+    },
+    {
+      "w": "biggest",
+      "s": 11.9,
+      "e": 12.12,
+      "shot": 6
+    },
+    {
+      "w": "anyone's",
+      "s": 12.12,
+      "e": 12.7,
+      "shot": 6
+    },
+    {
+      "w": "ever",
+      "s": 12.7,
+      "e": 12.84,
+      "shot": 6
+    },
+    {
+      "w": "seen.",
+      "s": 12.84,
+      "e": 13.18,
+      "shot": 6
+    },
+    {
+      "w": "They",
+      "s": 13.49,
+      "e": 13.61,
+      "shot": 6
+    },
+    {
+      "w": "call",
+      "s": 13.61,
+      "e": 13.79,
+      "shot": 6
+    },
+    {
+      "w": "me",
+      "s": 13.79,
+      "e": 13.95,
+      "shot": 6
+    },
+    {
+      "w": "Zero.",
+      "s": 13.95,
+      "e": 14.25,
+      "shot": 6
+    },
+    {
+      "w": "I've",
+      "s": 14.63,
+      "e": 14.79,
+      "shot": 7
+    },
+    {
+      "w": "caught",
+      "s": 14.79,
+      "e": 14.89,
+      "shot": 7
+    },
+    {
+      "w": "a",
+      "s": 14.89,
+      "e": 15.01,
+      "shot": 7
+    },
+    {
+      "w": "falling",
+      "s": 15.01,
+      "e": 15.23,
+      "shot": 7
+    },
+    {
+      "w": "plane.",
+      "s": 15.23,
+      "e": 15.55,
+      "shot": 7
+    },
+    {
+      "w": "I've",
+      "s": 15.87,
+      "e": 15.93,
+      "shot": 8
+    },
+    {
+      "w": "stopped",
+      "s": 15.93,
+      "e": 16.11,
+      "shot": 8
+    },
+    {
+      "w": "a",
+      "s": 16.11,
+      "e": 16.27,
+      "shot": 8
+    },
+    {
+      "w": "flood",
+      "s": 16.27,
+      "e": 16.49,
+      "shot": 8
+    },
+    {
+      "w": "with",
+      "s": 16.49,
+      "e": 16.67,
+      "shot": 8
+    },
+    {
+      "w": "one",
+      "s": 16.67,
+      "e": 16.93,
+      "shot": 8
+    },
+    {
+      "w": "hand.",
+      "s": 16.93,
+      "e": 17.23,
+      "shot": 8
+    },
+    {
+      "w": "Last",
+      "s": 17.61,
+      "e": 17.71,
+      "shot": 9
+    },
+    {
+      "w": "week,",
+      "s": 17.71,
+      "e": 17.91,
+      "shot": 9
+    },
+    {
+      "w": "I",
+      "s": 18.11,
+      "e": 18.19,
+      "shot": 9
+    },
+    {
+      "w": "moved",
+      "s": 18.19,
+      "e": 18.31,
+      "shot": 9
+    },
+    {
+      "w": "a",
+      "s": 18.31,
+      "e": 18.45,
+      "shot": 9
+    },
+    {
+      "w": "mountain",
+      "s": 18.45,
+      "e": 18.63,
+      "shot": 9
+    },
+    {
+      "w": "three",
+      "s": 18.63,
+      "e": 19.01,
+      "shot": 9
+    },
+    {
+      "w": "feet",
+      "s": 19.01,
+      "e": 19.19,
+      "shot": 9
+    },
+    {
+      "w": "to",
+      "s": 19.19,
+      "e": 19.33,
+      "shot": 9
+    },
+    {
+      "w": "the",
+      "s": 19.33,
+      "e": 19.43,
+      "shot": 9
+    },
+    {
+      "w": "left.",
+      "s": 19.43,
+      "e": 19.59,
+      "shot": 9
+    },
+    {
+      "w": "It",
+      "s": 19.89,
+      "e": 19.95,
+      "shot": 9
+    },
+    {
+      "w": "was",
+      "s": 19.95,
+      "e": 20.03,
+      "shot": 9
+    },
+    {
+      "w": "in",
+      "s": 20.03,
+      "e": 20.13,
+      "shot": 9
+    },
+    {
+      "w": "the",
+      "s": 20.13,
+      "e": 20.19,
+      "shot": 9
+    },
+    {
+      "w": "way.",
+      "s": 20.19,
+      "e": 20.33,
+      "shot": 9
+    },
+    {
+      "w": "I",
+      "s": 20.53,
+      "e": 20.87,
+      "shot": 10
+    },
+    {
+      "w": "don't",
+      "s": 20.87,
+      "e": 21.03,
+      "shot": 10
+    },
+    {
+      "w": "remember",
+      "s": 21.03,
+      "e": 21.27,
+      "shot": 10
+    },
+    {
+      "w": "my",
+      "s": 21.27,
+      "e": 21.43,
+      "shot": 10
+    },
+    {
+      "w": "birthday.",
+      "s": 21.43,
+      "e": 21.75,
+      "shot": 10
+    },
+    {
+      "w": "Or",
+      "s": 22.23,
+      "e": 22.35,
+      "shot": 11
+    },
+    {
+      "w": "my",
+      "s": 22.35,
+      "e": 22.49,
+      "shot": 11
+    },
+    {
+      "w": "mom's",
+      "s": 22.49,
+      "e": 22.75,
+      "shot": 11
+    },
+    {
+      "w": "voice.",
+      "s": 22.75,
+      "e": 22.95,
+      "shot": 11
+    },
+    {
+      "w": "Or",
+      "s": 23.45,
+      "e": 23.49,
+      "shot": 11
+    },
+    {
+      "w": "my",
+      "s": 23.49,
+      "e": 23.61,
+      "shot": 11
+    },
+    {
+      "w": "dog's",
+      "s": 23.61,
+      "e": 23.89,
+      "shot": 11
+    },
+    {
+      "w": "name.",
+      "s": 23.89,
+      "e": 24.07,
+      "shot": 11
+    },
+    {
+      "w": "Heroes",
+      "s": 24.65,
+      "e": 24.85,
+      "shot": 12
+    },
+    {
+      "w": "pay.",
+      "s": 24.85,
+      "e": 25.11,
+      "shot": 12
+    },
+    {
+      "w": "That's",
+      "s": 25.63,
+      "e": 25.75,
+      "shot": 12
+    },
+    {
+      "w": "the",
+      "s": 25.75,
+      "e": 25.83,
+      "shot": 12
+    },
+    {
+      "w": "deal.",
+      "s": 25.83,
+      "e": 26.01,
+      "shot": 12
+    },
+    {
+      "w": "Then,",
+      "s": 26.65,
+      "e": 26.75,
+      "shot": 13
+    },
+    {
+      "w": "one",
+      "s": 26.97,
+      "e": 27.15,
+      "shot": 13
+    },
+    {
+      "w": "morning,",
+      "s": 27.15,
+      "e": 27.37,
+      "shot": 13
+    },
+    {
+      "w": "I",
+      "s": 27.67,
+      "e": 27.75,
+      "shot": 13
+    },
+    {
+      "w": "woke",
+      "s": 27.75,
+      "e": 27.91,
+      "shot": 13
+    },
+    {
+      "w": "up...",
+      "s": 27.91,
+      "e": 28.43,
+      "shot": 13
+    },
+    {
+      "w": "and",
+      "s": 28.43,
+      "e": 28.49,
+      "shot": 14
+    },
+    {
+      "w": "my",
+      "s": 28.49,
+      "e": 28.61,
+      "shot": 14
+    },
+    {
+      "w": "power",
+      "s": 28.61,
+      "e": 28.87,
+      "shot": 14
+    },
+    {
+      "w": "was",
+      "s": 28.87,
+      "e": 29.13,
+      "shot": 14
+    },
+    {
+      "w": "gone.",
+      "s": 29.13,
+      "e": 29.35,
+      "shot": 14
+    },
+    {
+      "w": "No",
+      "s": 29.79,
+      "e": 29.91,
+      "shot": 15
+    },
+    {
+      "w": "glow.",
+      "s": 29.91,
+      "e": 30.11,
+      "shot": 15
+    },
+    {
+      "w": "No",
+      "s": 30.4,
+      "e": 30.6,
+      "shot": 15
+    },
+    {
+      "w": "spark.",
+      "s": 30.6,
+      "e": 30.9,
+      "shot": 15
+    },
+    {
+      "w": "I",
+      "s": 31.28,
+      "e": 31.34,
+      "shot": 15
+    },
+    {
+      "w": "couldn't",
+      "s": 31.34,
+      "e": 31.52,
+      "shot": 15
+    },
+    {
+      "w": "even",
+      "s": 31.52,
+      "e": 31.62,
+      "shot": 15
+    },
+    {
+      "w": "lift",
+      "s": 31.62,
+      "e": 31.78,
+      "shot": 15
+    },
+    {
+      "w": "my",
+      "s": 31.78,
+      "e": 31.94,
+      "shot": 15
+    },
+    {
+      "w": "backpack.",
+      "s": 31.94,
+      "e": 32.34,
+      "shot": 15
+    },
+    {
+      "w": "In",
+      "s": 32.86,
+      "e": 32.92,
+      "shot": 16
+    },
+    {
+      "w": "the",
+      "s": 32.92,
+      "e": 33.0,
+      "shot": 16
+    },
+    {
+      "w": "crowd",
+      "s": 33.0,
+      "e": 33.2,
+      "shot": 16
+    },
+    {
+      "w": "that",
+      "s": 33.2,
+      "e": 33.36,
+      "shot": 16
+    },
+    {
+      "w": "day,",
+      "s": 33.36,
+      "e": 33.6,
+      "shot": 16
+    },
+    {
+      "w": "a",
+      "s": 33.9,
+      "e": 33.94,
+      "shot": 16
+    },
+    {
+      "w": "man",
+      "s": 33.94,
+      "e": 34.12,
+      "shot": 16
+    },
+    {
+      "w": "in",
+      "s": 34.12,
+      "e": 34.24,
+      "shot": 16
+    },
+    {
+      "w": "a",
+      "s": 34.24,
+      "e": 34.32,
+      "shot": 16
+    },
+    {
+      "w": "long",
+      "s": 34.32,
+      "e": 34.54,
+      "shot": 16
+    },
+    {
+      "w": "gray",
+      "s": 34.54,
+      "e": 34.78,
+      "shot": 16
+    },
+    {
+      "w": "coat",
+      "s": 34.78,
+      "e": 35.04,
+      "shot": 16
+    },
+    {
+      "w": "was",
+      "s": 35.04,
+      "e": 35.18,
+      "shot": 16
+    },
+    {
+      "w": "watching",
+      "s": 35.18,
+      "e": 35.44,
+      "shot": 16
+    },
+    {
+      "w": "me.",
+      "s": 35.44,
+      "e": 35.7,
+      "shot": 16
+    },
+    {
+      "w": "When",
+      "s": 36.0,
+      "e": 36.08,
+      "shot": 17
+    },
+    {
+      "w": "I",
+      "s": 36.08,
+      "e": 36.16,
+      "shot": 17
+    },
+    {
+      "w": "looked",
+      "s": 36.16,
+      "e": 36.26,
+      "shot": 17
+    },
+    {
+      "w": "again,",
+      "s": 36.26,
+      "e": 36.54,
+      "shot": 17
+    },
+    {
+      "w": "he",
+      "s": 36.86,
+      "e": 36.92,
+      "shot": 17
+    },
+    {
+      "w": "was",
+      "s": 36.92,
+      "e": 37.04,
+      "shot": 17
+    },
+    {
+      "w": "gone.",
+      "s": 37.04,
+      "e": 37.26,
+      "shot": 17
+    },
+    {
+      "w": "And",
+      "s": 37.26,
+      "e": 37.77,
+      "shot": 18
+    },
+    {
+      "w": "the",
+      "s": 37.77,
+      "e": 37.87,
+      "shot": 18
+    },
+    {
+      "w": "second",
+      "s": 37.87,
+      "e": 38.11,
+      "shot": 18
+    },
+    {
+      "w": "the",
+      "s": 38.11,
+      "e": 38.29,
+      "shot": 18
+    },
+    {
+      "w": "world",
+      "s": 38.29,
+      "e": 38.43,
+      "shot": 18
+    },
+    {
+      "w": "found",
+      "s": 38.43,
+      "e": 38.67,
+      "shot": 18
+    },
+    {
+      "w": "out",
+      "s": 38.67,
+      "e": 38.83,
+      "shot": 18
+    },
+    {
+      "w": "Zero",
+      "s": 38.83,
+      "e": 39.01,
+      "shot": 18
+    },
+    {
+      "w": "was",
+      "s": 39.01,
+      "e": 39.23,
+      "shot": 18
+    },
+    {
+      "w": "weak,",
+      "s": 39.23,
+      "e": 39.47,
+      "shot": 18
+    },
+    {
+      "w": "everyone",
+      "s": 39.71,
+      "e": 39.91,
+      "shot": 19
+    },
+    {
+      "w": "I'd",
+      "s": 39.91,
+      "e": 40.19,
+      "shot": 19
+    },
+    {
+      "w": "ever",
+      "s": 40.19,
+      "e": 40.39,
+      "shot": 19
+    },
+    {
+      "w": "beaten",
+      "s": 40.39,
+      "e": 40.44,
+      "shot": 19
+    },
+    {
+      "w": "came",
+      "s": 40.26,
+      "e": 40.7,
+      "shot": 19
+    },
+    {
+      "w": "looking.",
+      "s": 40.7,
+      "e": 41.14,
+      "shot": 19
+    },
+    {
+      "w": "So",
+      "s": 41.5,
+      "e": 41.64,
+      "shot": 20
+    },
+    {
+      "w": "I",
+      "s": 41.64,
+      "e": 41.74,
+      "shot": 20
+    },
+    {
+      "w": "did",
+      "s": 41.74,
+      "e": 41.86,
+      "shot": 20
+    },
+    {
+      "w": "the",
+      "s": 41.86,
+      "e": 42.0,
+      "shot": 20
+    },
+    {
+      "w": "only",
+      "s": 42.0,
+      "e": 42.2,
+      "shot": 20
+    },
+    {
+      "w": "thing",
+      "s": 42.2,
+      "e": 42.42,
+      "shot": 20
+    },
+    {
+      "w": "left.",
+      "s": 42.42,
+      "e": 42.64,
+      "shot": 20
+    },
+    {
+      "w": "I",
+      "s": 43.1,
+      "e": 43.1,
+      "shot": 20
+    },
+    {
+      "w": "disappeared.",
+      "s": 43.1,
+      "e": 43.52,
+      "shot": 20
+    },
+    {
+      "w": "New",
+      "s": 44.12,
+      "e": 44.16,
+      "shot": 21
+    },
+    {
+      "w": "name.",
+      "s": 44.16,
+      "e": 44.34,
+      "shot": 21
+    },
+    {
+      "w": "New",
+      "s": 44.68,
+      "e": 44.8,
+      "shot": 21
+    },
+    {
+      "w": "school.",
+      "s": 44.8,
+      "e": 45.02,
+      "shot": 21
+    },
+    {
+      "w": "Back",
+      "s": 45.42,
+      "e": 45.52,
+      "shot": 21
+    },
+    {
+      "w": "row,",
+      "s": 45.52,
+      "e": 45.72,
+      "shot": 21
+    },
+    {
+      "w": "middle",
+      "s": 45.92,
+      "e": 45.96,
+      "shot": 21
+    },
+    {
+      "w": "seat.",
+      "s": 45.96,
+      "e": 46.22,
+      "shot": 21
+    },
+    {
+      "w": "The",
+      "s": 46.6,
+      "e": 46.7,
+      "shot": 22
+    },
+    {
+      "w": "kid",
+      "s": 46.7,
+      "e": 46.82,
+      "shot": 22
+    },
+    {
+      "w": "next",
+      "s": 46.82,
+      "e": 46.96,
+      "shot": 22
+    },
+    {
+      "w": "to",
+      "s": 46.96,
+      "e": 47.1,
+      "shot": 22
+    },
+    {
+      "w": "me",
+      "s": 47.1,
+      "e": 47.18,
+      "shot": 22
+    },
+    {
+      "w": "asked",
+      "s": 47.18,
+      "e": 47.32,
+      "shot": 22
+    },
+    {
+      "w": "if",
+      "s": 47.32,
+      "e": 47.44,
+      "shot": 22
+    },
+    {
+      "w": "I",
+      "s": 47.44,
+      "e": 47.54,
+      "shot": 22
+    },
+    {
+      "w": "was",
+      "s": 47.54,
+      "e": 47.64,
+      "shot": 22
+    },
+    {
+      "w": "new.",
+      "s": 47.64,
+      "e": 47.84,
+      "shot": 22
+    },
+    {
+      "w": "I",
+      "s": 48.18,
+      "e": 48.26,
+      "shot": 22
+    },
+    {
+      "w": "said",
+      "s": 48.26,
+      "e": 48.44,
+      "shot": 22
+    },
+    {
+      "w": "I",
+      "s": 48.44,
+      "e": 48.64,
+      "shot": 22
+    },
+    {
+      "w": "was",
+      "s": 48.64,
+      "e": 48.76,
+      "shot": 22
+    },
+    {
+      "w": "nobody.",
+      "s": 48.76,
+      "e": 49.0,
+      "shot": 22
+    },
+    {
+      "w": "He",
+      "s": 49.9,
+      "e": 50.0,
+      "shot": 23
+    },
+    {
+      "w": "said,",
+      "s": 50.0,
+      "e": 50.22,
+      "shot": 23
+    },
+    {
+      "w": "\"Cool.",
+      "s": 50.36,
+      "e": 50.62,
+      "shot": 23
+    },
+    {
+      "w": "Me",
+      "s": 50.92,
+      "e": 51.02,
+      "shot": 23
+    },
+    {
+      "w": "too.\"",
+      "s": 51.02,
+      "e": 51.22,
+      "shot": 23
+    },
+    {
+      "w": "His",
+      "s": 51.62,
+      "e": 51.72,
+      "shot": 23
+    },
+    {
+      "w": "name",
+      "s": 51.72,
+      "e": 51.92,
+      "shot": 23
+    },
+    {
+      "w": "was",
+      "s": 51.92,
+      "e": 52.2,
+      "shot": 23
+    },
+    {
+      "w": "Milo.",
+      "s": 52.2,
+      "e": 52.44,
+      "shot": 23
+    },
+    {
+      "w": "For",
+      "s": 52.91,
+      "e": 53.09,
+      "shot": 24
+    },
+    {
+      "w": "a",
+      "s": 53.09,
+      "e": 53.19,
+      "shot": 24
+    },
+    {
+      "w": "week,",
+      "s": 53.19,
+      "e": 53.41,
+      "shot": 24
+    },
+    {
+      "w": "it",
+      "s": 53.63,
+      "e": 53.69,
+      "shot": 24
+    },
+    {
+      "w": "worked.",
+      "s": 53.69,
+      "e": 53.97,
+      "shot": 24
+    },
+    {
+      "w": "Then,",
+      "s": 54.49,
+      "e": 54.61,
+      "shot": 25
+    },
+    {
+      "w": "at",
+      "s": 54.75,
+      "e": 54.89,
+      "shot": 25
+    },
+    {
+      "w": "lunch,",
+      "s": 54.89,
+      "e": 55.19,
+      "shot": 25
+    },
+    {
+      "w": "every",
+      "s": 55.47,
+      "e": 55.65,
+      "shot": 25
+    },
+    {
+      "w": "light",
+      "s": 55.65,
+      "e": 55.85,
+      "shot": 25
+    },
+    {
+      "w": "in",
+      "s": 55.85,
+      "e": 55.97,
+      "shot": 25
+    },
+    {
+      "w": "the",
+      "s": 55.97,
+      "e": 56.05,
+      "shot": 25
+    },
+    {
+      "w": "cafeteria",
+      "s": 56.05,
+      "e": 56.39,
+      "shot": 25
+    },
+    {
+      "w": "flickered.",
+      "s": 56.39,
+      "e": 56.85,
+      "shot": 25
+    },
+    {
+      "w": "The",
+      "s": 57.11,
+      "e": 57.21,
+      "shot": 26
+    },
+    {
+      "w": "doors",
+      "s": 57.21,
+      "e": 57.41,
+      "shot": 26
+    },
+    {
+      "w": "slammed",
+      "s": 57.41,
+      "e": 57.77,
+      "shot": 26
+    },
+    {
+      "w": "open.",
+      "s": 57.77,
+      "e": 58.05,
+      "shot": 26
+    },
+    {
+      "w": "They",
+      "s": 58.39,
+      "e": 58.49,
+      "shot": 27
+    },
+    {
+      "w": "weren't",
+      "s": 58.49,
+      "e": 58.67,
+      "shot": 27
+    },
+    {
+      "w": "looking",
+      "s": 58.67,
+      "e": 58.87,
+      "shot": 27
+    },
+    {
+      "w": "for",
+      "s": 58.87,
+      "e": 59.01,
+      "shot": 27
+    },
+    {
+      "w": "a",
+      "s": 59.01,
+      "e": 59.13,
+      "shot": 27
+    },
+    {
+      "w": "kid.",
+      "s": 59.13,
+      "e": 59.33,
+      "shot": 27
+    },
+    {
+      "w": "They",
+      "s": 59.67,
+      "e": 59.75,
+      "shot": 27
+    },
+    {
+      "w": "were",
+      "s": 59.75,
+      "e": 59.87,
+      "shot": 27
+    },
+    {
+      "w": "looking",
+      "s": 59.87,
+      "e": 60.05,
+      "shot": 27
+    },
+    {
+      "w": "for",
+      "s": 60.05,
+      "e": 60.23,
+      "shot": 27
+    },
+    {
+      "w": "Zero.",
+      "s": 60.23,
+      "e": 60.51,
+      "shot": 27
+    },
+    {
+      "w": "And",
+      "s": 61.01,
+      "e": 61.13,
+      "shot": 28
+    },
+    {
+      "w": "Milo",
+      "s": 61.13,
+      "e": 61.35,
+      "shot": 28
+    },
+    {
+      "w": "stood",
+      "s": 61.35,
+      "e": 61.65,
+      "shot": 28
+    },
+    {
+      "w": "up",
+      "s": 61.65,
+      "e": 61.79,
+      "shot": 28
+    },
+    {
+      "w": "in",
+      "s": 61.79,
+      "e": 61.89,
+      "shot": 28
+    },
+    {
+      "w": "front",
+      "s": 61.89,
+      "e": 62.01,
+      "shot": 28
+    },
+    {
+      "w": "of",
+      "s": 62.01,
+      "e": 62.11,
+      "shot": 28
+    },
+    {
+      "w": "me.",
+      "s": 62.11,
+      "e": 62.23,
+      "shot": 28
+    }
+  ],
   "music": {
-   "file": "output/stock/music/soft_piano_stock.wav",
-   "db": 2
+    "file": "output/stock/music/soft_piano_stock.wav",
+    "db": -7
   },
-  "sfx_auto": false,
-  "sfx_extra": [
-   {
-    "sfx": "riser",
-    "shot": 1,
-    "at": 0.0,
-    "db": -18,
-    "dur": 3.0
-   },
-   {
-    "sfx": "magic_shimmer",
-    "shot": 2,
-    "at": 1.0,
-    "db": -16
-   },
-   {
-    "sfx": "boom",
-    "shot": 3,
-    "at": 1.4,
-    "db": -14
-   },
-   {
-    "sfx": "magic_shimmer",
-    "shot": 4,
-    "at": 0.2,
-    "db": -18
-   },
-   {
-    "sfx": "impact",
-    "shot": 6,
-    "at": 1.0,
-    "db": -11
-   },
-   {
-    "sfx": "impact",
-    "shot": 7,
-    "at": 0.5,
-    "db": -10
-   },
-   {
-    "sfx": "boom",
-    "shot": 8,
-    "at": 0.6,
-    "db": -11
-   },
-   {
-    "sfx": "rumble",
-    "shot": 9,
-    "at": 0.7,
-    "db": -12,
-    "dur": 2.0
-   },
-   {
-    "sfx": "whoosh",
-    "shot": 13,
-    "at": 0.0,
-    "db": -21
-   },
-   {
-    "sfx": "impact",
-    "shot": 14,
-    "at": 0.5,
-    "db": -10
-   },
-   {
-    "sfx": "boom",
-    "shot": 15,
-    "at": 1.6,
-    "db": -15
-   },
-   {
-    "sfx": "heartbeat",
-    "shot": 16,
-    "at": 0.5,
-    "db": -12
-   },
-   {
-    "sfx": "impact",
-    "shot": 19,
-    "at": 0.4,
-    "db": -12
-   },
-   {
-    "sfx": "whoosh",
-    "shot": 21,
-    "at": 0.0,
-    "db": -21
-   },
-   {
-    "sfx": "pop",
-    "shot": 23,
-    "at": 1.2,
-    "db": -15
-   },
-   {
-    "sfx": "click",
-    "shot": 25,
-    "at": 0.4,
-    "db": -13
-   },
-   {
-    "sfx": "impact",
-    "shot": 26,
-    "at": 0.2,
-    "db": -9
-   },
-   {
-    "sfx": "heartbeat",
-    "shot": 27,
-    "at": 0.0,
-    "db": -11
-   },
-   {
-    "sfx": "riser",
-    "shot": 28,
-    "at": 0.0,
-    "db": -15,
-    "dur": 2.6
-   }
-  ]
- }
+  "ambience": [],
+  "sfx": [
+    {
+      "file": "output/stock/sfx/riser_stock.wav",
+      "t": 0.0,
+      "shot": 1
+    },
+    {
+      "file": "output/stock/sfx/magic_shimmer_stock.wav",
+      "t": 3.44,
+      "shot": 2
+    },
+    {
+      "file": "output/stock/sfx/boom_stock.wav",
+      "t": 5.82,
+      "shot": 3
+    },
+    {
+      "file": "output/stock/sfx/impact_stock.wav",
+      "t": 9.58,
+      "shot": 5
+    },
+    {
+      "file": "output/stock/sfx/riser_stock.wav",
+      "t": 11.78,
+      "shot": 6
+    },
+    {
+      "file": "output/stock/sfx/impact_stock.wav",
+      "t": 14.63,
+      "shot": 7
+    },
+    {
+      "file": "output/stock/sfx/boom_stock.wav",
+      "t": 15.87,
+      "shot": 8
+    },
+    {
+      "file": "output/stock/sfx/rumble_stock.wav",
+      "t": 17.61,
+      "shot": 9
+    },
+    {
+      "file": "output/stock/sfx/impact_stock.wav",
+      "t": 28.43,
+      "shot": 14
+    },
+    {
+      "file": "output/stock/sfx/boom_stock.wav",
+      "t": 29.79,
+      "shot": 15
+    },
+    {
+      "file": "output/stock/sfx/heartbeat_stock.wav",
+      "t": 32.86,
+      "shot": 16
+    },
+    {
+      "file": "output/stock/sfx/impact_stock.wav",
+      "t": 39.71,
+      "shot": 19
+    },
+    {
+      "file": "output/stock/sfx/pop_stock.wav",
+      "t": 49.9,
+      "shot": 23
+    },
+    {
+      "file": "output/stock/sfx/click_stock.wav",
+      "t": 54.49,
+      "shot": 25
+    },
+    {
+      "file": "output/stock/sfx/impact_stock.wav",
+      "t": 57.11,
+      "shot": 26
+    },
+    {
+      "file": "output/stock/sfx/heartbeat_stock.wav",
+      "t": 58.39,
+      "shot": 27
+    },
+    {
+      "file": "output/stock/sfx/riser_stock.wav",
+      "t": 61.01,
+      "shot": 28
+    }
+  ],
+  "override": {
+    "captions": {
+      "style": "phrase",
+      "font": "Linux Libertine O",
+      "size": 92,
+      "y_pct": 0.62,
+      "emphasis": [
+        "zero",
+        "gone",
+        "weak",
+        "milo",
+        "forget",
+        "biggest",
+        "plane",
+        "flood",
+        "mountain",
+        "nobody",
+        "disappeared",
+        "gray",
+        "flickered"
+      ]
+    },
+    "audio": {
+      "voice_comp": true,
+      "voice_db": 0,
+      "duck_ratio": 1.6,
+      "ending_swell_db": 3
+    },
+    "music": {
+      "file": "output/stock/music/soft_piano_stock.wav",
+      "db": 2
+    },
+    "sfx_auto": false,
+    "sfx_extra": [
+      {
+        "sfx": "riser",
+        "shot": 1,
+        "at": 0.0,
+        "db": -18,
+        "dur": 3.0
+      },
+      {
+        "sfx": "magic_shimmer",
+        "shot": 2,
+        "at": 1.0,
+        "db": -16
+      },
+      {
+        "sfx": "boom",
+        "shot": 3,
+        "at": 1.4,
+        "db": -14
+      },
+      {
+        "sfx": "magic_shimmer",
+        "shot": 4,
+        "at": 0.2,
+        "db": -18
+      },
+      {
+        "sfx": "impact",
+        "shot": 6,
+        "at": 1.0,
+        "db": -11
+      },
+      {
+        "sfx": "impact",
+        "shot": 7,
+        "at": 0.5,
+        "db": -10
+      },
+      {
+        "sfx": "boom",
+        "shot": 8,
+        "at": 0.6,
+        "db": -11
+      },
+      {
+        "sfx": "rumble",
+        "shot": 9,
+        "at": 0.7,
+        "db": -12,
+        "dur": 2.0
+      },
+      {
+        "sfx": "whoosh",
+        "shot": 13,
+        "at": 0.0,
+        "db": -21
+      },
+      {
+        "sfx": "impact",
+        "shot": 14,
+        "at": 0.5,
+        "db": -10
+      },
+      {
+        "sfx": "boom",
+        "shot": 15,
+        "at": 1.6,
+        "db": -15
+      },
+      {
+        "sfx": "heartbeat",
+        "shot": 16,
+        "at": 0.5,
+        "db": -12
+      },
+      {
+        "sfx": "impact",
+        "shot": 19,
+        "at": 0.4,
+        "db": -12
+      },
+      {
+        "sfx": "whoosh",
+        "shot": 21,
+        "at": 0.0,
+        "db": -21
+      },
+      {
+        "sfx": "pop",
+        "shot": 23,
+        "at": 1.2,
+        "db": -15
+      },
+      {
+        "sfx": "click",
+        "shot": 25,
+        "at": 0.4,
+        "db": -13
+      },
+      {
+        "sfx": "impact",
+        "shot": 26,
+        "at": 0.2,
+        "db": -9
+      },
+      {
+        "sfx": "heartbeat",
+        "shot": 27,
+        "at": 0.0,
+        "db": -11
+      },
+      {
+        "sfx": "riser",
+        "shot": 28,
+        "at": 0.0,
+        "db": -15,
+        "dur": 2.6
+      }
+    ]
+  }
 }
