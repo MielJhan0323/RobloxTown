@@ -15,4 +15,4 @@ Tell laptop Claude: **"record <slug>"**. Each script is `scripts/<slug>.md`.
 | the-knock-3 | The Knock (Part 3 - Final) | done (user voice, 0:50) |
 | the-seat | The Seat (music edit demo) | demo (silent cut + text) |
 | night-riders | Night Riders (Aneesa - Raat Ka Nasha lyric video) | done (2D perspective lyrics) |
-| shadow-ahead | The Shadow Ahead (Part 1 of 4) | script draft - waiting for approval |
+| shadow-ahead | The Shadow Ahead (Part 1 of 4) | done (Roger voice by Claude, preview quality, 1:08 with choice card) |
