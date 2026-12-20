@@ -1,0 +1,713 @@
+"""zero-1 ("ZERO", Episode 1) - In this town, everyone gets a superpower at 13, but every use makes you forget something.
+
+Kai ("Zero") narrates. Aura farming: slow hero turns, glow + orbiting particles, glowing eyes.
+The cost is always shown: a little white "memory spark" leaves the head and fades.
+Sets: rooftop over a glowing city (built here), Main Street (props.street_block), Kai's apartment + classroom
+(built here), the school canteen (alpha_mark). The gray coat appears ONCE, far away, unexplained.
+"""
+import math
+import random
+
+import bpy
+from mathutils import Vector
+
+import kit
+import props
+import rblx
+from cast import place
+from rblx import attach, kf
+from stories.alpha_mark import CANTEEN, canteen
+from stories.nothing_happens import text
+from stories.shadow_ahead import _char_objs, allow, face, walker, yaw_to
+
+R = math.radians
+V = Vector
+PACK = "alpha-mark"
+ROOF = V((-2200.0, -3505.0, 0))
+APT = V((-2500.0, -3505.0, 0))
+CLS = V((-2800.0, -3505.0, 0))
+FIELD = V((-3100.0, -3505.0, 0))
+SX = 10.6                                  # Main Street right sidewalk
+
+
+# ---------------------------------------------------------------- stage + effects
+def stage(light="day", sets=()):
+    S = rblx.Stage(PACK, light, sets=sets)
+    S.allow_close = set()
+    return S
+
+
+def street(light="sunset"):
+    S = stage(light)
+    props.street_block(lamps=[-3600, -3576, -3488, -3464, -3440])
+    S.ground = lambda x, y, z0=200.0: 0.6 if abs(x) >= 8.0 else 0.2
+    for k2, y in enumerate((-3560, -3538, -3518, -3500)):
+        props.tree(-11.8, y, 0.6, 1.15, seed=k2)
+    return S
+
+
+def aura(S, c, f0=1, f1=None, color=(0.45, 0.8, 1.0), power=900, n=14):
+    """Glow around a character: a coloured light + a ring of glowing motes orbiting and rising."""
+    f1 = f1 or 10 ** 6
+    piv = kit.empty(tuple(c.pos), name="aura_" + c.name)
+    attach(piv, c.root)
+    m = kit.mat("auramote%s" % str(color), color, emit=14, emit_color=color)
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        r = 2.0 + 0.5 * (i % 3)
+        o = kit.sphere(0.12 + 0.05 * (i % 2), (c.pos.x + math.cos(a) * r, c.pos.y + math.sin(a) * r,
+                                               c.pos.z + 0.6 + (i * 0.37) % 5), m, seg=6)
+        attach(o, piv)
+        S.show(o, 1, f0 <= 1)
+        S.show(o, f0, True)
+    for f, z in ((1, 0), (240, 720)):
+        piv.rotation_euler = (0, 0, R(z))
+        piv.keyframe_insert("rotation_euler", frame=f)
+    for fc in piv.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+    L = kit.point(tuple(c.pos + V((0, 0, 3.2))), color, 0, 6.0)
+    attach(L, c.root)
+    for f, e in ((1, power if f0 <= 1 else 0), (max(1, f0), power)):
+        L.data.energy = e
+        L.data.keyframe_insert("energy", frame=f)
+    return piv
+
+
+def glow_eyes(S, c, f_on=1, color=(0.5, 0.9, 1.0)):
+    h = c.head
+    bb = [V(v) for v in h.bound_box]
+    lo = V((min(v.x for v in bb), min(v.y for v in bb), min(v.z for v in bb)))
+    hi = V((max(v.x for v in bb), max(v.y for v in bb), max(v.z for v in bb)))
+    w, ht = hi.x - lo.x, hi.y - lo.y
+    for sx in (-0.105, 0.105):
+        e = kit.sphere(0.07, (0, 0, 0), kit.mat("eyeglow%s" % str(color), color, emit=12, emit_color=color), seg=10)
+        e.parent = h
+        e.location = V(((lo.x + hi.x) / 2 + sx * w, hi.y - 0.32 * ht, lo.z - 0.02))
+        e.scale = (1, 1, 0.4)
+        S.show(e, 1, f_on <= 1)
+        S.show(e, f_on, True)
+
+
+def memory_spark(c, f, life=18):
+    """The cost of a power: a small white spark leaves the head, drifts up and fades."""
+    p = c.head_pt() + V((0, 0, 1.2))
+    s = kit.sphere(0.22, tuple(p), kit.mat("mspark", (1, 1, 1), emit=18, emit_color=(0.9, 0.95, 1)), seg=8)
+    kit.key(s, 1, loc=tuple(p), scale=(0.001, 0.001, 0.001))
+    kit.key(s, max(1, f - 1), loc=tuple(p), scale=(0.001, 0.001, 0.001))
+    kit.key(s, f, loc=tuple(p), scale=(1, 1, 1))
+    kit.key(s, f + life, loc=tuple(p + V((0.6, 0.3, 3.2))), scale=(0.001, 0.001, 0.001))
+    kit.sparkle_particles(tuple(p + V((0, 0, 1))), n=8, radius=0.6, frames=life + f, color=(0.9, 0.95, 1))
+
+
+def hero_wind(c, f0, f1):
+    """Hair/body sway like wind in a hero shot."""
+    for j, f in enumerate(range(f0, f1, 8)):
+        c.lean(f, 0, 4 if j % 2 else -4)
+
+
+def hunter(S, model, xy, yaw=0):
+    """Masked power hunter: dark-clad adult + a white mask over the face."""
+    c = place(S, {"Cousin": "Dad", "Crowd4": "Parker", "Crowd1": "Mom", "Crowd2": "Odessa"}[model], xy, yaw, "angry")
+    dark = kit.mat("hunterdark", (0.06, 0.06, 0.08), rough=0.6)
+
+    def paint():
+        heads = set(c.heads.values()) | {c.head}
+        for o in _char_objs(c):
+            if o not in heads and not o.name.startswith(("mask", "Mask")) and o.active_material and \
+                    not o.active_material.name.startswith(("mask", "maskeye")):
+                for sl in o.material_slots:
+                    sl.link = "OBJECT"
+                    sl.material = dark
+    S.hunters = getattr(S, "hunters", []) + [paint]
+    hp = c.head_pt()
+    mask = kit.box((1.3, 0.15, 1.2), tuple(c.world((0, 0.62, c.meta["shoulder"] + 0.6))), kit.mat("mask", (0.95, 0.95, 0.92)), 0.15)
+    attach(mask, c.neck)
+    for sx in (-0.3, 0.3):
+        e = kit.box((0.22, 0.05, 0.1), tuple(c.world((sx, 0.71, c.meta["shoulder"] + 0.75))), kit.mat("maskeye", (0.02, 0.02, 0.02)), 0)
+        attach(e, c.neck)
+    return c
+
+
+_orig = rblx.Stage.hide_unused
+
+
+def _hide_unused(self):
+    _orig(self)
+    for fn in getattr(self, "hunters", []):
+        fn()
+
+
+rblx.Stage.hide_unused = _hide_unused
+
+
+def gray_coat(S, xy, yaw=0):
+    """The man in the long gray coat: tall, still, hat brim low. Never explained."""
+    c = place(S, "Odessa", xy, yaw, "neutral")
+    coat = kit.mat("graycoat", (0.42, 0.43, 0.45), rough=0.8)
+    cb = kit.box((2.6, 1.4, 4.6), tuple(c.world((0, 0, 2.4))), coat, 0.1)
+    attach(cb, c.body)
+    hat = kit.cyl(1.0, 0.25, tuple(c.head_pt() + V((0, 0, 0.75))), kit.mat("hat", (0.25, 0.25, 0.27)), verts=16)
+    top = kit.cyl(0.62, 0.7, tuple(c.head_pt() + V((0, 0, 1.15))), kit.mat("hat", (0.25, 0.25, 0.27)), verts=16)
+    for o in (hat, top):
+        attach(o, c.neck)
+    return c
+
+
+# ---------------------------------------------------------------- sets
+def skyline(cx, cy, r0=70, r1=140, n=34, seed=2):
+    rnd = random.Random(seed)
+    wall = props.tex("concrete", (0.25, 0.27, 0.35))
+    lit = kit.mat("winlit", (1, 0.82, 0.45), emit=3, emit_color=(1, 0.78, 0.4))
+    for i in range(n):
+        a = 2 * math.pi * i / n + rnd.uniform(-0.05, 0.05)
+        r = rnd.uniform(r0, r1)
+        x, y = cx + math.cos(a) * r, cy + math.sin(a) * r
+        w, h = rnd.uniform(8, 16), rnd.uniform(25, 80)
+        props.box((w, w, h), (x, y, h / 2 - 20), wall, 0)
+        for k in range(rnd.randint(6, 14)):
+            props.box((1.2, 1.2, 1.6), (x - math.cos(a) * (w / 2 + 0.05), y - math.sin(a) * (w / 2 + 0.05),
+                                         rnd.uniform(-15, h - 22)), lit, 0)
+
+
+def rooftop(S):
+    x, y = ROOF.x, ROOF.y
+    props.box((40, 40, 1.0), (x, y, -0.5), props.tex("concrete", (0.5, 0.5, 0.52)), 0)
+    for dx, dy, sx, sy in ((0, 20, 40, 1), (0, -20, 40, 1), (20, 0, 1, 40), (-20, 0, 1, 40)):
+        props.box((sx, sy, 1.6), (x + dx, y + dy, 0.8), props.tex("brick", (0.55, 0.3, 0.25)), 0.02)
+    props.box((3, 2.5, 2.2), (x + 12, y + 10, 1.1), kit.mat("ac", (0.75, 0.77, 0.8), metal=0.3), 0.05)
+    kit.cyl(2.6, 4, (x - 12, y + 12, 6), props.tex("wood", (0.45, 0.3, 0.2), 2.0), verts=16)
+    for dx in (-1.8, 1.8):
+        props.box((0.3, 0.3, 4), (x - 12 + dx, y + 12, 2), kit.mat("tpost", (0.3, 0.3, 0.32)), 0)
+    props.box((0.25, 0.25, 9), (x + 15, y - 14, 4.5), kit.mat("antenna", (0.6, 0.6, 0.62), metal=0.8), 0)
+    kit.sphere(0.35, (x + 15, y - 14, 9.1), kit.mat("blink", (1, 0.1, 0.1), emit=10, emit_color=(1, 0.1, 0.1)), seg=8)
+    skyline(x, y)
+
+
+def apartment(S):
+    x, y = APT.x, APT.y
+    wall = props.tex("plaster", (0.6, 0.66, 0.75))
+    props.box((18, 16, 0.3), (x, y, -0.15), props.tex("plank", (0.45, 0.33, 0.25), 1.0), 0)
+    props.box((18, 0.6, 11), (x, y + 8.3, 5.5), wall, 0)
+    for wx in (-9.3, 9.3):
+        props.box((0.6, 16, 11), (x + wx, y, 5.5), wall, 0)
+    props.box((18.6, 0.6, 11), (x, y - 8.3, 5.5), wall, 0)
+    props.box((18.6, 16.6, 0.4), (x, y, 11.2), kit.mat("aceil", (0.8, 0.8, 0.84)), 0)
+    # big window on the back wall with the night city
+    props.box((9, 0.1, 6), (x - 1, y + 7.95, 5.6), kit.mat("aptwin", (0.08, 0.1, 0.25), emit=0.9, emit_color=(0.15, 0.2, 0.45)), 0)
+    rnd = random.Random(7)
+    for k in range(40):
+        props.box((0.25, 0.05, 0.35), (x - 5 + rnd.uniform(0, 8), y + 7.9, 3.2 + rnd.uniform(0, 5)),
+                  kit.mat("citylite", (1, 0.85, 0.5), emit=5, emit_color=(1, 0.8, 0.45)), 0)
+    for dz in (2.6, 8.6):
+        props.box((9.4, 0.3, 0.3), (x - 1, y + 7.8, dz), kit.mat("frame", (0.9, 0.9, 0.9)), 0)
+    # mattress on the floor, small table with a lonely cake, backpack
+    props.box((5, 7.5, 1.0), (x + 5.5, y + 2, 0.5), props.tex("fabric", (0.85, 0.85, 0.88)), 0.12)
+    props.box((4.6, 2.6, 0.6), (x + 5.5, y - 0.5, 1.3), props.tex("fabric", (0.2, 0.25, 0.45)), 0.15)
+    props.box((3, 2, 0.25), (x - 4, y - 2, 2.4), props.tex("wood", (0.55, 0.38, 0.22), 2.0), 0.03)
+    for dx in (-1.3, 1.3):
+        for dy in (-0.8, 0.8):
+            props.box((0.2, 0.2, 2.3), (x - 4 + dx, y - 2 + dy, 1.15), props.tex("wood", (0.55, 0.38, 0.22), 2.0), 0)
+    kit.cyl(0.7, 0.8, (x - 4, y - 2, 2.95), kit.mat("cake", (0.95, 0.9, 0.85)), verts=20)
+    kit.cyl(0.72, 0.12, (x - 4, y - 2, 3.3), kit.mat("icing", (0.95, 0.5, 0.65)), verts=20)
+    props.box((1.4, 0.9, 1.8), (x + 1.5, y - 4, 0.9), kit.mat("backpack", (0.8, 0.25, 0.2), rough=0.7), 0.25)
+    kit.point((x, y - 3, 9), (0.6, 0.7, 1.0), 120, 5.0)
+    kit.point((x - 1, y + 5, 6), (0.35, 0.45, 0.9), 220, 4.0)
+
+
+def classroom(S):
+    x, y = CLS.x, CLS.y
+    wall = props.tex("plaster", (0.95, 0.9, 0.75))
+    props.box((24, 20, 0.3), (x, y, -0.15), props.tex("tile", (0.82, 0.82, 0.78), 1.4), 0)
+    props.box((24, 0.6, 11), (x, y + 10.3, 5.5), wall, 0)
+    for wx in (-12.3, 12.3):
+        props.box((0.6, 20, 11), (x + wx, y, 5.5), wall, 0)
+    props.box((24.6, 0.6, 11), (x, y - 10.3, 5.5), wall, 0)
+    props.box((24.6, 20.6, 0.4), (x, y, 11.2), kit.mat("cceil", (0.92, 0.92, 0.9)), 0)
+    props.box((12, 0.2, 4), (x, y + 9.9, 5.8), kit.mat("chalk", (0.15, 0.3, 0.22), rough=0.9), 0.03)
+    text("ZERO MISSING?", (x - 2, y + 9.75, 6.2), rot=(90, 0, 180), size=0.7, color=(0.95, 0.95, 0.9), emit=0.4)
+    for k in range(4):                                         # windows along the left wall, afternoon sun
+        props.box((0.1, 3.4, 4), (x - 12.0, y - 6 + k * 4.2, 6), kit.mat("cwin", (0.9, 0.85, 0.6), emit=1.2, emit_color=(1, 0.9, 0.6)), 0)
+    desk = props.tex("wood", (0.7, 0.5, 0.3), 2.0)
+    for r in range(3):
+        for col in range(3):
+            dx, dy = x - 6 + col * 6, y + 4 - r * 5
+            props.box((3.6, 2.2, 0.25), (dx, dy, 2.6), desk, 0.03)
+            for lx in (-1.6, 1.6):
+                props.box((0.2, 0.2, 2.5), (dx + lx, dy, 1.25), kit.mat("deskleg", (0.3, 0.3, 0.32), metal=0.5), 0)
+    kit.spot((x - 22, y, 12), (x, y, 0), (1, 0.9, 0.65), 4000, 45, 0.6, 0.3)
+    kit.point((x, y - 5, 9), (1, 0.95, 0.85), 260, 6.0)
+
+
+def school_kids(S):
+    """Back row middle seat = Kai; Milo to his right; Rio, Juno, Dev in front."""
+    kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "neutral")
+    milo = place(S, "Milo", (CLS.x + 6, CLS.y - 6.2, 0.35), 180, "smile")
+    for c in (kai, milo):
+        c.sit(1)
+    rio = place(S, "Rio", (CLS.x - 6, CLS.y - 1.2, 0.35), 180, "smile")
+    juno = place(S, "Juno", (CLS.x, CLS.y - 1.2, 0.35), 180, "neutral")
+    dev = place(S, "Dev", (CLS.x + 6, CLS.y - 1.2, 0.35), 180, "smile")
+    for c in (rio, juno, dev):
+        c.sit(1)
+    return kai, milo
+
+
+def airplane(loc, yaw=0):
+    root = kit.empty(loc, name="plane")
+    body = kit.mat("planebody", (0.92, 0.93, 0.95), rough=0.35)
+    stripe = kit.mat("planestripe", (0.2, 0.4, 0.85))
+    x, y, z = loc
+    parts = [kit.cyl(1.6, 18, (x, y, z), body, verts=20, rot=(90, 0, 0)),
+             kit.sphere(1.6, (x, y - 9, z), body, scale=(1, 1.4, 1), seg=16),
+             props.box((22, 3.5, 0.35), (x, y - 1, z - 0.4), body, 0.05),
+             props.box((7, 2, 0.3), (x, y + 8, z + 0.5), body, 0.05),
+             props.box((0.3, 2.4, 3.5), (x, y + 8.4, z + 2.2), stripe, 0.05),
+             props.box((3.3, 16, 0.4), (x, y, z + 0.2), stripe, 0)]
+    for k in range(7):
+        parts.append(props.box((0.1, 0.8, 0.6), (x + 1.58, y - 6 + k * 1.8, z + 0.5), glass_mat(), 0))
+    for p in parts:
+        attach(p, root)
+    root.rotation_euler = (0, 0, R(yaw))
+    return root
+
+
+def glass_mat():
+    return kit.mat("planewin", (0.2, 0.3, 0.45), rough=0.1)
+
+
+def field(S):
+    x, y = FIELD.x, FIELD.y
+    props.box((300, 300, 0.4), (x, y, -0.2), props.tex("grass", (0.4, 0.6, 0.28)), 0)
+    bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=38, radius2=4, depth=44, location=(x, y + 70, 21))
+    m = bpy.context.object
+    m.data.materials.append(props.tex("concrete", (0.45, 0.5, 0.42), 0.3))
+    bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=10, radius2=1, depth=9, location=(x, y + 70, 41))
+    snow = bpy.context.object
+    snow.data.materials.append(kit.mat("snow", (0.95, 0.96, 1)))
+    attach(snow, m)
+    for k2, (tx, ty) in enumerate(((-20, 20), (18, 26), (-34, 40), (30, 44))):
+        props.tree(x + tx, y + ty, 0, 1.4, palette=[(0.25, 0.55, 0.25), (0.3, 0.6, 0.2), (0.2, 0.45, 0.2)], seed=k2)
+    return m
+
+
+# ---------------------------------------------------------------- shots
+def s01(k, F):  # In this town, everyone gets a superpower on their thirteenth birthday.
+    S = stage("dusk")
+    rooftop(S)
+    girl = place(S, "Juno", (ROOF.x - 5, ROOF.y + 2, 0), 0, "laugh")
+    girl.key_root(1, (girl.pos.x, girl.pos.y, 0))
+    girl.key_root(F, (girl.pos.x, girl.pos.y, 2.5))
+    aura(S, girl, 1, color=(1, 0.6, 0.9), power=500, n=10)
+    boy = place(S, "Dev", (ROOF.x + 4, ROOF.y + 1, 0), 0, "laugh")
+    boy.arm("R", 1, 120)
+    fl = kit.sphere(0.6, tuple(boy.world((1.0, -1.2, 5.3))), kit.mat("flame", (1, 0.5, 0.1), emit=20, emit_color=(1, 0.45, 0.1)), seg=10)
+    kit.point(tuple(boy.world((1.0, -1.5, 5.3))), (1, 0.5, 0.15), 500, 0.5)
+    allow(S, "Prey1", "Prey2")
+    S.drone([(1, V((ROOF.x, ROOF.y - 18, 12)), V((ROOF.x, ROOF.y + 1, 2.5))),
+             (F, V((ROOF.x + 2, ROOF.y - 10, 5)), V((ROOF.x, ROOF.y + 1, 3.5)))], lens=26)
+    return S
+
+
+def s02(k, F):  # But every time you use it, you forget something.
+    S = street()
+    hero = place(S, "Rio", (SX, -3530), 0, "determined")
+    hero.arm("R", kf(F * 0.2), 100)
+    beam = props.box((0.5, 0.5, 8), tuple(hero.world((1.4, -4.5, 3.5))), kit.mat("beam", (0.5, 0.85, 1), emit=10, emit_color=(0.5, 0.85, 1)), 0)
+    beam.rotation_euler = (R(90), 0, hero.root.rotation_euler.z)
+    rblx.Stage.show(S, beam, 1, False)
+    rblx.Stage.show(S, beam, kf(F * 0.22), True)
+    rblx.Stage.show(S, beam, kf(F * 0.4), False)
+    memory_spark(hero, kf(F * 0.45))
+    hero.face(kf(F * 0.55), "worried")
+    hero.look(kf(F * 0.55), 25, 10)
+    S.cam_at(V((SX - 6, -3541, 4.2)), V((SX, -3531, 2.8)), lens=30)
+    return S
+
+
+def s03(k, F):  # Little powers cost little things. Your locker code.
+    S = stage("day")
+    classroom(S)
+    dev = place(S, "Dev", (CLS.x + 9, CLS.y + 7, 0), 0, "smirk")
+    face(dev, (CLS.x + 9, CLS.y + 9.9))
+    for k2 in range(4):                                         # lockers on the back wall
+        props.box((1.8, 1.0, 6), (CLS.x + 6 + k2 * 2, CLS.y + 9.4, 3), kit.mat("locker%d" % (k2 % 2), [(0.25, 0.45, 0.8), (0.2, 0.35, 0.7)][k2 % 2], metal=0.3), 0.04)
+    pen = props.box((0.15, 1.0, 0.15), tuple(dev.world((0.8, -1.6, 3.5))), kit.mat("pencil", (1, 0.8, 0.2)), 0.02)
+    kit.key(pen, 1, loc=tuple(pen.location))
+    kit.key(pen, kf(F * 0.35), loc=tuple(pen.location + V((0, 0, 1.8))))
+    memory_spark(dev, kf(F * 0.4))
+    dev.arm("R", kf(F * 0.55), 90)
+    dev.face(kf(F * 0.65), "worried")
+    dev.look(kf(F * 0.65), 0, 15)
+    S.cam_at(V((CLS.x + 1.5, CLS.y + 6.5, 4.6)), V((CLS.x + 8.5, CLS.y + 8, 3.4)), lens=26)
+    return S
+
+
+def s04(k, F):  # What you had for lunch.
+    S = stage("day")
+    canteen(S)
+    rio = place(S, "Rio", (CANTEEN[0] + 2, CANTEEN[1] - 2), 0, "smile")
+    memory_spark(rio, kf(F * 0.2))
+    rio.face(kf(F * 0.45), "worried")
+    rio.look(kf(F * 0.45), 0, -35)
+    S.cam(rio.head_pt() - V((0, 0, 1.4)), dist=9, yaw=0, height=rio.head_pt().z, lens=30)
+    return S
+
+
+def s05(k, F):  # Big powers cost big things.
+    S = stage("sunset")
+    rooftop(S)
+    hero = place(S, "Mom", (ROOF.x, ROOF.y, 0), 0, "determined")
+    hero.key_root(1, (ROOF.x, ROOF.y + 8, 14))
+    hero.key_root(F, (ROOF.x, ROOF.y - 6, 9))
+    hero.lean(1, 40)
+    for sd in "LR":
+        hero.arm(sd, 1, 170, 10)
+    aura(S, hero, 1, color=(1, 0.85, 0.4), power=600)
+    for f in (kf(F * 0.2), kf(F * 0.45), kf(F * 0.7)):
+        memory_spark(hero, f, 14)
+    S.cam_at(V((ROOF.x + 4, ROOF.y - 16, 2)), V((ROOF.x, ROOF.y, 11)), lens=26)
+    return S
+
+
+def kai_hero(S, xy, z=0, yaw=0, expr="smirk"):
+    kai = place(S, "Kai", (xy[0], xy[1], z), yaw, expr)
+    aura(S, kai, 1)
+    glow_eyes(S, kai, 1)
+    return kai
+
+
+def s06(k, F):  # Mine is the biggest anyone's ever seen. They call me Zero.
+    S = stage("dusk")
+    rooftop(S)
+    kai = kai_hero(S, (ROOF.x, ROOF.y - 4), 0, 180)
+    turn = kf(F * 0.35)
+    kai.key_root(turn, yaw=180)
+    kai.key_root(turn + 14, yaw=0)
+    hero_wind(kai, 1, F)
+    kai.arm("R", turn + 14, 20, 30)
+    S.drone([(1, V((ROOF.x + 3, ROOF.y - 13, 1.4)), V((ROOF.x, ROOF.y - 4, 4.5))),
+             (F, V((ROOF.x - 2, ROOF.y - 11.5, 1.6)), V((ROOF.x, ROOF.y - 4, 4.6)))], lens=24, allow_close=True)
+    return S
+
+
+def s07(k, F):  # I've caught a falling plane.
+    S = stage("sunset")
+    rooftop(S)
+    pl = airplane((ROOF.x, ROOF.y + 20, 60), yaw=90)
+    kit.key(pl, 1, loc=(ROOF.x, ROOF.y + 20, 70))
+    kit.key(pl, kf(F * 0.45), loc=(ROOF.x, ROOF.y + 20, 33))
+    kit.key(pl, F, loc=(ROOF.x, ROOF.y + 20, 31.5))
+    kai = kai_hero(S, (ROOF.x, ROOF.y + 20), 26, 0, "determined")
+    for sd in "LR":
+        kai.arm(sd, 1, 175, 15)
+    kai.squash(kf(F * 0.45), 1.15, 0.85)
+    kai.squash(kf(F * 0.6), 1, 1)
+    memory_spark(kai, kf(F * 0.5))
+    S.cam_at(V((ROOF.x + 18, ROOF.y - 6, 18)), V((ROOF.x, ROOF.y + 20, 30)), lens=26)
+    return S
+
+
+def s08(k, F):  # I've stopped a flood with one hand.
+    S = street("sunset")
+    kai = kai_hero(S, (2, -3530), 0.2, 180, "determined")
+    kai.arm("R", 1, 95)
+    water = props.box((16, 4, 12), (0, -3518, 6), kit.mat("water", (0.15, 0.45, 0.75), rough=0.05, alpha=0.75), 0.2)
+    foam = props.box((16.5, 4.2, 0.8), (0, -3518, 12.2), kit.mat("foam", (0.9, 0.95, 1), emit=0.4, emit_color=(0.9, 0.95, 1)), 0.3)
+    for o in (water, foam):
+        kit.key(o, 1, loc=(o.location.x, -3505, o.location.z))
+        kit.key(o, kf(F * 0.4), loc=(o.location.x, -3522, o.location.z))
+        kit.key(o, F, loc=(o.location.x, -3523, o.location.z))
+    memory_spark(kai, kf(F * 0.45))
+    S.cam_at(V((-5, -3545, 2.0)), V((1, -3525, 6)), lens=24)
+    return S
+
+
+def s09(k, F):  # Last week, I moved a mountain three feet to the left. It was in the way.
+    S = stage("day")
+    mtn = field(S)
+    kai = kai_hero(S, (FIELD.x, FIELD.y), 0, 180, "neutral")
+    flick = kf(F * 0.3)
+    kai.arm("R", flick - 4, 90, 10)
+    kai.arm("R", flick, 90, -25)
+    kit.key(mtn, 1, loc=tuple(mtn.location))
+    kit.key(mtn, flick + 2, loc=tuple(mtn.location))
+    kit.key(mtn, flick + 26, loc=tuple(mtn.location + V((-9, 0, 0))))
+    memory_spark(kai, flick + 4)
+    kai.key_root(kf(F * 0.7), yaw=180)
+    kai.key_root(kf(F * 0.7) + 10, yaw=0)
+    kai.face(kf(F * 0.75), "neutral")
+    S.drone([(1, V((FIELD.x + 6, FIELD.y - 12, 3)), V((FIELD.x, FIELD.y + 60, 18))),
+             (F, V((FIELD.x + 2, FIELD.y - 7, 3.2)), V((FIELD.x, FIELD.y, 3.8)))], lens=26, allow_close=True)
+    return S
+
+
+def s10(k, F):  # I don't remember my birthday.
+    S = stage("night")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x - 4, APT.y - 5.2, 0), 0, "sad")
+    face(kai, (APT.x - 4, APT.y - 2))
+    S.cam_at(V((APT.x + 1.5, APT.y - 1.0, 4.6)), V((APT.x - 4, APT.y - 3.8, 3.2)), lens=26)
+    return S
+
+
+def s11(k, F):  # Or my mom's voice. Or my dog's name.
+    S = stage("night")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x - 1, APT.y - 3, 0), 0, "sad")
+    kai.arm("R", 1, 80)
+    kai.arm("L", 1, 80)
+    kai.look(1, 0, -30)
+    photo = props.box((1.8, 0.08, 1.4), tuple(kai.world((0, -1.9, 3.4))), kit.mat("photoframe", (0.95, 0.93, 0.88)), 0.03)
+    blur = props.box((1.5, 0.09, 1.1), tuple(kai.world((0, -1.95, 3.4))), kit.mat("photoblur", (0.6, 0.55, 0.6), rough=1.0), 0.02)
+    photo.rotation_euler = blur.rotation_euler = (R(-20), 0, kai.root.rotation_euler.z)
+    S.cam_at(tuple(kai.world((0.6, -4.5, 4.6))), tuple(kai.world((0, -1.9, 3.4))), lens=34, allow_close=True)
+    return S
+
+
+def s12(k, F):  # Heroes pay. That's the deal.
+    S = stage("night")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x - 1, APT.y + 5.5, 0), 180, "sad")
+    S.cam_at(V((APT.x + 1, APT.y - 6, 4)), V((APT.x - 1, APT.y + 6, 4.5)), lens=26)
+    return S
+
+
+def s13(k, F):  # Then, one morning, I woke up...
+    S = stage("morning")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x + 5.5, APT.y + 4.2, 1.15), 180, "tired")
+    kai.lie(1, face_down=False)
+    kai.key_root(kf(F * 0.45), tilt=90)
+    kai.key_root(kf(F * 0.6), tilt=35)
+    kai.squash(kf(F * 0.6), 0.95, 1.05)
+    kai.squash(kf(F * 0.7), 1, 1)
+    S.cam_at(V((APT.x + 1.5, APT.y - 5, 5)), V((APT.x + 5.5, APT.y + 1.5, 2)), lens=28)
+    return S
+
+
+def s14(k, F):  # and my power was gone.
+    S = stage("morning")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x + 2, APT.y - 1), 0, "determined")
+    for sd in "LR":
+        kai.arm(sd, kf(F * 0.15), 60, 40)
+    kai.squash(kf(F * 0.15), 1.05, 0.95)
+    kai.take(kf(F * 0.45), "shocked", 0.5)
+    S.cam_at(V((APT.x + 2, APT.y - 7.5, 4.6)), V((APT.x + 2, APT.y - 1, 3.6)), lens=28)
+    return S
+
+
+def s15(k, F):  # No glow. No spark. I couldn't even lift my backpack.
+    S = stage("morning")
+    apartment(S)
+    kai = place(S, "Kai", (APT.x + 1.5, APT.y - 2.4), 0, "determined")
+    kai.lean(1, 35)
+    for j, f in enumerate(range(1, F, 6)):
+        kai.arm("R", f, 25 if j % 2 else 15, -10)
+        kai.squash(f, 1.04 if j % 2 else 0.98, 0.96 if j % 2 else 1.02)
+    kai.face(kf(F * 0.6), "crying")
+    S.cam_at(V((APT.x - 4, APT.y - 8, 4.2)), V((APT.x + 1.5, APT.y - 3.2, 1.8)), lens=28)
+    return S
+
+
+def s16(k, F):  # In the crowd that day, a man in a long gray coat was watching me.
+    S = street("day")
+    kai = place(S, "Kai", (SX, -3530), 180, "worried")             # facing up the street (+y)
+    crowd = [("Rio", (SX - 2.6, -3512)), ("Juno", (SX + 2.2, -3508)), ("Dev", (SX - 0.6, -3503)), ("Pip", (SX + 2.4, -3498))]
+    for name, xy in crowd:
+        walker(S, name, xy, (xy[0], xy[1] - 12), 1, F, "neutral")
+    gray_coat(S, (SX - 0.5, -3486), 0)                              # far, still, facing Kai
+    allow(S, *[c.name for c in S.chars.values()])
+    S.drone([(1, V((SX - 4.5, -3536, 7.5)), V((SX, -3505, 2.5))),
+             (F, V((SX - 4, -3533, 7.0)), V((SX - 0.5, -3486, 3.4)))], lens=34)
+    return S
+
+
+def s17(k, F):  # When I looked again, he was gone.
+    S = street("day")
+    kai = place(S, "Kai", (SX, -3530), 180, "worried")
+    kai.look(1, 0, 0)
+    kai.look(kf(F * 0.4), 20, 0)
+    kai.face(kf(F * 0.5), "scared")
+    S.cam_at(V((SX - 4.5, -3536, 7.5)), V((SX - 0.5, -3500, 3.0)), lens=30)
+    return S
+
+
+def s18(k, F):  # And the second the world found out Zero was weak,
+    S = street("day")
+    for k2, dy in enumerate((-2.6, 0, 2.6)):
+        props.box((0.6, 2.4, 1.8), (13.4, -3530 + dy, 3.0), kit.mat("tvbody", (0.1, 0.1, 0.12)), 0.05)
+        props.box((0.05, 2.1, 1.5), (13.08, -3530 + dy, 3.0), kit.mat("tvscreen", (0.9, 0.2, 0.2), emit=2.5, emit_color=(1, 0.3, 0.25)), 0)
+        text("ZERO", (13.03, -3530 + dy, 3.05), rot=(90, 0, -90), size=0.45, color=(1, 1, 1), emit=4)
+        text("MISSING?", (13.03, -3530 + dy, 2.55), rot=(90, 0, -90), size=0.32, color=(1, 1, 0.6), emit=4)
+    S.drone([(1, V((9.5, -3533, 3.2)), V((13.1, -3530, 2.9))), (F, V((10.6, -3531, 3.0)), V((13.1, -3530, 2.9)))],
+            lens=30, allow_close=True)
+    return S
+
+
+def s19(k, F):  # everyone I'd ever beaten came looking.
+    S = stage("night")
+    rooftop(S)
+    for k2, (m, x, y) in enumerate((("Cousin", -6, 4), ("Crowd4", 0, 7), ("Crowd1", 6, 4))):
+        h = hunter(S, m, (ROOF.x + x, ROOF.y + y), 0)
+        h.key_root(1, (h.pos.x, h.pos.y, 14))
+        h.key_root(kf(F * (0.2 + 0.12 * k2)), (h.pos.x, h.pos.y, 0))
+        h.squash(kf(F * (0.2 + 0.12 * k2)), 1.2, 0.8)
+        h.squash(kf(F * (0.2 + 0.12 * k2)) + 6, 1, 1)
+    allow(S, "Cousin", "Crowd4", "Crowd1")
+    S.cam_at(V((ROOF.x, ROOF.y - 16, 2.2)), V((ROOF.x, ROOF.y + 5, 4.5)), lens=24)
+    return S
+
+
+def s20(k, F):  # So I did the only thing left. I disappeared.
+    S = street("night")
+    kai = walker(S, "Kai", (SX - 2, -3532), (SX + 3.5, -3524), 1, F, "sad")
+    hood = props.box((1.7, 1.7, 1.2), tuple(kai.head_pt() + V((0, 0.2, 0.5))), kit.mat("hood", (0.15, 0.15, 0.18), rough=0.8), 0.25)
+    attach(hood, kai.neck)
+    S.show(hood, 1, False)
+    S.show(hood, kf(F * 0.25), True)
+    S.cam_at(V((SX - 6, -3540, 4.2)), V((SX + 1, -3527, 2.8)), lens=30)
+    return S
+
+
+def s21(k, F):  # New name. New school. Back row, middle seat.
+    S = stage("day")
+    classroom(S)
+    kai = walker(S, "Kai", (CLS.x + 3, CLS.y - 9.5), (CLS.x, CLS.y - 6.2), 1, kf(F * 0.55), "neutral")
+    kai.key_root(kf(F * 0.6), (CLS.x, CLS.y - 6.2, 0.35), yaw=180)
+    kai.sit(kf(F * 0.65))
+    for name, xy in (("Milo", (CLS.x + 6, CLS.y - 6.2)), ("Rio", (CLS.x - 6, CLS.y - 1.2)), ("Juno", (CLS.x, CLS.y - 1.2)), ("Dev", (CLS.x + 6, CLS.y - 1.2))):
+        c = place(S, name, (xy[0], xy[1], 0.35), 180, "smile")
+        c.sit(1)
+    S.drone([(1, V((CLS.x - 2, CLS.y + 8.5, 7)), V((CLS.x, CLS.y - 5, 2.4))),
+             (F, V((CLS.x + 1, CLS.y + 6.5, 6)), V((CLS.x, CLS.y - 6, 2.8)))], lens=24)
+    return S
+
+
+def s22(k, F):  # The kid next to me asked if I was new. I said I was nobody.
+    S = stage("day")
+    classroom(S)
+    kai, milo = school_kids(S)
+    milo.look(1, 40, 0)
+    milo.lean(kf(F * 0.1), 0, 14)
+    milo.talk(kf(F * 0.1), kf(F * 0.45), base="smile")
+    kai.look(kf(F * 0.5), -30, -10)
+    kai.arm("R", kf(F * 0.6), 40, 40)
+    kai.arm("R", kf(F * 0.75), 0, 10)
+    S.cam_at(V((CLS.x + 3, CLS.y + 3.5, 5.4)), V((CLS.x + 3, CLS.y - 6.2, 3.0)), lens=24)
+    return S
+
+
+def s23(k, F):  # He said, "Cool. Me too." His name was Milo.
+    S = stage("day")
+    classroom(S)
+    kai, milo = school_kids(S)
+    milo.look(1, 40, 0)
+    milo.talk(kf(F * 0.05), kf(F * 0.35), base="laugh")
+    milo.arm("L", kf(F * 0.45), 80, -20)
+    milo.squash(kf(F * 0.45), 1.04, 0.96)
+    milo.squash(kf(F * 0.55), 1, 1)
+    kai.look(kf(F * 0.3), -30, 0)
+    kai.face(kf(F * 0.6), "smirk")
+    S.cam_at(V((CLS.x + 10, CLS.y - 1.5, 5.0)), milo.head_pt() - V((0, 0, 1.0)), lens=28)
+    return S
+
+
+def s24(k, F):  # For a week, it worked.
+    S = stage("day")
+    canteen(S)
+    cx, cy = CANTEEN
+    kai = place(S, "Kai", (cx - 2, cy + 1), 0, "smirk")
+    milo = place(S, "Milo", (cx + 2.2, cy + 1), 0, "laugh")
+    rio = place(S, "Rio", (cx - 6, cy + 1.5), 0, "laugh")
+    dev = place(S, "Dev", (cx + 6, cy + 1.5), 0, "laugh")
+    milo.laugh_bounce(1, F)
+    rio.laugh_bounce(4, F)
+    kai.face(kf(F * 0.5), "laugh")
+    S.drone([(1, V((cx, cy - 12, 5)), V((cx, cy + 1, 3))), (F, V((cx - 3, cy - 9, 4.5)), V((cx, cy + 1, 3.2)))], lens=28)
+    return S
+
+
+def canteen_scene(S, kai_expr="neutral"):
+    canteen(S)
+    cx, cy = CANTEEN
+    kai = place(S, "Kai", (cx - 2, cy + 1), 0, kai_expr)
+    milo = place(S, "Milo", (cx + 2.2, cy + 1), 0, "smile")
+    rio = place(S, "Rio", (cx - 6, cy + 1.5), 0, "smile")
+    dev = place(S, "Dev", (cx + 6, cy + 1.5), 0, "smile")
+    return kai, milo, rio, dev
+
+
+def flicker(S, f0, f1, every=4):
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type in ("POINT", "SPOT", "AREA"):
+            e = o.data.energy
+            for j, f in enumerate(range(f0, f1, every)):
+                o.data.energy = e * (0.15 if j % 2 else 1.0)
+                o.data.keyframe_insert("energy", frame=f)
+            o.data.energy = e * 0.5
+            o.data.keyframe_insert("energy", frame=f1)
+
+
+def s25(k, F):  # Then, at lunch, every light in the cafeteria flickered.
+    S = stage("day")
+    kai, milo, rio, dev = canteen_scene(S)
+    flicker(S, kf(F * 0.15), F)
+    for c in (kai, milo, rio, dev):
+        c.look(kf(F * 0.25), 0, 35)
+        c.face(kf(F * 0.3), "worried")
+    S.cam_at(V((CANTEEN[0], CANTEEN[1] - 14, 4.5)), V((CANTEEN[0], CANTEEN[1] + 1, 4)), lens=26)
+    return S
+
+
+def s26(k, F):  # The doors slammed open.
+    S = stage("day")
+    canteen(S)
+    cx, cy = CANTEEN
+    for k2, (m, dx) in enumerate((("Cousin", -3), ("Crowd4", 0), ("Crowd1", 3))):
+        h = hunter(S, m, (cx + dx, cy - 10), 0)
+        h.walk(kf(F * 0.2), F, (cx + dx, cy - 6))
+    allow(S, "Cousin", "Crowd4", "Crowd1")
+    fl = kit.point((cx, cy - 14, 6), (1, 0.95, 0.85), 0, 8.0)
+    for f, e in ((1, 0), (kf(F * 0.15), 0), (kf(F * 0.2), 6000), (F, 1500)):
+        fl.data.energy = e
+        fl.data.keyframe_insert("energy", frame=f)
+    S.cam_at(V((cx + 1, cy + 2, 1.4)), V((cx, cy - 8, 4.5)), lens=24)
+    return S
+
+
+def s27(k, F):  # They weren't looking for a kid. They were looking for Zero.
+    S = stage("day")
+    kai, milo, rio, dev = canteen_scene(S, "scared")
+    cx, cy = CANTEEN
+    for k2, (m, dx) in enumerate((("Cousin", -3), ("Crowd4", 0), ("Crowd1", 3))):
+        h = hunter(S, m, (cx + dx, cy - 6), 0)
+        h.look(kf(F * (0.2 + 0.2 * k2)), (-25, 20, 0)[k2], 0)
+    allow(S, "Cousin", "Crowd4", "Crowd1", "Kai", "Narrator", "Crowd3", "Prey2")
+    kai.look(kf(F * 0.4), 0, -30)
+    S.drone([(1, V((cx - 0.5, cy - 12, 9.0)), V((cx - 2, cy + 1, 3.4))), (F, V((cx - 1.2, cy - 10, 8.0)), V((cx - 2, cy + 1, 3.6)))],
+            lens=28, allow_close=True)
+    return S
+
+
+def s28(k, F):  # And Milo stood up in front of me.
+    S = stage("day")
+    kai, milo, rio, dev = canteen_scene(S, "shocked")
+    cx, cy = CANTEEN
+    for k2, (m, dx) in enumerate((("Cousin", -3), ("Crowd4", 0), ("Crowd1", 3))):
+        hunter(S, m, (cx + dx, cy - 6), 0)
+    stand = kf(F * 0.2)
+    milo.key_root(stand, (cx + 2.2, cy + 1, milo.pos.z))
+    milo.key_root(stand + 10, (cx - 1.6, cy - 1.8, milo.pos.z))
+    for sd in "LR":
+        milo.arm(sd, stand + 10, 0, 80)
+    milo.face(stand + 10, "determined")
+    milo.squash(stand + 10, 0.92, 1.1)
+    milo.squash(stand + 16, 1, 1)
+    allow(S, "Cousin", "Crowd4", "Crowd1", "Kai", "Narrator", "Crowd3", "Prey2")
+    S.cam_at(V((cx + 3.5, cy + 6.5, 5.5)), V((cx - 1.6, cy - 2.5, 3.6)), lens=26, allow_close=True)
+    return S
+
+
+SHOTS = {i: globals()[f"s{i:02d}"] for i in range(1, 29)}
