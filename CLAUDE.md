@@ -38,6 +38,13 @@ Style reference: `reference/` — when unsure, pull frames with ffmpeg and look.
 - Music: user's `TEMPOREX - Numbers` instrumental loop (`output/music/`), set via the top-level
   `override.music` in `edits/<slug>.json`, ~-7.5 dB under the voice.
 
+## Character models (rebuild after a fresh machine)
+- Source: the Roblox Studio export in the user's Drive folder https://drive.google.com/drive/folders/1z7_Iix7L0eJXKin_LJSM_3UclEuXOqBx
+  (`rblxtownmodls.obj` + `.mtl` + `rblx textures/*.png`). If `output/models/alpha-mark/` is missing:
+  `gdown --folder <link>`, copy obj/mtl/pngs into `output/models/alpha-mark/`, then
+  `xvfb-run -a blender -b --factory-startup -P tools/anim/rblx_build.py -- output/models/alpha-mark/rblxtownmodls.obj output/models/alpha-mark/assets.blend output/models/alpha-mark/faces`
+  and `python tools/anim/rblx_faces.py output/models/alpha-mark/assets.json`.
+
 ## Laptop recording workflow
 - Scripts live in `scripts/<slug>.md`, listed in `scripts/INDEX.md` (update its Status column).
 - The laptop syncs with `bash ~/RobloxTown/tools/laptop/sync.sh`; laptop Claude follows
