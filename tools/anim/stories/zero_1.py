@@ -41,7 +41,63 @@ def stage(light="day", sets=()):
 RIMS = [(0.35, 0.65, 1.0), (1.0, 0.35, 0.75), (0.55, 0.45, 1.0)]
 
 
+LOOK = __import__("os").environ.get("ZERO_LOOK", "bright")
+
+
 def cinematic(S):
+    if LOOK == "bright":
+        return bright(S)
+    return dark_cinematic(S)
+
+
+def bright(S):
+    """Reference look (bright Roblox story shorts): warm sun + soft sky fill, soft shadows, AO,
+    gentle bloom, light background blur, warm grade. Readable faces first."""
+    sc = bpy.context.scene
+    ee = sc.eevee
+    ee.use_soft_shadows = True
+    ee.shadow_cube_size = "2048"
+    ee.shadow_cascade_size = "4096"
+    ee.use_gtao = True
+    ee.gtao_distance = 3.0
+    ee.gtao_factor = 1.4
+    ee.use_bloom = True
+    ee.bloom_intensity = 0.05
+    ee.bloom_threshold = 1.0
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.energy *= 1.15
+            o.data.color = (1.0, 0.93, 0.82)
+            o.data.angle = R(6)                  # soft shadow edges
+    nt = sc.node_tree
+    comp = nt.nodes.get("Composite")
+    if comp and comp.inputs["Image"].links:
+        src = comp.inputs["Image"].links[0].from_socket
+        cb = nt.nodes.new("CompositorNodeColorBalance")
+        cb.correction_method = "LIFT_GAMMA_GAIN"
+        cb.lift = (1.02, 1.0, 0.98)
+        cb.gain = (1.06, 1.02, 0.96)
+        nt.links.new(src, cb.inputs["Image"])
+        nt.links.new(cb.outputs["Image"], comp.inputs["Image"])
+    S.post = getattr(S, "post", []) + [lambda: _bright_cam(S)]
+
+
+def _bright_cam(S):
+    cam = getattr(S, "camera", None)
+    if cam is None:
+        return
+    d = cam.data
+    d.dof.use_dof = True
+    d.dof.aperture_fstop = 2.2
+    if d.dof.focus_object is None:
+        d.dof.focus_object = next((con.target for con in cam.constraints if con.type == "TRACK_TO"), None)
+    # soft warm key from the camera side so faces are always lit
+    tgt = d.dof.focus_object.matrix_world.translation if d.dof.focus_object else cam.matrix_world.translation
+    side = (cam.matrix_world.translation - tgt)
+    kit.point(tuple(tgt + side * 0.5 + V((2.5, 0, 3.0))), (1, 0.9, 0.78), 400, 4.0)
+
+
+def dark_cinematic(S):
     """Anime-edit look: moodier light, deep blue shadows, strong bloom/glow, colour grade.
     Rim lights + shallow depth of field are added once the camera exists (post hook)."""
     sc = bpy.context.scene
@@ -815,4 +871,49 @@ def s28(k, F):  # And Milo stood up in front of me.
     return S
 
 
+def back_wall_dress():
+    """Classroom back wall (y - 10.0, facing +y): bulletin board with papers, clock, cubbies with bags."""
+    x, y = CLS.x, CLS.y - 9.95
+    props.box((10, 0.2, 4.2), (x, y, 6.6), props.tex("fabric", (0.55, 0.35, 0.22)), 0.03)
+    rnd = random.Random(3)
+    for k2 in range(14):
+        col = rnd.choice([(1, 0.95, 0.6), (0.7, 0.9, 1), (1, 0.75, 0.8), (0.75, 1, 0.75), (1, 1, 1)])
+        props.box((rnd.uniform(1.0, 1.6), 0.06, rnd.uniform(1.0, 1.5)), (x - 4.2 + (k2 % 7) * 1.4, y + 0.14, 5.5 + (k2 // 7) * 1.9),
+                  kit.mat("paper" + str(col), col), 0.01)
+    kit.cyl(0.8, 0.15, (x + 7.5, y + 0.1, 8.2), kit.mat("clockface", (0.97, 0.97, 0.95)), verts=24, rot=(90, 0, 0))
+    props.box((0.08, 0.05, 0.55), (x + 7.5, y + 0.2, 8.4), kit.mat("hand", (0.1, 0.1, 0.1)), 0)
+    cub = props.tex("wood", (0.75, 0.55, 0.35), 2.0)
+    props.box((9, 1.2, 2.6), (x, y + 0.7, 1.3), cub, 0.03)
+    for k2 in range(5):
+        col = [(0.85, 0.25, 0.2), (0.2, 0.45, 0.85), (0.95, 0.75, 0.2), (0.3, 0.7, 0.4), (0.6, 0.35, 0.75)][k2]
+        props.box((1.2, 0.8, 1.0), (x - 3.6 + k2 * 1.8, y + 0.9, 1.0), kit.mat("bag%d" % k2, col, rough=0.7), 0.2)
+
+
+def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Milo."
+    S = stage("day")
+    classroom(S)
+    back_wall_dress()
+    kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "tired")
+    milo = place(S, "Milo", (CLS.x + 3.3, CLS.y - 6.2, 0.35), 180, "smile")
+    for c in (kai, milo):
+        c.sit(1)
+    allow(S, "Kai", "Narrator")
+    milo.look(1, 35, 0)
+    milo.lean(kf(8), 0, 5)
+    milo.talk(kf(10), kf(F * 0.4), base="smile")
+    milo.face(kf(F * 0.45), "laugh")
+    milo.arm("R", kf(F * 0.5), 85, 25)
+    milo.squash(kf(F * 0.5), 1.04, 0.96)
+    milo.squash(kf(F * 0.58), 1, 1)
+    kai.look(1, 0, -10)
+    kai.look(kf(F * 0.3), -28, 0)
+    kai.face(kf(F * 0.35), "neutral")
+    kai.face(kf(F * 0.7), "smirk")
+    mid = (kai.pos + milo.pos) / 2
+    S.drone([(1, V((mid.x + 0.3, mid.y + 8.2, 4.4)), V((mid.x, mid.y, 3.8))),
+             (F, V((mid.x + 0.1, mid.y + 7.2, 4.3)), V((mid.x, mid.y, 3.8)))], lens=30, allow_close=True)
+    return S
+
+
 SHOTS = {i: globals()[f"s{i:02d}"] for i in range(1, 29)}
+SHOTS[101] = t01
