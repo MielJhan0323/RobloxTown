@@ -893,25 +893,32 @@ def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Mil
     S = stage("day")
     classroom(S)
     back_wall_dress()
-    kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "tired")
+    kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "sad")
     milo = place(S, "Milo", (CLS.x + 3.3, CLS.y - 6.2, 0.35), 180, "smile")
     for c in (kai, milo):
         c.sit(1)
     allow(S, "Kai", "Narrator")
-    milo.look(1, 35, 0)
-    milo.lean(kf(8), 0, 5)
-    milo.talk(kf(10), kf(F * 0.4), base="smile")
-    milo.face(kf(F * 0.45), "laugh")
-    milo.arm("R", kf(F * 0.5), 85, 25)
-    milo.squash(kf(F * 0.5), 1.04, 0.96)
-    milo.squash(kf(F * 0.58), 1, 1)
-    kai.look(1, 0, -10)
-    kai.look(kf(F * 0.3), -28, 0)
-    kai.face(kf(F * 0.35), "neutral")
-    kai.face(kf(F * 0.7), "smirk")
+    # Milo: turns to Kai, leans in, elbow nudge, then laughs
+    milo.look(1, 35, -5)
+    milo.lean(kf(10), 6, 6)
+    milo.talk(kf(12), kf(F * 0.42), base="smile")
+    milo.arm("R", kf(F * 0.35), 25, 10)
+    milo.arm("R", kf(F * 0.45), 35, 55)               # elbow nudge toward Kai
+    milo.arm("R", kf(F * 0.6), 20, 15)
+    milo.laugh_bounce(kf(F * 0.5), F, every=8)
+    # Kai: tired -> surprised someone is nice -> small smile
+    kai.look(1, 0, -12)
+    kai.look(kf(F * 0.28), -30, 0)
+    kai.face(kf(F * 0.3), "shocked")
+    kai.squash(kf(F * 0.3), 0.97, 1.04)
+    kai.squash(kf(F * 0.38), 1, 1)
+    kai.face(kf(F * 0.62), "smirk")
+    kai.lean(kf(F * 0.65), -4, 0)
+    # side window light for real shading on the faces
+    kit.spot((CLS.x - 11, CLS.y - 3, 9), (CLS.x + 1.5, CLS.y - 6.2, 4), (1, 0.88, 0.68), 9000, 40, 0.5, 0.6)
     mid = (kai.pos + milo.pos) / 2
-    S.drone([(1, V((mid.x + 0.3, mid.y + 8.2, 4.4)), V((mid.x, mid.y, 3.8))),
-             (F, V((mid.x + 0.1, mid.y + 7.2, 4.3)), V((mid.x, mid.y, 3.8)))], lens=30, allow_close=True)
+    S.drone([(1, V((mid.x + 0.2, mid.y + 7.4, 4.0)), V((mid.x, mid.y, 4.1))),
+             (F, V((mid.x + 0.05, mid.y + 6.6, 3.95)), V((mid.x, mid.y, 4.1)))], lens=34, allow_close=True)
     return S
 
 

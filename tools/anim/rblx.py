@@ -207,6 +207,10 @@ class Char:
     def squash(self, f, sx=1.0, sz=1.0):
         """Squash/stretch the whole body at frame f (sx = width, sz = height, 1 = normal), volume-ish."""
         b = self._base_scale()
+        ad = self.root.animation_data
+        if not (ad and ad.action and ad.action.fcurves.find("scale", index=0)):
+            self.root.scale = b                       # start at normal size before the first squash key
+            self.root.keyframe_insert("scale", frame=1)
         self.root.scale = (b[0] * sx, b[1] * sx, b[2] * sz)
         self.root.keyframe_insert("scale", frame=f)
 
