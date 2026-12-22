@@ -109,9 +109,9 @@ def hoodie_kid(S, c, color=(0.42, 0.2, 0.62), skin=(0.95, 0.72, 0.52)):
                 sl.material = m
     S.post = getattr(S, "post", []) + [dress]
     for s2, x in (("L", -1.5), ("R", 1.5)):
-        hand = kit.box((1.02, 1.02, 0.9), tuple(c.world((x, 0, sh - al + 0.45))), skin_m, 0.12)
+        hand = kit.box((1.07, 1.07, 0.9), tuple(c.world((x, 0, sh - al + 0.42))), skin_m, 0.12)
         hand.name = "dress_hand"
-        cf = kit.box((1.06, 1.06, 0.3), tuple(c.world((x, 0, sh - al + 1.0))), cuff, 0.05)
+        cf = kit.box((1.11, 1.11, 0.3), tuple(c.world((x, 0, sh - al + 1.0))), cuff, 0.05)
         cf.name = "dress_cuff"
         for o in (hand, cf):
             attach(o, c.arms[s2])
@@ -123,6 +123,16 @@ def hoodie_kid(S, c, color=(0.42, 0.2, 0.62), skin=(0.95, 0.72, 0.52)):
         sn = kit.box((1.05, 1.15, 0.35), tuple(c.world((x, 0.05, 0.18))), kit.mat("sneaker", (0.96, 0.96, 0.95), rough=0.5), 0.08)
         sn.name = "dress_shoe"
         attach(sn, c.legs[s2])
+
+
+def lift_hair(c, dz):
+    """Push the exported hair up off the eyes so the face reads (reference kids show both eyes)."""
+    bpy.context.view_layer.update()
+    for o in c.head.children:
+        if o.name.startswith("Handle"):
+            mw = o.matrix_world.copy()
+            mw.translation.z += dz
+            o.matrix_world = mw
 
 
 def _desc(o):
@@ -154,20 +164,27 @@ def s01(k, F):
     S = stage("day")
     props.street_block(lamps=[-3600, -3576, -3488, -3464, -3440])
     S.ground = lambda x, y, z0=200.0: 0.6 if abs(x) >= 8.0 else 0.2
-    props.tree(-11.8, -3512, 0.6, 1.4, palette=[(0.2, 0.55, 0.2), (0.25, 0.6, 0.22), (0.18, 0.5, 0.2)], seed=2)
-    kit.sphere(0.45, (9.5, -3528.5, 1.05), kit.mat("ball", (0.9, 0.25, 0.3), rough=0.4), seg=16)
     x, y = 10.6, -3530.0
+    brick = props.tex("brick", (0.72, 0.33, 0.22), 1.0)
+    props.box((7, 5, 16), (x - 4.2, y + 7.5, 8.6), brick, 0)                       # warm brick building, left
+    props.box((7.4, 5.4, 0.6), (x - 4.2, y + 7.5, 16.8), props.tex("concrete", (0.85, 0.82, 0.78)), 0.05)
+    for wz in (5.0, 10.5):                                                          # its windows
+        props.box((2.2, 0.2, 2.8), (x - 2.6, y + 4.95, wz), props.glass() if hasattr(props, "glass") else kit.mat("win", (0.3, 0.45, 0.6)), 0)
+        props.box((2.6, 0.3, 0.3), (x - 2.6, y + 4.9, wz - 1.55), props.tex("concrete", (0.9, 0.88, 0.85)), 0.03)
+    props.tree(x + 5.5, y + 17, 0.6, 1.9, palette=[(0.2, 0.55, 0.2), (0.25, 0.6, 0.22), (0.18, 0.5, 0.2)], seed=2)
+    sky = props.box((160, 0.5, 80), (x, y + 70, 30), kit.mat("skycard", (0.1, 0.3, 0.8), emit=0.7, emit_color=(0.14, 0.36, 0.88)), 0)
+    kit.sphere(0.45, (x - 0.8, y - 1.0, 1.05), kit.mat("ball", (0.9, 0.25, 0.3), rough=0.4), seg=16)
     kid = place(S, "Milo", (x - 1.9, y - 5.2), 0, "smile")               # giant, foreground left (only leg + hand)
     kid.root.scale = (1.6, 1.6, 1.6)
     hoodie_kid(S, kid)
-    dad = place(S, "Dad", (x + 0.3, y + 3.2), 0, "smile")                 # tiny, mid-frame
-    dad.root.scale = (0.42, 0.42, 0.42)
-    dad.walk(1, F, (x + 0.3, y + 1.8), stride=6, bob=0.06, lean=4)
+    dad = place(S, "Dad", (x + 0.4, y - 0.6), 0, "smile")                 # tiny, mid-frame, close to camera
+    dad.root.scale = (0.5, 0.5, 0.5)
+    dad.walk(1, F, (x + 0.4, y - 1.6), stride=6, bob=0.06, lean=4)
     for j, f in enumerate(range(1, F, 9)):
         dad.arm("L", f, 0, 150 + (15 if j % 2 else -15))
     dad.face(1, "laugh")
     allow(S, "Narrator", "Cousin")
-    S.cam_at(V((x + 0.5, y - 9.5, 1.15)), V((x + 0.2, y + 2.2, 2.1)), lens=68, fstop=1.6, allow_close=True)
+    S.cam_at(V((x + 0.6, y - 9.5, 1.0)), V((x + 0.3, y - 1.0, 2.0)), lens=58, fstop=1.8, allow_close=True)
     S.post = getattr(S, "post", [])
     return S
 
@@ -185,11 +202,11 @@ def living_room():
     for bx in (-6, 0, 6):                                             # ceiling beams
         props.box((0.8, 22, 0.9), (x + bx, y, 11.6), props.tex("wood", (0.4, 0.27, 0.17), 2.0), 0.03)
     # big night window + red curtain + plant + framed picture + lamp
-    props.box((7, 0.1, 5), (x + 2.5, y + 8.95, 6.5), kit.mat("nightwin", (0.05, 0.08, 0.25), emit=0.6, emit_color=(0.08, 0.12, 0.35)), 0)
+    props.box((7, 0.1, 5), (x + 2.5, y + 8.95, 6.5), kit.mat("nightwin", (0.02, 0.03, 0.1), emit=0.12, emit_color=(0.04, 0.06, 0.2)), 0)
     for dz in (4.0, 9.0):
         props.box((7.4, 0.3, 0.25), (x + 2.5, y + 8.85, dz), props.tex("wood", (0.95, 0.9, 0.85), 2.0), 0)
     props.box((0.25, 0.3, 5.2), (x + 2.5, y + 8.85, 6.5), props.tex("wood", (0.95, 0.9, 0.85), 2.0), 0)
-    props.box((1.8, 0.3, 7.5), (x - 2.0, y + 8.7, 6.3), props.tex("fabric", (0.8, 0.22, 0.15)), 0.1)
+    props.box((1.8, 0.3, 7.5), (x - 2.0, y + 8.7, 6.3), props.tex("fabric", (0.62, 0.2, 0.13)), 0.1)
     props.box((9, 0.12, 0.12), (x + 1.5, y + 8.75, 10.1), kit.mat("rod", (0.75, 0.6, 0.35), metal=0.8), 0)
     kit.cyl(0.5, 0.8, (x + 5.8, y + 8.2, 4.4), kit.mat("pot", (0.75, 0.4, 0.25)), verts=12)
     for k2 in range(5):
@@ -199,9 +216,9 @@ def living_room():
     props.box((1.3, 0.16, 1.0), (x - 5, y + 8.85, 7.5), kit.mat("pic", (0.6, 0.75, 0.5)), 0)
     kit.cyl(0.12, 6, (x - 6.5, y + 6, 3), kit.mat("lamppole", (0.15, 0.15, 0.15), metal=0.6), verts=8)
     kit.cyl(1.3, 1.6, (x - 6.5, y + 6, 6.6), kit.mat("lampshade", (1, 0.95, 0.85), emit=2.0, emit_color=(1, 0.85, 0.6)), verts=20, r2=0.8)
-    kit.point((x - 6.5, y + 6, 6.2), (1, 0.75, 0.45), 1400, 1.5)
+    kit.point((x - 6.5, y + 6, 6.2), (1, 0.7, 0.4), 1100, 1.5)
     props.box((9, 3, 2.4), (x + 1, y + 7.0, 1.2), props.tex("fabric", (0.72, 0.5, 0.3)), 0.25)   # couch back, behind
-    kit.point((x + 1, y - 4, 7), (1, 0.82, 0.6), 500, 6.0)
+    kit.point((x + 1, y - 4, 7), (1, 0.78, 0.52), 700, 6.0)
 
 
 def s02(k, F):
@@ -209,28 +226,27 @@ def s02(k, F):
     living_room()
     kid = place(S, "Milo", (LIV.x, LIV.y + 0.5), 0, "crying")
     hoodie_kid(S, kid)
-    kid.arm("L", 1, 48, -18)                       # left hand held out in front of the chest
-    kid.look(1, 15, -18)
+    lift_hair(kid, 0.32)
+    kid.arm("L", 1, 55, 10)                       # left hand held out in front of the chest
+    kid.look(1, 14, -24)
     kid.face(kf(F * 0.55), "smile")
     kid.look(kf(F * 0.55), 12, -12)
     dad = place(S, "Dad", (0, 0, 0), 0, "smile")
-    dad.root.scale = (0.3, 0.3, 0.3)
+    dad.root.scale = (0.2, 0.2, 0.2)
     bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
-    arm = kid.arms["L"]
-    pts = [arm.matrix_world @ V(c) for c in arm.bound_box]
-    fwd = kid.world((0, 1, 0)) - kid.pos
-    tip = sorted(pts, key=lambda p: p.dot(fwd))[-4:]                 # the 4 corners at the hand end
-    top = max(p.z for p in tip)                                        # top face of the hand itself
-    hand_top = V((sum(p.x for p in tip) / 4, sum(p.y for p in tip) / 4, top))
-    dad.root.location = hand_top - fwd * 0.55
+    hand = next(o for o in kid.arms["L"].children if o.name.startswith("dress_hand"))
+    pts = [hand.matrix_world @ V(c) for c in hand.bound_box]
+    top = max(p.z for p in pts)                                        # top of the hand block itself
+    ctr = hand.matrix_world.translation
+    dad.root.location = V((ctr.x, ctr.y, top - 0.05))
     attach(dad.root, kid.arms["L"])
     for j, f in enumerate(range(1, F, 12)):
         dad.arm("L", f, 0, 140 + (15 if j % 2 else -15))
     allow(S, "Narrator", "Cousin")
     hp = kid.head_pt()
-    cam = kid.world((-3.0, 8.2, kid.meta["shoulder"] + 1.3))           # in front, a little to his left
-    S.cam_at(cam, kid.world((-0.8, 0.9, kid.meta["shoulder"] - 0.3)), lens=72, fstop=2.0, allow_close=True)
+    cam = kid.world((-2.3, 9.8, kid.meta["shoulder"] + 0.9))
+    S.cam_at(cam, kid.world((-1.0, 0.8, kid.meta["shoulder"] - 0.3)), lens=70, fstop=2.4, allow_close=True)
     return S
 
 
