@@ -153,7 +153,7 @@ class Char:
                 self.arm(s, f, rnd.uniform(-4, 6) * amt, rnd.uniform(0, 5) * amt)
             f += STEP * 2
 
-    def walk(self, f0, f1, to, swing=30, arms=True, stride=8, bob=0.16, lean=6):
+    def walk(self, f0, f1, to, swing=30, arms=True, stride=8, bob=0.02, lean=3):
         """Walk cycle: a step every `stride` frames with a vertical bounce, a slight forward lean,
         arms swinging against the legs; constant ground speed (linear x/y)."""
         start = self.pos.copy()
@@ -197,7 +197,7 @@ class Char:
             self.arm("R", f1 + 2, 0)
 
     def run(self, f0, f1, to):
-        self.walk(f0, f1, to, swing=55, stride=5, bob=0.35, lean=16)
+        self.walk(f0, f1, to, swing=55, stride=5, bob=0.06, lean=12)
 
     # -------------------------------------------------------------- cartoony acting (squash & stretch)
     def _base_scale(self):
@@ -675,7 +675,7 @@ class Stage:
             if not moved:
                 break
 
-    def liven(self, amount=2.0):
+    def liven(self, amount=0.5):
         """Life layer on top of the keyed poses: breathing, head turns, weight shifts, arm sway,
         blinks, and a slight handheld camera. Uses additive noise F-modifiers, so keyed acting stays."""
         def noise(obj, path, idx, strength, scale, seed):

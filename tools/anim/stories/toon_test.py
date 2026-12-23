@@ -23,6 +23,9 @@ def stage():
     S = rblx.Stage("toon", "day", sets=())
     S.allow_close = set()
     bright(S)
+    for o in bpy.data.objects:                       # key light from front-left, high: faces get form + shadow side
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.rotation_euler = (R(52), 0, R(-38))
     return S
 
 
@@ -54,4 +57,37 @@ def s03(k, F):                     # head close-up, 3/4
     return S
 
 
-SHOTS = {1: s01, 2: s02, 3: s03}
+def s04(k, F):                     # reference group shot: 4 kids in a row, brick wall behind, slightly low camera
+    S = stage()
+    x0, y0 = 0.0, -3400.0
+    props.box((60, 30, 0.2), (x0, y0, -0.1), props.tex("asphalt", (0.35, 0.35, 0.37), 1.0), 0)
+    props.box((60, 0.6, 20), (x0, y0 + 7, 10), props.tex("brick", (0.72, 0.33, 0.22), 1.0), 0)
+    for i, n in enumerate(["Rio", "Milo", "Kai", "Juno"]):
+        place(S, n, (x0 + (i - 1.5) * 3.6, y0 + (0.6 if i % 2 else 0)), 0, "smile")
+    allow(S, *[c.name for c in S.chars.values()])
+    S.cam_at(V((x0, y0 - 10.5, 2.6)), V((x0, y0, 3.7)), lens=40, fstop=3.2, allow_close=True)
+    return S
+
+
+def s05(k, F):                     # head close-up like the reference living-room shot
+    S = stage()
+    x0, y0 = 0.0, -3400.0
+    props.box((60, 30, 0.2), (x0, y0, -0.1), props.tex("plank", (0.55, 0.38, 0.25), 1.0), 0)
+    props.box((60, 0.6, 20), (x0, y0 + 6, 10), props.tex("plaster", (0.62, 0.52, 0.4)), 0)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.energy *= 0.35
+    lamp = bpy.data.lights.new("lampkey", "AREA")
+    lamp.energy, lamp.size, lamp.color = 480, 2.5, (1.0, 0.78, 0.55)
+    lo = bpy.data.objects.new("lampkey", lamp)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.location = (x0 - 4, y0 - 3.5, 6.5)
+    lo.rotation_euler = (R(60), 0, R(-50))
+    c = place(S, "Milo", (x0, y0), 0, "crying")
+    allow(S, c.name)
+    sh = c.meta["shoulder"]
+    S.cam_at(c.world((-1.3, 5.2, sh + 0.9)), c.world((-0.2, 0, sh + 0.55)), lens=55, fstop=2.4, allow_close=True)
+    return S
+
+
+SHOTS = {1: s01, 2: s02, 3: s03, 4: s04, 5: s05}
