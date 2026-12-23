@@ -16,7 +16,7 @@ import props
 import rblx
 from cast import place
 from rblx import attach, kf
-from stories.alpha_mark import CANTEEN, canteen
+from stories.alpha_mark import CANTEEN, canteen as _canteen
 from stories.nothing_happens import text
 from stories.shadow_ahead import _char_objs, allow, face, walker, yaw_to
 
@@ -434,11 +434,33 @@ def apartment(S):
     kit.point((x - 1, y + 5, 6), (0.35, 0.45, 0.9), 220, 4.0)
 
 
+def checker_floor(size, xy, c1, c2, scale):
+    fm = bpy.data.materials.new("checker")
+    fm.use_nodes = True
+    nt = fm.node_tree
+    ch = nt.nodes.new("ShaderNodeTexChecker")
+    ch.inputs["Scale"].default_value = scale
+    ch.inputs["Color1"].default_value = (*c1, 1)
+    ch.inputs["Color2"].default_value = (*c2, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["UV"], ch.inputs["Vector"])
+    nt.links.new(ch.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    nt.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.35
+    fl = kit.box((size[0], size[1], 0.3), (xy[0], xy[1], -0.15), None, bevel=0)
+    fl.data.materials.append(fm)
+    return fl
+
+
 def classroom(S):
     x, y = CLS.x, CLS.y
     back_wall_dress()
-    wall = props.tex("plaster", (0.95, 0.9, 0.75))
-    props.box((24, 20, 0.3), (x, y, -0.15), props.tex("tile", (0.82, 0.82, 0.78), 1.4), 0)
+    wall = props.tex("plaster", (0.62, 0.82, 0.86))
+    checker_floor((24, 20), (x, y), (0.96, 0.82, 0.3), (0.3, 0.55, 0.9), 10)
+    from stories.shadow_ahead import bunting
+    for by in (y - 4, y + 3):
+        bunting(by, z=10.3, x0=x - 11.5, x1=x + 11.5)
+    for k2, (px, col) in enumerate(((x - 9, (0.95, 0.4, 0.35)), (x + 8, (0.4, 0.75, 0.45)), (x + 10.5, (0.98, 0.8, 0.3)))):
+        props.box((2.2, 0.1, 2.8), (px, y + 9.9, 6.0), kit.mat("poster%d" % k2, col, rough=0.8), 0.02)
     props.box((24, 0.6, 11), (x, y + 10.3, 5.5), wall, 0)
     for wx in (-12.3, 12.3):
         props.box((0.6, 20, 11), (x + wx, y, 5.5), wall, 0)
@@ -801,6 +823,19 @@ def s20(k, F):  # So I did the only thing left. I disappeared.
 
 def s21(k, F):  # New name. New school. Back row, middle seat.
     S = stage("day")
+    from stories import match_kids as mk
+    mk.school()
+    mk.playground()
+    for n, (x, y), yaw in (("Rio", (-6.5, 1.5), 40), ("Juno", (-3, 3.5), -10), ("Dev", (6, 4), -30)):
+        place(S, n, (mk.X0 + x, mk.Y0 + y), yaw, "smile")
+    kai = walker(S, "Kai", (mk.X0 + 2, mk.Y0 - 8), (mk.X0 + 0.5, mk.Y0 + 6), 1, F, "neutral")
+    S.drone([(1, V((mk.X0 + 6, mk.Y0 - 13, 1.8)), V((mk.X0 + 0.5, mk.Y0 + 4, 5.0))),
+             (F, V((mk.X0 + 5, mk.Y0 - 10.5, 1.7)), V((mk.X0 + 0.5, mk.Y0 + 6, 5.5)))], lens=22, allow_close=True)
+    return S
+
+
+def s21_class(k, F):
+    S = stage("day")
     classroom(S)
     kai = walker(S, "Kai", (CLS.x + 3, CLS.y - 9.5), (CLS.x, CLS.y - 6.2), 1, kf(F * 0.55), "neutral")
     kai.key_root(kf(F * 0.6), (CLS.x, CLS.y - 6.2, 0.35), yaw=180)
@@ -862,6 +897,17 @@ def s24(k, F):  # For a week, it worked.
     S.drone([(1, V((cx + 0.2, cy - 8.5, 3.8)), V((cx, cy + 1, 3.4))), (F, V((cx - 0.4, cy - 7.4, 3.7)), V((cx, cy + 1, 3.5)))],
             lens=40, allow_close=True)
     return S
+
+
+def canteen(S):
+    """Canteen in the kids-reference look: the built room + yellow/blue checker, bunting, LUNCH banner, posters."""
+    _canteen(S)
+    cx, cy = CANTEEN
+    from stories.shadow_ahead import bunting
+    for by in (cy - 2, cy + 6):
+        bunting(by, z=12.5, x0=cx - 20, x1=cx + 20)
+    for k2, (px, col) in enumerate(((cx - 16, (0.95, 0.4, 0.35)), (cx + 14, (0.4, 0.75, 0.45)), (cx + 17, (0.98, 0.8, 0.3)))):
+        props.box((2.4, 0.1, 3.0), (px, cy + 15.6, 8.5), kit.mat("cposter%d" % k2, col, rough=0.8), 0.02)
 
 
 def canteen_scene(S, kai_expr="neutral"):
@@ -997,24 +1043,27 @@ def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Mil
 
 
 def styled(fn):
-    """STYLE_GUIDE look on top of every shot: warm key / cool fill split on the main face, rim light,
-    filmic tone mapping, AO, bloom; dusk/night shots become full Mode A (dark blue, neon streaks)."""
+    """Kids-reference look on every shot: punchy filmic grade, AO, soft shadows, warm low sun, saturated
+    blue sky by day; dusk/night shots get the dark-blue night with a warm key on the main face."""
     def run(k, F):
         S = fn(k, F)
         import looks
+        kind = getattr(S, "kind", "day")
         chars = [c for c in S.chars.values() if not c.root.hide_render]
         hero = S.chars.get("Kai") if "Kai" in S.chars else (chars[0] if chars else None)
         cam = getattr(S, "camera", None)
-        tgt = hero.head_pt() if hero else (cam.location + cam.matrix_world.to_quaternion() @ V((0, 0, -10)))
-        d = (cam.location - tgt).length if cam else 10
-        night = getattr(S, "kind", "day") in ("night", "dusk", "sunset")
-        looks.mode_a(S, tgt, side=-1, dist=max(4.5, min(14.0, d * 0.55)),
-                     key=650 * (max(4.5, min(14.0, d * 0.55)) / 5.5) ** 2 * (1.0 if night else 0.3),
-                     night=night, neon=night)
-        dens = 12.5 if d < 9 else 7.0                      # fine knit up close, coarser far away (no moire)
-        for m in bpy.data.materials:
-            if m.use_nodes and "KNIT_DENSITY" in m.node_tree.nodes:
-                m.node_tree.nodes["KNIT_DENSITY"].outputs[0].default_value = dens
+        if kind in ("night", "dusk", "sunset"):
+            tgt = hero.head_pt() if hero else cam.location + cam.matrix_world.to_quaternion() @ V((0, 0, -10))
+            d = max(4.5, min(14.0, (cam.location - tgt).length * 0.55))
+            looks.mode_a(S, tgt, side=-1, dist=d, key=650 * (d / 5.5) ** 2, night=True, neon=False)
+        else:
+            looks._render_common(0.0)
+            for o in bpy.data.objects:
+                if o.type == "LIGHT" and o.data.type == "SUN":
+                    o.data.color = (1.0, 0.9, 0.76)
+                    o.data.angle = R(4)
+            if not bpy.context.scene.world.node_tree.nodes.get("BACKDROP") or True:
+                looks._world((0.3, 0.5, 0.9), 0.75, top=(0.08, 0.25, 0.75))
         return S
     return run
 

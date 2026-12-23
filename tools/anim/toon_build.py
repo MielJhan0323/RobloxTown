@@ -33,8 +33,9 @@ CAST = {
     # Milo: the guide's reference palette (green knit, red scarf, auburn sculpted hair)
     "Narrator": dict(skin=hx("E3B07F"), top="hoodie", top_c=hx("4F6FA8"), pants=hx("3E5C8C"), shoes=hx("F2F2EE"),
                      hair="messy", hair_c=hx("5A3520"), stripe=hx("D93A30")),
-    "Kai": dict(skin=hx("9A5236"), top="jacket", top_c=hx("A3202A"), top2=hx("EDEAE2"), pants=hx("1C1C22"),
-                shoes=hx("26262B"), hair="spiky", hair_c=hx("121014"), stripe=hx("E4BB49")),
+    # Kai / Zero: untouchable hero look - silver swept-up spikes, black high-collar jacket, white tee, all black + gold
+    "Kai": dict(skin=hx("C98B5E"), top="jacket", top_c=hx("15161F"), top2=hx("F2F2F2"), pants=hx("1A1A22"),
+                shoes=hx("F2F2EE"), hair="spiky", hair_c=hx("DCDFE8"), stripe=hx("E4BB49")),
     "Crowd3": dict(skin=hx("E3B07F"), top="stripes", top_c=hx("2E5FB8"), top2=hx("EFE6CF"), pants=hx("8A8A86"),
                    shoes=hx("F2F2EE"), hair="quiff", hair_c=hx("3A7BE8"), stripe=hx("F2C230")),
     "Smallkid": dict(skin=hx("F3D9BC"), top="hoodie", top_c=hx("F08CB3"), pants=hx("5B4C8E"), shoes=hx("F2F2EE"),
@@ -491,6 +492,8 @@ def fuse(name, parts, mat, voxel=0.028):
     # bake convexity (Eevee has no Pointiness): grooves dark, ridges light -> attribute "curv"
     bm = bmesh.new()
     bm.from_mesh(fused)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(fused)
     bm.normal_update()
     cv = []
     for v in bm.verts:
@@ -586,8 +589,8 @@ def build_hair(name, style, hc, top, w, d, mat, seed):
             phi = rnd.uniform(0, 2 * math.pi)
             rr = rnd.uniform(0.0, 0.42)
             base = Vector((hc.x + math.cos(phi) * rr * w, hc.y - 0.05 + math.sin(phi) * rr * d, top + 0.05))
-            tipv = base + Vector((math.cos(phi) * rr * 0.6, math.sin(phi) * rr * 0.6 - 0.1, rnd.uniform(0.45, 0.7)))
-            P.append(curve_clump(f"{name}_spike{k}", [base, (base + tipv) / 2, tipv], rnd.uniform(0.16, 0.2), mat, 0.02))
+            tipv = base + Vector((math.cos(phi) * rr * 0.7, math.sin(phi) * rr * 0.7 - 0.25, rnd.uniform(0.85, 1.25)))
+            P.append(curve_clump(f"{name}_spike{k}", [base, (base + tipv) / 2, tipv], rnd.uniform(0.26, 0.32), mat, 0.06))
     elif style == "bun":
         P.append(ball(name + "_bun", 0.3, (hc.x, hc.y - d * 0.25, top + 0.28), mat))
     elif style in ("bob", "long"):

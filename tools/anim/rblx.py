@@ -610,8 +610,8 @@ class Stage:
 
     def char(self, name, loc, yaw=0, expr="smile"):
         c = Char(self, name, loc, yaw, expr)
-        if name in HAIR_OVERRIDE:
-            c.replace_hair(**HAIR_OVERRIDE[name])
+        if name in HAIR_OVERRIDE and any(o.name.startswith("Handle") for o in c.head.children):
+            c.replace_hair(**HAIR_OVERRIDE[name])      # only for exported Roblox models; our toon pack has its own hair
         self.chars[name] = c
         return c
 
