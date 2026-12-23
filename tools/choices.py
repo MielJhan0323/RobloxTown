@@ -36,8 +36,9 @@ def main():
     ap.add_argument("--lead", type=float, default=2.6)
     a = ap.parse_args()
     src = OUTPUT / f"{a.slug}_noquiz.mp4"
-    if not src.exists():
-        (OUTPUT / f"{a.slug}.mp4").replace(src)
+    fresh = OUTPUT / f"{a.slug}.mp4"
+    if not src.exists() or (fresh.exists() and fresh.stat().st_mtime > src.stat().st_mtime + 1):
+        fresh.replace(src)            # a new render.py output replaces the old base (never reuse a stale cut)
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)],
                                capture_output=True, text=True).stdout)
     s0 = dur - a.lead
@@ -57,6 +58,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(chain), "-map", f"[{prev}]",
                     "-map", "[aud]", "-t", f"{dur + a.hold:.3f}", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUTPUT / f"{a.slug}.mp4")], check=True)
+    __import__("os").utime(src)          # base stays newer than the quiz cut, so re-running choices alone is safe
     print("choices ->", OUTPUT / f"{a.slug}.mp4")
 
 
