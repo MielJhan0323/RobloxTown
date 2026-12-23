@@ -452,7 +452,8 @@ class Stage:
         self.slug = slug
         self.dir = ROOT / "output" / "models" / slug
         self.meta = json.loads((self.dir / "assets.json").read_text())
-        self.faces = self.dir / ("faces_ref" if __import__("os").environ.get("ITT_FACES") == "ref" else "faces")
+        _fs = __import__("os").environ.get("ITT_FACES", "")
+        self.faces = self.dir / {"ref": "faces_ref", "aura": "faces_aura"}.get(_fs, "faces")
         kit.reset()
         sc = bpy.context.scene
         # warm, punchy "cinematic Roblox" look like the reference

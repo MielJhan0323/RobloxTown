@@ -6,6 +6,7 @@
 Reads each character's skin colour from its atlas (face square from rblx_build.py) and writes
 <dir>/faces/<Name>/<expr>.png for every expression in EXPR. Original drawings (simple shapes).
 """
+import math
 import json
 import sys
 from pathlib import Path
@@ -18,7 +19,7 @@ CX = 0.53                   # face centre (fraction of width), measured from the
 EYE_Y, MOUTH_Y = 0.32, 0.66
 EYE_DX = 0.105
 EXPR = ["smile", "neutral", "smirk", "worried", "sad", "shocked", "angry", "crying", "talk",
-        "determined", "laugh", "embarrassed", "tired", "scared", "hollow"]
+        "determined", "laugh", "embarrassed", "tired", "scared", "hollow", "aura"]
 K = (38, 24, 20, 255)          # dark brown ink, like the reference
 WHITE = (255, 255, 255, 255)
 
@@ -379,12 +380,104 @@ def face_ref(skin, expr, blink=False):
     return im.resize((W, H), Image.LANCZOS)
 
 
+# ---- "aura" style: the anime-Roblox reference - almond eyes (white + coloured iris + upper lash line),
+# ---- thin brows, small smirk mouth, optional star sparkles. Written to faces_aura/.
+IRIS = [(120, 130, 210)]
+
+
+def _aura_eye(d, x, y, kind="normal", side="L", look=(0.0, 0.0)):
+    cx, cy = P(x, y)
+    rx, ry = 0.075 * W * SS, 0.042 * H * SS
+    lw = int(4 * SS)
+    if kind in ("closed", "closed_happy"):
+        a0, a1 = (200, 340) if kind == "closed_happy" else (20, 160)
+        box = [cx - rx, cy - ry * 0.5, cx + rx, cy + ry * 1.5] if kind == "closed_happy" else [cx - rx, cy - ry * 1.5, cx + rx, cy + ry * 0.5]
+        d.arc(box, a0, a1, fill=INK, width=lw)
+        return
+    if kind == "wide":
+        ry *= 1.35
+    inner = 1 if side == "L" else -1
+    # almond: white with the outer corner slightly lifted
+    pts = []
+    for k in range(25):
+        t = math.pi * k / 24
+        pts.append((cx - rx * math.cos(t), cy - ry * math.sin(t) * (1.0 + 0.15 * inner * math.cos(t))))
+    for k in range(25):
+        t = math.pi * k / 24
+        pts.append((cx + rx * math.cos(t), cy + ry * 0.75 * math.sin(t)))
+    d.polygon(pts, fill=(250, 250, 250))
+    ix, iy = cx + look[0] * rx * 0.4, cy + look[1] * ry * 0.3
+    ir = ry * 0.88
+    d.ellipse([ix - ir * 0.85, iy - ir, ix + ir * 0.85, iy + ir], fill=IRIS[0])
+    pr = ir * 0.45
+    d.ellipse([ix - pr * 0.85, iy - pr, ix + pr * 0.85, iy + pr], fill=(25, 22, 40))
+    d.ellipse([ix + ir * 0.15, iy - ir * 0.65, ix + ir * 0.55, iy - ir * 0.2], fill=WHITE)
+    if kind == "half":
+        d.rectangle([cx - rx * 1.2, cy - ry * 1.6, cx + rx * 1.2, cy - ry * 0.1], fill=SKIN[0])
+        d.line([cx - rx, cy - ry * 0.1, cx + rx, cy - ry * 0.1], fill=INK, width=lw)
+    else:
+        d.line(pts[:25], fill=INK, width=lw)                       # upper lash line
+        d.line([pts[0 if side == "R" else 24], (pts[0 if side == "R" else 24][0] + inner * -rx * 0.25,
+                pts[0 if side == "R" else 24][1] - ry * 0.35)], fill=INK, width=lw)
+
+
+def _sparkle(d, x, y, r=0.06):
+    cx, cy = P(x, y)
+    R_ = r * W * SS
+    for ang in (0, 90):
+        a = math.radians(ang)
+        dx, dy = math.cos(a), math.sin(a)
+        d.polygon([(cx + dx * R_, cy + dy * R_), (cx - dy * R_ * 0.12, cy + dx * R_ * 0.12),
+                   (cx - dx * R_, cy - dy * R_), (cx + dy * R_ * 0.12, cy - dx * R_ * 0.12)], fill=(255, 255, 255, 200))
+
+
+def face_aura(skin, expr, blink=False):
+    SKIN[0] = skin
+    im = Image.new("RGBA", (W * SS, H * SS), skin)
+    d = ImageDraw.Draw(im)
+    xl, xr = CX - 0.12, CX + 0.12
+    ey = EYE_Y + 0.04
+    kind = "normal"
+    look = (0.0, 0.0)
+    if blink:
+        kind = "closed"
+    elif expr in ("laugh", "embarrassed"):
+        kind = "closed_happy"
+    elif expr in ("shocked", "scared"):
+        kind = "wide"
+    elif expr in ("tired", "smirk", "determined"):
+        kind = "half" if expr == "tired" else "normal"
+    elif expr in ("sad", "crying", "worried"):
+        look = (0, 0.3)
+    if expr != "hollow":
+        _aura_eye(d, xl, ey, kind, "L", look)
+        _aura_eye(d, xr, ey, kind, "R", look)
+        tilt = {"angry": 1.0, "determined": 0.8, "smirk": 0.3, "sad": -0.8, "worried": -0.9, "crying": -0.9,
+                "scared": -0.8, "aura": 0.5}.get(expr, 0.0)
+        _ref_brow(d, xl, ey - 0.01, tilt, "L", 0.02 if kind == "wide" else 0.0)
+        _ref_brow(d, xr, ey - 0.01, tilt, "R", 0.02 if kind == "wide" else 0.0)
+    if expr == "aura":                                   # confident smirk + star sparkles in the eyes
+        cx, cy = P(CX + 0.02, MOUTH_Y)
+        w = 0.09 * W * SS
+        d.arc([cx - w, cy - w * 0.5, cx + w, cy + w * 0.3], 20, 150, fill=INK, width=int(4 * SS))
+        _sparkle(d, xl + 0.02, ey - 0.01, 0.045)
+        _sparkle(d, xr + 0.02, ey - 0.01, 0.045)
+    else:
+        _ref_mouth(d, expr)
+    if expr == "crying":
+        _ref_tear(d, xl, ey)
+        _ref_tear(d, xr, ey)
+    return im.resize((W, H), Image.LANCZOS)
+
+
 def main():
     meta_p = Path(sys.argv[1])
     meta = json.loads(meta_p.read_text())
     style = sys.argv[sys.argv.index("--style") + 1] if "--style" in sys.argv else "classic"
-    out = meta_p.parent / ("faces_ref" if style == "ref" else "faces")
-    draw = face_ref if style == "ref" else face
+    out = meta_p.parent / {"ref": "faces_ref", "aura": "faces_aura"}.get(style, "faces")
+    draw = {"ref": face_ref, "aura": face_aura}.get(style, face)
+    if style != "aura" and "aura" in EXPR:
+        EXPR.remove("aura")
     for name, m in meta.items():
         if m.get("skin"):                       # our own toon characters store their skin colour (linear)
             skin = tuple(round(255 * c) for c in m["skin"]) + (255,)
@@ -400,7 +493,7 @@ def main():
             draw(skin, e).save(d / f"{e}.png")
             if e not in ("laugh", "embarrassed", "crying", "hollow"):
                 draw(skin, e, blink=True).save(d / f"{e}_blink.png")
-    if style != "ref":
+    if style == "classic":
         decals(meta_p.parent / "decals")
     print("faces ->", out)
 

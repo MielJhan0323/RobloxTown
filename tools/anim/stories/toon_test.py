@@ -83,11 +83,34 @@ def s05(k, F):                     # head close-up like the reference living-roo
     bpy.context.scene.collection.objects.link(lo)
     lo.location = (x0 - 4, y0 - 3.5, 6.5)
     lo.rotation_euler = (R(60), 0, R(-50))
-    c = place(S, "Milo", (x0, y0), 0, "crying")
+    c = place(S, "Milo", (x0, y0), 0, os.environ.get("TT_EXPR", "crying"))
     allow(S, c.name)
     sh = c.meta["shoulder"]
     S.cam_at(c.world((-1.3, 5.2, sh + 0.9)), c.world((-0.2, 0, sh + 0.55)), lens=55, fstop=2.4, allow_close=True)
     return S
 
 
-SHOTS = {1: s01, 2: s02, 3: s03, 4: s04, 5: s05}
+def s06(k, F):                     # full body, aura reference framing: moody blue night, warm key, rim light
+    S = stage()
+    x0, y0 = 0.0, -3400.0
+    props.box((60, 30, 0.2), (x0, y0, -0.1), props.tex("cobble", (0.32, 0.3, 0.36), 1.0) if hasattr(props, "tex") else None, 0)
+    props.box((60, 0.6, 20), (x0, y0 + 9, 10), kit.mat("nightwall", (0.04, 0.05, 0.14), emit=0.25), 0)
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.data.type == "SUN":
+            o.data.energy *= 0.45
+            o.data.color = (0.75, 0.8, 1.0)
+    for loc, col, en in (((x0 - 5, y0 - 4, 6), (1.0, 0.8, 0.6), 700), ((x0 + 4, y0 + 4, 5), (0.45, 0.5, 1.0), 900)):
+        L = bpy.data.lights.new("k", "AREA")
+        L.energy, L.size, L.color = en, 3, col
+        lo = bpy.data.objects.new("k", L)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.location = loc
+        lo.rotation_euler = (V(loc) - V((x0, y0, 3))).to_track_quat("Z", "Y").to_euler()
+    a = place(S, "Milo", (x0 - 1.6, y0), 0, os.environ.get("TT_EXPR", "smile"))
+    b = place(S, "Dev", (x0 + 1.8, y0 + 0.3), 0, "smile")
+    allow(S, a.name, b.name)
+    S.cam_at(V((x0 - 0.5, y0 - 10, 3.4)), V((x0, y0, 3.2)), lens=45, fstop=3.0, allow_close=True)
+    return S
+
+
+SHOTS = {1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06}

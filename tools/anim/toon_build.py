@@ -25,8 +25,9 @@ SETS_SRC = argv[argv.index("--sets") + 1] if "--sets" in argv else None
 # ---------------------------------------------------------------- cast (same model names the stories use)
 # top: hoodie | tee | jacket | sweater ; hair: messy | spiky | long | short | bob | bun | curly
 CAST = {
-    "Narrator": dict(skin=(0.96, 0.78, 0.62), top="hoodie", top_c=(0.55, 0.56, 0.6), pants=(0.22, 0.3, 0.5),
-                     shoes=(0.95, 0.95, 0.94), hair="messy", hair_c=(0.3, 0.16, 0.08)),
+    "Narrator": dict(skin=(0.93, 0.79, 0.69), top="chunky", top_c=(0.38, 0.52, 0.34), pants=(0.33, 0.24, 0.17),
+                     shoes=(0.95, 0.95, 0.94), hair="pomp", hair_c=(0.3, 0.13, 0.1), scarf=(0.72, 0.24, 0.17),
+                     belt=(0.36, 0.22, 0.12), boots=(0.42, 0.26, 0.15), gloves=True),
     "Kai": dict(skin=(0.6, 0.38, 0.24), top="jacket", top_c=(0.78, 0.12, 0.12), top2=(0.92, 0.92, 0.9),
                 pants=(0.08, 0.08, 0.09), shoes=(0.15, 0.15, 0.16), hair="spiky", hair_c=(0.05, 0.04, 0.04)),
     "Crowd3": dict(skin=(0.93, 0.74, 0.58), top="stripes", top_c=(0.15, 0.55, 0.32), pants=(0.55, 0.55, 0.52),
@@ -152,6 +153,61 @@ def mat_knit(name, color, rib="X", scale=5.0, cable=False):
     return m
 
 
+def _math(nt, op, a, b=None, clamp=False):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation = op
+    n.use_clamp = clamp
+    for k, v in enumerate((a, b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            n.inputs[k].default_value = v
+        else:
+            nt.links.new(v, n.inputs[k])
+    return n.outputs[0]
+
+
+def mat_chunky(name, color, scale=4.5):
+    """Very chunky hand-knit (stockinette): columns of V-shaped stitches, dark gaps, fuzzy yarn."""
+    m = bpy.data.materials.new(name)
+    nt, b = _bsdf(m)
+    b.inputs["Roughness"].default_value = 0.97
+    b.inputs["Sheen Weight" if "Sheen Weight" in b.inputs else "Sheen"].default_value = 1.0
+    tc, r2 = _pattern(nt, b, color, None, 0.55, 0.05)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    u = _math(nt, "MULTIPLY", _math(nt, "ADD", sep.outputs[0], sep.outputs[1]), scale)       # column coord
+    fu = _math(nt, "FRACT", u)
+    half = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", fu, 0.5))                              # 0 centre .. 0.5 edge
+    v = _math(nt, "ADD", _math(nt, "MULTIPLY", sep.outputs[2], scale * 1.6), _math(nt, "MULTIPLY", half, 1.2))
+    fv = _math(nt, "FRACT", v)
+    # each half-column is one leg of the V: a rounded yarn lobe
+    lobe_u = _math(nt, "SINE", _math(nt, "MULTIPLY", _math(nt, "FRACT", _math(nt, "MULTIPLY", fu, 2.0)), 3.14159))
+    lobe_v = _math(nt, "SINE", _math(nt, "MULTIPLY", fv, 3.14159))
+    h = _math(nt, "POWER", _math(nt, "MULTIPLY", lobe_u, lobe_v), 0.6)
+    nt.links.new(h, r2.inputs["Fac"])
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 110.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    hb = _math(nt, "MULTIPLY_ADD", nz.outputs["Fac"], 0.15)
+    nt.links.new(h, hb.node.inputs[2])
+    _bump(nt, b, hb, 1.0)
+    return m
+
+
+def mat_leather(name, color):
+    m = bpy.data.materials.new(name)
+    nt, b = _bsdf(m)
+    b.inputs["Roughness"].default_value = 0.45
+    tc, r2 = _pattern(nt, b, color, None, 0.15, 0.12)
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 60.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], r2.inputs["Fac"])
+    _bump(nt, b, nz.outputs["Fac"], 0.25)
+    return m
+
+
 def mat_stripes(name, c1, c2, scale=3.2):
     """Striped cotton tee (horizontal stripes)."""
     m = bpy.data.materials.new(name)
@@ -231,12 +287,14 @@ def mat_plain(name, color, rough=0.5):
 def mat_hair(name, color):
     m = bpy.data.materials.new(name)
     nt, b = _bsdf(m)
-    b.inputs["Roughness"].default_value = 0.45
-    tc, r2 = _pattern(nt, b, color, None, 0.55, 0.05)
-    wv = _waves(nt, tc, 22.0, "X", distort=1.5)              # strand grooves
-    wv.inputs["Detail"].default_value = 3.0
+    b.inputs["Roughness"].default_value = 0.32
+    tc, r2 = _pattern(nt, b, color, None, 0.28, 0.06)
+    wv = nt.nodes.new("ShaderNodeTexNoise")                  # soft sculpted variation, glossy (strands give the flow)
+    wv.inputs["Scale"].default_value = 6.0
+    wv.inputs["Detail"].default_value = 2.0
+    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
     nt.links.new(wv.outputs["Fac"], r2.inputs["Fac"])
-    _bump(nt, b, wv.outputs["Fac"], 0.9)
+    _bump(nt, b, wv.outputs["Fac"], 0.45)
     return m
 
 
@@ -393,6 +451,21 @@ def build_hair(name, style, hc, top, w, d, mat, seed):
                 b0 = crown + Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.2, 0.15), 0.05))
                 P.append(curve_clump(f"{name}_tuft{k}", [b0, b0 + Vector((rnd.uniform(-0.1, 0.1), -0.05, 0.18)),
                                                           b0 + Vector((rnd.uniform(-0.2, 0.2), -0.12, 0.3))], 0.1, mat, 0.01))
+    elif style == "pomp":                                    # big swept side-part pompadour (aura reference)
+        P.append(soft_box(name + "_mass", (w + 0.1, d + 0.08, 0.7), (hc.x + 0.03, hc.y - 0.06, top - 0.06), mat, 0.33, 8))
+        part = hc.x - w * 0.24
+        for k in range(16):                                   # right of the part: up from the forehead, back and over
+            x = part + (k / 15) * (hc.x + w * 0.6 - part)
+            lift = 0.3 * math.exp(-((x - (part + 0.3)) ** 2) / 0.2) + 0.12
+            f0 = Vector((x - 0.08, hc.y + d * 0.56, top - 0.22))
+            m1 = Vector((x + 0.12, hc.y + d * 0.28, top + lift + 0.1))
+            e1 = Vector((min(x + w * 0.45, hc.x + w * 0.62), hc.y - d * 0.4, top - 0.35))
+            P.append(curve_clump(f"{name}_swR{k}", [f0, m1, e1], 0.2 + rnd.uniform(0, 0.04), mat, 0.12))
+        for k in range(6):                                    # left of the part: combed flat and down
+            x = part - (k / 5) * (part - (hc.x - w * 0.6))
+            f0 = Vector((part, hc.y + d * (0.4 - k * 0.12), top + 0.12))
+            e1 = Vector((x - 0.08, hc.y + d * (0.25 - k * 0.15), top - 0.42))
+            P.append(curve_clump(f"{name}_swL{k}", [f0, (f0 + e1) / 2 + Vector((-0.05, 0, 0.12)), e1], 0.22, mat, 0.12))
     elif style == "curly":
         k = 0
         for ring, (rr, z, n) in enumerate(((0.0, 0.42, 1), (0.3, 0.36, 7), (0.52, 0.18, 12), (0.6, -0.12, 12))):
@@ -438,6 +511,8 @@ for k, (name, spec) in enumerate(CAST.items()):
         top = mat_cotton(name + "_top", top_c)
     elif spec["top"] == "sweater":
         top = mat_knit(name + "_top", top_c, "X", 6.0, cable=True)
+    elif spec["top"] == "chunky":
+        top = mat_chunky(name + "_top", top_c)
     elif spec["top"] == "stripes":
         top = mat_stripes(name + "_top", top_c, spec.get("top2_l", lin((0.95, 0.93, 0.86))), 1.1)
     elif spec["top"] == "jacket":
@@ -446,6 +521,10 @@ for k, (name, spec) in enumerate(CAST.items()):
         top = mat_cotton(name + "_top", top_c)
     pants = mat_twill(name + "_pants", spec["pants"])
     rib = mat_knit(name + "_rib", top_c, "Z", 14.0) if spec["top"] in ("hoodie", "sweater") else top
+    if spec.get("gloves"):
+        handm = mat_cotton(name + "_glove", lin((0.95, 0.95, 0.93)))
+    else:
+        handm = skin
     sock = mat_stripes(name + "_sock", lin((0.96, 0.96, 0.95)), lin(spec.get("stripe", (0.85, 0.2, 0.2))), 4.5)
     shoes = mat_plain(name + "_shoes", spec["shoes"], 0.55)
     hairm = mat_hair(name + "_hair", spec["hair_c"])
@@ -474,6 +553,17 @@ for k, (name, spec) in enumerate(CAST.items()):
         extras.append(soft_box(f"{name}_neckrib", (1.1, 0.75, 0.18), (cx, cy, LEG_H + TOR_H + 0.02), top, 0.08, 3))
     extras.append(soft_box(f"{name}_hem", (TOR_W + 0.04, DEP + 0.04, 0.22), (cx, cy, LEG_H + 0.11),
                            rib if spec["top"] != "jacket" else mat_twill(name + "_hem", [c * 0.85 for c in top_c]), 0.08, 3))
+    if spec.get("belt"):
+        bl = mat_leather(name + "_belt", lin(spec["belt"]))
+        extras.append(soft_box(f"{name}_belt", (TOR_W + 0.06, DEP + 0.06, 0.26), (cx, cy, LEG_H + 0.2), bl, 0.05, 2))
+        extras.append(soft_box(f"{name}_buckle", (0.32, 0.08, 0.24), (cx, cy + DEP / 2 + 0.04, LEG_H + 0.2),
+                               mat_plain(name + "_gold", lin((0.85, 0.65, 0.3)), 0.3), 0.03, 2))
+    if spec.get("scarf"):
+        scm = mat_chunky(name + "_scarf", lin(spec["scarf"]), 7.0)
+        extras.append(soft_box(f"{name}_scarf", (1.75, 1.3, 0.5), (cx, cy + 0.02, LEG_H + TOR_H + 0.1), scm, 0.24, 5))
+        extras.append(soft_box(f"{name}_tail", (0.5, 0.22, 1.0), (cx - 0.3, cy + DEP / 2 + 0.12, LEG_H + TOR_H - 0.5), scm, 0.1, 3))
+        extras[-1].rotation_euler = (0, math.radians(14), 0)
+        extras.append(ball(f"{name}_pom", 0.2, (cx - 0.42, cy + DEP / 2 + 0.2, LEG_H + TOR_H - 1.05), scm))
     for e in extras:
         parent_keep(e, torso)
     rigs = {}
@@ -482,7 +572,7 @@ for k, (name, spec) in enumerate(CAST.items()):
         sh = empty(f"{name}_arm{side}", (ax, cy, LEG_H + TOR_H - 0.5), body)
         sleeve = soft_box(f"{name}_sleeve{side}", (0.98, 0.98, 1.55), (ax, cy, LEG_H + TOR_H - 0.775), top, 0.08)
         cuff = soft_box(f"{name}_cuff{side}", (1.03, 1.03, 0.26), (ax, cy, LEG_H + 0.52), rib, 0.08, 3)
-        hand = soft_box(f"{name}_hand{side}", (0.9, 0.9, 0.5), (ax, cy, LEG_H + 0.2), skin, 0.12)
+        hand = soft_box(f"{name}_hand{side}", (0.92, 0.92, 0.52), (ax, cy, LEG_H + 0.2), handm, 0.16 if spec.get("gloves") else 0.12)
         for o in (sleeve, cuff, hand):
             parent_keep(o, sh)
         hp = empty(f"{name}_leg{side}", (cx + sx * 0.5, cy, LEG_H), body)
@@ -494,7 +584,17 @@ for k, (name, spec) in enumerate(CAST.items()):
                         mat_plain(name + "_sole", lin((0.96, 0.96, 0.95)), 0.7), 0.04, 2)
         stripe = soft_box(f"{name}_stripe{side}", (1.04, 1.24, 0.07), (cx + sx * 0.5, cy + 0.1, 0.16),
                           mat_plain(name + "_stripe", lin(spec.get("stripe", (0.85, 0.2, 0.2))), 0.5), 0.02, 2)
-        for o in (leg, roll, sockb, shoe, sole, stripe):
+        parts = [leg, roll, sockb, shoe, sole, stripe]
+        if spec.get("boots"):
+            for o in (roll, sockb, shoe, stripe):
+                o.hide_render = o.hide_viewport = True
+                bpy.data.objects.remove(o)
+            bm_ = mat_leather(name + "_boot", lin(spec["boots"]))
+            boot = soft_box(f"{name}_boot{side}", (1.06, 1.08, 0.85), (cx + sx * 0.5, cy + 0.02, 0.48), bm_, 0.12, 4)
+            toe = soft_box(f"{name}_toe{side}", (1.04, 1.3, 0.42), (cx + sx * 0.5, cy + 0.14, 0.22), bm_, 0.18, 4)
+            top_ = soft_box(f"{name}_bootcuff{side}", (1.1, 1.12, 0.14), (cx + sx * 0.5, cy + 0.02, 0.88), bm_, 0.05, 2)
+            parts = [leg, sole, boot, toe, top_]
+        for o in parts:
             parent_keep(o, hp)
     HW, HH, HD = 1.45, 1.55, 1.32
     hz = LEG_H + TOR_H + HH / 2 + 0.02
