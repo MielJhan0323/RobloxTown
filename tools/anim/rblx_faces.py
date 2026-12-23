@@ -385,12 +385,12 @@ def face_ref(skin, expr, blink=False):
 
 # ---- "aura" style: the anime-Roblox reference - almond eyes (white + coloured iris + upper lash line),
 # ---- thin brows, small smirk mouth, optional star sparkles. Written to faces_aura/.
-IRIS = [(150, 165, 220)]
+IRIS = [(70, 155, 125)]
 
 
 def _aura_eye(d, x, y, kind="normal", side="L", look=(0.0, 0.0)):
     cx, cy = P(x, y)
-    rx, ry = 0.058 * W * SS, 0.034 * H * SS          # smaller, calmer eyes like the reference
+    rx, ry = 0.085 * W * SS, 0.07 * H * SS          # big round expressive eyes (IG reference)
     lw = int(4 * SS)
     if kind in ("closed", "closed_happy"):
         a0, a1 = (200, 340) if kind == "closed_happy" else (20, 160)
@@ -470,6 +470,12 @@ def face_aura(skin, expr, blink=False):
     if expr == "crying":
         _ref_tear(d, xl, ey)
         _ref_tear(d, xr, ey)
+    for bx in (xl - 0.04, xr + 0.04):                    # soft pink blush under each eye
+        bcx, bcy = P(bx, ey + 0.095)
+        br = 0.045 * W * SS
+        blush = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        ImageDraw.Draw(blush).ellipse([bcx - br, bcy - br * 0.55, bcx + br, bcy + br * 0.55], fill=(240, 120, 120, 70))
+        im.alpha_composite(blush)
     return im.resize((W, H), Image.LANCZOS)
 
 

@@ -808,8 +808,8 @@ def s13(k, F):  # Then, one morning, I woke up...
     apartment(S)
     kai = place(S, "Kai", (APT.x + 5.5, APT.y + 4.2, 1.15), 180, "tired")
     kai.lie(1, face_down=False)
-    kai.key_root(kf(F * 0.45), tilt=90)
-    kai.key_root(kf(F * 0.6), tilt=35)
+    kai.key_root(kf(F * 0.45), tilt=5)
+    kai.key_root(kf(F * 0.6), tilt=5)
     kai.squash(kf(F * 0.6), 0.95, 1.05)
     kai.squash(kf(F * 0.7), 1, 1)
     S.cam_at(V((APT.x + 1.5, APT.y - 3.5, 5.2)), V((APT.x + 5.5, APT.y + 3.0, 2.0)), lens=32, allow_close=True)
@@ -1123,46 +1123,68 @@ def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Mil
     return S
 
 
+def soft_day():
+    """Soft natural daylight like the reference (pastel, overcast-bright, very soft shadows, gentle contrast)."""
+    import looks
+    looks._render_common(0.15)
+    sc = bpy.context.scene
+    sc.view_settings.look = "AgX - Base Contrast"
+    sc.eevee.bloom_intensity = 0.02
+    suns = [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"]
+    if not suns:
+        sd = bpy.data.lights.new("daysun", "SUN")
+        so = bpy.data.objects.new("daysun", sd)
+        so.rotation_euler = (R(50), 0, R(-35))
+        sc.collection.objects.link(so)
+        suns = [so]
+    for o in suns:
+        o.data.energy = 2.4
+        o.data.color = (1.0, 0.95, 0.88)
+        o.data.angle = R(22)
+    looks._world((0.42, 0.62, 0.95), 0.85, top=(0.16, 0.38, 0.85), light=(0.82, 0.86, 0.94), light_strength=0.95)
+    sc.view_settings.exposure = 0.0
+    clouds()
+
+
+def clouds(n=14, seed=3):
+    """Soft puffy clouds far behind every exterior shot (seen as soft shapes through the depth of field)."""
+    rnd = random.Random(seed)
+    m = kit.mat("cloud", (1, 1, 1), rough=1.0, emit=0.6, emit_color=(1, 1, 1))
+    cam = getattr(bpy.context.scene, "camera", None)
+    base = cam.matrix_world.translation if cam else V((0, -3500, 0))
+    fwd = cam.matrix_world.to_quaternion() @ V((0, 0, -1)) if cam else V((0, 1, 0))
+    fwd.z = 0
+    fwd = fwd.normalized() if fwd.length > 0.01 else V((0, 1, 0))
+    side = fwd.cross(V((0, 0, 1)))
+    for k in range(n):
+        c = base + fwd * rnd.uniform(160, 240) + side * rnd.uniform(-140, 140)
+        c.z = rnd.uniform(40, 85)
+        for b in range(5):
+            r = rnd.uniform(7, 14)
+            o = kit.sphere(r, tuple(c + V((rnd.uniform(-14, 14), rnd.uniform(-4, 4), rnd.uniform(-3, 4)))), m, seg=12)
+            o.scale.z = 0.7
+            o.visible_shadow = False
+
+
 def styled(fn):
-    """Kids-reference look on every shot: punchy filmic grade, AO, soft shadows, warm low sun, saturated
-    blue sky by day; dusk/night shots get the dark-blue night with a warm key on the main face."""
+    """Reference look: soft pastel daylight everywhere outside, warm soft lamp light inside. No neon."""
     def run(k, F):
         S = fn(k, F)
         import looks
-        kind = getattr(S, "kind", "day")
         chars = [c for c in S.chars.values() if not c.root.hide_render]
         hero = S.chars.get("Kai") if "Kai" in S.chars else (chars[0] if chars else None)
-        cam = getattr(S, "camera", None)
-        if getattr(S, "interior", False):                    # lamp-lit room like the reference living room
-            looks._render_common(0.0)
+        if getattr(S, "interior", False):
             big = S.interior == "big"
-            looks._kill_suns(0.6 if big else 0.15, (1.0, 0.9, 0.78) if big else (0.6, 0.7, 1.0))
-            looks._world((0.55, 0.5, 0.45), 0.5) if big else looks._world((0.05, 0.07, 0.14), 0.4)
+            looks._render_common(0.1)
+            bpy.context.scene.view_settings.look = "AgX - Base Contrast"
+            looks._kill_suns(0.6 if big else 0.2, (1.0, 0.92, 0.82))
+            looks._world((0.62, 0.58, 0.52), 0.6) if big else looks._world((0.2, 0.22, 0.3), 0.6)
             c0 = hero.root.location if hero else APT
             x, y = c0.x, c0.y
-            looks._area("ikey", (x + 3, y + 4, 6.5), (x, y, 3), 1800, (1.0, 0.72, 0.45), 6)
-            looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 550, (0.75, 0.8, 1.0), 8)
-            if hero:
-                looks._area("irim", tuple(hero.world((1.5, 3.5, 5))), tuple(hero.head_pt()), 350, (1.0, 0.85, 0.7), 2)
-        elif kind in ("night", "dusk", "sunset"):
-            tgt = hero.head_pt() if hero else cam.location + cam.matrix_world.to_quaternion() @ V((0, 0, -10))
-            d = max(4.5, min(14.0, (cam.location - tgt).length * 0.55))
-            looks.mode_a(S, tgt, side=-1, dist=d, key=650 * (d / 5.5) ** 2, night=True, neon=False)
+            looks._area("ikey", (x + 3, y + 4, 6.5), (x, y, 3), 1300, (1.0, 0.8, 0.6), 9)
+            looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 700, (0.85, 0.88, 1.0), 10)
         else:
-            looks._render_common(0.35)
-            for o in bpy.data.objects:
-                if o.type == "LIGHT" and o.data.type == "SUN":
-                    o.data.color = (1.0, 0.88, 0.72)
-                    o.data.angle = R(4)
-                    o.data.energy = max(o.data.energy, 4.5)
-            if not bpy.context.scene.world.node_tree.nodes.get("BACKDROP") or True:
-                looks._world((0.3, 0.55, 0.98), 1.0, top=(0.1, 0.33, 0.88), light=(0.85, 0.82, 0.78), light_strength=0.55)
-            if not any(o.type == "LIGHT" and o.data.type == "SUN" for o in bpy.data.objects):
-                sd = bpy.data.lights.new("daysun", "SUN")
-                sd.energy, sd.color, sd.angle = 4.5, (1.0, 0.88, 0.72), R(4)
-                so = bpy.data.objects.new("daysun", sd)
-                so.rotation_euler = (R(52), 0, R(-35))
-                bpy.context.scene.collection.objects.link(so)
+            soft_day()
         return S
     return run
 
@@ -1172,33 +1194,33 @@ def styled(fn):
 # push = slow lens creep over the shot, lines = flickering anime focus lines around the frame edge
 ANIME = {
     1: dict(snap=True, push=1.12),
-    2: dict(tilt=-6, push=1.1),
+    2: dict(tilt=-5, push=1.1),
     3: dict(tilt=5, snap=True),
     4: dict(tilt=-5, snap=True),
-    5: dict(low=True, tilt=8, push=1.15),
+    5: dict(low=True, tilt=5, push=1.15),
     6: dict(low=True, snap=True, lines=True, push=1.18),
-    7: dict(low=True, tilt=-12, lines=True, snap=True),
-    8: dict(low=True, tilt=10, lines=True, snap=True),
-    9: dict(low=True, tilt=-8, snap=True, push=1.1),
+    7: dict(low=True, tilt=-5, lines=True, snap=True),
+    8: dict(low=True, tilt=5, lines=True, snap=True),
+    9: dict(low=True, tilt=-5, snap=True, push=1.1),
     10: dict(push=1.12),
-    11: dict(tilt=6, push=1.1),
+    11: dict(tilt=5, push=1.1),
     12: dict(low=True, push=1.08),
-    13: dict(tilt=-10, snap=True),
-    14: dict(tilt=12, snap=True, lines=True),
-    15: dict(tilt=-7, push=1.1),
-    16: dict(tilt=9, push=1.2),
-    17: dict(tilt=-9, snap=True),
-    18: dict(low=True, tilt=-10, push=1.12),
-    19: dict(low=True, tilt=12, snap=True, lines=True),
-    20: dict(tilt=-6, push=1.1),
+    13: dict(tilt=-5, snap=True),
+    14: dict(tilt=5, snap=True, lines=True),
+    15: dict(tilt=-5, push=1.1),
+    16: dict(tilt=5, push=1.2),
+    17: dict(tilt=-5, snap=True),
+    18: dict(low=True, tilt=-5, push=1.12),
+    19: dict(low=True, tilt=5, snap=True, lines=True),
+    20: dict(tilt=-5, push=1.1),
     21: dict(low=True, push=1.08),
     22: dict(push=1.08),
     23: dict(tilt=4, push=1.08),
     24: dict(push=1.06),
-    25: dict(tilt=-8, snap=True),
-    26: dict(low=True, tilt=14, snap=True, lines=True),
-    27: dict(low=True, tilt=-12, snap=True, lines=True, push=1.15),
-    28: dict(low=True, tilt=8, snap=True, lines=True, push=1.2),
+    25: dict(tilt=-5, snap=True),
+    26: dict(low=True, tilt=5, snap=True, lines=True),
+    27: dict(low=True, tilt=-5, snap=True, lines=True, push=1.15),
+    28: dict(low=True, tilt=5, snap=True, lines=True, push=1.2),
 }
 
 
@@ -1275,5 +1297,5 @@ def animed(n, fn):
     return run
 
 
-SHOTS = {i: animed(i, styled(globals()[f"s{i:02d}"])) for i in range(1, 29)}
+SHOTS = {i: styled(globals()[f"s{i:02d}"]) for i in range(1, 29)}
 SHOTS[101] = t01
