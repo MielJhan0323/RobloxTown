@@ -101,7 +101,7 @@ def mode_a(S, target, side=-1, dist=7.0, key=900, night=True, neon=True):
     knit("A")
     _render_common(0.0 if night else 0.3)
     if night:
-        _kill_suns(0.08, (0.5, 0.6, 1.0))
+        _kill_suns(0.3, (0.55, 0.62, 1.0))           # cool moonlight so everyone stays readable
         _world(hx("0D0D12"), 1.0, top=tuple(c * 0.55 for c in hx("2A45C0")))
     _area("keyWarm", t + right * side * dist * 0.8 - fwd * dist * 0.55 + V((0, 0, dist * 0.35)), t, key, hx("FF9A5C"), 2.5)
     _area("fillCool", t - right * side * dist * 0.8 - fwd * dist * 0.5 + V((0, 0, dist * 0.15)), t, key * 0.4, hx("B9B4FF"), 3.0)

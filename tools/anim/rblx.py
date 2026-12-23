@@ -698,20 +698,9 @@ class Stage:
             seed = (hash(c.name) % 997) * 0.37
             talking = sum(1 for _, e in c.tl if e == "talk")
             if talking:  # chatty head bob + hand gestures while speaking
-                noise(c.neck, "rotation_euler", 0, 0.22, 7, seed + 1)
-                noise(c.arms["R"], "rotation_euler", 0, 0.35, 12, seed + 2)
-            noise(c.neck, "rotation_euler", 2, 0.30, 38, seed)        # look around
-            noise(c.neck, "rotation_euler", 0, 0.14, 30, seed + 3)    # nod
-            noise(c.neck, "rotation_euler", 1, 0.08, 45, seed + 5)    # tilt
-            noise(c.body, "rotation_euler", 0, 0.06, 26, seed + 7)    # breathing sway
-            noise(c.body, "rotation_euler", 1, 0.07, 50, seed + 9)    # weight shift
-            for side, k in (("L", 11), ("R", 13)):
-                noise(c.arms[side], "rotation_euler", 0, 0.16, 32, seed + k)
-                noise(c.arms[side], "rotation_euler", 1, 0.08, 40, seed + k + 1)
-        cam = getattr(self, "camera", None)
-        if cam:
-            for i, st in ((0, 0.06), (2, 0.05)):
-                noise(cam, "location", i, st, 60, 3 + i)
+                noise(c.neck, "rotation_euler", 0, 0.10, 14, seed + 1)
+            noise(c.neck, "rotation_euler", 2, 0.12, 70, seed)        # slow small look (statue-still otherwise)
+            noise(c.neck, "rotation_euler", 0, 0.05, 60, seed + 3)
 
     def hide(self, *prefixes):
         for o in bpy.data.objects:

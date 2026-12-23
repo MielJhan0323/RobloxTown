@@ -996,5 +996,28 @@ def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Mil
     return S
 
 
-SHOTS = {i: globals()[f"s{i:02d}"] for i in range(1, 29)}
+def styled(fn):
+    """STYLE_GUIDE look on top of every shot: warm key / cool fill split on the main face, rim light,
+    filmic tone mapping, AO, bloom; dusk/night shots become full Mode A (dark blue, neon streaks)."""
+    def run(k, F):
+        S = fn(k, F)
+        import looks
+        chars = [c for c in S.chars.values() if not c.root.hide_render]
+        hero = S.chars.get("Kai") if "Kai" in S.chars else (chars[0] if chars else None)
+        cam = getattr(S, "camera", None)
+        tgt = hero.head_pt() if hero else (cam.location + cam.matrix_world.to_quaternion() @ V((0, 0, -10)))
+        d = (cam.location - tgt).length if cam else 10
+        night = getattr(S, "kind", "day") in ("night", "dusk", "sunset")
+        looks.mode_a(S, tgt, side=-1, dist=max(4.5, min(14.0, d * 0.55)),
+                     key=650 * (max(4.5, min(14.0, d * 0.55)) / 5.5) ** 2 * (1.0 if night else 0.3),
+                     night=night, neon=night)
+        dens = 12.5 if d < 9 else 7.0                      # fine knit up close, coarser far away (no moire)
+        for m in bpy.data.materials:
+            if m.use_nodes and "KNIT_DENSITY" in m.node_tree.nodes:
+                m.node_tree.nodes["KNIT_DENSITY"].outputs[0].default_value = dens
+        return S
+    return run
+
+
+SHOTS = {i: styled(globals()[f"s{i:02d}"]) for i in range(1, 29)}
 SHOTS[101] = t01
