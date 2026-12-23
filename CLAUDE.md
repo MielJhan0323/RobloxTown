@@ -4,6 +4,12 @@ Claude is writer, voice director and video editor for "In This Town" Roblox stor
 (narrated, staged Roblox Studio scenes; one magical rule per town) and long 16:9 compilations.
 Style reference: `reference/` — when unsure, pull frames with ffmpeg and look.
 
+## Visual style (user rule)
+- **Follow `scripts/STYLE_GUIDE.md` (knit-block style)** for every character, scene, thumbnail and video: own
+  Blender-built blocky characters (`tools/anim/toon_build.py`, pack `output/models/toon/`), sculpted hair, real knit,
+  Mode A cinematic / Mode B studio lighting, serif captions, and its Part 2 story/shot rules. The user rules in this
+  file (voice, ~1 minute, reused sets, music) still apply on top. No bobbing idle/walk (user feedback).
+
 ## Story format
 - First line always: `In this town, <one magical rule>.`
 - One first-person kid/teen narrator, casual + warm, short sentences.

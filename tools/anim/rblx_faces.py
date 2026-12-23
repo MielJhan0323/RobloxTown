@@ -302,12 +302,15 @@ def _ref_eye(d, x, y, kind="normal", look=(0.0, 0.0)):
         d.line([cx - rx * 1.1, cy - ry * 0.15, cx + rx * 1.1, cy - ry * 0.15], fill=INK, width=int(3.5 * SS))
 
 
+BROW = [None, 4]          # aura style: brow colour (hair colour) and stroke width
+
+
 def _ref_brow(d, x, y, tilt, side, lift=0.0):
     cx, cy = P(x, y - 0.115 - lift)
     w = 0.07 * W * SS
     inner = 1 if side == "L" else -1
     dy = tilt * 0.028 * H * SS
-    d.line([cx - w * inner, cy - dy, cx + w * inner, cy + dy], fill=INK, width=int(4 * SS))
+    d.line([cx - w * inner, cy - dy, cx + w * inner, cy + dy], fill=BROW[0] or INK, width=int(BROW[1] * SS))
 
 
 def _ref_tear(d, x, y):
@@ -435,7 +438,7 @@ def face_aura(skin, expr, blink=False):
     SKIN[0] = skin
     im = Image.new("RGBA", (W * SS, H * SS), skin)
     d = ImageDraw.Draw(im)
-    xl, xr = CX - 0.12, CX + 0.12
+    xl, xr = CX - 0.132, CX + 0.132                 # eyes ~0.4 head-widths apart (guide s4)
     ey = EYE_Y + 0.04
     kind = "normal"
     look = (0.0, 0.0)
@@ -487,6 +490,11 @@ def main():
             u0, u1, v0, v1 = m["face_uv"]
             skin = a.getpixel((round(u0 * aw) + 3, round((1 - v1) * ah) + 3))
             skin = tuple(skin[:3]) + (255,)
+        if style == "aura" and m.get("hair"):            # brows: short thick strokes in the hair colour
+            hc = [round(255 * c * 0.8) for c in m["hair"]]
+            BROW[0], BROW[1] = tuple(hc) + (255,), 7
+        else:
+            BROW[0], BROW[1] = None, 4
         d = out / name
         d.mkdir(parents=True, exist_ok=True)
         for e in EXPR:

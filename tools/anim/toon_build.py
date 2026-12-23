@@ -24,30 +24,36 @@ SETS_SRC = argv[argv.index("--sets") + 1] if "--sets" in argv else None
 
 # ---------------------------------------------------------------- cast (same model names the stories use)
 # top: hoodie | tee | jacket | sweater ; hair: messy | spiky | long | short | bob | bun | curly
+def hx(h):
+    h = h.lstrip("#")
+    return tuple(int(h[k:k + 2], 16) / 255 for k in (0, 2, 4))
+
+
 CAST = {
-    "Narrator": dict(skin=(0.93, 0.79, 0.69), top="chunky", top_c=(0.38, 0.52, 0.34), pants=(0.33, 0.24, 0.17),
-                     shoes=(0.95, 0.95, 0.94), hair="pomp", hair_c=(0.3, 0.13, 0.1), scarf=(0.72, 0.24, 0.17),
-                     belt=(0.36, 0.22, 0.12), boots=(0.42, 0.26, 0.15), gloves=True),
-    "Kai": dict(skin=(0.6, 0.38, 0.24), top="jacket", top_c=(0.78, 0.12, 0.12), top2=(0.92, 0.92, 0.9),
-                pants=(0.08, 0.08, 0.09), shoes=(0.15, 0.15, 0.16), hair="spiky", hair_c=(0.05, 0.04, 0.04)),
-    "Crowd3": dict(skin=(0.93, 0.74, 0.58), top="stripes", top_c=(0.15, 0.55, 0.32), pants=(0.55, 0.55, 0.52),
-                   shoes=(0.95, 0.95, 0.94), hair="quiff", hair_c=(0.25, 0.55, 0.95), stripe=(0.15, 0.4, 0.8)),
-    "Smallkid": dict(skin=(0.97, 0.8, 0.66), top="hoodie", top_c=(0.95, 0.55, 0.7), pants=(0.35, 0.3, 0.55),
-                     shoes=(0.98, 0.98, 0.98), hair="bob", hair_c=(0.55, 0.3, 0.15), scale=0.8),
-    "Prey1": dict(skin=(0.78, 0.55, 0.38), top="tee", top_c=(0.98, 0.8, 0.2), pants=(0.25, 0.32, 0.55),
-                  shoes=(0.95, 0.95, 0.95), hair="bun", hair_c=(0.12, 0.07, 0.05)),
-    "Prey2": dict(skin=(0.9, 0.7, 0.55), top="hoodie", top_c=(0.45, 0.22, 0.68), pants=(0.2, 0.2, 0.25),
-                  shoes=(0.9, 0.2, 0.2), hair="short", hair_c=(0.1, 0.07, 0.05)),
-    "Prey3": dict(skin=(0.97, 0.84, 0.74), top="hoodie", top_c=(0.93, 0.93, 0.95), pants=(0.75, 0.75, 0.8),
-                  shoes=(0.95, 0.95, 0.95), hair="long", hair_c=(0.92, 0.92, 0.95)),
-    "Crowd2": dict(skin=(0.7, 0.48, 0.34), top="sweater", top_c=(0.45, 0.55, 0.35), pants=(0.3, 0.25, 0.2),
-                   shoes=(0.3, 0.2, 0.12), hair="bun", hair_c=(0.55, 0.55, 0.55)),
-    "Crowd1": dict(skin=(0.95, 0.76, 0.6), top="sweater", top_c=(0.85, 0.45, 0.45), pants=(0.25, 0.3, 0.45),
-                   shoes=(0.95, 0.95, 0.95), hair="long", hair_c=(0.45, 0.25, 0.12)),
-    "Cousin": dict(skin=(0.82, 0.6, 0.45), top="jacket", top_c=(0.2, 0.42, 0.45), top2=(0.93, 0.9, 0.84),
-                   pants=(0.32, 0.2, 0.12), shoes=(0.95, 0.95, 0.92), hair="short", hair_c=(0.08, 0.06, 0.05)),
-    "Crowd4": dict(skin=(0.95, 0.8, 0.68), top="sweater", top_c=(0.55, 0.3, 0.55), pants=(0.35, 0.35, 0.4),
-                   shoes=(0.4, 0.3, 0.25), hair="curly", hair_c=(0.75, 0.75, 0.78)),
+    # Milo: the guide's reference palette (green knit, red scarf, auburn sculpted hair)
+    "Narrator": dict(skin=hx("F3D9BC"), top="chunky", top_c=hx("7FA35A"), pants=hx("624323"), shoes=hx("F2F2EE"),
+                     hair="pomp", hair_c=hx("5E241B"), scarf=hx("C93A2B"), belt=hx("624323"), boots=hx("6B4226"),
+                     gloves=True),
+    "Kai": dict(skin=hx("9A5236"), top="jacket", top_c=hx("A3202A"), top2=hx("EDEAE2"), pants=hx("1C1C22"),
+                shoes=hx("26262B"), hair="spiky", hair_c=hx("121014"), stripe=hx("E4BB49")),
+    "Crowd3": dict(skin=hx("E3B07F"), top="stripes", top_c=hx("2E5FB8"), top2=hx("EFE6CF"), pants=hx("8A8A86"),
+                   shoes=hx("F2F2EE"), hair="quiff", hair_c=hx("3A7BE8"), stripe=hx("F2C230")),
+    "Smallkid": dict(skin=hx("F3D9BC"), top="hoodie", top_c=hx("F08CB3"), pants=hx("5B4C8E"), shoes=hx("F2F2EE"),
+                     hair="bob", hair_c=hx("8B4A22"), scale=0.8, stripe=hx("E4BB49")),
+    "Prey1": dict(skin=hx("C88A5E"), top="chunky", top_c=hx("E2A72E"), pants=hx("2B3A66"), shoes=hx("F2F2EE"),
+                  hair="bun", hair_c=hx("2A1A12"), stripe=hx("C93A2B")),
+    "Prey2": dict(skin=hx("E3B07F"), top="hoodie", top_c=hx("5A1FB0"), pants=hx("26262E"), shoes=hx("D93A30"),
+                  hair="short", hair_c=hx("1E1410")),
+    "Prey3": dict(skin=hx("F6E2D2"), top="hoodie", top_c=hx("EEEEF2"), pants=hx("B9BBC6"), shoes=hx("F2F2EE"),
+                  hair="long", hair_c=hx("E6E6EE"), stripe=hx("8A2BFF")),
+    "Crowd2": dict(skin=hx("9A5236"), top="sweater", top_c=hx("5C7A44"), pants=hx("4A3A2C"), shoes=hx("4A3020"),
+                   hair="bun", hair_c=hx("9C9C9C")),
+    "Crowd1": dict(skin=hx("F3D9BC"), top="sweater", top_c=hx("D9706B"), pants=hx("3A4A70"), shoes=hx("F2F2EE"),
+                   hair="long", hair_c=hx("6E3A1C")),
+    "Cousin": dict(skin=hx("C88A5E"), top="jacket", top_c=hx("2F6B70"), top2=hx("EDE6D8"), pants=hx("5A3A22"),
+                   shoes=hx("F2F2EE"), hair="short", hair_c=hx("16100C")),
+    "Crowd4": dict(skin=hx("F3D9BC"), top="sweater", top_c=hx("8A4F8A"), pants=hx("55555E"), shoes=hx("5A4436"),
+                   hair="curly", hair_c=hx("C8C8CE")),
 }
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -59,7 +65,7 @@ def lin(c):
 
 
 for _spec in CAST.values():
-    for _k in ("skin", "top_c", "top2", "pants", "shoes", "hair_c"):
+    for _k in ("skin", "top_c", "top2", "pants", "shoes", "hair_c", "scarf", "belt", "boots", "stripe"):
         if _k in _spec:
             _spec[_k + "_srgb"] = _spec[_k]
             _spec[_k] = lin(_spec[_k])
@@ -167,38 +173,76 @@ def _math(nt, op, a, b=None, clamp=False):
     return n.outputs[0]
 
 
-def mat_chunky(name, color, scale=4.5):
-    """Very chunky hand-knit (stockinette): columns of V-shaped stitches, dark gaps, fuzzy yarn."""
+def mat_chunky(name, color, density=4.6, color2=None, stripe=0.0):
+    """Knit per STYLE_GUIDE s6: stacked V stitches in vertical columns (guide's knitHeight), real bump depth,
+    gaps = darker same colour, sheen fuzz. KNIT_DENSITY = columns per stud (Mode B ~4.6 = 9 across the torso,
+    Mode A ~12.5 = 25 across); looks.py sets it per shot. Optional colour stripes (rows) with color2."""
     m = bpy.data.materials.new(name)
     nt, b = _bsdf(m)
-    b.inputs["Roughness"].default_value = 0.97
-    b.inputs["Sheen Weight" if "Sheen Weight" in b.inputs else "Sheen"].default_value = 1.0
-    tc, r2 = _pattern(nt, b, color, None, 0.55, 0.05)
+    b.inputs["Roughness"].default_value = 0.9
+    b.inputs["Sheen Weight" if "Sheen Weight" in b.inputs else "Sheen"].default_value = 0.35
+    if "Sheen Tint" in b.inputs and b.inputs["Sheen Tint"].type == "RGBA":
+        b.inputs["Sheen Tint"].default_value = (1, 1, 1, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    dens = nt.nodes.new("ShaderNodeValue")
+    dens.name = dens.label = "KNIT_DENSITY"
+    dens.outputs[0].default_value = density
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs[0])
-    u = _math(nt, "MULTIPLY", _math(nt, "ADD", sep.outputs[0], sep.outputs[1]), scale)       # column coord
-    fu = _math(nt, "FRACT", u)
-    half = _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", fu, 0.5))                              # 0 centre .. 0.5 edge
-    v = _math(nt, "ADD", _math(nt, "MULTIPLY", sep.outputs[2], scale * 1.6), _math(nt, "MULTIPLY", half, 1.2))
-    fv = _math(nt, "FRACT", v)
-    # each half-column is one leg of the V: a rounded yarn lobe
-    lobe_u = _math(nt, "SINE", _math(nt, "MULTIPLY", _math(nt, "FRACT", _math(nt, "MULTIPLY", fu, 2.0)), 3.14159))
-    lobe_v = _math(nt, "SINE", _math(nt, "MULTIPLY", fv, 3.14159))
-    h = _math(nt, "POWER", _math(nt, "MULTIPLY", lobe_u, lobe_v), 0.6)
-    nt.links.new(h, r2.inputs["Fac"])
-    nz = nt.nodes.new("ShaderNodeTexNoise")
-    nz.inputs["Scale"].default_value = 110.0
-    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
-    hb = _math(nt, "MULTIPLY_ADD", nz.outputs["Fac"], 0.15)
+    jit = nt.nodes.new("ShaderNodeTexNoise")                     # slight irregularity (shows in Mode A)
+    jit.inputs["Scale"].default_value = 2.5
+    nt.links.new(tc.outputs["Object"], jit.inputs["Vector"])
+    jj = _math(nt, "MULTIPLY", _math(nt, "SUBTRACT", jit.outputs["Fac"], 0.5), 0.12)
+    U = _math(nt, "ADD", _math(nt, "MULTIPLY", _math(nt, "ADD", sep.outputs[0], sep.outputs[1]), dens.outputs[0]), jj)
+    V_ = _math(nt, "ADD", _math(nt, "MULTIPLY", sep.outputs[2], _math(nt, "MULTIPLY", dens.outputs[0], 1.3)), jj)
+    u = _math(nt, "FRACT", U)
+    v = _math(nt, "FRACT", V_)
+    x = _math(nt, "MULTIPLY", _math(nt, "ABSOLUTE", _math(nt, "SUBTRACT", u, 0.5)), 2.0)          # 0 centre .. 1 edge
+    f = _math(nt, "FRACT", _math(nt, "ADD", v, _math(nt, "MULTIPLY", x, 0.6)))                    # slanted strand
+    t = _math(nt, "SUBTRACT", _math(nt, "MULTIPLY", f, 2.0), 1.0)
+    across = _math(nt, "SQRT", _math(nt, "MAXIMUM", _math(nt, "SUBTRACT", 1.0, _math(nt, "MULTIPLY", t, t)), 0.0))
+    t2 = _math(nt, "SUBTRACT", _math(nt, "MULTIPLY", x, 2.0), 1.0)
+    along = _math(nt, "POWER", _math(nt, "MAXIMUM", _math(nt, "SUBTRACT", 1.0, _math(nt, "MULTIPLY", t2, t2)), 0.0), 0.35)
+    h = _math(nt, "MULTIPLY", across, along)
+    # base colour (+ optional row stripes) x (0.45 + 0.55 h)
+    base = nt.nodes.new("ShaderNodeMix")
+    base.data_type = "RGBA"
+    base.inputs[6].default_value = (*color, 1)
+    base.inputs[7].default_value = (*(color2 or color), 1)
+    if color2 and stripe:
+        row = _math(nt, "FLOOR", _math(nt, "DIVIDE", V_, stripe))
+        nt.links.new(_math(nt, "MODULO", row, 2.0), base.inputs["Factor"])
+    else:
+        base.inputs["Factor"].default_value = 0.0
+    shade = _math(nt, "MULTIPLY_ADD", h, 0.55)
+    shade.node.inputs[2].default_value = 0.45
+    mul = nt.nodes.new("ShaderNodeMix")
+    mul.data_type = "RGBA"
+    mul.blend_type = "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    nt.links.new(base.outputs[2], mul.inputs[6])
+    sh = nt.nodes.new("ShaderNodeCombineXYZ")
+    for k in range(3):
+        nt.links.new(shade, sh.inputs[k])
+    nt.links.new(sh.outputs[0], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    fz = nt.nodes.new("ShaderNodeTexNoise")                      # yarn fuzz
+    fz.inputs["Scale"].default_value = 140.0
+    nt.links.new(tc.outputs["Object"], fz.inputs["Vector"])
+    hb = _math(nt, "MULTIPLY_ADD", fz.outputs["Fac"], 0.12)
     nt.links.new(h, hb.node.inputs[2])
-    _bump(nt, b, hb, 1.0)
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 1.0
+    nt.links.new(_math(nt, "DIVIDE", hb, dens.outputs[0]), bump.inputs["Height"])   # depth scales with stitch size
+    bump.inputs["Distance"].default_value = 0.35
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
 def mat_leather(name, color):
     m = bpy.data.materials.new(name)
     nt, b = _bsdf(m)
-    b.inputs["Roughness"].default_value = 0.45
+    b.inputs["Roughness"].default_value = 0.6
     tc, r2 = _pattern(nt, b, color, None, 0.15, 0.12)
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = 60.0
@@ -268,9 +312,9 @@ def mat_skin(name, color):
     m = bpy.data.materials.new(name)
     nt, b = _bsdf(m)
     b.inputs["Base Color"].default_value = (*color, 1)
-    b.inputs["Roughness"].default_value = 0.55
+    b.inputs["Roughness"].default_value = 0.45                  # smooth matte vinyl, no pores (guide s6)
     sw = "Subsurface Weight" if "Subsurface Weight" in b.inputs else "Subsurface"
-    b.inputs[sw].default_value = 0.08
+    b.inputs[sw].default_value = 0.04
     if "Subsurface Radius" in b.inputs:
         b.inputs["Subsurface Radius"].default_value = (0.3, 0.12, 0.08)
     return m
@@ -287,14 +331,20 @@ def mat_plain(name, color, rough=0.5):
 def mat_hair(name, color):
     m = bpy.data.materials.new(name)
     nt, b = _bsdf(m)
-    b.inputs["Roughness"].default_value = 0.32
-    tc, r2 = _pattern(nt, b, color, None, 0.28, 0.06)
-    wv = nt.nodes.new("ShaderNodeTexNoise")                  # soft sculpted variation, glossy (strands give the flow)
-    wv.inputs["Scale"].default_value = 6.0
-    wv.inputs["Detail"].default_value = 2.0
-    nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
-    nt.links.new(wv.outputs["Fac"], r2.inputs["Fac"])
-    _bump(nt, b, wv.outputs["Fac"], 0.45)
+    b.inputs["Roughness"].default_value = 0.3
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.25
+        b.inputs["Coat Roughness"].default_value = 0.2
+    tc, r2 = _pattern(nt, b, color, None, 0.35, 0.05)
+    geo = nt.nodes.new("ShaderNodeAttribute")                    # baked convexity: grooves darker, ridges lighter
+    geo.attribute_name = "curv"
+    nt.links.new(geo.outputs["Fac"], r2.inputs["Fac"])
+    r2.color_ramp.elements[0].position = 0.3
+    r2.color_ramp.elements[1].position = 0.7
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 18.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    _bump(nt, b, nz.outputs["Fac"], 0.08)
     return m
 
 
@@ -368,7 +418,7 @@ def head_mesh(name, w, h, d, mat):
     bmesh.ops.create_cube(bm, size=1.0)
     for v in bm.verts:
         v.co = Vector((v.co.x * w, v.co.y * d, v.co.z * h))
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=min(w, h, d) * 0.4, segments=9, affect="EDGES", profile=0.5)
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=w * 0.2, segments=8, affect="EDGES", profile=0.5)
     bm.normal_update()
     uv = bm.loops.layers.uv.new()
     for f in bm.faces:
@@ -405,6 +455,59 @@ def curve_clump(name, pts, r0, mat, r_tip=0.05):
     o = link(bpy.data.objects.new(name, cu))
     cu.materials.append(mat)
     return o
+
+
+def fuse(name, parts, mat, voxel=0.035):
+    """Join hair pieces into one sculpted clay-like mesh (guide s5): voxel remesh + smooth.
+    Where pieces met, a soft valley stays - those are the flowing grooves."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    bm = bmesh.new()
+    for o in parts:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        me.transform(o.matrix_world)
+        bm.from_mesh(me)
+        bpy.data.meshes.remove(me)
+    for o in parts:
+        bpy.data.objects.remove(o)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    ob = link(bpy.data.objects.new(name, me))
+    me.materials.append(mat)
+    rm = ob.modifiers.new("remesh", "REMESH")
+    rm.mode = "VOXEL"
+    rm.voxel_size = voxel
+    sm = ob.modifiers.new("smooth", "SMOOTH")
+    sm.factor, sm.iterations = 0.6, 4
+    dg = bpy.context.evaluated_depsgraph_get()
+    fused = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    old = ob.data
+    ob.data = fused
+    bpy.data.meshes.remove(old)
+    fused.materials.clear()
+    fused.materials.append(mat)
+    for p in fused.polygons:
+        p.use_smooth = True
+    # bake convexity (Eevee has no Pointiness): grooves dark, ridges light -> attribute "curv"
+    bm = bmesh.new()
+    bm.from_mesh(fused)
+    bm.normal_update()
+    cv = []
+    for v in bm.verts:
+        nb = [e.other_vert(v).co for e in v.link_edges]
+        if not nb:
+            cv.append(0.5)
+            continue
+        avg = sum(nb, Vector()) / len(nb)
+        cv.append((v.co - avg).dot(v.normal) / max(voxel, 1e-4))
+    bm.free()
+    lo, hi = sorted(cv)[len(cv) // 20], sorted(cv)[-len(cv) // 20]
+    at = fused.color_attributes.new("curv", "FLOAT_COLOR", "POINT")
+    for k, c in enumerate(cv):
+        t = min(1.0, max(0.0, (c - lo) / max(hi - lo, 1e-6)))
+        at.data[k].color = (t, t, t, 1.0)
+    return ob
 
 
 def ball(name, r, loc, mat, scale=(1, 1, 1)):
@@ -451,21 +554,27 @@ def build_hair(name, style, hc, top, w, d, mat, seed):
                 b0 = crown + Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.2, 0.15), 0.05))
                 P.append(curve_clump(f"{name}_tuft{k}", [b0, b0 + Vector((rnd.uniform(-0.1, 0.1), -0.05, 0.18)),
                                                           b0 + Vector((rnd.uniform(-0.2, 0.2), -0.12, 0.3))], 0.1, mat, 0.01))
-    elif style == "pomp":                                    # big swept side-part pompadour (aura reference)
-        P.append(soft_box(name + "_mass", (w + 0.1, d + 0.08, 0.7), (hc.x + 0.03, hc.y - 0.06, top - 0.06), mat, 0.33, 8))
-        part = hc.x - w * 0.24
-        for k in range(16):                                   # right of the part: up from the forehead, back and over
-            x = part + (k / 15) * (hc.x + w * 0.6 - part)
-            lift = 0.3 * math.exp(-((x - (part + 0.3)) ** 2) / 0.2) + 0.12
-            f0 = Vector((x - 0.08, hc.y + d * 0.56, top - 0.22))
-            m1 = Vector((x + 0.12, hc.y + d * 0.28, top + lift + 0.1))
-            e1 = Vector((min(x + w * 0.45, hc.x + w * 0.62), hc.y - d * 0.4, top - 0.35))
-            P.append(curve_clump(f"{name}_swR{k}", [f0, m1, e1], 0.2 + rnd.uniform(0, 0.04), mat, 0.12))
-        for k in range(6):                                    # left of the part: combed flat and down
-            x = part - (k / 5) * (part - (hc.x - w * 0.6))
-            f0 = Vector((part, hc.y + d * (0.4 - k * 0.12), top + 0.12))
-            e1 = Vector((x - 0.08, hc.y + d * (0.25 - k * 0.15), top - 0.42))
-            P.append(curve_clump(f"{name}_swL{k}", [f0, (f0 + e1) / 2 + Vector((-0.05, 0, 0.12)), e1], 0.22, mat, 0.12))
+    elif style == "pomp":                                    # swept side-part quiff, fused into one mass later
+        P.append(ball(name + "_skull", 0.5, (hc.x, hc.y - 0.06, top - 0.28), mat, (w * 1.06, d * 1.06, 0.62)))
+        part = hc.x - w * 0.26
+        for row in range(5):                                  # front row = the big wave; rows behind get lower
+            yf = 0.52 - row * 0.24
+            for k in range(4):
+                z0 = top - 0.12 + rnd.uniform(-0.03, 0.03)
+                s0 = Vector((part - 0.05, hc.y + d * yf + k * 0.05, z0))
+                peak = (0.42 if row == 0 else 0.3 - row * 0.04) - k * 0.05
+                m1 = Vector((part + w * 0.34, hc.y + d * (yf - 0.05), top + peak))
+                e1 = Vector((hc.x + w * 0.58, hc.y + d * (yf - 0.22), top - 0.3 - k * 0.06))
+                P.append(curve_clump(f"{name}_q{row}_{k}", [s0, m1, e1], 0.2 + rnd.uniform(0, 0.03), mat, 0.35))
+        for k in range(5):                                    # left of the part: short, combed down
+            yf = 0.45 - k * 0.22
+            s0 = Vector((part + 0.05, hc.y + d * yf, top + 0.05))
+            e1 = Vector((hc.x - w * 0.58, hc.y + d * (yf - 0.1), top - 0.42))
+            P.append(curve_clump(f"{name}_l{k}", [s0, (s0 + e1) / 2 + Vector((-0.05, 0, 0.1)), e1], 0.18, mat, 0.4))
+        for k, (dx, dy) in enumerate(((0.62, -0.25), (0.55, -0.5), (-0.5, -0.55))):   # chunky pointed tufts
+            b0 = Vector((hc.x + w * dx * 0.8, hc.y + d * dy * 0.8, top - 0.25))
+            tip = b0 + Vector((w * 0.18 * (1 if dx > 0 else -1), d * 0.1 * (1 if dy > 0 else -1), -0.35))
+            P.append(curve_clump(f"{name}_tuft{k}", [b0, (b0 + tip) / 2, tip], 0.16, mat, 0.02))
     elif style == "curly":
         k = 0
         for ring, (rr, z, n) in enumerate(((0.0, 0.42, 1), (0.3, 0.36, 7), (0.52, 0.18, 12), (0.6, -0.12, 12))):
@@ -507,25 +616,21 @@ for k, (name, spec) in enumerate(CAST.items()):
     sk = spec["skin"]
     skin = mat_skin(name + "_skin", sk)
     top_c = spec["top_c"]
-    if spec["top"] == "hoodie":
-        top = mat_cotton(name + "_top", top_c)
-    elif spec["top"] == "sweater":
-        top = mat_knit(name + "_top", top_c, "X", 6.0, cable=True)
-    elif spec["top"] == "chunky":
+    if spec["top"] in ("hoodie", "sweater", "chunky", "tee"):
         top = mat_chunky(name + "_top", top_c)
     elif spec["top"] == "stripes":
-        top = mat_stripes(name + "_top", top_c, spec.get("top2_l", lin((0.95, 0.93, 0.86))), 1.1)
+        top = mat_chunky(name + "_top", top_c, color2=spec.get("top2", lin((0.95, 0.93, 0.86))), stripe=2.0)
     elif spec["top"] == "jacket":
         top = mat_twill(name + "_top", top_c, 30.0, 0.25)
     else:
         top = mat_cotton(name + "_top", top_c)
     pants = mat_twill(name + "_pants", spec["pants"])
-    rib = mat_knit(name + "_rib", top_c, "Z", 14.0) if spec["top"] in ("hoodie", "sweater") else top
+    rib = mat_knit(name + "_rib", [c * 0.92 for c in top_c], "Z", 14.0) if spec["top"] != "jacket" else top
     if spec.get("gloves"):
         handm = mat_cotton(name + "_glove", lin((0.95, 0.95, 0.93)))
     else:
         handm = skin
-    sock = mat_stripes(name + "_sock", lin((0.96, 0.96, 0.95)), lin(spec.get("stripe", (0.85, 0.2, 0.2))), 4.5)
+    sock = mat_stripes(name + "_sock", lin((0.96, 0.96, 0.95)), spec.get("stripe", lin((0.85, 0.2, 0.2))), 4.5)
     shoes = mat_plain(name + "_shoes", spec["shoes"], 0.55)
     hairm = mat_hair(name + "_hair", spec["hair_c"])
     # R6 proportions (studs): legs 2 tall, torso 2x2x1, arms 1x2x1, big rounded head
@@ -554,12 +659,12 @@ for k, (name, spec) in enumerate(CAST.items()):
     extras.append(soft_box(f"{name}_hem", (TOR_W + 0.04, DEP + 0.04, 0.22), (cx, cy, LEG_H + 0.11),
                            rib if spec["top"] != "jacket" else mat_twill(name + "_hem", [c * 0.85 for c in top_c]), 0.08, 3))
     if spec.get("belt"):
-        bl = mat_leather(name + "_belt", lin(spec["belt"]))
+        bl = mat_leather(name + "_belt", spec["belt"])
         extras.append(soft_box(f"{name}_belt", (TOR_W + 0.06, DEP + 0.06, 0.26), (cx, cy, LEG_H + 0.2), bl, 0.05, 2))
         extras.append(soft_box(f"{name}_buckle", (0.32, 0.08, 0.24), (cx, cy + DEP / 2 + 0.04, LEG_H + 0.2),
-                               mat_plain(name + "_gold", lin((0.85, 0.65, 0.3)), 0.3), 0.03, 2))
+                               mat_plain(name + "_gold", lin(hx("E4BB49")), 0.3), 0.03, 2))
     if spec.get("scarf"):
-        scm = mat_chunky(name + "_scarf", lin(spec["scarf"]), 7.0)
+        scm = mat_chunky(name + "_scarf", spec["scarf"])
         extras.append(soft_box(f"{name}_scarf", (1.75, 1.3, 0.5), (cx, cy + 0.02, LEG_H + TOR_H + 0.1), scm, 0.24, 5))
         extras.append(soft_box(f"{name}_tail", (0.5, 0.22, 1.0), (cx - 0.3, cy + DEP / 2 + 0.12, LEG_H + TOR_H - 0.5), scm, 0.1, 3))
         extras[-1].rotation_euler = (0, math.radians(14), 0)
@@ -583,34 +688,34 @@ for k, (name, spec) in enumerate(CAST.items()):
         sole = soft_box(f"{name}_sole{side}", (1.04, 1.24, 0.1), (cx + sx * 0.5, cy + 0.1, 0.05),
                         mat_plain(name + "_sole", lin((0.96, 0.96, 0.95)), 0.7), 0.04, 2)
         stripe = soft_box(f"{name}_stripe{side}", (1.04, 1.24, 0.07), (cx + sx * 0.5, cy + 0.1, 0.16),
-                          mat_plain(name + "_stripe", lin(spec.get("stripe", (0.85, 0.2, 0.2))), 0.5), 0.02, 2)
+                          mat_plain(name + "_stripe", spec.get("stripe", lin((0.85, 0.2, 0.2))), 0.5), 0.02, 2)
         parts = [leg, roll, sockb, shoe, sole, stripe]
         if spec.get("boots"):
             for o in (roll, sockb, shoe, stripe):
                 o.hide_render = o.hide_viewport = True
                 bpy.data.objects.remove(o)
-            bm_ = mat_leather(name + "_boot", lin(spec["boots"]))
+            bm_ = mat_leather(name + "_boot", spec["boots"])
             boot = soft_box(f"{name}_boot{side}", (1.06, 1.08, 0.85), (cx + sx * 0.5, cy + 0.02, 0.48), bm_, 0.12, 4)
             toe = soft_box(f"{name}_toe{side}", (1.04, 1.3, 0.42), (cx + sx * 0.5, cy + 0.14, 0.22), bm_, 0.18, 4)
             top_ = soft_box(f"{name}_bootcuff{side}", (1.1, 1.12, 0.14), (cx + sx * 0.5, cy + 0.02, 0.88), bm_, 0.05, 2)
             parts = [leg, sole, boot, toe, top_]
         for o in parts:
             parent_keep(o, hp)
-    HW, HH, HD = 1.45, 1.55, 1.32
+    HW, HH, HD = 1.45, 1.38, 1.38
     hz = LEG_H + TOR_H + HH / 2 + 0.02
     head = head_mesh(f"{name}_head", HW, HH, HD, mat_face(name + "_face", sk))
     head.location = (cx, cy, hz)
     parent_keep(head, neck)
     for sx in (-1, 1):                              # small ears, like the reference
-        ear = ball(f"{name}_ear{'LR'[sx > 0]}", 0.2, (cx + sx * (HW / 2 + 0.02), cy - 0.05, hz - 0.08), skin, (0.45, 0.8, 1.0))
+        ear = ball(f"{name}_ear{'LR'[sx > 0]}", 0.17, (cx + sx * (HW / 2 - 0.02), cy - 0.08, hz - 0.06), skin, (0.35, 0.7, 0.95))
         parent_keep(ear, head)
-    for o in build_hair(f"HairToon_{name}", spec["hair"], Vector((cx, cy, hz)), hz + HH / 2, HW, HD, hairm, k + 3):
-        parent_keep(o, head)
+    hparts = build_hair(f"HairToon_{name}", spec["hair"], Vector((cx, cy, hz)), hz + HH / 2, HW, HD, hairm, k + 3)
+    parent_keep(fuse(f"HairToon_{name}", hparts, hairm), head)
     root.rotation_euler.z = math.pi                 # face -Y (yaw 0 = facing a camera at -Y)
     s = spec.get("scale", 1.0)
     root.scale = (s, s, s)
     meta[name] = {"home": [cx, cy, 0.0], "height": (hz + HH / 2) * s, "head_top": (hz + HH / 2 + 0.3) * s,
-                  "shoulder": LEG_H + TOR_H, "arm_len": 2.0, "skin": list(spec["skin_srgb"]), "atlas": None, "face_uv": [0, 1, 0, 1]}
+                  "shoulder": LEG_H + TOR_H, "arm_len": 2.0, "skin": list(spec["skin_srgb"]), "hair": list(spec["hair_c_srgb"]), "atlas": None, "face_uv": [0, 1, 0, 1]}
 
 # keep the Studio-built town sets (not characters) so shots that use them still work
 if SETS_SRC:

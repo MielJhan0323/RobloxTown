@@ -13,6 +13,7 @@ from cast import place
 from rblx import kf
 from stories.shadow_ahead import allow
 from stories.zero_1 import bright
+import looks
 
 V = Vector
 R = math.radians
@@ -113,4 +114,38 @@ def s06(k, F):                     # full body, aura reference framing: moody bl
     return S
 
 
-SHOTS = {1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06}
+def bare_stage():
+    S = rblx.Stage("toon", "day", sets=())
+    S.allow_close = set()
+    return S
+
+
+def s07(k, F):                     # Mode B line-up: plain navy wall, white floor, full body, camera at chest height
+    S = bare_stage()
+    x0, y0 = 0.0, -3400.0
+    props.box((60, 30, 0.2), (x0, y0, -0.1), kit.mat("whitefloor", (0.8, 0.8, 0.82), rough=0.9), 0)
+    props.box((60, 0.6, 30), (x0, y0 + 6, 12), kit.mat("navywall", looks.hx("203975"), rough=0.9), 0)
+    names = ["Milo", "Kai", "Rio", "Juno", "Dev"]
+    for i, n in enumerate(names):
+        place(S, n, (x0 + (i - 2) * 4.3, y0), 0, "smile")
+    allow(S, *[c.name for c in S.chars.values()])
+    S.cam_at(V((x0, y0 - 27, 3.0)), V((x0, y0, 2.9)), lens=55, fstop=8.0, allow_close=True)
+    looks.mode_b(S, (x0, y0, 3.0))
+    return S
+
+
+def s08(k, F):                     # Mode A close-up: head fills most of the frame, warm/cool split, rim, neon
+    S = bare_stage()
+    x0, y0 = 0.0, -3400.0
+    props.box((80, 60, 0.2), (x0, y0, -0.1), kit.mat("cobbleA", (0.05, 0.05, 0.08), rough=0.7), 0)
+    c = place(S, os.environ.get("TT_WHO", "Milo"), (x0, y0), 0, os.environ.get("TT_EXPR", "smirk"))
+    allow(S, c.name)
+    c.look(1, 8, -6)
+    sh = c.meta["shoulder"] * c.root.scale.z
+    head = c.world((0, 0, sh + 0.75))
+    S.cam_at(c.world((-0.9, 6.5, sh + 0.85)), head, lens=70, fstop=2.0, allow_close=True)
+    looks.mode_a(S, head, side=-1, dist=5.5, key=650)
+    return S
+
+
+SHOTS = {1: s01, 2: s02, 3: s03, 4: s04, 5: s05, 6: s06, 7: s07, 8: s08}
