@@ -1913,8 +1913,8 @@
    "ending_swell_db": 3
   },
   "music": {
-   "file": "output/music/temporex_numbers.mp3",
-   "db": -7.5
+   "file": "output/music/zero_aura_beat.wav",
+   "db": -4
   },
   "sfx_auto": false,
   "sfx_extra": [
