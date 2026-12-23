@@ -31,9 +31,8 @@ def hx(h):
 
 CAST = {
     # Milo: the guide's reference palette (green knit, red scarf, auburn sculpted hair)
-    "Narrator": dict(skin=hx("F3D9BC"), top="chunky", top_c=hx("7FA35A"), pants=hx("624323"), shoes=hx("F2F2EE"),
-                     hair="pomp", hair_c=hx("5E241B"), scarf=hx("C93A2B"), belt=hx("624323"), boots=hx("6B4226"),
-                     gloves=True),
+    "Narrator": dict(skin=hx("E3B07F"), top="hoodie", top_c=hx("4F6FA8"), pants=hx("3E5C8C"), shoes=hx("F2F2EE"),
+                     hair="messy", hair_c=hx("5A3520"), stripe=hx("D93A30")),
     "Kai": dict(skin=hx("9A5236"), top="jacket", top_c=hx("A3202A"), top2=hx("EDEAE2"), pants=hx("1C1C22"),
                 shoes=hx("26262B"), hair="spiky", hair_c=hx("121014"), stripe=hx("E4BB49")),
     "Crowd3": dict(skin=hx("E3B07F"), top="stripes", top_c=hx("2E5FB8"), top2=hx("EFE6CF"), pants=hx("8A8A86"),
@@ -612,7 +611,9 @@ for k, (name, spec) in enumerate(CAST.items()):
     sk = spec["skin"]
     skin = mat_skin(name + "_skin", sk)
     top_c = spec["top_c"]
-    if spec["top"] in ("hoodie", "sweater", "chunky", "tee"):
+    if spec["top"] == "hoodie":                     # kids reference: soft fleece hoodie, ribbed cuffs
+        top = mat_cotton(name + "_top", top_c)
+    elif spec["top"] in ("sweater", "chunky", "tee"):
         top = mat_chunky(name + "_top", top_c)
     elif spec["top"] == "stripes":
         top = mat_chunky(name + "_top", top_c, color2=spec.get("top2", lin((0.95, 0.93, 0.86))), stripe=2.0)

@@ -41,7 +41,7 @@ def _render_common(exposure=0.0):
     ee.bloom_radius = 5.0
     try:
         sc.view_settings.view_transform = "AgX"           # filmic tone mapping (ACES-like), keeps skin colour
-        sc.view_settings.look = "AgX - Medium High Contrast"
+        sc.view_settings.look = "AgX - Punchy"
     except TypeError:
         sc.view_settings.view_transform = "Filmic"
         sc.view_settings.look = "Medium High Contrast"
