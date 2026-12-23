@@ -42,6 +42,50 @@ RIMS = [(0.35, 0.65, 1.0), (1.0, 0.35, 0.75), (0.55, 0.45, 1.0)]
 
 
 LOOK = __import__("os").environ.get("ZERO_LOOK", "bright")
+if LOOK == "bright":
+    __import__("os").environ.setdefault("ITT_FACES", "ref")   # reference-style faces (small dark eyes, thin brows)
+
+
+def ref_characters(S):
+    """Reference look on every character: hair lifted off the eyes, woven-fabric bump on clothes."""
+    done = set()
+    bpy.context.view_layer.update()
+    for c in S.chars.values():
+        for o in c.head.children:
+            if o.name.startswith("Handle"):
+                mw = o.matrix_world.copy()
+                mw.translation.z += 0.3 * c.root.scale.z
+                o.matrix_world = mw
+        heads = set(c.heads.values()) | {c.head}
+        for o in _char_objs(c):
+            if o in heads or o.name.startswith(("Handle", "Hair", "hair")):
+                continue
+            for sl in o.material_slots:
+                m = sl.material
+                if not m or not m.use_nodes or m.name in done:
+                    continue
+                done.add(m.name)
+                bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                if not bsdf or bsdf.inputs["Normal"].links:
+                    continue
+                nt = m.node_tree
+                tc = nt.nodes.new("ShaderNodeTexCoord")
+                wv = nt.nodes.new("ShaderNodeTexWave")
+                wv.inputs["Scale"].default_value = 18.0
+                wv.inputs["Distortion"].default_value = 2.0
+                nz = nt.nodes.new("ShaderNodeTexNoise")
+                nz.inputs["Scale"].default_value = 60.0
+                mix = nt.nodes.new("ShaderNodeMath")
+                mix.operation = "ADD"
+                bump = nt.nodes.new("ShaderNodeBump")
+                bump.inputs["Strength"].default_value = 0.25
+                nt.links.new(tc.outputs["Object"], wv.inputs["Vector"])
+                nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+                nt.links.new(wv.outputs["Fac"], mix.inputs[0])
+                nt.links.new(nz.outputs["Fac"], mix.inputs[1])
+                nt.links.new(mix.outputs[0], bump.inputs["Height"])
+                nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+                bsdf.inputs["Roughness"].default_value = max(bsdf.inputs["Roughness"].default_value, 0.75)
 
 
 def cinematic(S):
@@ -64,6 +108,8 @@ def bright(S):
     ee.use_bloom = True
     ee.bloom_intensity = 0.05
     ee.bloom_threshold = 1.0
+    sc.view_settings.exposure = -0.3                # keep white walls from blowing out
+    sc.view_settings.gamma = 0.95
     for o in bpy.data.objects:
         if o.type == "LIGHT" and o.data.type == "SUN":
             o.data.energy *= 1.15
@@ -79,7 +125,7 @@ def bright(S):
         cb.gain = (1.06, 1.02, 0.96)
         nt.links.new(src, cb.inputs["Image"])
         nt.links.new(cb.outputs["Image"], comp.inputs["Image"])
-    S.post = getattr(S, "post", []) + [lambda: _bright_cam(S)]
+    S.post = getattr(S, "post", []) + [lambda: _bright_cam(S), lambda: ref_characters(S)]
 
 
 def _bright_cam(S):

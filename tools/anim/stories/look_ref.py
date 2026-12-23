@@ -4,6 +4,9 @@
 2: living room at night - teary close-up of the kid, tiny dad standing on his hand, warm lamp, red curtain, dark window.
 """
 import math
+import os
+
+os.environ.setdefault("ITT_FACES", "ref")      # reference-style faces (faces_ref/)
 
 import bpy
 from mathutils import Vector
@@ -135,6 +138,49 @@ def lift_hair(c, dz):
             o.matrix_world = mw
 
 
+def dad_outfit(S, c):
+    """Reference dad: teal canvas jacket over a white tee, brown trousers, dark hair."""
+    jacket = props.tex("fabric", (0.2, 0.42, 0.45))
+    pants = props.tex("fabric", (0.32, 0.2, 0.12))
+    hair = kit.mat("dadhair", (0.06, 0.04, 0.03), rough=0.45)
+    sh = c.meta["shoulder"]
+
+    def dress():
+        heads = set(c.heads.values()) | {c.head}
+        legset = set()
+        for s2 in "LR":
+            legset |= set(_desc(c.legs[s2]))
+        for o in _char_objs(c):
+            if o in heads or not o.material_slots or o.name.startswith("dress_"):
+                continue
+            if any(col.name.startswith("CH_") and col.name != "CH_" + c.name for col in o.users_collection):
+                continue
+            if o.name.startswith(("Hair", "hair", "Handle")):
+                m = hair
+            else:
+                m = pants if o in legset else jacket
+            for sl in o.material_slots:
+                sl.link = "OBJECT"
+                sl.material = m
+    S.post = getattr(S, "post", []) + [dress]
+    bpy.context.view_layer.update()                                    # tee + lapels sized off the (scaled) torso
+    pts = [c.body.matrix_world @ V(q) for q in c.body.bound_box]
+    fwd = (c.world((0, 1, 0)) - c.pos).normalized()
+    rgt = (c.world((1, 0, 0)) - c.pos).normalized()
+    ctr = sum(pts, V()) / 8
+    depth = max((p - ctr).dot(fwd) for p in pts)
+    wid = max((p - ctr).dot(rgt) for p in pts) * 2
+    hgt = max(p.z for p in pts) - min(p.z for p in pts)
+    yaw = math.atan2(fwd.y, fwd.x) - math.pi / 2
+    for dx, w, col, nm in ((0, 0.42, (0.93, 0.9, 0.84), "dress_tee"), (-0.36, 0.16, (0.16, 0.36, 0.39), "dress_lapel"),
+                           (0.36, 0.16, (0.16, 0.36, 0.39), "dress_lapel")):
+        pos = ctr + fwd * (depth + 0.01 * hgt) + rgt * (dx * wid)
+        b = kit.box((w * wid, 0.03 * hgt, 0.92 * hgt), tuple(pos), props.tex("fabric", col), 0.01)
+        b.rotation_euler = (0, 0, yaw)
+        b.name = nm
+        attach(b, c.body)
+
+
 def _desc(o):
     out = [o]
     for ch in o.children:
@@ -172,13 +218,14 @@ def s01(k, F):
         props.box((2.2, 0.2, 2.8), (x - 2.6, y + 4.95, wz), props.glass() if hasattr(props, "glass") else kit.mat("win", (0.3, 0.45, 0.6)), 0)
         props.box((2.6, 0.3, 0.3), (x - 2.6, y + 4.9, wz - 1.55), props.tex("concrete", (0.9, 0.88, 0.85)), 0.03)
     props.tree(x + 5.5, y + 17, 0.6, 1.9, palette=[(0.2, 0.55, 0.2), (0.25, 0.6, 0.22), (0.18, 0.5, 0.2)], seed=2)
-    sky = props.box((160, 0.5, 80), (x, y + 70, 30), kit.mat("skycard", (0.1, 0.3, 0.8), emit=0.7, emit_color=(0.14, 0.36, 0.88)), 0)
+    sky = props.box((160, 0.5, 80), (x, y + 70, 30), kit.mat("skycard", (0.3, 0.5, 0.85), emit=0.6, emit_color=(0.32, 0.52, 0.88)), 0)
     kit.sphere(0.45, (x - 0.8, y - 1.0, 1.05), kit.mat("ball", (0.9, 0.25, 0.3), rough=0.4), seg=16)
     kid = place(S, "Milo", (x - 1.9, y - 5.2), 0, "smile")               # giant, foreground left (only leg + hand)
     kid.root.scale = (1.6, 1.6, 1.6)
     hoodie_kid(S, kid)
     dad = place(S, "Dad", (x + 0.4, y - 0.6), 0, "smile")                 # tiny, mid-frame, close to camera
     dad.root.scale = (0.5, 0.5, 0.5)
+    dad_outfit(S, dad)
     dad.walk(1, F, (x + 0.4, y - 1.6), stride=6, bob=0.06, lean=4)
     for j, f in enumerate(range(1, F, 9)):
         dad.arm("L", f, 0, 150 + (15 if j % 2 else -15))
@@ -226,13 +273,13 @@ def s02(k, F):
     living_room()
     kid = place(S, "Milo", (LIV.x, LIV.y + 0.5), 0, "crying")
     hoodie_kid(S, kid)
-    lift_hair(kid, 0.32)
     kid.arm("L", 1, 55, 10)                       # left hand held out in front of the chest
     kid.look(1, 14, -24)
     kid.face(kf(F * 0.55), "smile")
     kid.look(kf(F * 0.55), 12, -12)
     dad = place(S, "Dad", (0, 0, 0), 0, "smile")
     dad.root.scale = (0.2, 0.2, 0.2)
+    dad_outfit(S, dad)
     bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
     hand = next(o for o in kid.arms["L"].children if o.name.startswith("dress_hand"))

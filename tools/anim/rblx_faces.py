@@ -272,10 +272,119 @@ def decals(out):
     save(im, "ghostmap")
 
 
+# ---- "ref" style: matches the reference story shorts - small solid dark eyes with a shine dot, thin brows,
+# ---- thin mouth lines, round blue tear drops. Written to faces_ref/ (python rblx_faces.py assets.json --style ref)
+INK = (30, 20, 18, 255)
+TEAR = (95, 175, 245, 255)
+
+
+def _ref_eye(d, x, y, kind="normal", look=(0.0, 0.0)):
+    cx, cy = P(x, y)
+    rx, ry = 0.04 * W * SS, 0.052 * H * SS
+    lw = int(4.5 * SS)
+    if kind == "closed_happy":
+        d.arc([cx - rx * 1.3, cy - ry * 0.4, cx + rx * 1.3, cy + ry * 1.3], 200, 340, fill=INK, width=lw)
+        return
+    if kind == "closed":
+        d.arc([cx - rx * 1.3, cy - ry * 1.3, cx + rx * 1.3, cy + ry * 0.4], 20, 160, fill=INK, width=lw)
+        return
+    if kind == "wide":
+        rx, ry = rx * 1.25, ry * 1.25
+    cx += look[0] * rx * 0.5
+    cy += look[1] * ry * 0.4
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=INK)
+    hr = rx * 0.34                                       # shine dot, upper right
+    hx, hy = cx + rx * 0.32, cy - ry * 0.35
+    d.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=WHITE)
+    if kind == "half":                                   # tired / sad: skin lid over the top
+        d.rectangle([cx - rx * 1.3, cy - ry * 1.4, cx + rx * 1.3, cy - ry * 0.15], fill=SKIN[0])
+        d.line([cx - rx * 1.1, cy - ry * 0.15, cx + rx * 1.1, cy - ry * 0.15], fill=INK, width=int(3.5 * SS))
+
+
+def _ref_brow(d, x, y, tilt, side, lift=0.0):
+    cx, cy = P(x, y - 0.115 - lift)
+    w = 0.07 * W * SS
+    inner = 1 if side == "L" else -1
+    dy = tilt * 0.028 * H * SS
+    d.line([cx - w * inner, cy - dy, cx + w * inner, cy + dy], fill=INK, width=int(4 * SS))
+
+
+def _ref_tear(d, x, y):
+    cx, cy = P(x, y + 0.075)
+    r = 0.026 * W * SS
+    d.ellipse([cx - r, cy - r * 0.6, cx + r, cy + r * 1.4], fill=TEAR)
+    d.polygon([(cx - r * 0.75, cy), (cx + r * 0.75, cy), (cx, cy - r * 1.6)], fill=TEAR)
+
+
+def _ref_mouth(d, kind):
+    cx, cy = P(CX, MOUTH_Y - 0.02)
+    w = 0.11 * W * SS
+    lw = int(4.5 * SS)
+    if kind in ("smile", "embarrassed", "hollow"):
+        d.arc([cx - w, cy - w * 0.7, cx + w, cy + w * 0.5], 25, 155, fill=INK, width=lw)
+    elif kind == "laugh":
+        d.chord([cx - w, cy - w * 0.35, cx + w, cy + w * 0.85], 0, 180, fill=MOUTH_IN, outline=INK, width=int(3.5 * SS))
+        d.chord([cx - w * 0.5, cy + w * 0.35, cx + w * 0.5, cy + w * 0.95], 180, 360, fill=TONGUE)
+    elif kind == "talk":
+        d.ellipse([cx - w * 0.38, cy - w * 0.12, cx + w * 0.38, cy + w * 0.38], fill=MOUTH_IN, outline=INK, width=int(3 * SS))
+    elif kind in ("neutral", "determined", "tired"):
+        d.line([cx - w * 0.5, cy + w * 0.1, cx + w * 0.5, cy + w * 0.1], fill=INK, width=lw)
+    elif kind == "smirk":
+        d.arc([cx - w * 0.2, cy - w * 0.6, cx + w * 0.9, cy + w * 0.3], 20, 120, fill=INK, width=lw)
+    elif kind in ("sad", "crying", "worried"):
+        d.arc([cx - w * 0.95, cy + w * 0.0, cx + w * 0.95, cy + w * 1.1], 210, 330, fill=INK, width=lw)
+    elif kind in ("shocked", "scared"):
+        d.ellipse([cx - w * 0.3, cy - w * 0.15, cx + w * 0.3, cy + w * 0.55], fill=MOUTH_IN, outline=INK, width=int(3 * SS))
+    elif kind == "angry":
+        d.arc([cx - w * 0.9, cy + w * 0.05, cx + w * 0.9, cy + w * 1.0], 210, 330, fill=INK, width=lw)
+
+
+def face_ref(skin, expr, blink=False):
+    SKIN[0] = skin
+    im = Image.new("RGBA", (W * SS, H * SS), skin)
+    d = ImageDraw.Draw(im)
+    xl, xr = CX - 0.1, CX + 0.1
+    ey = EYE_Y + 0.03
+    if expr == "hollow":
+        pass
+    elif blink:
+        _ref_eye(d, xl, ey, "closed"); _ref_eye(d, xr, ey, "closed")
+    elif expr in ("laugh", "embarrassed"):
+        _ref_eye(d, xl, ey, "closed_happy"); _ref_eye(d, xr, ey, "closed_happy")
+    elif expr in ("shocked", "scared"):
+        _ref_eye(d, xl, ey, "wide"); _ref_eye(d, xr, ey, "wide")
+    elif expr in ("tired",):
+        _ref_eye(d, xl, ey, "half"); _ref_eye(d, xr, ey, "half")
+    elif expr == "smirk":
+        _ref_eye(d, xl, ey, "half", look=(0.3, 0)); _ref_eye(d, xr, ey, "normal", look=(0.3, 0))
+    elif expr in ("sad", "crying", "worried"):
+        _ref_eye(d, xl, ey, "normal", look=(0, 0.3)); _ref_eye(d, xr, ey, "normal", look=(0, 0.3))
+    else:
+        _ref_eye(d, xl, ey, "normal"); _ref_eye(d, xr, ey, "normal")
+    tilt = {"angry": 1.0, "determined": 0.7, "smirk": 0.25, "sad": -0.8, "worried": -0.9, "crying": -0.9,
+            "scared": -0.8, "tired": -0.2, "shocked": 0.0, "neutral": 0.0, "talk": -0.1, "smile": -0.15,
+            "laugh": -0.2, "embarrassed": -0.4}.get(expr)
+    if tilt is not None and expr != "hollow":
+        lift = 0.03 if expr in ("shocked", "scared") else 0.0
+        _ref_brow(d, xl, ey, tilt, "L", lift)
+        _ref_brow(d, xr, ey, tilt if expr != "smirk" else -0.3, "R", lift)
+    _ref_mouth(d, expr)
+    if expr in ("crying",) or (expr == "sad" and False):
+        _ref_tear(d, xl, ey); _ref_tear(d, xr, ey)
+    if expr in ("embarrassed",):
+        for x in (xl - 0.04, xr + 0.04):
+            cx, cy = P(x, ey + 0.1)
+            r = 0.045 * W * SS
+            d.ellipse([cx - r, cy - r * 0.5, cx + r, cy + r * 0.5], fill=(235, 120, 120, 140))
+    return im.resize((W, H), Image.LANCZOS)
+
+
 def main():
     meta_p = Path(sys.argv[1])
     meta = json.loads(meta_p.read_text())
-    out = meta_p.parent / "faces"
+    style = sys.argv[sys.argv.index("--style") + 1] if "--style" in sys.argv else "classic"
+    out = meta_p.parent / ("faces_ref" if style == "ref" else "faces")
+    draw = face_ref if style == "ref" else face
     for name, m in meta.items():
         a = Image.open(m["atlas"]).convert("RGBA")
         aw, ah = a.size
@@ -285,10 +394,11 @@ def main():
         d = out / name
         d.mkdir(parents=True, exist_ok=True)
         for e in EXPR:
-            face(skin, e).save(d / f"{e}.png")
+            draw(skin, e).save(d / f"{e}.png")
             if e not in ("laugh", "embarrassed", "crying", "hollow"):
-                face(skin, e, blink=True).save(d / f"{e}_blink.png")
-    decals(meta_p.parent / "decals")
+                draw(skin, e, blink=True).save(d / f"{e}_blink.png")
+    if style != "ref":
+        decals(meta_p.parent / "decals")
     print("faces ->", out)
 
 
