@@ -424,6 +424,7 @@ def apartment(S):
 
 def classroom(S):
     x, y = CLS.x, CLS.y
+    back_wall_dress()
     wall = props.tex("plaster", (0.95, 0.9, 0.75))
     props.box((24, 20, 0.3), (x, y, -0.15), props.tex("tile", (0.82, 0.82, 0.78), 1.4), 0)
     props.box((24, 0.6, 11), (x, y + 10.3, 5.5), wall, 0)
@@ -449,12 +450,12 @@ def classroom(S):
 def school_kids(S):
     """Back row middle seat = Kai; Milo to his right; Rio, Juno, Dev in front."""
     kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "neutral")
-    milo = place(S, "Milo", (CLS.x + 6, CLS.y - 6.2, 0.35), 180, "smile")
+    milo = place(S, "Milo", (CLS.x + 3.3, CLS.y - 6.2, 0.35), 180, "smile")
     for c in (kai, milo):
         c.sit(1)
-    rio = place(S, "Rio", (CLS.x - 6, CLS.y - 1.2, 0.35), 180, "smile")
-    juno = place(S, "Juno", (CLS.x, CLS.y - 1.2, 0.35), 180, "neutral")
-    dev = place(S, "Dev", (CLS.x + 6, CLS.y - 1.2, 0.35), 180, "smile")
+    rio = place(S, "Rio", (CLS.x - 7, CLS.y - 1.2, 0.35), 180, "smile")       # front row kept out of the
+    juno = place(S, "Juno", (CLS.x - 10, CLS.y - 1.2, 0.35), 180, "neutral")  # close-up two-shot's line
+    dev = place(S, "Dev", (CLS.x + 9, CLS.y - 1.2, 0.35), 180, "smile")
     for c in (rio, juno, dev):
         c.sit(1)
     return kai, milo
@@ -528,7 +529,7 @@ def s02(k, F):  # But every time you use it, you forget something.
     memory_spark(hero, kf(F * 0.45))
     hero.face(kf(F * 0.55), "worried")
     hero.look(kf(F * 0.55), 25, 10)
-    S.cam_at(V((SX - 6, -3541, 4.2)), V((SX, -3531, 2.8)), lens=30)
+    closeup(S, hero, F, side=3.2)
     return S
 
 
@@ -536,7 +537,6 @@ def s03(k, F):  # Little powers cost little things. Your locker code.
     S = stage("day")
     classroom(S)
     dev = place(S, "Dev", (CLS.x + 9, CLS.y + 7, 0), 0, "smirk")
-    face(dev, (CLS.x + 9, CLS.y + 9.9))
     for k2 in range(4):                                         # lockers on the back wall
         props.box((1.8, 1.0, 6), (CLS.x + 6 + k2 * 2, CLS.y + 9.4, 3), kit.mat("locker%d" % (k2 % 2), [(0.25, 0.45, 0.8), (0.2, 0.35, 0.7)][k2 % 2], metal=0.3), 0.04)
     pen = props.box((0.15, 1.0, 0.15), tuple(dev.world((0.8, -1.6, 3.5))), kit.mat("pencil", (1, 0.8, 0.2)), 0.02)
@@ -546,7 +546,7 @@ def s03(k, F):  # Little powers cost little things. Your locker code.
     dev.arm("R", kf(F * 0.55), 90)
     dev.face(kf(F * 0.65), "worried")
     dev.look(kf(F * 0.65), 0, 15)
-    S.cam_at(V((CLS.x + 1.5, CLS.y + 6.5, 4.6)), V((CLS.x + 8.5, CLS.y + 8, 3.4)), lens=26)
+    closeup(S, dev, F, side=-1.5)
     return S
 
 
@@ -557,7 +557,7 @@ def s04(k, F):  # What you had for lunch.
     memory_spark(rio, kf(F * 0.2))
     rio.face(kf(F * 0.45), "worried")
     rio.look(kf(F * 0.45), 0, -35)
-    S.cam(rio.head_pt() - V((0, 0, 1.4)), dist=9, yaw=0, height=rio.head_pt().z, lens=30)
+    closeup(S, rio, F, side=-1.0)
     return S
 
 
@@ -575,6 +575,15 @@ def s05(k, F):  # Big powers cost big things.
         memory_spark(hero, f, 14)
     S.cam_at(V((ROOF.x + 4, ROOF.y - 16, 2)), V((ROOF.x, ROOF.y, 11)), lens=26)
     return S
+
+
+def closeup(S, c, F, side=-1.2, dist=9.0, dz=0.7, lens=52, push=0.8, aim=(0.0, 0.2)):
+    """Reference-style close-up: camera at eye level in front of the face (slightly to one side),
+    long lens + shallow focus, with a slow push-in over the shot."""
+    sh = c.meta["shoulder"] * c.root.scale.z
+    tgt = c.world((side * 0.12 + aim[0], 0.3, sh + aim[1]))
+    S.drone([(1, c.world((side * 1.08, dist + push, sh + dz)), tgt),
+             (F, c.world((side, dist, sh + dz)), tgt)], lens=lens, fstop=2.0, allow_close=True)
 
 
 def kai_hero(S, xy, z=0, yaw=0, expr="smirk"):
@@ -654,7 +663,7 @@ def s10(k, F):  # I don't remember my birthday.
     apartment(S)
     kai = place(S, "Kai", (APT.x - 4, APT.y - 5.2, 0), 0, "sad")
     face(kai, (APT.x - 4, APT.y - 2))
-    S.cam_at(V((APT.x + 1.5, APT.y - 1.0, 4.6)), V((APT.x - 4, APT.y - 3.8, 3.2)), lens=26)
+    closeup(S, kai, F, side=-3.0, dist=6.0, dz=1.4, lens=40)
     return S
 
 
@@ -676,7 +685,7 @@ def s12(k, F):  # Heroes pay. That's the deal.
     S = stage("night")
     apartment(S)
     kai = place(S, "Kai", (APT.x - 1, APT.y + 5.5, 0), 180, "sad")
-    S.cam_at(V((APT.x + 1, APT.y - 6, 4)), V((APT.x - 1, APT.y + 6, 4.5)), lens=26)
+    S.cam_at(V((APT.x + 0.5, APT.y - 2.5, 4.2)), V((APT.x - 1, APT.y + 6, 4.4)), lens=45, allow_close=True)
     return S
 
 
@@ -689,7 +698,7 @@ def s13(k, F):  # Then, one morning, I woke up...
     kai.key_root(kf(F * 0.6), tilt=35)
     kai.squash(kf(F * 0.6), 0.95, 1.05)
     kai.squash(kf(F * 0.7), 1, 1)
-    S.cam_at(V((APT.x + 1.5, APT.y - 5, 5)), V((APT.x + 5.5, APT.y + 1.5, 2)), lens=28)
+    S.cam_at(V((APT.x + 1.5, APT.y - 3.5, 5.2)), V((APT.x + 5.5, APT.y + 3.0, 2.0)), lens=32, allow_close=True)
     return S
 
 
@@ -701,7 +710,7 @@ def s14(k, F):  # and my power was gone.
         kai.arm(sd, kf(F * 0.15), 60, 40)
     kai.squash(kf(F * 0.15), 1.05, 0.95)
     kai.take(kf(F * 0.45), "shocked", 0.5)
-    S.cam_at(V((APT.x + 2, APT.y - 7.5, 4.6)), V((APT.x + 2, APT.y - 1, 3.6)), lens=28)
+    closeup(S, kai, F, side=-1.0, dist=5.2, lens=36)
     return S
 
 
@@ -714,7 +723,7 @@ def s15(k, F):  # No glow. No spark. I couldn't even lift my backpack.
         kai.arm("R", f, 25 if j % 2 else 15, -10)
         kai.squash(f, 1.04 if j % 2 else 0.98, 0.96 if j % 2 else 1.02)
     kai.face(kf(F * 0.6), "crying")
-    S.cam_at(V((APT.x - 4, APT.y - 8, 4.2)), V((APT.x + 1.5, APT.y - 3.2, 1.8)), lens=28)
+    closeup(S, kai, F, side=-3.0, dist=4.8, lens=34, aim=(0.0, -0.9))
     return S
 
 
@@ -737,7 +746,7 @@ def s17(k, F):  # When I looked again, he was gone.
     kai.look(1, 0, 0)
     kai.look(kf(F * 0.4), 20, 0)
     kai.face(kf(F * 0.5), "scared")
-    S.cam_at(V((SX - 4.5, -3536, 7.5)), V((SX - 0.5, -3500, 3.0)), lens=30)
+    closeup(S, kai, F, side=-1.5)
     return S
 
 
@@ -774,7 +783,7 @@ def s20(k, F):  # So I did the only thing left. I disappeared.
     attach(hood, kai.neck)
     S.show(hood, 1, False)
     S.show(hood, kf(F * 0.25), True)
-    S.cam_at(V((SX - 6, -3540, 4.2)), V((SX + 1, -3527, 2.8)), lens=30)
+    S.cam_at(V((SX - 3.5, -3517.5, 3.8)), V((SX + 1.5, -3527, 3.2)), lens=40, allow_close=True)
     return S
 
 
@@ -788,7 +797,7 @@ def s21(k, F):  # New name. New school. Back row, middle seat.
         c = place(S, name, (xy[0], xy[1], 0.35), 180, "smile")
         c.sit(1)
     S.drone([(1, V((CLS.x - 2, CLS.y + 8.5, 7)), V((CLS.x, CLS.y - 5, 2.4))),
-             (F, V((CLS.x + 1, CLS.y + 6.5, 6)), V((CLS.x, CLS.y - 6, 2.8)))], lens=24)
+             (F, V((CLS.x + 1, CLS.y + 6.5, 6)), V((CLS.x, CLS.y - 6, 2.8)))], lens=32, allow_close=True)
     return S
 
 
@@ -802,7 +811,10 @@ def s22(k, F):  # The kid next to me asked if I was new. I said I was nobody.
     kai.look(kf(F * 0.5), -30, -10)
     kai.arm("R", kf(F * 0.6), 40, 40)
     kai.arm("R", kf(F * 0.75), 0, 10)
-    S.cam_at(V((CLS.x + 3, CLS.y + 3.5, 5.4)), V((CLS.x + 3, CLS.y - 6.2, 3.0)), lens=24)
+    kit.spot((CLS.x - 11, CLS.y - 3, 9), (CLS.x + 1.5, CLS.y - 6.2, 4), (1, 0.88, 0.68), 9000, 40, 0.5, 0.6)
+    mid = (kai.pos + milo.pos) / 2
+    S.drone([(1, V((mid.x + 0.2, mid.y + 7.4, 4.0)), V((mid.x, mid.y, 4.1))),
+             (F, V((mid.x + 0.05, mid.y + 6.6, 3.95)), V((mid.x, mid.y, 4.1)))], lens=34, allow_close=True)
     return S
 
 
@@ -817,7 +829,10 @@ def s23(k, F):  # He said, "Cool. Me too." His name was Milo.
     milo.squash(kf(F * 0.55), 1, 1)
     kai.look(kf(F * 0.3), -30, 0)
     kai.face(kf(F * 0.6), "smirk")
-    S.cam_at(V((CLS.x + 10, CLS.y - 1.5, 5.0)), milo.head_pt() - V((0, 0, 1.0)), lens=28)
+    kit.spot((CLS.x - 11, CLS.y - 3, 9), (CLS.x + 1.5, CLS.y - 6.2, 4), (1, 0.88, 0.68), 9000, 40, 0.5, 0.6)
+    mid = (kai.pos + milo.pos) / 2
+    S.drone([(1, V((mid.x + 0.2, mid.y + 7.4, 4.0)), V((mid.x, mid.y, 4.1))),
+             (F, V((mid.x + 0.05, mid.y + 6.6, 3.95)), V((mid.x, mid.y, 4.1)))], lens=34, allow_close=True)
     return S
 
 
@@ -832,7 +847,8 @@ def s24(k, F):  # For a week, it worked.
     milo.laugh_bounce(1, F)
     rio.laugh_bounce(4, F)
     kai.face(kf(F * 0.5), "laugh")
-    S.drone([(1, V((cx, cy - 12, 5)), V((cx, cy + 1, 3))), (F, V((cx - 3, cy - 9, 4.5)), V((cx, cy + 1, 3.2)))], lens=28)
+    S.drone([(1, V((cx + 0.2, cy - 8.5, 3.8)), V((cx, cy + 1, 3.4))), (F, V((cx - 0.4, cy - 7.4, 3.7)), V((cx, cy + 1, 3.5)))],
+            lens=40, allow_close=True)
     return S
 
 
@@ -864,7 +880,8 @@ def s25(k, F):  # Then, at lunch, every light in the cafeteria flickered.
     for c in (kai, milo, rio, dev):
         c.look(kf(F * 0.25), 0, 35)
         c.face(kf(F * 0.3), "worried")
-    S.cam_at(V((CANTEEN[0], CANTEEN[1] - 14, 4.5)), V((CANTEEN[0], CANTEEN[1] + 1, 4)), lens=26)
+    S.drone([(1, V((CANTEEN[0], CANTEEN[1] - 9.5, 3.8)), V((CANTEEN[0], CANTEEN[1] + 1, 3.6))),
+             (F, V((CANTEEN[0], CANTEEN[1] - 8.5, 3.7)), V((CANTEEN[0], CANTEEN[1] + 1, 3.6)))], lens=36, allow_close=True)
     return S
 
 
@@ -913,7 +930,7 @@ def s28(k, F):  # And Milo stood up in front of me.
     milo.squash(stand + 10, 0.92, 1.1)
     milo.squash(stand + 16, 1, 1)
     allow(S, "Cousin", "Crowd4", "Crowd1", "Kai", "Narrator", "Crowd3", "Prey2")
-    S.cam_at(V((cx + 3.5, cy + 6.5, 5.5)), V((cx - 1.6, cy - 2.5, 3.6)), lens=26, allow_close=True)
+    S.cam_at(V((cx + 3.0, cy + 6.0, 4.8)), V((cx - 1.6, cy - 2.5, 3.6)), lens=34, allow_close=True)
     return S
 
 
@@ -938,7 +955,6 @@ def back_wall_dress():
 def t01(k, F):  # 4-second look test: "He said, 'Cool. Me too.' His name was Milo."
     S = stage("day")
     classroom(S)
-    back_wall_dress()
     kai = place(S, "Kai", (CLS.x, CLS.y - 6.2, 0.35), 180, "sad")
     milo = place(S, "Milo", (CLS.x + 3.3, CLS.y - 6.2, 0.35), 180, "smile")
     for c in (kai, milo):
