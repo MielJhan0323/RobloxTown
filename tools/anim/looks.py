@@ -67,8 +67,10 @@ def _area(name, loc, target, energy, color, size):
     return o
 
 
-def _world(color, strength, top=None):
-    """Fresh world: flat colour, or a vertical gradient color -> top (camera sees it as the backdrop)."""
+def _world(color, strength, top=None, light=None, light_strength=None):
+    """Fresh world: flat colour, or a vertical gradient color -> top (camera sees it as the backdrop).
+    light: optional separate (neutral) colour used for lighting the scene, so a saturated sky backdrop
+    does not tint everything blue."""
     w = bpy.data.worlds.new("W_look")
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -88,6 +90,17 @@ def _world(color, strength, top=None):
     ramp.color_ramp.elements[1].position = 0.75
     ramp.color_ramp.elements[1].color = (*top, 1)
     nt.links.new(ramp.outputs[0], bg.inputs[0])
+    if light is not None:
+        out = nt.nodes["World Output"]
+        lb = nt.nodes.new("ShaderNodeBackground")
+        lb.inputs[0].default_value = (*light, 1)
+        lb.inputs[1].default_value = strength if light_strength is None else light_strength
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0])
+        nt.links.new(lb.outputs[0], mx.inputs[1])
+        nt.links.new(bg.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
 
 
 def mode_a(S, target, side=-1, dist=7.0, key=900, night=True, neon=True):

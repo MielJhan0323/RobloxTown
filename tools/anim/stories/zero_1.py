@@ -403,35 +403,109 @@ def rooftop(S):
     skyline(x, y)
 
 
+def checker_mat(name, c1, c2, scale):
+    fm = bpy.data.materials.new(name)
+    fm.use_nodes = True
+    nt = fm.node_tree
+    ch = nt.nodes.new("ShaderNodeTexChecker")
+    ch.inputs["Scale"].default_value = scale
+    ch.inputs["Color1"].default_value = (*c1, 1)
+    ch.inputs["Color2"].default_value = (*c2, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nt.links.new(tc.outputs["Object"], ch.inputs["Vector"])
+    nt.links.new(ch.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    nt.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.8
+    return fm
+
+
 def apartment(S):
+    S.interior = True
+    """Kai's small room, dressed like the kids reference: wood floor, teal walls over wood wainscot, big window
+    with checker curtains + moon, bookshelf, posters, clock, chunky bed with checker quilt, lamp, rug, cake table."""
     x, y = APT.x, APT.y
-    wall = props.tex("plaster", (0.6, 0.66, 0.75))
-    props.box((18, 16, 0.3), (x, y, -0.15), props.tex("plank", (0.45, 0.33, 0.25), 1.0), 0)
-    props.box((18, 0.6, 11), (x, y + 8.3, 5.5), wall, 0)
-    for wx in (-9.3, 9.3):
-        props.box((0.6, 16, 11), (x + wx, y, 5.5), wall, 0)
-    props.box((18.6, 0.6, 11), (x, y - 8.3, 5.5), wall, 0)
-    props.box((18.6, 16.6, 0.4), (x, y, 11.2), kit.mat("aceil", (0.8, 0.8, 0.84)), 0)
-    # big window on the back wall with the night city
-    props.box((9, 0.1, 6), (x - 1, y + 7.95, 5.6), kit.mat("aptwin", (0.08, 0.1, 0.25), emit=0.9, emit_color=(0.15, 0.2, 0.45)), 0)
+    wood = props.tex("wood", (0.55, 0.36, 0.22), 2.0)
+    props.box((18, 16, 0.3), (x, y, -0.15), props.tex("plank", (0.6, 0.4, 0.25), 1.0), 0)
+    wall = props.tex("plaster", (0.22, 0.42, 0.42))
+    wain = props.tex("plank", (0.5, 0.33, 0.22), 1.4)
+    for (sx, sy, cx, cy) in ((18, 0.6, x, y + 8.3), (0.6, 16, x - 9.3, y), (0.6, 16, x + 9.3, y), (18.6, 0.6, x, y - 8.3)):
+        props.box((sx, sy, 11), (cx, cy, 5.5), wall, 0)
+    props.box((17.8, 0.3, 3.0), (x, y + 7.9, 1.5), wain, 0.03)                    # wainscot + rail
+    props.box((17.8, 0.45, 0.25), (x, y + 7.85, 3.05), wood, 0.05)
+    for wx in (-9.0, 9.0):
+        props.box((0.3, 15.6, 3.0), (x + wx, y, 1.5), wain, 0.03)
+    props.box((18.6, 16.6, 0.4), (x, y, 11.2), kit.mat("aceil", (0.85, 0.8, 0.72)), 0)
+    for bx in (-6, 0, 6):                                                          # ceiling beams
+        props.box((0.6, 16, 0.6), (x + bx, y, 10.7), wood, 0.06)
+    # window: night sky, moon, stars, far city glow; chunky frame + cross mullions; checker curtains
+    wx0, wz = x - 1, 6.2
+    props.box((7, 0.1, 5), (wx0, y + 8.05, wz), kit.mat("aptsky", (0.04, 0.07, 0.2), emit=1.0, emit_color=(0.08, 0.14, 0.4)), 0)
+    kit.cyl(0.7, 0.05, (wx0 + 1.8, y + 7.98, wz + 1.2), kit.mat("moon", (1, 0.96, 0.8), emit=6, emit_color=(1, 0.95, 0.75)), verts=24, rot=(90, 0, 0))
     rnd = random.Random(7)
-    for k in range(40):
-        props.box((0.25, 0.05, 0.35), (x - 5 + rnd.uniform(0, 8), y + 7.9, 3.2 + rnd.uniform(0, 5)),
+    for k in range(26):
+        props.box((0.07, 0.03, 0.07), (wx0 - 3.2 + rnd.uniform(0, 6.4), y + 7.98, wz - 1 + rnd.uniform(0, 3.3)),
+                  kit.mat("star", (1, 1, 1), emit=6, emit_color=(1, 1, 1)), 0)
+    for k in range(18):
+        props.box((0.22, 0.03, 0.3), (wx0 - 3.2 + rnd.uniform(0, 6.4), y + 7.98, wz - 2.3 + rnd.uniform(0, 0.8)),
                   kit.mat("citylite", (1, 0.85, 0.5), emit=5, emit_color=(1, 0.8, 0.45)), 0)
-    for dz in (2.6, 8.6):
-        props.box((9.4, 0.3, 0.3), (x - 1, y + 7.8, dz), kit.mat("frame", (0.9, 0.9, 0.9)), 0)
-    # mattress on the floor, small table with a lonely cake, backpack
-    props.box((5, 7.5, 1.0), (x + 5.5, y + 2, 0.5), props.tex("fabric", (0.85, 0.85, 0.88)), 0.12)
-    props.box((4.6, 2.6, 0.6), (x + 5.5, y - 0.5, 1.3), props.tex("fabric", (0.2, 0.25, 0.45)), 0.15)
-    props.box((3, 2, 0.25), (x - 4, y - 2, 2.4), props.tex("wood", (0.55, 0.38, 0.22), 2.0), 0.03)
+    frame = kit.mat("wframe", (0.95, 0.92, 0.85), rough=0.6)
+    for dz in (-2.6, 2.6):
+        props.box((7.6, 0.5, 0.35), (wx0, y + 7.85, wz + dz), frame, 0.06)
+    for dx in (-3.6, 3.6):
+        props.box((0.35, 0.5, 5.5), (wx0 + dx, y + 7.85, wz), frame, 0.06)
+    props.box((0.2, 0.4, 5), (wx0, y + 7.9, wz), frame, 0.03)
+    props.box((7, 0.4, 0.2), (wx0, y + 7.9, wz), frame, 0.03)
+    props.box((8.2, 1.0, 0.3), (wx0, y + 7.5, wz - 2.85), wood, 0.06)              # sill + plant
+    kit.cyl(0.35, 0.6, (wx0 - 2.5, y + 7.4, wz - 2.4), kit.mat("pot", (0.75, 0.35, 0.22)), verts=12)
+    kit.sphere(0.55, (wx0 - 2.5, y + 7.4, wz - 1.8), kit.mat("leafp", (0.25, 0.55, 0.25), 0.8), seg=10)
+    cur = checker_mat("curtain", (0.82, 0.2, 0.18), (0.96, 0.92, 0.85), 3.0)
+    for dx in (-4.5, 4.5):
+        props.box((1.6, 0.35, 6.6), (wx0 + dx, y + 7.6, wz - 0.3), cur, 0.15)
+    props.box((10.5, 0.2, 0.2), (wx0, y + 7.6, wz + 3.1), wood, 0.03)
+    # bookshelf with colourful books (left of the window)
+    bx = x - 7.0
+    props.box((3.2, 1.2, 7), (bx, y + 7.3, 3.5), wood, 0.06)
+    cols = [(0.85, 0.25, 0.2), (0.2, 0.45, 0.85), (0.95, 0.75, 0.2), (0.3, 0.7, 0.4), (0.6, 0.35, 0.75), (0.95, 0.55, 0.25)]
+    for r, z in enumerate((1.0, 2.8, 4.6, 6.2)):
+        props.box((3.0, 1.0, 0.12), (bx, y + 7.1, z - 0.55), wood, 0.01)
+        xx = bx - 1.3
+        while xx < bx + 1.2:
+            bw = rnd.uniform(0.18, 0.32)
+            bh = rnd.uniform(0.9, 1.3)
+            props.box((bw, 0.8, bh), (xx + bw / 2, y + 7.0, z - 0.5 + bh / 2), kit.mat("book%d" % rnd.randrange(6), rnd.choice(cols), 0.7), 0.02)
+            xx += bw + 0.03
+    # posters + clock on the right of the window
+    for k2, (px, pz, col) in enumerate(((x + 5.2, 6.8, (0.95, 0.75, 0.25)), (x + 7.4, 5.6, (0.35, 0.6, 0.9)))):
+        props.box((1.8, 0.1, 2.4), (px, y + 7.95, pz), kit.mat("apost%d" % k2, col, 0.8), 0.03)
+        props.box((1.2, 0.05, 1.2), (px, y + 7.88, pz + 0.2), kit.mat("apost%db" % k2, (0.95, 0.95, 0.92), 0.8), 0.02)
+    kit.cyl(0.75, 0.2, (x + 6.3, y + 7.9, 8.8), kit.mat("aclock", (0.96, 0.95, 0.9)), verts=24, rot=(90, 0, 0))
+    kit.cyl(0.85, 0.15, (x + 6.3, y + 7.95, 8.8), kit.mat("aclockrim", (0.8, 0.3, 0.2)), verts=24, rot=(90, 0, 0))
+    # bed: chunky wooden frame, mattress, checker quilt, pillow; nightstand + lamp
+    props.box((5.4, 7.8, 1.0), (x + 5.5, y + 2, 0.5), wood, 0.12)
+    props.box((5.6, 0.6, 3.0), (x + 5.5, y + 6.0, 1.5), wood, 0.12)
+    props.box((5.0, 7.3, 0.8), (x + 5.5, y + 2, 1.35), props.tex("fabric", (0.93, 0.92, 0.9)), 0.2)
+    props.box((5.2, 4.8, 0.35), (x + 5.5, y + 0.6, 1.85), checker_mat("quilt", (0.25, 0.4, 0.75), (0.95, 0.85, 0.35), 2.0), 0.15)
+    props.box((3.4, 1.4, 0.7), (x + 5.5, y + 4.9, 2.0), props.tex("fabric", (0.98, 0.97, 0.95)), 0.3)
+    props.box((1.6, 1.6, 1.8), (x + 1.8, y + 5.6, 0.9), wood, 0.1)
+    kit.cyl(0.25, 1.0, (x + 1.8, y + 5.6, 2.3), kit.mat("lampbase", (0.9, 0.85, 0.75)), verts=12)
+    kit.cyl(0.7, 0.8, (x + 1.8, y + 5.6, 3.1), kit.mat("lampshade", (1.0, 0.85, 0.6), emit=2.5, emit_color=(1, 0.75, 0.45)), verts=16, r2=0.45)
+    kit.point((x + 1.8, y + 5.6, 3.0), (1, 0.72, 0.42), 450, 0.4)
+    # rug + cake table with checker cloth + chair
+    kit.cyl(3.4, 0.06, (x - 1, y - 1, 0.03), checker_mat("rug", (0.8, 0.45, 0.25), (0.92, 0.8, 0.55), 1.5), verts=32)
+    props.box((3.2, 2.2, 0.25), (x - 4, y - 2, 2.4), wood, 0.05)
+    props.box((3.3, 2.3, 0.08), (x - 4, y - 2, 2.55), checker_mat("cloth", (0.85, 0.2, 0.2), (0.97, 0.95, 0.9), 4.0), 0.02)
     for dx in (-1.3, 1.3):
         for dy in (-0.8, 0.8):
-            props.box((0.2, 0.2, 2.3), (x - 4 + dx, y - 2 + dy, 1.15), props.tex("wood", (0.55, 0.38, 0.22), 2.0), 0)
-    kit.cyl(0.7, 0.8, (x - 4, y - 2, 2.95), kit.mat("cake", (0.95, 0.9, 0.85)), verts=20)
-    kit.cyl(0.72, 0.12, (x - 4, y - 2, 3.3), kit.mat("icing", (0.95, 0.5, 0.65)), verts=20)
-    props.box((1.4, 0.9, 1.8), (x + 1.5, y - 4, 0.9), kit.mat("backpack", (0.8, 0.25, 0.2), rough=0.7), 0.25)
-    kit.point((x, y - 3, 9), (0.6, 0.7, 1.0), 120, 5.0)
-    kit.point((x - 1, y + 5, 6), (0.35, 0.45, 0.9), 220, 4.0)
+            props.box((0.25, 0.25, 2.3), (x - 4 + dx, y - 2 + dy, 1.15), wood, 0.03)
+    kit.cyl(0.7, 0.8, (x - 4, y - 2, 3.0), kit.mat("cake", (0.95, 0.9, 0.85)), verts=20)
+    kit.cyl(0.72, 0.12, (x - 4, y - 2, 3.35), kit.mat("icing", (0.95, 0.5, 0.65)), verts=20)
+    kit.cyl(0.05, 0.4, (x - 4, y - 2, 3.6), kit.mat("candle", (0.4, 0.6, 0.95)), verts=8)
+    kit.sphere(0.07, (x - 4, y - 2, 3.85), kit.mat("flame", (1, 0.8, 0.3), emit=12, emit_color=(1, 0.7, 0.3)), seg=6)
+    kit.point((x - 4, y - 2, 4.0), (1, 0.7, 0.35), 60, 0.1)
+    props.box((1.4, 0.9, 1.8), (x + 1.5, y - 4, 0.9), kit.mat("backpack", (0.8, 0.25, 0.2), rough=0.7), 0.3)
+    props.box((1.6, 1.6, 0.2), (x - 6.5, y - 2, 1.6), wood, 0.05)                    # chair
+    props.box((1.6, 0.2, 1.8), (x - 6.5, y - 2.7, 2.5), wood, 0.05)
+    kit.point((x, y + 1, 9.5), (1, 0.85, 0.65), 160, 2.0)                             # warm ceiling bulb
+    kit.area((wx0, y + 6.5, wz), (x, y - 4, 2), (0.6, 0.7, 1.0), 260, 5.0) if hasattr(kit, "area") else None
 
 
 def checker_floor(size, xy, c1, c2, scale):
@@ -452,6 +526,7 @@ def checker_floor(size, xy, c1, c2, scale):
 
 
 def classroom(S):
+    S.interior = True
     x, y = CLS.x, CLS.y
     back_wall_dress()
     wall = props.tex("plaster", (0.62, 0.82, 0.86))
@@ -704,14 +779,19 @@ def s10(k, F):  # I don't remember my birthday.
 def s11(k, F):  # Or my mom's voice. Or my dog's name.
     S = stage("night")
     apartment(S)
-    kai = place(S, "Kai", (APT.x - 1, APT.y - 3, 0), 0, "sad")
-    kai.arm("R", 1, 80)
-    kai.arm("L", 1, 80)
-    kai.look(1, 0, -30)
-    photo = props.box((1.8, 0.08, 1.4), tuple(kai.world((0, -1.9, 3.4))), kit.mat("photoframe", (0.95, 0.93, 0.88)), 0.03)
-    blur = props.box((1.5, 0.09, 1.1), tuple(kai.world((0, -1.95, 3.4))), kit.mat("photoblur", (0.6, 0.55, 0.6), rough=1.0), 0.02)
-    photo.rotation_euler = blur.rotation_euler = (R(-20), 0, kai.root.rotation_euler.z)
-    S.cam_at(tuple(kai.world((0.6, -4.5, 4.6))), tuple(kai.world((0, -1.9, 3.4))), lens=34, allow_close=True)
+    kai = place(S, "Kai", (APT.x + 1, APT.y - 5.2, 0), 0, "sad")
+    face(kai, (APT.x - 1.5, APT.y + 2))
+    bpy.context.view_layer.update()
+    kai.arm("R", 1, 55)
+    kai.arm("L", 1, 55)
+    kai.look(1, 0, -18)
+    photo = props.box((1.1, 0.08, 0.85), (0, 0, 0), kit.mat("photoframe", (0.95, 0.93, 0.88)), 0.03)
+    blur = props.box((0.9, 0.09, 0.65), (0, 0, 0), kit.mat("photoblur", (0.6, 0.55, 0.6), rough=1.0), 0.02)
+    for o, dy in ((photo, 0.0), (blur, 0.05)):
+        o.location = kai.world((0, 1.35 + dy, 2.1))
+        o.rotation_euler = (R(60), 0, kai.root.rotation_euler.z)
+    S.drone([(1, V((APT.x - 2.4, APT.y + 1.6, 4.6)), V((APT.x + 1, APT.y - 5.2, 2.9))),
+             (F, V((APT.x - 2.0, APT.y + 1.0, 4.5)), V((APT.x + 1, APT.y - 5.2, 2.9)))], lens=38, fstop=2.0, allow_close=True)
     return S
 
 
@@ -900,6 +980,7 @@ def s24(k, F):  # For a week, it worked.
 
 
 def canteen(S):
+    S.interior = "big"
     """Canteen in the kids-reference look: the built room + yellow/blue checker, bunting, LUNCH banner, posters."""
     _canteen(S)
     cx, cy = CANTEEN
@@ -1052,18 +1133,36 @@ def styled(fn):
         chars = [c for c in S.chars.values() if not c.root.hide_render]
         hero = S.chars.get("Kai") if "Kai" in S.chars else (chars[0] if chars else None)
         cam = getattr(S, "camera", None)
-        if kind in ("night", "dusk", "sunset"):
+        if getattr(S, "interior", False):                    # lamp-lit room like the reference living room
+            looks._render_common(0.0)
+            big = S.interior == "big"
+            looks._kill_suns(0.6 if big else 0.15, (1.0, 0.9, 0.78) if big else (0.6, 0.7, 1.0))
+            looks._world((0.55, 0.5, 0.45), 0.5) if big else looks._world((0.05, 0.07, 0.14), 0.4)
+            c0 = hero.root.location if hero else APT
+            x, y = c0.x, c0.y
+            looks._area("ikey", (x + 3, y + 4, 6.5), (x, y, 3), 1800, (1.0, 0.72, 0.45), 6)
+            looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 550, (0.75, 0.8, 1.0), 8)
+            if hero:
+                looks._area("irim", tuple(hero.world((1.5, 3.5, 5))), tuple(hero.head_pt()), 350, (1.0, 0.85, 0.7), 2)
+        elif kind in ("night", "dusk", "sunset"):
             tgt = hero.head_pt() if hero else cam.location + cam.matrix_world.to_quaternion() @ V((0, 0, -10))
             d = max(4.5, min(14.0, (cam.location - tgt).length * 0.55))
             looks.mode_a(S, tgt, side=-1, dist=d, key=650 * (d / 5.5) ** 2, night=True, neon=False)
         else:
-            looks._render_common(0.0)
+            looks._render_common(0.35)
             for o in bpy.data.objects:
                 if o.type == "LIGHT" and o.data.type == "SUN":
-                    o.data.color = (1.0, 0.9, 0.76)
+                    o.data.color = (1.0, 0.88, 0.72)
                     o.data.angle = R(4)
+                    o.data.energy = max(o.data.energy, 4.5)
             if not bpy.context.scene.world.node_tree.nodes.get("BACKDROP") or True:
-                looks._world((0.3, 0.5, 0.9), 0.75, top=(0.08, 0.25, 0.75))
+                looks._world((0.3, 0.55, 0.98), 1.0, top=(0.1, 0.33, 0.88), light=(0.85, 0.82, 0.78), light_strength=0.55)
+            if not any(o.type == "LIGHT" and o.data.type == "SUN" for o in bpy.data.objects):
+                sd = bpy.data.lights.new("daysun", "SUN")
+                sd.energy, sd.color, sd.angle = 4.5, (1.0, 0.88, 0.72), R(4)
+                so = bpy.data.objects.new("daysun", sd)
+                so.rotation_euler = (R(52), 0, R(-35))
+                bpy.context.scene.collection.objects.link(so)
         return S
     return run
 
