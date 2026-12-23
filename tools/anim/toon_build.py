@@ -457,7 +457,7 @@ def curve_clump(name, pts, r0, mat, r_tip=0.05):
     return o
 
 
-def fuse(name, parts, mat, voxel=0.035):
+def fuse(name, parts, mat, voxel=0.028):
     """Join hair pieces into one sculpted clay-like mesh (guide s5): voxel remesh + smooth.
     Where pieces met, a soft valley stays - those are the flowing grooves."""
     dg = bpy.context.evaluated_depsgraph_get()
@@ -478,7 +478,7 @@ def fuse(name, parts, mat, voxel=0.035):
     rm.mode = "VOXEL"
     rm.voxel_size = voxel
     sm = ob.modifiers.new("smooth", "SMOOTH")
-    sm.factor, sm.iterations = 0.6, 4
+    sm.factor, sm.iterations = 0.5, 1                 # keep the valleys between locks = sculpted grooves
     dg = bpy.context.evaluated_depsgraph_get()
     fused = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
     ob.modifiers.clear()
@@ -554,27 +554,23 @@ def build_hair(name, style, hc, top, w, d, mat, seed):
                 b0 = crown + Vector((rnd.uniform(-0.25, 0.25), rnd.uniform(-0.2, 0.15), 0.05))
                 P.append(curve_clump(f"{name}_tuft{k}", [b0, b0 + Vector((rnd.uniform(-0.1, 0.1), -0.05, 0.18)),
                                                           b0 + Vector((rnd.uniform(-0.2, 0.2), -0.12, 0.3))], 0.1, mat, 0.01))
-    elif style == "pomp":                                    # swept side-part quiff, fused into one mass later
-        P.append(ball(name + "_skull", 0.5, (hc.x, hc.y - 0.06, top - 0.28), mat, (w * 1.06, d * 1.06, 0.62)))
-        part = hc.x - w * 0.26
-        for row in range(5):                                  # front row = the big wave; rows behind get lower
-            yf = 0.52 - row * 0.24
-            for k in range(4):
-                z0 = top - 0.12 + rnd.uniform(-0.03, 0.03)
-                s0 = Vector((part - 0.05, hc.y + d * yf + k * 0.05, z0))
-                peak = (0.42 if row == 0 else 0.3 - row * 0.04) - k * 0.05
-                m1 = Vector((part + w * 0.34, hc.y + d * (yf - 0.05), top + peak))
-                e1 = Vector((hc.x + w * 0.58, hc.y + d * (yf - 0.22), top - 0.3 - k * 0.06))
-                P.append(curve_clump(f"{name}_q{row}_{k}", [s0, m1, e1], 0.2 + rnd.uniform(0, 0.03), mat, 0.35))
-        for k in range(5):                                    # left of the part: short, combed down
-            yf = 0.45 - k * 0.22
-            s0 = Vector((part + 0.05, hc.y + d * yf, top + 0.05))
-            e1 = Vector((hc.x - w * 0.58, hc.y + d * (yf - 0.1), top - 0.42))
-            P.append(curve_clump(f"{name}_l{k}", [s0, (s0 + e1) / 2 + Vector((-0.05, 0, 0.1)), e1], 0.18, mat, 0.4))
-        for k, (dx, dy) in enumerate(((0.62, -0.25), (0.55, -0.5), (-0.5, -0.55))):   # chunky pointed tufts
-            b0 = Vector((hc.x + w * dx * 0.8, hc.y + d * dy * 0.8, top - 0.25))
-            tip = b0 + Vector((w * 0.18 * (1 if dx > 0 else -1), d * 0.1 * (1 if dy > 0 else -1), -0.35))
-            P.append(curve_clump(f"{name}_tuft{k}", [b0, (b0 + tip) / 2, tip], 0.16, mat, 0.02))
+    elif style == "pomp":                                    # reference hero: big wavy mass swept up and back-right
+        P.append(ball(name + "_skull", 0.5, (hc.x, hc.y - 0.12, top - 0.22), mat, (w * 1.1, d * 1.12, 0.7)))
+        P.append(ball(name + "_back", 0.5, (hc.x, hc.y - d * 0.42, top - 0.55), mat, (w * 1.08, 0.5, 0.75)))
+        for k in range(7):                                    # thick waves from the forehead line, back over the top
+            fx = -0.42 + k * 0.14
+            s0 = Vector((hc.x + w * fx, hc.y + d * 0.53, top - 0.2))
+            m1 = Vector((hc.x + w * (fx + 0.12), hc.y + d * 0.2, top + 0.32 - abs(fx) * 0.25))
+            e1 = Vector((hc.x + w * (fx + 0.25), hc.y - d * 0.4, top + 0.05))
+            P.append(curve_clump(f"{name}_w{k}", [s0, m1, e1], 0.24, mat, 0.5))
+        for k, sx in enumerate((-1, 1)):                     # sides swept back over the ears
+            s0 = Vector((hc.x + sx * w * 0.5, hc.y + d * 0.35, top - 0.3))
+            e1 = Vector((hc.x + sx * w * 0.52, hc.y - d * 0.45, top - 0.5))
+            P.append(curve_clump(f"{name}_side{k}", [s0, (s0 + e1) / 2 + Vector((sx * 0.06, 0, 0.12)), e1], 0.24, mat, 0.5))
+        for k, (dx, dy, dz) in enumerate(((0.55, -0.5, -0.3), (0.3, -0.62, -0.1), (-0.45, -0.58, -0.35))):  # tufts
+            b0 = Vector((hc.x + w * dx * 0.8, hc.y + d * dy * 0.75, top + dz))
+            tip = b0 + Vector((w * 0.12 * (1 if dx > 0 else -1), -0.25, -0.25))
+            P.append(curve_clump(f"{name}_tuft{k}", [b0, (b0 + tip) / 2, tip], 0.17, mat, 0.03))
     elif style == "curly":
         k = 0
         for ring, (rr, z, n) in enumerate(((0.0, 0.42, 1), (0.3, 0.36, 7), (0.52, 0.18, 12), (0.6, -0.12, 12))):

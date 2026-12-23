@@ -103,9 +103,9 @@ def mode_a(S, target, side=-1, dist=7.0, key=900, night=True, neon=True):
     if night:
         _kill_suns(0.3, (0.55, 0.62, 1.0))           # cool moonlight so everyone stays readable
         _world(hx("0D0D12"), 1.0, top=tuple(c * 0.55 for c in hx("2A45C0")))
-    _area("keyWarm", t + right * side * dist * 0.8 - fwd * dist * 0.55 + V((0, 0, dist * 0.35)), t, key, hx("FF9A5C"), 2.5)
+    _area("keyWarm", t + right * side * dist * 0.8 - fwd * dist * 0.55 + V((0, 0, dist * 0.35)), t, key, tuple(0.55 * a + 0.45 for a in hx("FF9A5C")), 2.5)
     _area("fillCool", t - right * side * dist * 0.8 - fwd * dist * 0.5 + V((0, 0, dist * 0.15)), t, key * 0.4, hx("B9B4FF"), 3.0)
-    _area("rim", t + fwd * dist * 0.9 + V((0, 0, dist * 0.45)), t, key * 1.3, (0.75, 0.85, 1.0), 2.0)
+    _area("rim", t + fwd * dist * 0.9 + V((0, 0, dist * 0.45)), t, key * 2.2, (0.75, 0.85, 1.0), 2.0)
     if neon and cam:                                     # thin blurred neon streaks far behind the subject
         mats = {c: _emit(c) for c in ("8A2BFF", "2A45C0", "E0303A")}
         import random

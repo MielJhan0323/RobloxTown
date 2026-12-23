@@ -385,12 +385,12 @@ def face_ref(skin, expr, blink=False):
 
 # ---- "aura" style: the anime-Roblox reference - almond eyes (white + coloured iris + upper lash line),
 # ---- thin brows, small smirk mouth, optional star sparkles. Written to faces_aura/.
-IRIS = [(120, 130, 210)]
+IRIS = [(150, 165, 220)]
 
 
 def _aura_eye(d, x, y, kind="normal", side="L", look=(0.0, 0.0)):
     cx, cy = P(x, y)
-    rx, ry = 0.075 * W * SS, 0.042 * H * SS
+    rx, ry = 0.058 * W * SS, 0.034 * H * SS          # smaller, calmer eyes like the reference
     lw = int(4 * SS)
     if kind in ("closed", "closed_happy"):
         a0, a1 = (200, 340) if kind == "closed_happy" else (20, 160)
@@ -438,7 +438,7 @@ def face_aura(skin, expr, blink=False):
     SKIN[0] = skin
     im = Image.new("RGBA", (W * SS, H * SS), skin)
     d = ImageDraw.Draw(im)
-    xl, xr = CX - 0.132, CX + 0.132                 # eyes ~0.4 head-widths apart (guide s4)
+    xl, xr = CX - 0.145, CX + 0.145                 # eyes ~0.4 head-widths apart (guide s4)
     ey = EYE_Y + 0.04
     kind = "normal"
     look = (0.0, 0.0)
