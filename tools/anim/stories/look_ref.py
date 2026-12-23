@@ -21,7 +21,7 @@ from stories.zero_1 import bright
 
 R = math.radians
 V = Vector
-PACK = "alpha-mark"
+PACK = os.environ.get("ITT_PACK", "toon")       # toon = our own Blender-built characters
 LIV = V((-3400.0, -3505.0, 0))
 
 
@@ -86,6 +86,8 @@ def denim():
 
 
 def hoodie_kid(S, c, color=(0.42, 0.2, 0.62), skin=(0.95, 0.72, 0.52)):
+    if PACK == "toon":
+        return                                       # our own characters already wear real fabric
     """Dress a character like the reference kid: knit hoodie (torso + sleeves), denim legs, skin hands,
     ribbed cuffs, white drawstrings, white sneakers."""
     hood, jeans = knit(color), denim()
@@ -139,6 +141,8 @@ def lift_hair(c, dz):
 
 
 def dad_outfit(S, c):
+    if PACK == "toon":
+        return
     """Reference dad: teal canvas jacket over a white tee, brown trousers, dark hair."""
     jacket = props.tex("fabric", (0.2, 0.42, 0.45))
     pants = props.tex("fabric", (0.32, 0.2, 0.12))
@@ -282,7 +286,7 @@ def s02(k, F):
     dad_outfit(S, dad)
     bpy.context.scene.frame_set(1)
     bpy.context.view_layer.update()
-    hand = next(o for o in kid.arms["L"].children if o.name.startswith("dress_hand"))
+    hand = next(o for o in kid.arms["L"].children if o.name.startswith(("dress_hand", "Narrator_handL")))
     pts = [hand.matrix_world @ V(c) for c in hand.bound_box]
     top = max(p.z for p in pts)                                        # top of the hand block itself
     ctr = hand.matrix_world.translation
@@ -293,7 +297,7 @@ def s02(k, F):
     allow(S, "Narrator", "Cousin")
     hp = kid.head_pt()
     cam = kid.world((-2.3, 9.8, kid.meta["shoulder"] + 0.9))
-    S.cam_at(cam, kid.world((-1.0, 0.8, kid.meta["shoulder"] - 0.3)), lens=70, fstop=2.4, allow_close=True)
+    S.cam_at(cam, kid.world((-0.5, 0.8, kid.meta["shoulder"] - 0.1)), lens=66, fstop=2.4, allow_close=True)
     return S
 
 

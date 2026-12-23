@@ -60,7 +60,8 @@ class Char:
         self.arms = {"L": g("armL"), "R": g("armR")}
         self.legs = {"L": g("legL"), "R": g("legR")}
         self.meta = stage.meta[name]
-        self.head = [o for o in self.neck.children if o.data and len(o.data.vertices) == 517][0]
+        self.head = [o for o in self.neck.children if o.get("is_head") or (o.data and hasattr(o.data, "vertices")
+                                                                          and len(o.data.vertices) == 517)][0]
         self.heads = {}
         self.tl = []
         self.cur = None

@@ -386,11 +386,14 @@ def main():
     out = meta_p.parent / ("faces_ref" if style == "ref" else "faces")
     draw = face_ref if style == "ref" else face
     for name, m in meta.items():
-        a = Image.open(m["atlas"]).convert("RGBA")
-        aw, ah = a.size
-        u0, u1, v0, v1 = m["face_uv"]
-        skin = a.getpixel((round(u0 * aw) + 3, round((1 - v1) * ah) + 3))
-        skin = tuple(skin[:3]) + (255,)
+        if m.get("skin"):                       # our own toon characters store their skin colour (linear)
+            skin = tuple(round(255 * c) for c in m["skin"]) + (255,)
+        else:
+            a = Image.open(m["atlas"]).convert("RGBA")
+            aw, ah = a.size
+            u0, u1, v0, v1 = m["face_uv"]
+            skin = a.getpixel((round(u0 * aw) + 3, round((1 - v1) * ah) + 3))
+            skin = tuple(skin[:3]) + (255,)
         d = out / name
         d.mkdir(parents=True, exist_ok=True)
         for e in EXPR:

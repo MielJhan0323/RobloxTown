@@ -22,7 +22,7 @@ from stories.shadow_ahead import _char_objs, allow, face, walker, yaw_to
 
 R = math.radians
 V = Vector
-PACK = "alpha-mark"
+PACK = __import__("os").environ.get("ITT_PACK", "toon")   # toon = our own Blender-built characters
 ROOF = V((-2200.0, -3505.0, 0))
 APT = V((-2500.0, -3505.0, 0))
 CLS = V((-2800.0, -3505.0, 0))
@@ -320,7 +320,8 @@ def hunter(S, model, xy, yaw=0):
 
     def paint():
         heads = set(c.heads.values()) | {c.head}
-        for o in _char_objs(c):
+        objs = set(_char_objs(c)) | {o for o in bpy.data.collections["CH_" + c.name].all_objects if o.type in ("MESH", "CURVE")}
+        for o in objs:
             if o not in heads and not o.name.startswith(("mask", "Mask")) and o.active_material and \
                     not o.active_material.name.startswith(("mask", "maskeye")):
                 for sl in o.material_slots:
@@ -328,10 +329,21 @@ def hunter(S, model, xy, yaw=0):
                     sl.material = dark
     S.hunters = getattr(S, "hunters", []) + [paint]
     hp = c.head_pt()
-    mask = kit.box((1.3, 0.15, 1.2), tuple(c.world((0, 0.62, c.meta["shoulder"] + 0.6))), kit.mat("mask", (0.95, 0.95, 0.92)), 0.15)
+    bpy.context.view_layer.update()
+    hb = [c.head.matrix_world @ V(q) for q in c.head.bound_box]          # fit the mask to the real head
+    hctr = sum(hb, V()) / 8
+    fwd = -(c.world((0, 1, 0)) - c.pos).normalized()                  # the face side of the toon head
+    front = max((q - hctr).dot(fwd) for q in hb)
+    hh = max(q.z for q in hb) - min(q.z for q in hb)
+    yaw = math.atan2(fwd.y, fwd.x) - math.pi / 2
+    mask = kit.box((hh * 1.05, 0.15, hh * 0.85), tuple(hctr + fwd * (front + 0.04)), kit.mat("mask", (0.95, 0.95, 0.92)), 0.15)
+    mask.rotation_euler = (0, 0, yaw)
     attach(mask, c.neck)
-    for sx in (-0.3, 0.3):
-        e = kit.box((0.22, 0.05, 0.1), tuple(c.world((sx, 0.71, c.meta["shoulder"] + 0.75))), kit.mat("maskeye", (0.02, 0.02, 0.02)), 0)
+    rgt = (c.world((1, 0, 0)) - c.pos).normalized()
+    for sx in (-0.25, 0.25):
+        e = kit.box((hh * 0.2, 0.05, hh * 0.09), tuple(hctr + fwd * (front + 0.12) + rgt * (sx * hh) + V((0, 0, hh * 0.1))),
+                    kit.mat("maskeye", (0.02, 0.02, 0.02)), 0)
+        e.rotation_euler = (0, 0, yaw)
         attach(e, c.neck)
     return c
 
@@ -577,7 +589,7 @@ def s05(k, F):  # Big powers cost big things.
     return S
 
 
-def closeup(S, c, F, side=-1.2, dist=9.0, dz=0.7, lens=52, push=0.8, aim=(0.0, 0.2)):
+def closeup(S, c, F, side=-1.2, dist=9.5, dz=0.9, lens=50, push=0.8, aim=(0.0, 0.5)):
     """Reference-style close-up: camera at eye level in front of the face (slightly to one side),
     long lens + shallow focus, with a slow push-in over the shot."""
     sh = c.meta["shoulder"] * c.root.scale.z
