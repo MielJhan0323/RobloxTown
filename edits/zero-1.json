@@ -86,7 +86,11 @@
    "transition": "flash",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "lines": true
+   },
    "dur": 3.58
   },
   {
@@ -100,7 +104,12 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "motion": "punch",
+    "lines": true
+   },
    "dur": 1.14
   },
   {
@@ -114,7 +123,9 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "lines": true
+   },
    "dur": 1.64
   },
   {
@@ -128,7 +139,9 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "motion": "punch"
+   },
    "dur": 3.2
   },
   {
@@ -198,7 +211,12 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "motion": "punch",
+    "lines": true
+   },
    "dur": 1.56
   },
   {
@@ -268,7 +286,11 @@
    "transition": "cut",
    "grade": "cool",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "lines": true
+   },
    "dur": 1.63
   },
   {
@@ -366,7 +388,12 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "motion": "punch",
+    "lines": true
+   },
    "dur": 1.28
   },
   {
@@ -380,7 +407,11 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "lines": true
+   },
    "dur": 2.26
   },
   {
@@ -394,7 +425,12 @@
    "transition": "cut",
    "grade": "neutral",
    "placeholder": null,
-   "override": {},
+   "override": {
+    "transition": "flash",
+    "transition_dur": 0.18,
+    "motion": "punch",
+    "lines": true
+   },
    "dur": 2.917
   }
  ],

@@ -611,7 +611,7 @@ def s05(k, F):  # Big powers cost big things.
     return S
 
 
-def closeup(S, c, F, side=-1.2, dist=9.5, dz=0.9, lens=50, push=0.8, aim=(0.0, 0.5)):
+def closeup(S, c, F, side=-1.2, dist=9.5, dz=0.4, lens=50, push=0.8, aim=(0.0, 0.5)):
     """Reference-style close-up: camera at eye level in front of the face (slightly to one side),
     long lens + shallow focus, with a slow push-in over the shot."""
     sh = c.meta["shoulder"] * c.root.scale.z
@@ -1068,5 +1068,113 @@ def styled(fn):
     return run
 
 
-SHOTS = {i: styled(globals()[f"s{i:02d}"]) for i in range(1, 29)}
+# ---------------------------------------------------------------- anime camera grammar
+# per shot: tilt = dutch roll (deg), low = drop the camera + look up (hero angle), snap = fast zoom-in at the cut,
+# push = slow lens creep over the shot, lines = flickering anime focus lines around the frame edge
+ANIME = {
+    1: dict(snap=True, push=1.12),
+    2: dict(tilt=-6, push=1.1),
+    3: dict(tilt=5, snap=True),
+    4: dict(tilt=-5, snap=True),
+    5: dict(low=True, tilt=8, push=1.15),
+    6: dict(low=True, snap=True, lines=True, push=1.18),
+    7: dict(low=True, tilt=-12, lines=True, snap=True),
+    8: dict(low=True, tilt=10, lines=True, snap=True),
+    9: dict(low=True, tilt=-8, snap=True, push=1.1),
+    10: dict(push=1.12),
+    11: dict(tilt=6, push=1.1),
+    12: dict(low=True, push=1.08),
+    13: dict(tilt=-10, snap=True),
+    14: dict(tilt=12, snap=True, lines=True),
+    15: dict(tilt=-7, push=1.1),
+    16: dict(tilt=9, push=1.2),
+    17: dict(tilt=-9, snap=True),
+    18: dict(low=True, tilt=-10, push=1.12),
+    19: dict(low=True, tilt=12, snap=True, lines=True),
+    20: dict(tilt=-6, push=1.1),
+    21: dict(low=True, push=1.08),
+    22: dict(push=1.08),
+    23: dict(tilt=4, push=1.08),
+    24: dict(push=1.06),
+    25: dict(tilt=-8, snap=True),
+    26: dict(low=True, tilt=14, snap=True, lines=True),
+    27: dict(low=True, tilt=-12, snap=True, lines=True, push=1.15),
+    28: dict(low=True, tilt=8, snap=True, lines=True, push=1.2),
+}
+
+
+def focus_lines(cam, F, n=60, seed=1):
+    """Anime speed/focus lines: thin white wedges around the frame edge, parented to the camera, flickering."""
+    import bmesh
+    rnd = random.Random(seed)
+    m = kit.mat("focusline", (1, 1, 1), emit=4.0, emit_color=(1, 1, 1))
+    d = 1.2                                                     # distance in front of the lens
+    half = d * 18.0 / cam.data.lens * 1.25                      # ~frame half-height at that distance (+margin)
+    objs = []
+    for k in range(n):
+        a = rnd.uniform(0, 2 * math.pi)
+        r0 = half * rnd.uniform(0.62, 0.8)
+        r1 = half * 1.6
+        w = half * rnd.uniform(0.004, 0.012)
+        ca, sa = math.cos(a), math.sin(a)
+        px, py = -sa, ca
+        me = bpy.data.meshes.new("fl")
+        bm = bmesh.new()
+        vs = [bm.verts.new((ca * r0, sa * r0, -d)), bm.verts.new((ca * r1 + px * w, sa * r1 + py * w, -d)),
+              bm.verts.new((ca * r1 - px * w, sa * r1 - py * w, -d))]
+        bm.faces.new(vs)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new("fl", me)
+        bpy.context.scene.collection.objects.link(o)
+        me.materials.append(m)
+        o.parent = cam
+        o.visible_shadow = False
+        for f in range(1, F + 1, 2):                             # flicker on twos
+            o.hide_render = rnd.random() < 0.45
+            o.keyframe_insert("hide_render", frame=f)
+        objs.append(o)
+    return objs
+
+
+def anime(n, S, F):
+    a = ANIME.get(n)
+    cam = getattr(S, "camera", None)
+    if not a or not cam:
+        return
+    if a.get("low"):
+        cam.delta_location = (0, 0, -1.2)
+        cam.delta_rotation_euler = (R(7), 0, 0)
+    if a.get("tilt"):
+        r = cam.delta_rotation_euler
+        cam.delta_rotation_euler = (r[0], r[1], R(a["tilt"]))
+    L = cam.data.lens
+    push = a.get("push", 1.05)
+    if a.get("snap"):                                           # whip-in: wide for 3 frames, snap to framing
+        cam.data.lens = L * 0.7
+        cam.data.keyframe_insert("lens", frame=1)
+        cam.data.lens = L
+        cam.data.keyframe_insert("lens", frame=4)
+    else:
+        cam.data.lens = L
+        cam.data.keyframe_insert("lens", frame=1)
+    cam.data.lens = L * push
+    cam.data.keyframe_insert("lens", frame=max(F, 5))
+    if cam.data.animation_data and cam.data.animation_data.action:
+        for fc in cam.data.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "QUAD"
+                kp.easing = "EASE_OUT"
+    # focus lines are added in the edit (tools/video.py "lines" override): in 3D the depth of field blurs them
+
+
+def animed(n, fn):
+    def run(k, F):
+        S = fn(k, F)
+        anime(n, S, F)
+        return S
+    return run
+
+
+SHOTS = {i: animed(i, styled(globals()[f"s{i:02d}"])) for i in range(1, 29)}
 SHOTS[101] = t01

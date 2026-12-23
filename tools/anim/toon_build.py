@@ -34,7 +34,7 @@ CAST = {
     "Narrator": dict(skin=hx("E3B07F"), top="hoodie", top_c=hx("4F6FA8"), pants=hx("3E5C8C"), shoes=hx("F2F2EE"),
                      hair="messy", hair_c=hx("5A3520"), stripe=hx("D93A30")),
     # Kai / Zero: untouchable hero look - silver swept-up spikes, black high-collar jacket, white tee, all black + gold
-    "Kai": dict(skin=hx("C98B5E"), top="jacket", top_c=hx("15161F"), top2=hx("F2F2F2"), pants=hx("1A1A22"),
+    "Kai": dict(skin=hx("C98B5E"), top="jacket", top_c=hx("2E3346"), top2=hx("F2F2F2"), pants=hx("1A1A22"),
                 shoes=hx("F2F2EE"), hair="spiky", hair_c=hx("DCDFE8"), stripe=hx("E4BB49")),
     "Crowd3": dict(skin=hx("E3B07F"), top="stripes", top_c=hx("2E5FB8"), top2=hx("EFE6CF"), pants=hx("8A8A86"),
                    shoes=hx("F2F2EE"), hair="quiff", hair_c=hx("3A7BE8"), stripe=hx("F2C230")),

@@ -155,12 +155,47 @@ def render_segment(slug: str, shot: dict, idx: int, nframes: int, w: int, h: int
     if out.exists():
         return out
     graph = f"{pre}trim=end_frame={nframes},{cover},{motion},{grade},format=yuv420p[v]"
+    if shot.get("lines"):                                 # anime focus lines over the shot (big beats)
+        ldir = focus_lines_frames(w, h)
+        inputs = [*inputs, "-framerate", str(FPS), "-stream_loop", "-1", "-i", ldir / "l_%03d.png"]
+        graph = (f"{pre}trim=end_frame={nframes},{cover},{motion},{grade}[b];"
+                 f"[1:v]format=rgba[l];[b][l]overlay=0:0:shortest=1,format=yuv420p[v]")
     tmp = out.with_suffix(".tmp")
     run(["ffmpeg", *inputs, "-filter_complex", graph, "-map", "[v]", "-frames:v", nframes, "-an",
          "-c:v", "libx264", "-preset", "ultrafast" if preview else "veryfast", "-crf", "20" if preview else "12",
          "-r", FPS, "-f", "mp4", tmp])
     tmp.replace(out)  # atomic: a failed render never leaves a half-written cache file
     return out
+
+
+def focus_lines_frames(w, h, n=24):
+    """Anime focus/speed lines: thin white wedges from the frame edge toward the centre, redrawn on twos."""
+    d = ROOT / "output" / "cache" / "fx" / f"lines_{w}x{h}"
+    if (d / f"l_{n:03d}.png").exists():
+        return d
+    d.mkdir(parents=True, exist_ok=True)
+    from PIL import ImageDraw, ImageFilter
+    rng = np.random.default_rng(5)
+    cx, cy = w / 2, h * 0.42
+    R = (w * w + h * h) ** 0.5
+    for k in range(1, n + 1):
+        if k % 2 == 0:
+            im.save(d / f"l_{k:03d}.png")
+            continue
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        for _ in range(70):
+            a = rng.uniform(0, 2 * np.pi)
+            r0 = rng.uniform(0.36, 0.5) * min(w, h) * 1.25
+            wd = rng.uniform(0.004, 0.012) * R
+            ca, sa = np.cos(a), np.sin(a)
+            p0 = (cx + ca * r0, cy + sa * r0)
+            p1 = (cx + ca * R + -sa * wd, cy + sa * R + ca * wd)
+            p2 = (cx + ca * R - -sa * wd, cy + sa * R - ca * wd)
+            dr.polygon([p0, p1, p2], fill=(255, 255, 255, int(rng.uniform(150, 230))))
+        im = im.filter(ImageFilter.GaussianBlur(0.6))
+        im.save(d / f"l_{k:03d}.png")
+    return d
 
 
 # ------------------------------------------------------------------ fx layer
