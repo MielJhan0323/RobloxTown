@@ -43,6 +43,7 @@ Style reference: `reference/` — when unsure, pull frames with ffmpeg and look.
   via `python tools/tts_local.py <slug>` with `voice.prefer = "stock"`; tell the user it's the fallback.
 - Music: user's `TEMPOREX - Numbers` instrumental loop (`output/music/`), set via the top-level
   `override.music` in `edits/<slug>.json`, ~-7.5 dB under the voice.
+  File: `output/music/temporex_numbers.mp3` (not in git; re-upload after a fresh machine).
 
 ## Character models (rebuild after a fresh machine)
 - Source: the Roblox Studio export in the user's Drive folder https://drive.google.com/drive/folders/1z7_Iix7L0eJXKin_LJSM_3UclEuXOqBx
