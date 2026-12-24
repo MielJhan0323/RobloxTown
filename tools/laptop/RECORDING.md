@@ -33,3 +33,20 @@ When the user says **"record <slug>"**:
 
 Tips: same lighting/sky across a story; avoid UI, grid, selection outlines in frame; if a shot
 can't be built exactly, get as close as possible and note it for the user.
+
+## Connect laptop Claude to the Roblox Studio workspace (one-time setup)
+
+Roblox Studio has a built-in MCP server. Once it's connected, Claude Code on the laptop can see and
+edit the open place directly: explore `workspace` (e.g. `workspace.Town.Sets`), run Luau, read and edit
+scripts, insert Creator Store assets, and start or stop play mode. No more pasting into the command bar.
+
+1. Update Roblox Studio to the latest version and open your place.
+2. In Studio: **Assistant** > **Assistant Settings** > **MCP Servers** > **Quick connect**, and turn on
+   **Claude Code**. (If Claude Code isn't listed, restart Studio once.)
+3. If Quick connect doesn't work, add it by hand in Terminal, from `~/RobloxTown`:
+   `claude mcp add --transport stdio Roblox_Studio -- /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`
+4. Restart Claude (`/exit`, then `claude` in `~/RobloxTown`) and type `/mcp`: `Roblox_Studio` should be connected.
+5. Check it: ask "list what's in workspace.Town.Sets". In Studio, **Assistant** > **...** > **Manage MCP
+   Servers** shows the connection.
+
+Note: a connected client can read and change any place you open in Studio, so only connect Claude.
