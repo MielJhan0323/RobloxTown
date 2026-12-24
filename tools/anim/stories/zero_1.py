@@ -1192,10 +1192,11 @@ def motes(S, F, n=60, seed=4, snow=False):
         return
     rnd = random.Random(seed)
     m = kit.mat("mote", (1, 1, 1), emit=1.5 if not snow else 0.6, emit_color=(1, 0.97, 0.9))
-    tgt = cam.matrix_world.translation + (cam.matrix_world.to_quaternion() @ V((0, 0, -8)))
+    q = cam.matrix_world.to_quaternion()
     for k in range(n):
-        p0 = tgt + V((rnd.uniform(-6, 6), rnd.uniform(-6, 6), rnd.uniform(-3, 5)))
-        o = kit.sphere(rnd.uniform(0.025, 0.06) * (1.6 if snow else 1), tuple(p0), m, seg=6)
+        dist = rnd.uniform(5, 16)                       # never right in front of the lens / a face
+        p0 = cam.matrix_world.translation + q @ V((rnd.uniform(-0.5, 0.5) * dist, rnd.uniform(-0.7, 0.7) * dist, -dist))
+        o = kit.sphere(rnd.uniform(0.018, 0.035) * (1.6 if snow else 1), tuple(p0), m, seg=6)
         o.visible_shadow = False
         fall = (rnd.uniform(1.5, 3.0) if snow else rnd.uniform(-0.3, 0.3)) * F / 30
         o.keyframe_insert("location", frame=1)
@@ -1227,6 +1228,20 @@ def birds(S, F, n=4, seed=9):
         root.keyframe_insert("location", frame=max(F, 2))
 
 
+def string_lights(x, y, w=16, z=9.2, n=22):
+    """Warm fairy lights strung along the back wall (reference interiors)."""
+    m = kit.mat("fairy", (1, 0.85, 0.55), emit=8, emit_color=(1, 0.78, 0.45))
+    wire = kit.mat("fairywire", (0.2, 0.18, 0.15))
+    for yw in (y + 7.4, y - 7.8):
+      for k in range(n):
+        t = k / (n - 1)
+        bx = x - w / 2 + w * t
+        sag = 0.7 * (1 - (2 * t - 1) ** 2)
+        kit.sphere(0.09, (bx, yw, z - sag), m, seg=8).visible_shadow = False
+        if k:
+            kit.box((w / (n - 1), 0.02, 0.02), (bx - w / (n - 1) / 2, yw, z - sag + 0.03), wire, 0)
+
+
 def styled(fn):
     """Reference look: soft pastel daylight everywhere outside, warm soft lamp light inside. No neon."""
     def run(k, F):
@@ -1242,8 +1257,9 @@ def styled(fn):
             looks._world((0.62, 0.58, 0.52), 0.6) if big else looks._world((0.2, 0.22, 0.3), 0.6)
             c0 = hero.root.location if hero else APT
             x, y = c0.x, c0.y
-            looks._area("ikey", (x + 3, y + 4, 6.5), (x, y, 3), 1300, (1.0, 0.8, 0.6), 9)
-            looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 700, (0.85, 0.88, 1.0), 10)
+            looks._area("ikey", (x + 4, y + 5, 7.5), (x, y, 3), 1500, (1.0, 0.8, 0.6), 3)
+            looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 380, (0.85, 0.88, 1.0), 10)
+            string_lights(x, y, z=6.8)
         else:
             soft_day()
             birds(S, F)
