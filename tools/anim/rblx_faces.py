@@ -390,7 +390,7 @@ IRIS = [(70, 155, 125)]
 
 def _aura_eye(d, x, y, kind="normal", side="L", look=(0.0, 0.0)):
     cx, cy = P(x, y)
-    rx, ry = 0.085 * W * SS, 0.07 * H * SS          # big round expressive eyes (IG reference)
+    rx, ry = 0.105 * W * SS, 0.095 * H * SS          # big round expressive eyes (IG reference)
     lw = int(4 * SS)
     if kind in ("closed", "closed_happy"):
         a0, a1 = (200, 340) if kind == "closed_happy" else (20, 160)
@@ -438,7 +438,7 @@ def face_aura(skin, expr, blink=False):
     SKIN[0] = skin
     im = Image.new("RGBA", (W * SS, H * SS), skin)
     d = ImageDraw.Draw(im)
-    xl, xr = CX - 0.145, CX + 0.145                 # eyes ~0.4 head-widths apart (guide s4)
+    xl, xr = CX - 0.165, CX + 0.165                 # big anime eyes, set apart (IG reference)
     ey = EYE_Y + 0.04
     kind = "normal"
     look = (0.0, 0.0)

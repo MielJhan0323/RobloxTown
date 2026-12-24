@@ -1134,16 +1134,21 @@ def soft_day():
     if not suns:
         sd = bpy.data.lights.new("daysun", "SUN")
         so = bpy.data.objects.new("daysun", sd)
-        so.rotation_euler = (R(50), 0, R(-35))
+        so.rotation_euler = (R(62), 0, R(-40))
         sc.collection.objects.link(so)
         suns = [so]
     for o in suns:
-        o.data.energy = 2.4
-        o.data.color = (1.0, 0.95, 0.88)
-        o.data.angle = R(22)
-    looks._world((0.42, 0.62, 0.95), 0.85, top=(0.16, 0.38, 0.85), light=(0.82, 0.86, 0.94), light_strength=0.95)
+        o.rotation_euler = (R(58), 0, R(-115))           # low side sun: long readable soft shadows
+        o.data.energy = 3.6
+        o.data.color = (1.0, 0.93, 0.84)
+        o.data.angle = R(7)
+    sc.eevee.use_gtao = True
+    sc.eevee.gtao_distance = 2.5
+    sc.eevee.gtao_factor = 1.6
+    looks._world((0.42, 0.62, 0.95), 0.85, top=(0.16, 0.38, 0.85), light=(0.8, 0.85, 0.95), light_strength=0.6)
     sc.view_settings.exposure = 0.0
     clouds()
+    haze(0.0009)
 
 
 def clouds(n=14, seed=3):
@@ -1161,9 +1166,65 @@ def clouds(n=14, seed=3):
         c.z = rnd.uniform(40, 85)
         for b in range(5):
             r = rnd.uniform(7, 14)
-            o = kit.sphere(r, tuple(c + V((rnd.uniform(-14, 14), rnd.uniform(-4, 4), rnd.uniform(-3, 4)))), m, seg=12)
+            o = kit.sphere(r, tuple(c + V((rnd.uniform(-14, 14), rnd.uniform(-4, 4), rnd.uniform(-3, 4)))), m, seg=24)
+            o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
             o.scale.z = 0.7
             o.visible_shadow = False
+
+
+def haze(density):
+    """Soft aerial perspective: a thin bluish-white volume in the world so far buildings fade like the reference."""
+    w = bpy.context.scene.world
+    nt = w.node_tree
+    vs = nt.nodes.new("ShaderNodeVolumePrincipled")
+    vs.inputs["Density"].default_value = density
+    vs.inputs["Color"].default_value = (0.85, 0.9, 1.0, 1)
+    nt.links.new(vs.outputs[0], nt.nodes["World Output"].inputs["Volume"])
+    ee = bpy.context.scene.eevee
+    ee.volumetric_start, ee.volumetric_end = 2.0, 400.0
+    ee.volumetric_tile_size = "8"
+
+
+def motes(S, F, n=60, seed=4, snow=False):
+    """Ambience: slow drifting dust motes / snowflakes around the camera target (reference has snow + motes)."""
+    cam = getattr(S, "camera", None)
+    if cam is None:
+        return
+    rnd = random.Random(seed)
+    m = kit.mat("mote", (1, 1, 1), emit=1.5 if not snow else 0.6, emit_color=(1, 0.97, 0.9))
+    tgt = cam.matrix_world.translation + (cam.matrix_world.to_quaternion() @ V((0, 0, -8)))
+    for k in range(n):
+        p0 = tgt + V((rnd.uniform(-6, 6), rnd.uniform(-6, 6), rnd.uniform(-3, 5)))
+        o = kit.sphere(rnd.uniform(0.025, 0.06) * (1.6 if snow else 1), tuple(p0), m, seg=6)
+        o.visible_shadow = False
+        fall = (rnd.uniform(1.5, 3.0) if snow else rnd.uniform(-0.3, 0.3)) * F / 30
+        o.keyframe_insert("location", frame=1)
+        o.location = p0 + V((rnd.uniform(-0.8, 0.8), rnd.uniform(-0.5, 0.5), -fall + (0 if snow else 0.4)))
+        o.keyframe_insert("location", frame=max(F, 2))
+
+
+def birds(S, F, n=4, seed=9):
+    """A few small gulls gliding across the sky (reference ambience)."""
+    cam = getattr(S, "camera", None)
+    if cam is None:
+        return
+    rnd = random.Random(seed)
+    m = kit.mat("gull", (0.95, 0.95, 0.95), 0.7)
+    q = cam.matrix_world.to_quaternion()
+    base = cam.matrix_world.translation + q @ V((0, 0, -60))
+    right = q @ V((1, 0, 0))
+    for k in range(n):
+        p0 = base + right * rnd.uniform(-30, -10) + V((0, 0, rnd.uniform(14, 26)))
+        root = kit.empty(tuple(p0), name="gull")
+        for sd in (-1, 1):
+            w = kit.box((1.6, 0.5, 0.08), (p0.x + sd * 0.75, p0.y, p0.z), m, 0.02)
+            w.parent = root
+            w.matrix_parent_inverse = root.matrix_world.inverted()
+            w.rotation_euler = (0, R(-sd * 18), 0)
+            w.visible_shadow = False
+        root.keyframe_insert("location", frame=1)
+        root.location = p0 + right * rnd.uniform(25, 40) + V((0, 0, rnd.uniform(-2, 2)))
+        root.keyframe_insert("location", frame=max(F, 2))
 
 
 def styled(fn):
@@ -1185,6 +1246,8 @@ def styled(fn):
             looks._area("ifill", (x - 6, y + 4, 6), (x, y, 3), 700, (0.85, 0.88, 1.0), 10)
         else:
             soft_day()
+            birds(S, F)
+        motes(S, F)
         return S
     return run
 
