@@ -12,6 +12,7 @@ get CLAUDE.md
 get tools/laptop/RECORDING.md
 get tools/laptop/sync.sh
 get tools/laptop/StoryKit.lua
+get tools/laptop/GAME_DEV.md
 get scripts/INDEX.md
 get scripts/STYLE_GUIDE.md
 get scripts/CAST.md
