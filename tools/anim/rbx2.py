@@ -499,8 +499,8 @@ class Kid:
         """Both fists pumping (the 'HELLO!' pose)."""
         f, up = f0, True
         while f < f1:
-            z = 150 if up else 115
-            self.pose(f, arm_l=(0, 0, z), arm_r=(0, 0, z), el_l=40 if up else 90, el_r=40 if up else 90,
+            z = 125 if up else 100
+            self.pose(f, arm_l=(-15, 0, z), arm_r=(-15, 0, z), el_l=55 if up else 85, el_r=55 if up else 85,
                       head=(-8, 0, 0), chest=(-4, 0, 0))
             f += 7
             up = not up

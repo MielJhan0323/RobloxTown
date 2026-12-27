@@ -396,15 +396,20 @@ def window_mat(name, wall=(0.10, 0.11, 0.22), lit=(1.0, 0.78, 0.45), scale=0.45)
     b = nt.nodes["Principled BSDF"]
     br = nt.nodes.new("ShaderNodeTexBrick")
     br.inputs["Scale"].default_value = scale
-    br.inputs["Mortar Size"].default_value = 0.08
+    br.inputs["Mortar Size"].default_value = 0.25
     br.inputs["Color1"].default_value = (*lit, 1)
     br.inputs["Color2"].default_value = (lit[0] * 0.15, lit[1] * 0.15, lit[2] * 0.2, 1)
     br.inputs["Mortar"].default_value = (*rbx2.srgb(wall), 1)
     br.offset = 0.0
     tc = nt.nodes.new("ShaderNodeTexCoord")
     nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
+    inv = nt.nodes.new("ShaderNodeMath")
+    inv.operation = "MULTIPLY_ADD"
+    inv.inputs[1].default_value = -3.0
+    inv.inputs[2].default_value = 3.0          # 3 on window panes, 0 on the wall between them
+    nt.links.new(br.outputs["Fac"], inv.inputs[0])
     nt.links.new(br.outputs["Color"], b.inputs["Emission Color"])
-    nt.links.new(br.outputs["Fac"], b.inputs["Emission Strength"])
+    nt.links.new(inv.outputs[0], b.inputs["Emission Strength"])
     b.inputs["Base Color"].default_value = (*rbx2.srgb(wall), 1)
     b.inputs["Roughness"].default_value = 0.6
     return m
