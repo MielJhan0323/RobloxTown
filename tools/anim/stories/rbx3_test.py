@@ -75,12 +75,12 @@ def s03(kit, F):
     kai, milo, ash = cast()
     for o in (kai, ash):
         o.root.location = (0, 400, -60)
-    x = T3.ROAD / 2 + 3.6
+    x = T3.ROAD / 2 + 2.2
     milo.walk(1, int(F * 0.75), (x, 19, 0.3), (x, 9.5, 0.3), cadence=18)
     milo.set_face(1, "calm"); milo.blinks(1, F)
     milo.set_face(int(F * 0.75), "smile")
     milo.wave(int(F * 0.78), F, side="R")
-    T3.daylife(F, rng, near_y=(10, 40))
+    T3.daylife(F, rng, near_y=(32, 60))
     T3.drive(F, 2.6, -10, 60)
     T3.drive(F, -2.6, 70, 10, (0.2, 0.4, 0.8))
     tgt = rbx2.piv((x, 9.5, 5.5), name="focus")
@@ -88,7 +88,7 @@ def s03(kit, F):
     fl = bpy.context.object
     fl.data.energy = 900; fl.data.size = 6; fl.data.color = (1.0, 0.92, 0.85)
     fl.rotation_euler = (math.radians(70), 0, math.radians(-10))
-    cam = camera((x + 0.5, -3.5, 4.4), (x - 0.4, 14, 5.2), lens=34, fstop=4.0, focus=tgt)
+    cam = camera((x + 0.3, -3.5, 4.4), (x - 0.2, 14, 5.2), lens=34, fstop=4.0, focus=tgt)
     cam.keyframe_insert("location", frame=1)
     cam.location = (x + 0.4, -2.0, 4.5)
     cam.keyframe_insert("location", frame=F)

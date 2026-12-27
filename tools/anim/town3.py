@@ -298,7 +298,7 @@ def daylife(F, rng, exclude=None, near_y=(6, 45)):
     people = []
     bus_y = 30
     bus_stop(-(ROAD / 2 + 1.6), bus_y, -1)
-    cafe_tables(ROAD / 2 + 3.6, 16, 2)
+    cafe_tables(ROAD / 2 + 3.6, 38, 2)
     looks = [dict(hair=(0.12, 0.1, 0.1), shirt=(0.85, 0.4, 0.3), coat=None, pants=(0.2, 0.25, 0.4), scarf=None,
                   hair_style="short", iris="brown"),
              dict(hair=(0.85, 0.7, 0.4), shirt=(0.4, 0.5, 0.75), coat=(0.6, 0.45, 0.3), pants=(0.25, 0.25, 0.3),
@@ -316,7 +316,7 @@ def daylife(F, rng, exclude=None, near_y=(6, 45)):
         p.idle(1, F, 0.6); p.blinks(1, F); people.append(p)
     # 2 at the cafe tables
     for k in range(2):
-        p = rbx3.Hero(f"cafe{k}", (ROAD / 2 + 3.6 + (1.1 if k else -1.1), 16 + k * 3.0, 0.3),
+        p = rbx3.Hero(f"cafe{k}", (ROAD / 2 + 3.6 + (1.1 if k else -1.1), 38 + k * 3.0, 0.3),
                       yaw=math.radians(-90 if k == 0 else 90), exprs=("smile", "calm", "blink"), seed=50 + k, **looks[2 + k])
         p.set_face(1, "smile"); p.idle(1, F, 0.8); p.blinks(1, F); people.append(p)
     # walkers on the sidewalks, both directions
