@@ -10,13 +10,13 @@ from stories.rbx2_test import daylight, camera, epic_light
 
 
 def cast():
-    kai = rbx3.Hero("kai", (0, 0, 0), hair=(0.88, 0.90, 0.95), shirt=(0.10, 0.10, 0.12), coat=(0.10, 0.11, 0.14),
+    kai = rbx3.Hero("kai", (0, 0, 0), skin=(1.0, 0.82, 0.68), hair=(0.92, 0.94, 0.98), shirt=(0.10, 0.10, 0.12), coat=(0.10, 0.11, 0.14),
                     coat_inner=(0.15, 0.6, 0.9), pants=(0.10, 0.10, 0.12), iris="cyan", hair_style="wild",
                     exprs=("determined", "calm", "power", "blink"), seed=3, neon=(0.2, 0.85, 1.0))
-    milo = rbx3.Hero("milo", (-3.4, 0.4, 0), hair=(0.45, 0.24, 0.12), shirt=(0.30, 0.58, 0.32), coat=None,
+    milo = rbx3.Hero("milo", (-3.4, 0.4, 0), skin=(1.0, 0.8, 0.64), hair=(0.45, 0.24, 0.12), shirt=(0.30, 0.58, 0.32), coat=None,
                      pants=(0.22, 0.28, 0.42), boots=(0.35, 0.22, 0.14), scarf=(0.85, 0.22, 0.2),
                      iris="brown", hair_style="swept", exprs=("smile", "calm", "shocked", "blink"), seed=5)
-    ash = rbx3.Hero("ash", (3.4, 0.4, 0), hair=(0.25, 0.25, 0.28), shirt=(0.15, 0.15, 0.17), coat=(0.42, 0.43, 0.46),
+    ash = rbx3.Hero("ash", (3.4, 0.4, 0), skin=(0.98, 0.84, 0.72), hair=(0.25, 0.25, 0.28), shirt=(0.15, 0.15, 0.17), coat=(0.42, 0.43, 0.46),
                     coat_inner=(0.6, 0.12, 0.12), pants=(0.12, 0.12, 0.14), iris="red", hair_style="long",
                     exprs=("calm", "smirk", "angry", "blink"), seed=8)
     return kai, milo, ash
@@ -29,11 +29,15 @@ def s01(kit, F):
     kai, milo, ash = cast()
     kai.set_face(1, "determined"); milo.set_face(1, "smile"); ash.set_face(1, "smirk")
     kai.power_up(1, F)
-    milo.pose(1, arm_r=(0, 0, 150), el_r=40, head=(0, 0, 12))
+    milo.pose(1, arm_l=(0, 0, 150), el_l=40, head=(0, 0, 12))
     ash.pose(1, arm_l=(-20, 0, 8), el_l=60, head=(-4, 0, -10), chest=(0, 0, -10))
     for h in (kai, milo, ash):
         h.cloth(1, F, wind=1.0)
-    camera((0, -22, 4.5), (0, 0, 3.9), lens=42, fstop=11)
+    import os
+    if os.environ.get("CLOSE"):
+        camera((0, -15, 6.6), (0, 0, 6.6), lens=60, fstop=11)
+    else:
+        camera((0, -27, 4.8), (0, 0, 4.4), lens=42, fstop=11)
     return None
 
 

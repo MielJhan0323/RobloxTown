@@ -12,7 +12,57 @@ import bpy
 from mathutils import Vector
 
 import rbx2
-from rbx2 import mat, rbox, piv, cyl, sph, attach, _obj, srgb
+from rbx2 import piv, cyl, sph, attach, _obj, srgb
+
+
+def mat(name, color, rough=0.6, kind="plain", **kw):
+    """Flat matte colours: no bump, no sheen, no fabric texture (clean blocky look)."""
+    return rbx2.mat(name + "F", color, 0.55 if kind == "hair" else max(rough, 0.8), "plain", spec=0.2)
+
+
+def rbox(size, loc, m, parent=None, bevel=0.12, seg=4, name="b"):
+    """Square blocks: a hairline bevel and flat shading (the head alone stays a little rounded)."""
+    o = rbx2.rbox(size, loc, m, parent, 0.06 if name.endswith("_head") else (0.02 if bevel else 0.0), 1, name)
+    for p in o.data.polygons:
+        p.use_smooth = False
+    return o
+
+
+def _mesh(name, verts, faces, m):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    return o
+
+
+def blade(base, d, length, width, thick, m, twist=0.0):
+    """A flat angular hair lock: rectangular root, sharp tip, pointing along d (anime block hair)."""
+    d = Vector(d).normalized()
+    up = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((0, 1, 0))
+    a = d.cross(up).normalized()          # width axis
+    b = d.cross(a).normalized()           # thickness axis
+    if twist:
+        a, b = (a * math.cos(twist) + b * math.sin(twist)), (b * math.cos(twist) - a * math.sin(twist))
+    base = Vector(base)
+    w, t = width / 2, thick / 2
+    mid = base + d * length * 0.45
+    v = [base + a * w + b * t, base - a * w + b * t, base - a * w - b * t, base + a * w - b * t,
+         mid + a * w * 0.8 + b * t * 0.8, mid - a * w * 0.8 + b * t * 0.8, mid - a * w * 0.8 - b * t * 0.8,
+         mid + a * w * 0.8 - b * t * 0.8, base + d * length]
+    f = [(0, 1, 2, 3), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0),
+         (4, 8, 5), (5, 8, 6), (6, 8, 7), (7, 8, 4)]
+    return _mesh("lock", [tuple(x) for x in v], f, m)
+
+
+def block(c, size, m):
+    x, y, z = c
+    sx, sy, sz = (s_ / 2 for s_ in size)
+    v = [(x + i * sx, y + j * sy, z + k * sz) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]
+    f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    return _mesh("hblock", v, f, m)
 
 FACES3 = rbx2.ROOT / "output" / "models" / "rbx3" / "faces"
 
@@ -190,72 +240,68 @@ class Hero(rbx2.Kid):
 
     # ---------------------------------------------------------- hair
     def _hair3(self, N, hm, style, streak):
+        """Chunky anime block hair: a cap block + layered angular locks (bangs, side locks, spikes)."""
         r = self.rng
-        parts = []
-        cz = 6.95
-        parts.append(sph(0.98, (0, 0.06, cz - 0.1), hm, None, scale=(0.98, 0.95, 0.5)))
-        if style in ("swept", "wild"):
-            n = 18 if style == "swept" else 26
-            for i in range(n):
-                # spikes sweep back and up; wild = everywhere
-                a = r.uniform(-math.pi * 0.95, -math.pi * 0.05) if style == "swept" else r.uniform(0, 2 * math.pi)
-                d = Vector((math.cos(a) * 0.75, -math.sin(a) * 0.9 + 0.15, r.uniform(0.45, 1.0)))
-                d.normalize()
-                base = Vector((math.cos(a) * 0.55, -math.sin(a) * 0.45 + 0.1, cz - 0.05))
-                ln = r.uniform(1.0, 1.7)
-                bpy.ops.mesh.primitive_cone_add(radius1=r.uniform(0.3, 0.44), radius2=0.0, depth=ln, vertices=6,
-                                                location=base + d * ln * 0.42)
-                c = bpy.context.object
-                c.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-                parts.append(c)
-            for i in range(6):   # sharp bangs over the forehead
-                x = -0.62 + i * 0.25
-                bpy.ops.mesh.primitive_cone_add(radius1=0.26, radius2=0.0, depth=0.95, vertices=6,
-                                                location=(x, -0.74, cz - 0.35))
-                c = bpy.context.object
-                c.rotation_euler = (math.radians(r.uniform(160, 172)), math.radians(r.uniform(-18, 18) + x * 15), 0)
-                parts.append(c)
-            for sx in (-1, 1):   # side locks over the ears
-                bpy.ops.mesh.primitive_cone_add(radius1=0.24, radius2=0.0, depth=0.95, vertices=6,
-                                                location=(sx * 0.82, -0.15, cz - 0.6))
-                c = bpy.context.object
-                c.rotation_euler = (math.radians(175), math.radians(-sx * 8), 0)
-                parts.append(c)
-        elif style == "short":
-            parts.append(rbox((1.72, 1.62, 0.5), (0, 0.04, cz - 0.05), hm, None, 0.24))
-            parts.append(rbox((1.72, 0.3, 0.45), (0, -0.72, cz - 0.3), hm, None, 0.14))
-        elif style == "long":
-            parts.append(rbox((1.78, 0.8, 2.2), (0, 0.5, cz - 1.0), hm, None, 0.3))
+        P = []
+        top = 6.95
+        P.append(block((0, 0.03, top + 0.16), (1.74, 1.64, 0.4), hm))            # cap
+        P.append(block((0, 0.62, top - 0.45), (1.74, 0.42, 1.0), hm))             # back of head
+        for sx in (-1, 1):
+            P.append(block((sx * 0.84, 0.15, top - 0.28), (0.12, 1.2, 0.7), hm))  # temples
+        # bangs: 5 layered locks hanging over the forehead, parted / swept
+        sweep = {"wild": 0.0, "swept": 0.45, "long": -0.15, "short": 0.2}.get(style, 0.0)
+        for i, x in enumerate((-0.62, -0.31, 0.0, 0.31, 0.62)):
+            ln = (0.62, 0.78, 0.7, 0.8, 0.6)[i] * (0.8 if style == "short" else 1.0)
+            P.append(blade((x, -0.8, top + 0.12), (sweep + x * 0.25, -0.22, -1), ln, 0.42, 0.14, hm))
+        # side locks over the ears
+        for sx in (-1, 1):
+            P.append(blade((sx * 0.86, -0.35, top - 0.05), (sx * 0.12, -0.1, -1),
+                           1.4 if style == "long" else 0.85, 0.36, 0.14, hm))
+        if style == "wild":       # big fanned spikes, up and back
+            for i in range(7):
+                a = math.radians(-60 + i * 20)
+                P.append(blade((math.sin(a) * 0.6, -0.05 + abs(math.sin(a)) * 0.1, top + 0.25),
+                               (math.sin(a) * 1.0, 0.25, 0.95), r.uniform(1.15, 1.45), 0.6, 0.3, hm))
+            for sx in (-1, 1):
+                for k in range(2):
+                    P.append(blade((sx * 0.8, -0.1 + k * 0.5, top - 0.05 - k * 0.15), (sx, 0.15 + k * 0.4, 0.35 - k * 0.2),
+                                   r.uniform(0.9, 1.1), 0.5, 0.26, hm))
+            for i in range(4):
+                a = math.radians(-45 + i * 30)
+                P.append(blade((math.sin(a) * 0.5, 0.7, top - 0.1), (math.sin(a) * 0.6, 1.0, 0.1),
+                               r.uniform(0.9, 1.15), 0.55, 0.26, hm))
+            P.append(blade((0.1, -0.55, top + 0.3), (0.15, -0.6, 0.8), 0.95, 0.55, 0.26, hm))
+        elif style == "swept":    # swept back with a lifted front lock
             for i in range(5):
                 x = -0.6 + i * 0.3
-                bpy.ops.mesh.primitive_cone_add(radius1=0.28, radius2=0.0, depth=0.9, vertices=6,
-                                                location=(x, -0.74, cz - 0.35))
-                c = bpy.context.object
-                c.rotation_euler = (math.radians(168), math.radians(x * 12), 0)
-                parts.append(c)
-        for p in parts:
-            if not p.data.materials:
-                p.data.materials.append(hm)
-            for poly in p.data.polygons:
-                poly.use_smooth = True
+                P.append(blade((x, -0.2, top + 0.3), (x * 0.4, 1.0, 0.45), r.uniform(1.05, 1.3), 0.5, 0.26, hm))
+            P.append(blade((0.25, -0.6, top + 0.28), (0.3, -0.4, 0.9), 0.75, 0.5, 0.24, hm))
+            for i in range(3):
+                P.append(blade((-0.45 + i * 0.45, 0.75, top - 0.3), (0, 0.8, -0.6), 0.8, 0.5, 0.22, hm))
+        elif style == "long":     # long straight locks down the back to the shoulders
+            for i in range(5):
+                x = -0.7 + i * 0.35
+                P.append(blade((x, 0.75, top + 0.1), (x * 0.1, 0.15, -1), r.uniform(1.8, 2.1), 0.42, 0.18, hm))
+            P.append(blade((0, 0.1, top + 0.32), (0, 0.9, 0.3), 1.0, 0.7, 0.22, hm))
+        else:                     # short: tidy block + small back locks
+            for i in range(3):
+                P.append(blade((-0.45 + i * 0.45, 0.7, top), (0, 0.6, -0.8), 0.6, 0.45, 0.2, hm))
         bpy.ops.object.select_all(action="DESELECT")
-        for p in parts:
+        for p in P:
             p.select_set(True)
-        bpy.context.view_layer.objects.active = parts[0]
+        bpy.context.view_layer.objects.active = P[0]
         bpy.ops.object.join()
         h = bpy.context.object
         h.name = f"{self.name}_hair"
+        for poly in h.data.polygons:
+            poly.use_smooth = False
         attach(h, N)
         self.hair = h
         if streak is not None:
             sm = mat("streak3", streak, kind="hair")
-            for i in range(2):
-                bpy.ops.mesh.primitive_cone_add(radius1=0.24, radius2=0.0, depth=0.95, vertices=6,
-                                                location=(0.15 + i * 0.25, -0.76, cz - 0.33))
-                c = bpy.context.object
-                c.rotation_euler = (math.radians(165), math.radians(-10 + i * 8), 0)
-                _obj(c, sm, None)
-                attach(c, N)
+            for x in (0.31, 0.62):
+                o = blade((x, -0.82, top + 0.12), (sweep + x * 0.25, -0.24, -1), 0.8, 0.43, 0.15, sm)
+                attach(o, N)
 
     # ---------------------------------------------------------- secondary motion
     def cloth(self, f0, f1, wind=1.0, speed=0.0, every=4):
