@@ -271,3 +271,68 @@ def s03(k, F):
 
 
 SHOTS = {1: s01, 2: s02, 3: s03}
+
+
+def s04(k, F):
+    """Cottage lane: Milo bursts out of his front gate and runs down the cobble lane, neighbours watch."""
+    import town4
+    S = stage(); town4.build(("lane",))
+    c = S.char("Narrator", (-12, 6, 0), yaw=R(-90), expr="grin")
+    c.walk(1, int(F * 0.45), (-2.5, 6, 0), swing=65, stride=6, bob=0.35, lean=16)
+    c.walk(int(F * 0.45) + 1, F, (-2.5, -12, 0), swing=65, stride=6, bob=0.35, lean=16)
+    n1 = S.char("Crowd2", (13, -10, 0), yaw=R(90), expr="smile")
+    for t in range(1, F, 12):
+        n1.arm("R", t, 165, 30 if (t // 12) % 2 else 60)
+    n2 = S.char("Prey2", (-13, -16, 0), yaw=R(-60), expr="shocked")
+    n2.look(1, 20); n2.look(int(F * 0.5), -30)
+    tgt = rbx2.piv((-2.5, 0, 3), name="t")
+    cm, t = cam((4, -24, 5.0), (-3, 8, 4.5), lens=22, fstop=6, focus=tgt)
+    cm.keyframe_insert("location", frame=1)
+    cm.location = (3, -21, 4.2); cm.keyframe_insert("location", frame=F)
+    return S
+
+
+def s05(k, F):
+    """Market plaza: fountain, clock tower, stalls; shoppers buy fruit, kids chase around the fountain."""
+    import town4
+    S = stage(); town4.build(("plaza",))
+    a = S.char("Cousin", (-12, 27.5, 0), yaw=R(15), expr="smile")
+    for t in range(1, F, 10):
+        a.arm("R", t, 80 if (t // 10) % 2 else 50, 10)
+    b = S.char("Crowd1", (13, 27.5, 0), yaw=R(-15), expr="grin")
+    b.laugh_bounce(1, F) if hasattr(b, "laugh_bounce") else None
+    k1 = S.char("Smallkid", (-8, 34, 0), yaw=R(90), expr="laugh")
+    k1.walk(1, F, (6, 34, 0), swing=65, stride=5, bob=0.35, lean=16)
+    k2 = S.char("Prey3", (-14, 33, 0), yaw=R(90), expr="grin")
+    k2.walk(1, F, (1, 33.5, 0), swing=65, stride=5, bob=0.35, lean=16)
+    tgt = rbx2.piv((0, 36, 4), name="t")
+    cm, t = cam((-6, 12, 4.5), (2, 50, 9), lens=18, fstop=8, focus=tgt)
+    cm.keyframe_insert("location", frame=1)
+    cm.location = (-3, 15, 4.0); cm.keyframe_insert("location", frame=F)
+    return S
+
+
+def s06(k, F):
+    """Park: Milo and Kai sit on a bench by the pond; Milo laughs, Kai smirks."""
+    import town4
+    S = stage()
+    town4.CLEAR[:] = [(-50, 2, 9), (-47, -8, 7)]
+    town4.build(("park", "lane"))
+    town4.bench(-50, 2, 0)
+    a = S.char("Narrator", (-51.3, 1.9, -0.3), yaw=R(180), expr="laugh")
+    b = S.char("Kai", (-48.7, 1.9, -0.3), yaw=R(180), expr="smirk")
+    for ch in (a, b):
+        ch.sit(1, seat_z=-0.25)
+        ch.arm("L", 1, 30, 5); ch.arm("R", 1, 30, 5)
+    for t in range(1, F, 8):
+        a.lean(t, -8 if (t // 8) % 2 else 2)
+        a.arm("R", t, 60 if (t // 8) % 2 else 30, 10)
+    b.look(1, 15); b.look(int(F * 0.5), -25); b.look(int(F * 0.8), -25, 6)
+    tgt = rbx2.piv((-50, 2, 3), name="t")
+    cm, t = cam((-46.5, -9, 3.6), (-50, 2, 3.2), lens=32, fstop=4, focus=tgt)
+    cm.keyframe_insert("location", frame=1)
+    cm.location = (-47.5, -7, 3.4); cm.keyframe_insert("location", frame=F)
+    return S
+
+
+SHOTS.update({4: s04, 5: s05, 6: s06})
