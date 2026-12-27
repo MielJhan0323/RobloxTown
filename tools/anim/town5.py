@@ -16,7 +16,7 @@ WALK = 6.0
 FRONT = ROAD / 2 + WALK
 
 
-def overcast(sun=2.2, sky=(0.42, 0.58, 0.84), strength=1.0, exposure=0.1):
+def overcast(sun=2.4, sky=(0.28, 0.5, 0.9), strength=1.0, exposure=0.0):
     sc = bpy.context.scene
     sc.view_settings.view_transform = "Filmic"
     sc.view_settings.look = "Medium Contrast"
@@ -31,23 +31,37 @@ def overcast(sun=2.2, sky=(0.42, 0.58, 0.84), strength=1.0, exposure=0.1):
     w = bpy.data.worlds.new("overcast"); sc.world = w; w.use_nodes = True
     nt = w.node_tree
     bg = nt.nodes["Background"]
+    # sky: blue at the top fading to a pale blue horizon (view-direction gradient)
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (*T4.srgb((0.82, 0.86, 0.92)), 1)
+    ramp.color_ramp.elements[0].position = 0.0
+    ramp.color_ramp.elements[0].color = (*T4.srgb((0.72, 0.84, 0.97)), 1)
+    ramp.color_ramp.elements[1].position = 0.35
     ramp.color_ramp.elements[1].color = (*T4.srgb(sky), 1)
-    ramp.color_ramp.elements[1].position = 0.6
-    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"]); nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = strength
-    vol = nt.nodes.new("ShaderNodeVolumePrincipled")
-    vol.inputs["Density"].default_value = 0.0035
-    vol.inputs["Color"].default_value = (0.85, 0.88, 0.92, 1)
-    nt.links.new(vol.outputs["Volume"], nt.nodes["World Output"].inputs["Volume"])
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    mp = nt.nodes.new("ShaderNodeMapRange")
+    mp.inputs["From Min"].default_value = 0.0; mp.inputs["From Max"].default_value = 0.6
+    nt.links.new(sep.outputs["Z"], mp.inputs["Value"])
+    nt.links.new(mp.outputs["Result"], ramp.inputs["Fac"])
+    # camera sees the blue sky; the scene is lit by a soft neutral-warm ambient (no blue cast on skin)
+    bg.inputs["Color"].default_value = (*T4.srgb((0.86, 0.85, 0.83)), 1)
+    bg.inputs["Strength"].default_value = 0.85 * strength
+    bg2 = nt.nodes.new("ShaderNodeBackground")
+    nt.links.new(ramp.outputs["Color"], bg2.inputs["Color"])
+    bg2.inputs["Strength"].default_value = strength
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs["Fac"])
+    nt.links.new(bg.outputs["Background"], mix.inputs[1])
+    nt.links.new(bg2.outputs["Background"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], nt.nodes["World Output"].inputs["Surface"])
+    # light haze only near the ground (distance fade), not over the sky
+    sc.view_settings.look = "Medium High Contrast"
     bpy.ops.object.light_add(type="SUN")
     s = bpy.context.object
     s.data.energy = sun
     s.data.angle = math.radians(12)
-    s.data.color = (1.0, 0.97, 0.93)
+    s.data.color = (1.0, 0.95, 0.88)
     s.rotation_euler = (math.radians(50), 0, math.radians(35))
 
 
