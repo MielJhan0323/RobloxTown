@@ -7,6 +7,7 @@ import random
 
 import bpy
 
+import rbx2
 import town4
 from town4 import m, box, cyl, ball
 from r6kid import R6Kid
@@ -124,9 +125,10 @@ def living_room():
 
 
 def kid():
+    rbx2.FACES = rbx2.ROOT / "output" / "models" / "r6" / "faces"      # big cartoon decal eyes (reference look)
     k = R6Kid("ethan", skin=(1.0, 0.86, 0.72), hair=(0.38, 0.22, 0.12), top=(0.85, 0.08, 0.1),
-              pants=(0.12, 0.2, 0.48), shoes=(0.95, 0.95, 0.95), hair_style="spiky", iris="green", seed=3,
-              exprs=("happy", "laugh", "shocked", "smile", "scared", "neutral", "blink"))
+              pants=(0.12, 0.2, 0.48), shoes=(0.95, 0.95, 0.95), hair_style="spiky", iris="toon", seed=3,
+              exprs=("grin", "laugh", "shocked", "yell", "scared", "squint", "smile", "blink"))
     return k
 
 
@@ -140,8 +142,8 @@ def s01(kit, F):
     k.pose(1, arm_l=(0, 0, 10), arm_r=(0, 0, 10))
     k.pose(12, arm_l=(-20, 0, 70), arm_r=(-20, 0, 70), chest=(0, 0, 10))
     k.pose(F, arm_l=(-10, 0, 55), arm_r=(-10, 0, 55), leg_l=-6, leg_r=6, chest=(-6, 0, 0), head=(-8, 0, 6))
-    k.set_face(1, "smile"); k.set_face(14, "happy")
-    cam((0.6, -15, 4.4), (0, 2, 4.4), lens=40, fstop=4)
+    k.set_face(1, "smile"); k.set_face(14, "grin")
+    cam((0.5, -10.5, 4.6), (0, 2, 4.4), lens=36, fstop=4)
     return None
 
 
@@ -156,8 +158,8 @@ def s02(kit, F):
     k.pose(4, arm_l=(20, 0, 20), arm_r=(20, 0, 20), kn_l=30, kn_r=30, leg_l=-25, leg_r=-25, chest=(18, 0, 0))
     k.pose(9, arm_l=(-170, 0, 35), arm_r=(-170, 0, 35), leg_l=-10, leg_r=10, chest=(-8, 0, 0), head=(-12, 0, 0))
     k.pose(F, arm_l=(-165, 0, 40), arm_r=(-165, 0, 40), leg_l=-14, leg_r=14)
-    k.set_face(1, "happy"); k.set_face(5, "laugh")
-    cam((0.6, -15, 4.6), (0, 2, 5.0), lens=38, fstop=4)
+    k.set_face(1, "grin"); k.set_face(5, "yell")
+    cam((0.5, -11, 4.8), (0, 2, 5.4), lens=34, fstop=4)
     return None
 
 
@@ -168,12 +170,12 @@ def s03(kit, F):
     for f in range(1, F + 1, 8):
         s = 1 if (f // 8) % 2 else -1
         k.pose(f, arm_l=(-30, 0, 60), arm_r=(-30, 0, 60), chest=(0, s * 7, s * 5), head=(0, s * 10, s * 6))
-    k.set_face(1, "happy"); k.set_face(11, "laugh"); k.set_face(21, "shocked")
-    c, t = cam((0.3, -15, 5.6), (0, 0, 5.9), lens=40, fstop=2.8)
+    k.set_face(1, "grin"); k.set_face(11, "squint"); k.set_face(21, "scared")
+    c, t = cam((0.3, -15, 5.6), (0, 0, 5.5), lens=40, fstop=2.8)
     c.keyframe_insert("location", frame=1)
-    c.location = (0.2, -8.4, 6.0)
+    c.location = (0.2, -6.6, 6.0)
     c.keyframe_insert("location", frame=8)
-    c.location = (0.15, -7.8, 6.0)
+    c.location = (0.15, -6.0, 6.0)
     c.keyframe_insert("location", frame=F)
     return None
 
@@ -187,7 +189,7 @@ def s04(kit, F):
         k.pose(f, arm_l=(-15, 0, 60 + 15 * s), arm_r=(-15, 0, 60 - 15 * s), leg_l=-4 * s, leg_r=4 * s,
                chest=(0, s * 10, 0), head=(0, s * 14, 0))
     k.set_face(1, "shocked")
-    cam((2.5, -16, 4.0), (0, 1, 4.4), lens=30, fstop=6)
+    cam((1.5, -10.5, 4.4), (0, 1, 4.8), lens=34, fstop=4)
     return None
 
 

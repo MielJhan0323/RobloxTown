@@ -152,7 +152,7 @@ class R6Kid(rbx2.Kid):
         _part("head", (0, 0, hz), sk, N, hs, name=f"{name}_head")
         self.faces = {}
         for e in exprs:
-            bpy.ops.mesh.primitive_plane_add(size=1.25 * hs / 1.5 * 1.24, location=(0, -0.6 * hs - 0.012, hz - 0.1),
+            bpy.ops.mesh.primitive_plane_add(size=1.25 * hs / 1.5 * 1.42, location=(0, -0.6 * hs - 0.012, hz - 0.1),
                                              rotation=(math.pi / 2, 0, 0))
             fp = bpy.context.object
             fp.name = f"{name}_face_{e}"
