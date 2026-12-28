@@ -120,53 +120,79 @@ def clouds(n, zc, spread, seed=1, y0=-80, y1=200, scale=1.0):
 # ------------------------------------------------------------------ shots
 def s01(kit, F):
     """In this town, everyone gets a superpower on their thirteenth birthday.
-    Drone: high in the clouds -> breaks through -> dives over the rooftops -> settles at the street party
-    as the birthday kid floats up."""
+    The drone dives from the clouds into the street party; a big HAPPY 13TH BIRTHDAY banner, a cake with a '13'
+    candle. The kid blows it out -> sparkle burst -> his power wakes up and he lifts off, friends jump back."""
     town5.overcast(sun=3.0)
-    quality(volume=0.0012)
+    quality(volume=0.001)
     town5.street(-40, 170)
     clouds(14, 70, 60, seed=3, y0=-90, y1=60)
-    # street party: table with cake, kids around, banner between lamp posts
-    party_y = 30
-    box((4, 2, 0.2), (0, party_y, 2.0), m("tablecloth", (0.95, 0.35, 0.4), 0.7), 0.05)
-    for sx in (-1.7, 1.7):
-        box((0.2, 1.8, 2.0), (sx, party_y, 1.0), m("tleg", (0.5, 0.35, 0.22), 0.6), 0.03)
-    town4.cyl(0.7, 0.6, (0, party_y, 2.4), m("cake", (1.0, 0.75, 0.85), 0.5), 24)
-    town4.cyl(0.06, 0.4, (0, party_y, 2.9), m("candle", (0.4, 0.8, 1.0), 0.4), 8)
-    fl = ball(0.12, (0, party_y, 3.2), m("flame", (1.0, 0.6, 0.2), 0.3, emit=30), 1, scale=(1, 1, 1.6))
-    for i in range(9):
-        r = random.Random(i)
-        x = -6 + i * 1.5
-        box((1.2, 0.05, 1.0), (x, party_y + 3, 7.0 + math.sin(i) * 0.3),
+    py = 30
+    clear_area(0, py, 9)
+    # banner across the street behind the party
+    for sx in (-6.5, 6.5):
+        town4.cyl(0.18, 13, (sx, py + 4, 6.5), m("pole", (0.9, 0.9, 0.92), 0.4), 10)
+    box((12.6, 0.15, 2.2), (0, py + 4, 11.6), m("banner", (1.0, 0.85, 0.25), 0.6), 0.05)
+    Z.text3d("HAPPY 13TH BIRTHDAY!", (0, py + 3.88, 11.6), 0.95, (0.85, 0.15, 0.2), emit=0.3)
+    for i in range(14):
+        box((0.8, 0.05, 0.9), (-6 + i * 0.92, py + 4, 13.2 - abs(i - 6.5) * 0.06),
             m(f"flag{i % 4}", [(1, 0.3, 0.3), (0.3, 0.6, 1), (1, 0.85, 0.2), (0.4, 0.9, 0.4)][i % 4], 0.6), 0.02)
-    kid = Z.extra(0, (0, party_y - 2.2, 0), 0, name="bday")
+    # table + cake with a "13" candle
+    box((5, 2.2, 0.2), (0, py, 2.0), m("tablecloth", (0.95, 0.35, 0.4), 0.7), 0.05)
+    for sx in (-2.2, 2.2):
+        box((0.2, 2.0, 2.0), (sx, py, 1.0), m("tleg", (0.5, 0.35, 0.22), 0.6), 0.03)
+    town4.cyl(0.9, 0.7, (0, py, 2.45), m("cake", (1.0, 0.75, 0.85), 0.5), 24)
+    town4.cyl(0.95, 0.12, (0, py, 2.86), m("icing", (1.0, 1.0, 1.0), 0.4), 24)
+    num = Z.text3d("13", (0, py - 0.2, 3.35), 0.7, (0.3, 0.75, 1.0), emit=0.4)
+    fl = ball(0.13, (0, py - 0.2, 3.85), m("flame", (1.0, 0.6, 0.2), 0.3, emit=40), 1, scale=(1, 1, 1.7))
+    kid = Z.extra(0, (0, py + 1.9, 0), 180 + 180, name="bday")
+    kid.place(1, (0, py + 1.9, 0), 0)
     kid.set_face(1, "smile")
     friends = []
-    for i, (x, y, yaw) in enumerate([(-3, party_y - 1.5, -30), (3, party_y - 1.4, 30), (-2.2, party_y + 2.2, 180),
-                                     (2.4, party_y + 2.3, 180)]):
-        f = Z.extra(i + 1, (x, y, 0), yaw)
+    for i, (x, yaw) in enumerate([(-4.2, 25), (4.2, -25), (-7.0, 35), (7.0, -35)]):
+        f = Z.extra(i + 1, (x, py + 1.2, 0), yaw)
         f.set_face(1, "smile")
         friends.append(f)
-    # beat: candle out at 55%, then the kid lifts off fast with an overshoot, friends jump and cheer
-    out = int(F * 0.5)
-    fl.scale = (1, 1, 1); fl.keyframe_insert("scale", frame=out - 1)
-    fl.scale = (0, 0, 0); fl.keyframe_insert("scale", frame=out)
-    kid.pose(out - 6, chest=(-10, 0, 0), head=(-8, 0, 0))
-    kid.pose(out, chest=(12, 0, 0), arm_l=(0, 0, 140), arm_r=(0, 0, 140), leg_l=-20, leg_r=15, kn_l=40)
-    kid.set_face(out, "grin")
-    kid.place(out, (0, party_y - 2.2, 0))
-    kid.place(out + 8, (0, party_y - 2.2, 4.2))
-    kid.place(out + 12, (0, party_y - 2.2, 3.8))
-    kid.place(F, (0, party_y - 2.2, 4.6))
-    for i, f in enumerate(friends):
-        f.cheer(out + 2 + i, F) if hasattr(f, "cheer") else None
-        f.set_face(out + 2, "laugh")
-    # drone flight: clouds (z 95) -> through the layer -> over the roofs -> down the street -> party
+    # beats
+    blow = int(F * 0.5)
+    lift = blow + 6
+    kid.pose(blow - 8, chest=(-12, 0, 0), head=(-10, 0, 0))                  # big breath in (squash back)
+    kid.pose(blow, chest=(18, 0, 0), head=(14, 0, 0))                         # blow!
+    kid.set_face(blow, "tongue")
+    fl.keyframe_insert("scale", frame=blow - 1)
+    fl.scale = (0, 0, 0); fl.keyframe_insert("scale", frame=blow + 1)
+    gold = m("spark", (1.0, 0.85, 0.35), 0.3, emit=40)
+    r = random.Random(5)
+    for i in range(26):                                                       # sparkle burst around him
+        sp = ball(0.12, (0, py + 1.9, 4.0), gold, 1)
+        sp.scale = (0, 0, 0); sp.keyframe_insert("scale", frame=lift - 1)
+        sp.scale = (1, 1, 1); sp.keyframe_insert("scale", frame=lift)
+        sp.keyframe_insert("location", frame=lift)
+        a, e = r.uniform(0, 6.283), r.uniform(-0.6, 1.2)
+        sp.location = (math.cos(a) * 3.2, py + 1.9 + math.sin(a) * 3.2, 4.0 + e * 2.5)
+        sp.keyframe_insert("location", frame=lift + 14)
+        sp.scale = (0, 0, 0); sp.keyframe_insert("scale", frame=lift + 18)
+    Z.aura(kid, lift, F, (1.0, 0.8, 0.35), 12)
+    kid.pose(lift, chest=(-6, 0, 0), arm_l=(0, 0, 150), arm_r=(0, 0, 150), leg_l=-25, leg_r=10, kn_l=50,
+             head=(-12, 0, 0))
+    kid.set_face(lift, "shocked"); kid.set_face(lift + 10, "laugh")
+    kid.place(lift, (0, py + 1.9, 0))
+    kid.place(lift + 5, (0, py + 1.9, 3.6))                                    # fast stretch up
+    kid.place(lift + 9, (0, py + 1.9, 3.1))                                    # overshoot settle
+    kid.place(F, (0, py + 1.9, 3.8))
+    for i, f in enumerate(friends):                                           # friends jump back, amazed
+        p0 = f.root.location.copy()
+        f.place(lift + 1, p0)
+        f.place(lift + 5, (p0.x * 1.12, p0.y + 0.6, 0.9))
+        f.place(lift + 9, (p0.x * 1.15, p0.y + 0.8, 0))
+        f.pose(lift + 4, arm_l=(0, 0, 120), arm_r=(0, 0, 120), chest=(-10, 0, 0))
+        f.set_face(lift + 2, "shocked"); f.set_face(lift + 14, "grin")
+    # drone: clouds -> through the layer -> down over the roofs -> settles in front of the party, tilts up with him
     drone([(0.0, (6, -70, 105), (0, 40, 40)),
-           (0.22, (3, -30, 62), (0, 40, 18)),
-           (0.45, (1, 0, 16), (0, party_y, 4)),
-           (0.62, (0.5, party_y - 12, 4.2), (0, party_y, 3.2)),
-           (1.0, (1.5, party_y - 9.5, 3.6), (0, party_y - 2.2, 5.2))], F, lens=28, fstop=4.5)
+           (0.2, (3, -30, 60), (0, py, 16)),
+           (0.38, (1, py - 22, 12), (0, py, 5)),
+           (0.5, (0.4, py - 11, 4.4), (0, py + 1.5, 4.2)),
+           (0.75, (0.2, py - 11, 3.4), (0, py + 1.9, 6.8)),
+           (1.0, (0.2, py - 11.5, 3.2), (0, py + 1.9, 8.2))], F, lens=24, fstop=5.6)
     light("SUN", (0, 0, 50), (R(50), 0, R(-35)), (1.0, 0.92, 0.8), 3.2)
 
 
@@ -240,34 +266,50 @@ def hooded(k, coat=(0.42, 0.43, 0.47)):
     return eyes
 
 
+def street_lamp(x, y, arm=1.0, col=(0.8, 0.88, 1.0), e=4500):
+    """Single lamp post with a lantern and a real downward pool of light."""
+    k = m("iron", (0.12, 0.12, 0.14), 0.4)
+    town4.cyl(0.45, 0.6, (x, y, 0.6), k, 12)
+    town4.cyl(0.16, 10, (x, y, 5.3), k, 10)
+    box((2.2 * abs(arm), 0.16, 0.16), (x + arm * 1.0, y, 10.2), k, 0.03)
+    box((0.9, 0.9, 0.9), (x + arm * 2.0, y, 9.6), k, 0.1)
+    ball(0.38, (x + arm * 2.0, y, 9.35), m("lantern", (1.0, 0.97, 0.9), 0.3, emit=25), 2)
+    sp = light("SPOT", (x + arm * 2.0, y, 9.1), (0, 0, 0), col, e, 62)
+    sp.data.shadow_soft_size = 0.4
+    return sp
+
+
 def s16(kit, F):
     """In the crowd that day, a man in a long gray coat was watching me.
-    Across the street, a hooded gray-coat figure stands dead still on the far sidewalk, face in shadow, eyes
-    glowing; people walk past in front of him. Cold, dark, hazy; the drone glides low across the road onto him."""
-    town5.overcast(sun=0.8, sky=(0.22, 0.27, 0.38), strength=0.35, exposure=-1.5)
-    quality(volume=0.01, vol_col=(0.7, 0.76, 0.88))
+    Dusk, dark and cold. A hooded gray-coat figure stands dead still under a street lamp, eyes glowing; people walk
+    past single file in front of him. The camera starts far away and slowly arcs around toward him into a close-up."""
+    town5.overcast(sun=0.25, sky=(0.12, 0.15, 0.26), strength=0.2, exposure=-1.2)
+    quality(volume=0.012, vol_col=(0.72, 0.78, 0.9))
     town5.street(-30, 120)
     gy = 34
-    clear_area(-8.6, gy, 7)
-    clear_area(-8.6, gy - 9, 4)
-    g = Z.gray_coat((-9.0, gy, 0.55), 0)
+    gx = -10.2
+    clear_area(-8.6, gy, 9)
+    clear_area(-8.6, gy - 10, 5)
+    g = Z.gray_coat((gx, gy, 0.55), 0)
     hooded(g)
     g.pose(1, head=(-6, 0, 0))
-    light("SPOT", (-9.0, gy + 7, 10), (R(-48), 0, R(180)), (0.7, 0.82, 1.0), 3000, 35)     # cold rim behind him
-    # passers-by on his sidewalk, brisk, both directions, crossing in front of him now and then
-    for i in range(9):
-        r = random.Random(i)
-        lane = 1 if i % 2 else -1
-        x = -6.6 + r.uniform(-0.4, 0.4)
-        ye = gy + lane * r.uniform(5, 14)                  # ends clear of him so the last beat is clean
-        ys = ye - 11 * lane
-        p = Z.extra(i, (x, ys, 0.55), 180 if lane > 0 else 0, name=f"cr{i}")
-        p.walk(1, F, (x, ys, 0.55), (x, ye, 0.55), cadence=12)
-    # drone: low over the far lane of the road, gliding toward him and settling on his hood
+    street_lamp(gx - 1.9, gy + 0.2, arm=1.0, e=9000)
+    light("SPOT", (gx, gy + 7, 9), (R(-48), 0, R(180)), (0.65, 0.75, 1.0), 1800, 35)       # cold rim behind him
+    # passers-by: ONE lane between him and the road, all the same way, same speed, 6 studs apart -> never touch
+    lane_x = -6.6
+    # all walk away up the street, 6 apart; the first ones cross in front of him early, the lane is clear by the
+    # time the camera arrives for the close-up
+    for i in range(6):
+        y_start = gy - 8 + i * 6.0
+        p = Z.extra(i, (lane_x, y_start, 0.55), 180, name=f"cr{i}")
+        p.walk(1, F, (lane_x, y_start, 0.55), (lane_x, y_start + 26.0, 0.55), cadence=11)
+    # camera: far down the street across the road -> slow arc around him -> close on the hood and eyes
     hp = g.head_pt()
-    drone([(0.0, (6.0, gy - 22, 3.0), (-9.0, gy, hp.z - 0.6)),
-           (0.6, (1.5, gy - 12, 3.4), (-9.0, gy, hp.z - 0.2)),
-           (1.0, (-3.5, gy - 6.0, hp.z - 0.4), (-9.0, gy, hp.z))], F, lens=50, fstop=2.8)
+    # stays over the road (|x| < 6) so it never enters a building; the fixed target makes the view swing round
+    keys = [(0.0, (5.0, gy - 42, 7.0), (gx, gy, hp.z - 0.4)), (0.3, (3.0, gy - 28, 6.0), (gx, gy, hp.z - 0.3)),
+            (0.6, (0.0, gy - 16, 5.2), (gx, gy, hp.z - 0.2)), (0.85, (-3.6, gy - 8.5, 4.8), (gx, gy, hp.z - 0.15)),
+            (1.0, (-5.6, gy - 5.2, hp.z - 0.1), (gx, gy, hp.z - 0.1))]
+    drone(keys, F, lens=45, fstop=2.8)
 
 
 SHOTS = {1: s01, 7: s07, 16: s16}
