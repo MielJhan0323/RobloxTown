@@ -59,3 +59,33 @@ Comedy and stakes alternate every few lines.
 4. Dress interiors fully (garlands, clock, tree, chimney, frames, rug, presents); bloom on bulbs.
 5. Night scenes: deep blue, aurora, snow, rim light.
 6. Captions: small sentence-case dialogue on the chest, big coloured caps for shouts.
+
+## Measured map of the Christmas reference (tools/ref_motion.py, optical flow per shot)
+Same tool on our ZERO v1 for comparison. Units: pixels per 0.1 s at 216x384 (pan/tilt/subject), 0-100 (bright/contrast/sat), R-B (warm).
+
+| Metric | Reference | Our ZERO v1 | Rule for us |
+|---|---|---|---|
+| Median shot | 1.02 s | 1.40 s | cut every ~1 s; long shots only for big reveals |
+| Subject motion (p90 residual flow) | **8.0** (p75 10.5) | 2.4 | characters move ~3-4x more: big fast poses every beat |
+| Camera moving | **67 %** of shots (mostly tilt, then pan/push) | 20 % | most shots move in 3D: tilt-ups on reveals, push-ins, tracking |
+| Saturation | **58** | 27 | double the colour: saturated clothes + coloured lights |
+| Contrast | **23** | 18 | darker darks, brighter highlights |
+| Warmth | split: home **+60..+110**, night **-30..-80** | ~+8 everywhere | each scene clearly warm OR clearly cold, never neutral |
+
+Patterns by act:
+- **Home / comedy (0-15 s):** very warm (fairy lights, lamps), camera mostly still, but characters move constantly
+  (subject 5-12), cuts 0.3-1.5 s, face close-ups fill the frame.
+- **Lore / flashback (15-27 s):** neutral-to-cold, slow push-ins and tilts over painted-looking wide shots.
+- **Adventure night (43-68 s):** deep blue + green aurora + snow, camera almost always moving (tilt/pan/push),
+  subject motion 8-14: running, sliding, flying, swinging.
+- **Villain lair (61-77 s):** red/purple, chains, glowing cracks; low angles, push/pull on faces.
+- **Ending (96-110 s):** back to warm.
+
+Visual patterns (from the per-shot first/last frame map):
+- Heads are huge in frame: ~60 % of shots are close / medium-close; the face often fills the screen.
+- Every frame is dense: props at every edge (fairy lights, clock, tree, presents, frames), blurred foreground props.
+- Strong coloured rim light on every character; glow/bloom on lights; snow/particles in the air.
+- Acting: arms flung wide, hands on head/face, leaning into the lens, characters flying into frame; a new
+  face on every beat; impacts get a camera shake.
+- Low angles for heroes and villains; tilt-up reveals for big things (monster, snowman, mountain).
+- Each spoken line gets its own shot, often 2-3; inserts for objects (map, picture, clock).
