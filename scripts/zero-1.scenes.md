@@ -3,7 +3,13 @@
 Voice: `audio/voice/zero-1.mp3` (Louie take 1, 59.3 s). Times below are from `edits/zero-1.json`.
 Models stay the same (R6 block + decal faces). Everything else is rebuilt per this plan.
 
-## Rules for every scene
+## Rules for every scene (numbers measured from the Christmas reference, see REFERENCE_NOTES.md)
+- **Targets:** cut every ~1 s; camera moving in ~2/3 of shots; characters move 3-4x more than v1; saturation
+  ~2x v1; every scene clearly warm or clearly cold; ~60 % close / medium-close shots, faces filling the frame;
+  every frame dense with props and blurred foreground pieces; coloured rim light on every character.
+- **Every idea gets its picture.** The memory cost is a thought bubble with the actual memory that pops.
+  "Wondering" = scratching the head. Big feats are shot to feel huge (camera low, looking up).
+- **Elastic acting:** squash before a move, stretch through it, overshoot and settle.
 - **Show it, don't imply it.** Flying = he is in the sky, camera tracking his face, clouds streaming past.
   Power gone = he tries and it visibly fails.
 - **One location per scene, built with room.** Every set gets its own open space far from the others;
@@ -27,9 +33,9 @@ Set: sunny town square, wide open, blue sky, clouds. Light: warm high sun, soft 
 | # | Time | Line | Action | Camera |
 |---|---|---|---|---|
 | 1 | 0.00-3.14 | In this town, everyone gets a superpower on their 13th birthday. | Birthday kid blows out a candle, *whoosh* - floats up off the ground, laughing; friends cheer below | **drone:** starts high in the clouds, breaks through, dives over the rooftops and settles at the party as he lifts off |
-| 2 | 3.14-5.42 | But every time you use it, you forget something. | Girl shoots a fireball; a white memory spark pops out of her head and fades; she blinks, confused | medium, then snap close on her blank face |
-| 3 | 5.42-7.86 | Little powers... your locker code. | Dev teleports his book to his hand, then stares at his locker, can't open it | over-shoulder on the lock, his face confused |
-| 4 | 7.86-8.64 | What you had for lunch. | Rio, empty tray, scratching head | quick close-up |
+| 2 | 3.14-5.42 | But every time you use it, you forget something. | Girl shoots a fireball across the square; a glowing **thought bubble with a picture (her cat)** floats out of her head and **pops**; she freezes, blinks, then **scratches her head**, totally blank | drone orbits her as she fires → snap close on the popping bubble and her blank face |
+| 3 | 5.42-7.86 | Little powers... your locker code. | Dev snaps his fingers, his book zips into his hand; a bubble with **"4-7-2"** floats out and pops; he spins the lock, nothing, **scratches his head**, leans in squinting | quick push to the lock, then his face |
+| 4 | 7.86-8.64 | What you had for lunch. | Rio stares at his empty tray; a **burger bubble** pops over his head; he looks under the tray, shrugs | snappy close-up |
 | 5 | 8.64-11.0 | Big powers cost big things. | Sky darkens a touch; a huge shadow passes over the square (Zero flying overhead) | wide from the ground looking up |
 
 ## Scene 2 - The legend of Zero (0:11-0:20, shots 6-9) · mood: epic, aura farming
@@ -39,7 +45,7 @@ Light: golden hour, strong warm key, cool rim, light rays, aura glow cyan.
 |---|---|---|---|---|
 | 6 | 11.0-14.58 | Mine is the biggest anyone's ever seen. They call me Zero. | Kai lands on a rooftop edge, coat flaring, aura ignites, sparkle-eye smirk on "Zero" | low hero angle → snap to face close-up |
 | 7 | 14.58-15.72 | I've caught a falling plane. | **Flying:** Kai streaks through the sky, arms forward; clouds and the city fall away behind him; he catches the plane's nose | camera locked on his face/upper body, sky and clouds streaming past behind |
-| 8 | 15.72-17.36 | I've stopped a flood with one hand. | Wall of water rushing down a street; Kai plants his feet, one palm out; water slams into an invisible wall and stops | low wide behind him → front close on his calm face, water frozen behind |
+| 8 | 15.72-17.36 | I've stopped a flood with one hand. | A **gigantic tsunami** (10x the buildings) towers over the town and crashes down; tiny Kai plants his feet, one palm up; the whole wave **slams into an invisible wall** and freezes, spray hanging in the air | **camera on the ground looking straight up** at the wave (huge, dark, sun behind it) → low behind Kai so the wave fills the sky → close on his calm face |
 | 9 | 17.36-20.56 | Last week, I moved a mountain three feet to the left. It was in the way. | Kai flicks a finger; the mountain slides with dust and rumble; deadpan face on "It was in the way" | wide (tiny Kai, huge mountain) → close-up deadpan |
 
 ## Scene 3 - The cost (0:20-0:25, shots 10-12) · mood: lonely, sad
