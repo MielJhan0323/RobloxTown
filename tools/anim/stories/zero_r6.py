@@ -23,9 +23,22 @@ EXPRS = ("neutral", "smile", "grin", "laugh", "shocked", "scared", "angry", "sad
 
 
 # ------------------------------------------------------------------ camera
+HEAD_DROP = 0.38      # heads are now true R6 size (smaller, lower): close-up framing drops to match
+
+
+def _hd(loc, tgt, lens):
+    loc, tgt = Vector(loc), Vector(tgt)
+    if lens >= 34 and 3.6 < tgt.z < 7.5:
+        loc.z -= HEAD_DROP
+        tgt.z -= HEAD_DROP
+        loc = tgt + (loc - tgt) * 0.88          # a touch closer: the head is smaller now
+    return loc, tgt
+
+
 def cuts(keys, fstop=4.0):
     """keys = [(frame, cam_loc, target, lens), ...]: hard cuts between angles (constant interpolation),
     each angle drifting slightly toward the next key's start so it is never dead still."""
+    keys = [(f, *_hd(l, t_, ln), ln) for f, l, t_, ln in keys]
     f0, loc, tgt, lens = keys[0]
     c, t = cam(loc, tgt, lens=lens, fstop=fstop)
     for i, (f, loc, tgt, lens) in enumerate(keys):
@@ -53,6 +66,8 @@ def cuts(keys, fstop=4.0):
 
 
 def push(loc0, loc1, tgt, lens, F, fstop=4.0):
+    loc0, _ = _hd(loc0, tgt, lens)
+    loc1, tgt = _hd(loc1, tgt, lens)
     c, t = cam(loc0, tgt, lens=lens, fstop=fstop)
     c.keyframe_insert("location", frame=1)
     c.location = loc1
@@ -62,16 +77,17 @@ def push(loc0, loc1, tgt, lens, F, fstop=4.0):
 
 # ------------------------------------------------------------------ cast
 def kai(loc=(0, 0, 0), yaw=0):
-    k = R6Kid("kai", skin=(1.0, 0.87, 0.75), hair=(0.93, 0.95, 1.0), top=(0.1, 0.11, 0.16),
-              pants=(0.13, 0.13, 0.18), shoes=(0.95, 0.95, 0.97), sole=(0.2, 0.2, 0.22), accent=(0.4, 0.9, 1.0),
-              hair_style="spiky", iris="toon", seed=21, exprs=EXPRS)
+    k = R6Kid("kai", top=(0.08, 0.08, 0.11), pants=(0.08, 0.08, 0.1), hair=(0.9, 0.92, 0.98), hair_style="cap_spiky",
+              iris="decal_cyan", neon=(0.3, 0.9, 1.0), shoes=(0.95, 0.95, 0.97), seed=3,
+              coat=(0.1, 0.1, 0.13), coat_trim=(0.25, 0.85, 1.0), exprs=EXPRS)
     k.place(1, loc, yaw)
     return k
 
 
 def milo(loc=(0, 0, 0), yaw=0):
-    k = R6Kid("milo", skin=(1.0, 0.86, 0.72), hair=(0.95, 0.75, 0.3), top=(0.32, 0.62, 0.25),
-              pants=(0.16, 0.2, 0.42), hair_style="curly", iris="toon", seed=22, exprs=EXPRS)
+    k = R6Kid("milo", top=(0.5, 0.64, 0.35), pants=(0.38, 0.26, 0.14), hair=(0.37, 0.14, 0.1), hair_style="pomp",
+              iris="decal_blue", knit=True, scarf=(0.79, 0.23, 0.17), top_kind="sweater",
+              shoes=(0.3, 0.2, 0.12), seed=4, exprs=EXPRS)
     k.place(1, loc, yaw)
     return k
 
@@ -85,7 +101,8 @@ LOOKS = [dict(top=(0.2, 0.42, 0.9), hair=(0.12, 0.1, 0.1), hair_style="curly", s
 
 
 def extra(i, loc=(0, 0, 0), yaw=0, name=None):
-    k = R6Kid(name or f"x{i}", iris="toon", seed=40 + i, exprs=EXPRS, **LOOKS[i % len(LOOKS)])
+    k = R6Kid(name or f"x{i}", iris=["decal_brown", "decal_green", "decal_amber", "decal_violet"][i % 4],
+              seed=40 + i, exprs=EXPRS, **LOOKS[i % len(LOOKS)])
     k.place(1, loc, yaw)
     return k
 
@@ -93,7 +110,7 @@ def extra(i, loc=(0, 0, 0), yaw=0, name=None):
 def hunter(i, loc=(0, 0, 0), yaw=0):
     k = R6Kid(f"hunter{i}", skin=(0.1, 0.1, 0.12), hair=(0.08, 0.08, 0.1), top=(0.07, 0.07, 0.09),
               pants=(0.06, 0.06, 0.08), shoes=(0.1, 0.1, 0.12), sole=(0.3, 0.05, 0.05), accent=(0.9, 0.1, 0.15),
-              hair_style="bowl", iris="toon", seed=60 + i, exprs=("neutral", "blink"))
+              hair_style="bowl", iris="decal_red", seed=60 + i, exprs=("neutral", "blink"), head_scale=1.5)
     hz = 4.86
     mask = rbx2.rbox((1.5, 0.12, 1.3), (0, -0.98, hz), m("mask", (0.95, 0.95, 0.93), 0.4), k.neck, 0.12)
     for sx in (-0.33, 0.33):
@@ -104,11 +121,9 @@ def hunter(i, loc=(0, 0, 0), yaw=0):
 
 
 def gray_coat(loc=(0, 0, 0), yaw=0):
-    k = R6Kid("gray", skin=(0.95, 0.82, 0.72), hair=(0.25, 0.25, 0.28), top=(0.5, 0.5, 0.53),
-              pants=(0.2, 0.2, 0.22), shoes=(0.12, 0.12, 0.13), hair_style="bowl", iris="toon", seed=70,
-              exprs=("neutral", "blink"), scale=1.12)
-    coat = m("coat", (0.52, 0.52, 0.55), 0.85)
-    rbx2.rbox((2.2, 1.2, 2.2), (0, 0, 1.0), coat, k.hips, 0.08)
+    k = R6Kid("gray", top=(0.12, 0.12, 0.14), pants=(0.15, 0.15, 0.17), hair=(0.08, 0.08, 0.1), hair_style="swept",
+              iris="decal_red", coat=(0.45, 0.46, 0.5), coat_trim=(0.3, 0.3, 0.34), shoes=(0.12, 0.12, 0.13),
+              seed=70, exprs=("deadpan", "neutral", "blink"), scale=1.12)
     k.place(1, loc, yaw)
     return k
 
@@ -534,7 +549,7 @@ def s10(kit, F):
     apartment()
     box((4, 4, 0.3), (0, 2, 2.9), m("tablew", (0.7, 0.5, 0.3), 0.6, "plank"), 0.05)
     cyl(0.25, 2.8, (0, 2, 1.4), m("tableleg", (0.4, 0.28, 0.16), 0.6), 10)
-    cake(0, 2, 3.1)
+    cake(-1.5, 1.6, 3.1)
     box((1.8, 1.8, 1.9), (0, 5.2, 0.95), m("stool", (0.45, 0.3, 0.18), 0.6, "plank"), 0.1)
     k = kai((0, 5.2, 0), 0)
     sit(k, 1)
@@ -790,7 +805,7 @@ def s27(kit, F):
     sit(mi, 1)
     mi.set_face(1, "scared")
     a = int(F * 0.45)
-    cuts([(1, (0, -16, 6), (0, 12, 5), 30), (a, (-13.3, -10.8, 5.3), (-13, -4.8, 4.9), 42)], fstop=3)
+    cuts([(1, (0, -16, 6), (0, 12, 5), 30), (a, (-13.3, -12.5, 4.6), (-13, -4.8, 4.0), 34)], fstop=3)
     bpy.context.scene.camera.data.keyframe_insert("lens", frame=F - 1)
 
 

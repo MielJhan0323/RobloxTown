@@ -419,6 +419,9 @@ class R6Kid(rbx2.Kid):
                 ln = 0.38 + 0.12 * (1 - abs(x) / 0.8) if style != "cap_long" else 0.6
                 if style == "cap_side":
                     ln = 0.3 + 0.3 * (i / (n - 1))
+                if style == "cap_spiky":       # long bangs from the cap's top edge hide its flat front
+                    P.append(_tri(hm, (x, FY + 0.06, HT + 0.02), 0.44, ln + 0.5, 0.16, 180, r.uniform(-6, 6)))
+                    continue
                 P.append(_tri(hm, (x, FY + 0.05, HT - 0.42), 0.38, ln, 0.14, 180 + lean, r.uniform(-3, 3)))
             if style == "cap_spiky":
                 # flat triangle spikes fanning up and back from the cap (clean anime spikes, not cones)
