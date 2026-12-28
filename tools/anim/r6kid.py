@@ -180,6 +180,29 @@ def knit_height(nt, dens):
     return M("MULTIPLY", across, along)
 
 
+def _tri(m, loc, w, h, d, roll=180.0, yaw=0.0):
+    """Flat triangular prism (a bang/tuft): base w wide on top, point h below, d thick. roll 180 = point down."""
+    import bmesh
+    me = bpy.data.meshes.new("tri")
+    bm = bmesh.new()
+    pts = [(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, -h)]
+    vs = [bm.verts.new((x, y - d / 2, z)) for x, y, z in pts] + [bm.verts.new((x, y + d / 2, z)) for x, y, z in pts]
+    bm.faces.new(vs[:3][::-1]); bm.faces.new(vs[3:])
+    for i in range(3):
+        j = (i + 1) % 3
+        bm.faces.new((vs[i], vs[j], vs[j + 3], vs[i + 3]))
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new("tri", me)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = (math.radians(-12), math.radians(roll - 180), math.radians(yaw))
+    bv = o.modifiers.new("bv", "BEVEL"); bv.width = 0.03; bv.segments = 2
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.modifier_apply(modifier="bv")
+    me.materials.append(m)
+    return o
+
+
 def grooved(hm):
     """Hair material copy with deep flowing comb grooves (wave bump along the swept direction) + satin gloss."""
     m = hm.copy()
@@ -210,7 +233,7 @@ def knit_mat(name, color, dens=9.0):
 class R6Kid(rbx2.Kid):
     def __init__(self, name, loc=(0, 0, 0), yaw=0.0, skin=(1.0, 0.86, 0.72), hair=(0.95, 0.72, 0.3),
                  top=(0.98, 0.55, 0.15), pants=(0.2, 0.3, 0.6), shoes=(0.95, 0.95, 0.95), sole=(0.25, 0.25, 0.28),
-                 hair_style="spiky", top_kind="hoodie", iris="green", head_scale=1.5, accent=(1, 1, 1),
+                 hair_style="spiky", top_kind="hoodie", iris="green", head_scale=1.0, accent=(1, 1, 1),
                  exprs=("neutral", "smile", "happy", "laugh", "shocked", "sad", "blink"), seed=0, scale=1.0,
                  tie=None, streak=None, big_hair=False, neon=None,
                  knit=False, scarf=None, coat=None, coat_trim=None):
@@ -270,7 +293,7 @@ class R6Kid(rbx2.Kid):
         # Roblox head (traced mesh), scaled up like the designs, anime-eye face decals
         self.neck = piv((0, 0, 4.0), C, f"{name}_neck")
         N = self.neck
-        hs = head_scale
+        hs = 1.5                       # head + face + hair are built at 1.5, then the neck scales them to head_scale
         hz = 4.0 + 0.6 * hs - 0.04
         _part("head", (0, 0, hz), sk, N, hs, name=f"{name}_head")
         self.faces = {}
@@ -295,13 +318,13 @@ class R6Kid(rbx2.Kid):
         if scarf is not None:
             # chunky knit scarf: thick ring hiding the neck + a hanging tail with a yarn ball
             km = knit_mat(f"{name}_scarf", scarf, 7.0)
-            bpy.ops.mesh.primitive_torus_add(major_radius=0.78, minor_radius=0.3, location=(0, 0, 4.12))
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.6, minor_radius=0.17, location=(0, 0, 3.97))
             ring = bpy.context.object
-            ring.scale = (1.22, 0.95, 0.85)
+            ring.scale = (1.3, 0.95, 0.8)
             _obj(ring, km, None)
             attach(ring, C)
-            rbox((0.42, 0.22, 1.1), (0.45, -0.62, 3.55), km, C, 0.1)
-            sph(0.17, (0.45, -0.66, 2.95), km, C)
+            rbox((0.36, 0.18, 1.0), (0.42, -0.6, 3.5), km, C, 0.08)
+            sph(0.15, (0.42, -0.63, 2.95), km, C)
         if coat is not None:
             # long open coat: back + two front panels showing the shirt, high collar, tails to the knees
             cm = rbx2.mat(f"{name}_coat", coat, 0.75, kind="cloth")
@@ -311,13 +334,15 @@ class R6Kid(rbx2.Kid):
                 rbox((0.62, 0.12, 2.1), (sx, -0.56, 3.0), cm, C, 0.04)
                 rbox((0.07, 0.13, 2.1), (sx - 0.31 * (1 if sx > 0 else -1), -0.57, 3.0), tm, C, 0.02)
             for sx in (-0.75, 0.75):
-                rbox((0.55, 0.9, 0.55), (sx, 0.0, 4.2), cm, C, 0.12)
+                rbox((0.5, 0.9, 0.3), (sx, 0.05, 4.1), cm, C, 0.1)
             self.tails = []
             for side, sx in (("L", -0.55), ("R", 0.55)):
                 tp = piv((sx, 0.0, 2.05), self.hips, f"{name}_tail{side}")
                 rbox((1.0, 0.1, 1.5), (sx, 0.58, 1.3), cm, tp, 0.04)
                 rbox((0.5, 0.1, 1.5), (sx * 1.7, -0.5, 1.3), cm, tp, 0.04)
                 self.tails.append(tp)
+        k = head_scale / 1.5             # 1.0 = true R6 proportions (1.2-stud head on the 2-stud torso)
+        self.neck.scale = (k, k, k)
         self.expr = None
         self.set_face(1, exprs[0])
         self.root.location = loc
@@ -375,6 +400,28 @@ class R6Kid(rbx2.Kid):
             c.rotation_euler = (math.radians(160), math.radians(-30), 0)
             P.append(c)
             hm = grooved(hm)
+        elif style in ("cap", "cap_side", "cap_long"):
+            # clean Roblox-style hair from basic shapes: a smooth cap hugging the skull + flat triangle bangs
+            bpy.data.objects.remove(P[0])
+            P[0] = rbox((1.96, 1.96, 0.62), (0, 0.02, HT - 0.18), hm, None, 0.28)          # cap over the block head
+            P.append(rbox((1.98, 1.4, 1.0), (0, 0.32, HT - 0.7), hm, None, 0.22))         # back + sides
+            P.append(sph(0.98, (0, 0.08, HT - 0.05), hm, None, scale=(1.0, 0.98, 0.32)))    # soft dome for volume
+            for i, (x, yw) in enumerate(((-0.45, -25), (0.1, 5), (0.55, 30))):             # crown tufts swept back
+                t = _tri(hm, (x, 0.55, HT + 0.12), 0.5, 0.55, 0.22, 180, yw)
+                t.rotation_euler = (math.radians(-115), 0, math.radians(yw))
+                P.append(t)
+            for sx in (-1, 1):                                                           # sideburn wedges
+                P.append(_tri(hm, (sx * 0.93, FY + 0.35, HT - 0.75), 0.3, 0.45, 0.3, 180, 0))
+            n = 6
+            lean = {"cap": 0, "cap_side": 22, "cap_long": 0}[style]
+            for i in range(n):
+                x = -0.78 + i * (1.56 / (n - 1))
+                ln = 0.38 + 0.12 * (1 - abs(x) / 0.8) if style != "cap_long" else 0.6
+                if style == "cap_side":
+                    ln = 0.3 + 0.3 * (i / (n - 1))
+                P.append(_tri(hm, (x, FY + 0.05, HT - 0.42), 0.38, ln, 0.14, 180 + lean, r.uniform(-3, 3)))
+            if style == "cap_long":
+                P.append(rbox((1.95, 0.5, 1.5), (0, 0.65, HT - 1.35), hm, None, 0.2))
         elif style == "curly":
             for i in range(30):
                 a = r.uniform(0, 2 * math.pi)

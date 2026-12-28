@@ -73,13 +73,13 @@ def stage():
 
 
 def cast():
-    milo = R6Kid("milo", top=(0.5, 0.64, 0.35), pants=(0.38, 0.26, 0.14), hair=(0.37, 0.14, 0.1), hair_style="pomp",
+    milo = R6Kid("milo", top=(0.5, 0.64, 0.35), pants=(0.38, 0.26, 0.14), hair=(0.37, 0.14, 0.1), hair_style="cap_side",
                  iris="decal_blue", big_hair=False, knit=True, scarf=(0.79, 0.23, 0.17), top_kind="sweater",
                  shoes=(0.3, 0.2, 0.12), seed=4, exprs=("power", "smirk", "grin", "blink"))
     kai = R6Kid("kai", top=(0.08, 0.08, 0.11), pants=(0.08, 0.08, 0.1), hair=(0.9, 0.92, 0.98), hair_style="spiky",
                 iris="decal_cyan", big_hair=True, neon=(0.3, 0.9, 1.0), shoes=(0.95, 0.95, 0.97), seed=3,
                 coat=(0.1, 0.1, 0.13), coat_trim=(0.25, 0.85, 1.0), exprs=("smirk", "power", "determined", "blink"))
-    ash = R6Kid("ash", top=(0.12, 0.12, 0.14), pants=(0.15, 0.15, 0.17), hair=(0.08, 0.08, 0.1), hair_style="swept",
+    ash = R6Kid("ash", top=(0.12, 0.12, 0.14), pants=(0.15, 0.15, 0.17), hair=(0.06, 0.06, 0.07), hair_style="cap",
                 iris="decal_red", coat=(0.45, 0.46, 0.5), coat_trim=(0.3, 0.3, 0.34), shoes=(0.12, 0.12, 0.13),
                 seed=6, exprs=("deadpan", "determined", "smirk", "blink"))
     return milo, kai, ash
