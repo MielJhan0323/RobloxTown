@@ -11,12 +11,15 @@
       "start": 0.0,
       "end": 3.14,
       "src": "output/anim/zero-1/shot_01.mp4",
-      "src_dur": 3.8,
+      "src_dur": 3.133,
       "motion": "push_in",
       "transition": "cut",
       "grade": "warm",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 3.14
     },
     {
@@ -25,12 +28,15 @@
       "start": 3.14,
       "end": 5.42,
       "src": "output/anim/zero-1/shot_02.mp4",
-      "src_dur": 2.933,
+      "src_dur": 2.267,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.28
     },
     {
@@ -39,12 +45,15 @@
       "start": 5.42,
       "end": 7.86,
       "src": "output/anim/zero-1/shot_03.mp4",
-      "src_dur": 3.067,
+      "src_dur": 2.433,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.44
     },
     {
@@ -53,12 +62,15 @@
       "start": 7.86,
       "end": 8.64,
       "src": "output/anim/zero-1/shot_04.mp4",
-      "src_dur": 1.4,
+      "src_dur": 0.767,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 0.78
     },
     {
@@ -67,12 +79,15 @@
       "start": 8.64,
       "end": 11.0,
       "src": "output/anim/zero-1/shot_05.mp4",
-      "src_dur": 3.0,
+      "src_dur": 2.367,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.36
     },
     {
@@ -81,12 +96,15 @@
       "start": 11.0,
       "end": 14.58,
       "src": "output/anim/zero-1/shot_06.mp4",
-      "src_dur": 4.2,
+      "src_dur": 3.567,
       "motion": "push_in",
       "transition": "flash",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 3.58
     },
     {
@@ -95,13 +113,14 @@
       "start": 14.58,
       "end": 15.72,
       "src": "output/anim/zero-1/shot_07.mp4",
-      "src_dur": 1.8,
+      "src_dur": 1.133,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "push_in"
+        "motion": "drift",
+        "grade": "none"
       },
       "dur": 1.14
     },
@@ -111,12 +130,15 @@
       "start": 15.72,
       "end": 17.36,
       "src": "output/anim/zero-1/shot_08.mp4",
-      "src_dur": 2.267,
+      "src_dur": 1.633,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.64
     },
     {
@@ -125,13 +147,14 @@
       "start": 17.36,
       "end": 20.56,
       "src": "output/anim/zero-1/shot_09.mp4",
-      "src_dur": 3.867,
+      "src_dur": 3.2,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "push_in"
+        "motion": "drift",
+        "grade": "none"
       },
       "dur": 3.2
     },
@@ -141,12 +164,15 @@
       "start": 20.56,
       "end": 21.88,
       "src": "output/anim/zero-1/shot_10.mp4",
-      "src_dur": 1.933,
+      "src_dur": 1.333,
       "motion": "push_in",
       "transition": "fog",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.32
     },
     {
@@ -155,12 +181,15 @@
       "start": 21.88,
       "end": 23.98,
       "src": "output/anim/zero-1/shot_11.mp4",
-      "src_dur": 2.733,
+      "src_dur": 2.1,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.1
     },
     {
@@ -169,12 +198,15 @@
       "start": 23.98,
       "end": 25.49,
       "src": "output/anim/zero-1/shot_12.mp4",
-      "src_dur": 2.133,
+      "src_dur": 1.5,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.51
     },
     {
@@ -183,12 +215,15 @@
       "start": 25.49,
       "end": 27.05,
       "src": "output/anim/zero-1/shot_13.mp4",
-      "src_dur": 2.2,
+      "src_dur": 1.567,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.56
     },
     {
@@ -197,13 +232,14 @@
       "start": 27.05,
       "end": 28.61,
       "src": "output/anim/zero-1/shot_14.mp4",
-      "src_dur": 2.2,
+      "src_dur": 1.567,
       "motion": "punch",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "push_in"
+        "motion": "drift",
+        "grade": "none"
       },
       "dur": 1.56
     },
@@ -213,12 +249,15 @@
       "start": 28.61,
       "end": 31.39,
       "src": "output/anim/zero-1/shot_15.mp4",
-      "src_dur": 3.4,
+      "src_dur": 2.767,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.78
     },
     {
@@ -227,12 +266,15 @@
       "start": 31.39,
       "end": 34.46,
       "src": "output/anim/zero-1/shot_16.mp4",
-      "src_dur": 3.733,
+      "src_dur": 3.067,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 3.07
     },
     {
@@ -241,12 +283,15 @@
       "start": 34.46,
       "end": 35.74,
       "src": "output/anim/zero-1/shot_17.mp4",
-      "src_dur": 1.933,
+      "src_dur": 1.267,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.28
     },
     {
@@ -255,12 +300,15 @@
       "start": 35.74,
       "end": 37.96,
       "src": "output/anim/zero-1/shot_18.mp4",
-      "src_dur": 2.867,
+      "src_dur": 2.233,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.22
     },
     {
@@ -269,12 +317,15 @@
       "start": 37.96,
       "end": 39.59,
       "src": "output/anim/zero-1/shot_19.mp4",
-      "src_dur": 2.267,
+      "src_dur": 1.633,
       "motion": "push_in",
       "transition": "cut",
       "grade": "cool",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.63
     },
     {
@@ -283,12 +334,15 @@
       "start": 39.59,
       "end": 41.39,
       "src": "output/anim/zero-1/shot_20.mp4",
-      "src_dur": 2.4,
+      "src_dur": 1.8,
       "motion": "push_in",
       "transition": "cut",
       "grade": "cool",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.8
     },
     {
@@ -297,12 +351,15 @@
       "start": 41.39,
       "end": 44.05,
       "src": "output/anim/zero-1/shot_21.mp4",
-      "src_dur": 3.267,
+      "src_dur": 2.667,
       "motion": "push_in",
       "transition": "cut",
       "grade": "warm",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.66
     },
     {
@@ -311,12 +368,15 @@
       "start": 44.05,
       "end": 46.67,
       "src": "output/anim/zero-1/shot_22.mp4",
-      "src_dur": 3.267,
+      "src_dur": 2.633,
       "motion": "push_in",
       "transition": "cut",
       "grade": "warm",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.62
     },
     {
@@ -325,12 +385,15 @@
       "start": 46.67,
       "end": 49.03,
       "src": "output/anim/zero-1/shot_23.mp4",
-      "src_dur": 3.0,
+      "src_dur": 2.367,
       "motion": "push_in",
       "transition": "cut",
       "grade": "warm",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.36
     },
     {
@@ -339,12 +402,15 @@
       "start": 49.03,
       "end": 50.27,
       "src": "output/anim/zero-1/shot_24.mp4",
-      "src_dur": 1.867,
+      "src_dur": 1.233,
       "motion": "push_in",
       "transition": "cut",
       "grade": "warm",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 1.24
     },
     {
@@ -353,12 +419,15 @@
       "start": 50.27,
       "end": 52.82,
       "src": "output/anim/zero-1/shot_25.mp4",
-      "src_dur": 3.2,
+      "src_dur": 2.533,
       "motion": "push_in",
       "transition": "flash",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.55
     },
     {
@@ -367,13 +436,14 @@
       "start": 52.82,
       "end": 54.1,
       "src": "output/anim/zero-1/shot_26.mp4",
-      "src_dur": 1.933,
+      "src_dur": 1.267,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "push_in"
+        "motion": "drift",
+        "grade": "none"
       },
       "dur": 1.28
     },
@@ -383,12 +453,15 @@
       "start": 54.1,
       "end": 56.36,
       "src": "output/anim/zero-1/shot_27.mp4",
-      "src_dur": 2.867,
+      "src_dur": 2.267,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
-      "override": {},
+      "override": {
+        "motion": "drift",
+        "grade": "none"
+      },
       "dur": 2.26
     },
     {
@@ -397,13 +470,14 @@
       "start": 56.36,
       "end": 59.277,
       "src": "output/anim/zero-1/shot_28.mp4",
-      "src_dur": 3.533,
+      "src_dur": 2.933,
       "motion": "push_in",
       "transition": "cut",
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "push_in"
+        "motion": "drift",
+        "grade": "none"
       },
       "dur": 2.917
     }
@@ -1896,11 +1970,23 @@
   ],
   "override": {
     "captions": {
-      "size": 82,
-      "y_pct": 0.6,
-      "outline": 5,
-      "shadow": 3,
-      "uppercase": true
+      "style": "phrase",
+      "font": "Montserrat ExtraBold",
+      "size": 84,
+      "y_pct": 0.73,
+      "max_words": 4,
+      "max_chars": 22,
+      "emphasis": [
+        "zero",
+        "milo",
+        "gone",
+        "plane",
+        "flood",
+        "mountain",
+        "nobody",
+        "weak",
+        "disappeared"
+      ]
     },
     "audio": {
       "voice_comp": true,
