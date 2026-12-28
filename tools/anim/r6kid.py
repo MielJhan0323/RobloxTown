@@ -400,7 +400,7 @@ class R6Kid(rbx2.Kid):
             c.rotation_euler = (math.radians(160), math.radians(-30), 0)
             P.append(c)
             hm = grooved(hm)
-        elif style in ("cap", "cap_side", "cap_long"):
+        elif style in ("cap", "cap_side", "cap_long", "cap_spiky"):
             # clean Roblox-style hair from basic shapes: a smooth cap hugging the skull + flat triangle bangs
             bpy.data.objects.remove(P[0])
             P[0] = rbox((1.96, 1.96, 0.62), (0, 0.02, HT - 0.18), hm, None, 0.28)          # cap over the block head
@@ -413,13 +413,28 @@ class R6Kid(rbx2.Kid):
             for sx in (-1, 1):                                                           # sideburn wedges
                 P.append(_tri(hm, (sx * 0.93, FY + 0.35, HT - 0.75), 0.3, 0.45, 0.3, 180, 0))
             n = 6
-            lean = {"cap": 0, "cap_side": 22, "cap_long": 0}[style]
+            lean = {"cap": 0, "cap_side": 22, "cap_long": 0, "cap_spiky": 0}[style]
             for i in range(n):
                 x = -0.78 + i * (1.56 / (n - 1))
                 ln = 0.38 + 0.12 * (1 - abs(x) / 0.8) if style != "cap_long" else 0.6
                 if style == "cap_side":
                     ln = 0.3 + 0.3 * (i / (n - 1))
                 P.append(_tri(hm, (x, FY + 0.05, HT - 0.42), 0.38, ln, 0.14, 180 + lean, r.uniform(-3, 3)))
+            if style == "cap_spiky":
+                # flat triangle spikes fanning up and back from the cap (clean anime spikes, not cones)
+                for i in range(9):
+                    a = -70 + i * (140 / 8)
+                    ra = math.radians(a)
+                    x, y = math.sin(ra) * 0.75, 0.1 + (1 - math.cos(ra)) * 0.25
+                    ln = 1.45 - abs(a) / 140 * 0.5 + r.uniform(-0.12, 0.12)
+                    t = _tri(hm, (x, y + 0.2, HT - 0.1), 0.62, ln, 0.3, 0, 0)
+                    t.rotation_euler = (math.radians(196 + r.uniform(-8, 8)), math.radians(a * 0.85), math.radians(a * 0.3))
+                    P.append(t)
+                for i in range(5):
+                    a = -60 + i * 30
+                    t = _tri(hm, (math.sin(math.radians(a)) * 0.6, 0.85, HT - 0.25), 0.6, 1.1, 0.3, 0, 0)
+                    t.rotation_euler = (math.radians(232), math.radians(a * 0.6), 0)
+                    P.append(t)
             if style == "cap_long":
                 P.append(rbox((1.95, 0.5, 1.5), (0, 0.65, HT - 1.35), hm, None, 0.2))
         elif style == "curly":
