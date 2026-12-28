@@ -1,3 +1,4 @@
+import os
 """R6Kid: our designed kids (hoodies, sneakers, sculpted hair, anime-eye faces) painted onto the REAL Roblox R6
 base meshes traced from the Studio export (grey body: 2x2x1 torso, 1x2x1 limbs, the rounded Roblox head),
 accessories removed. Same animation API as rbx2.Kid (pose / walk / wave / cheer / jump / set_face / blinks).
@@ -16,8 +17,35 @@ SRC = rbx2.ROOT / "output" / "models" / "alpha-mark" / "assets.blend"
 _BASE = {}
 
 
+BLOCK = rbx2.ROOT / "output" / "models" / "r6block" / "r6block.obj"
+BASE_SRC = os.environ.get("R6_BASE", "block" if BLOCK.exists() else "alpha")
+
+
+def _base_block():
+    """The user's clean R6 block rig (Studio .obj: Rig1-2 legs, Rig3-4 arms, Rig5 torso, Rig6 rounded head)."""
+    before = set(bpy.data.objects)
+    bpy.ops.wm.obj_import(filepath=str(BLOCK), use_split_groups=True, forward_axis="NEGATIVE_Z", up_axis="Y")
+    new = {o.name.split(".")[0]: o for o in set(bpy.data.objects) - before}
+    names = {"leg": "Rig1", "arm": "Rig3", "torso": "Rig5", "head": "Rig6"}
+    for k, n in names.items():
+        ob = new[n]
+        me = ob.data.copy()
+        me.materials.clear()
+        me.transform(ob.matrix_world)
+        vs = [v.co for v in me.vertices]
+        c = Vector([(max(v[i] for v in vs) + min(v[i] for v in vs)) / 2 for i in range(3)])
+        me.transform(Matrix.Translation(-c))
+        for p in me.polygons:
+            p.use_smooth = True
+        _BASE[k] = me
+    for o in new.values():
+        bpy.data.objects.remove(o)
+
+
 def _base(kind):
-    """Grey R6 base meshes from the Studio export, Z-up, centred on the origin."""
+    """Grey R6 base meshes, Z-up, centred on the origin (the block rig by default, else the alpha-mark export)."""
+    if not _BASE and BASE_SRC == "block":
+        _base_block()
     if not _BASE:
         names = {"leg": "Narrator1", "arm": "Narrator3", "torso": "Narrator5", "head": "Narrator6"}
         with bpy.data.libraries.load(str(SRC), link=False) as (s, d):
