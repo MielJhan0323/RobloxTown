@@ -40,6 +40,10 @@ def mix(slug: str) -> Path:
         if acfg.get("voice_comp"):     # campaign mix: even, present voice that cuts through loud music
             vchain = (",highpass=f=90,acompressor=threshold=0.08:ratio=3.5:attack=4:release=120:makeup=2.2,"
                       f"volume={acfg.get('voice_db', 0)}dB")
+        if acfg.get("voice_clarity"):  # clearer voice: less mud/boom, presence + air, de-ess, gentle leveling
+            vchain += (",equalizer=f=250:t=q:w=1.2:g=-3,equalizer=f=3200:t=q:w=1.0:g=4,"
+                       "equalizer=f=9000:t=q:w=1.0:g=2,deesser=i=0.35,"
+                       "acompressor=threshold=0.12:ratio=2:attack=8:release=200:makeup=1.3")
         parts.append(f"[{vi}:a]{AF}{vchain},apad=whole_dur={D:.3f},atrim=0:{D:.3f},asplit=2[voice][key]")
     else:
         vi = add_input(["-f", "lavfi", "-t", f"{D:.3f}", "-i", "anullsrc=r=48000:cl=stereo"])

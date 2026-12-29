@@ -2018,13 +2018,14 @@
     },
     "audio": {
       "voice_comp": true,
-      "voice_db": 0,
-      "duck_ratio": 1.6,
-      "ending_swell_db": 3
+      "voice_db": 2,
+      "duck_ratio": 3,
+      "ending_swell_db": 3,
+      "voice_clarity": true
     },
     "music": {
       "file": "output/music/temporex_numbers.mp3",
-      "db": -7.5
+      "db": -10
     },
     "sfx_auto": false,
     "sfx_extra": []
