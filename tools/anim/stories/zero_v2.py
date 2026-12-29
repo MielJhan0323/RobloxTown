@@ -581,7 +581,8 @@ def s08(kit, F):
         sp.keyframe_insert("location", frame=hit + 8)
         sp.location.z += 0.5; sp.keyframe_insert("location", frame=F)
     drone([(0.0, (2.0, 2.0, 1.0), (0, 100, 95)), (0.4, (1.6, 4.0, 1.2), (0, 60, 70)),
-           (0.7, (1.0, 6.5, 1.6), (0, 30, 18)), (1.0, (3.4, 15.4, 4.4), (0, 12, 4.5))], F, lens=18, fstop=8)
+           (0.66, (1.4, 6.5, 1.6), (0, 30, 18)), (0.83, (6.0, 11.0, 3.4), (0, 12, 4.4)),
+           (1.0, (3.8, 17.2, 4.6), (0, 12, 4.6))], F, lens=18, fstop=8)
 
 
 def s09(kit, F):
@@ -811,11 +812,7 @@ def s20(kit, F):
     town5.street(-30, 90)
     clear_area(8.5, 17, 11)
     k = Z.kai((8.5, 10, 0.55), 180)
-    hood = rbx2.sph(1.05, (0, 0.1, 5.0), m("hoodup", (0.1, 0.11, 0.16), 0.85), None, scale=(1.0, 1.0, 0.95))
-    attach(hood, k.neck)
     up = int(F * 0.28)
-    hood.scale = (0.01,) * 3; hood.keyframe_insert("scale", frame=up - 4)
-    hood.scale = (1.0, 1.0, 0.95); hood.keyframe_insert("scale", frame=up)
     k.pose(1, arm_l=(-150, 0, 20), arm_r=(-150, 0, 20), el_l=60, el_r=60)
     k.pose(up, arm_l=(0, 0, 6), arm_r=(0, 0, 6))
     k.walk(up + 2, F, (8.5, 10, 0.55), (8.5, 24, 0.55), cadence=13)
@@ -829,6 +826,7 @@ def school():
 
 
 def hood_on(k):
+    return      # the sphere hood floated off the head on the R6 rig; Kai's hood is dropped
     attach(rbx2.sph(1.05, (0, 0.1, 5.0), m("hoodup", (0.1, 0.11, 0.16), 0.85), None, scale=(1.0, 1.0, 0.95)), k.neck)
 
 
@@ -945,7 +943,8 @@ def s25(kit, F):
             e = o.data.energy
             for f, v in seq:
                 o.data.energy = e * max(v, 0.06); o.data.keyframe_insert("energy", frame=f)
-    drone([(0.0, (-9, -16, 2.0), (-4, 4, 14)), (1.0, (-10, -12.5, 2.4), (-8, 0, 12))], F, lens=20, fstop=6)
+    drone([(0.0, (-11.5, -15, 3.4), (-11, -4.8, 7.5)), (1.0, (-11.2, -13.2, 3.2), (-11, -4.8, 8.5))], F,
+          lens=24, fstop=4)
 
 
 def s26(kit, F):

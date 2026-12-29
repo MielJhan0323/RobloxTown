@@ -17,8 +17,9 @@
       "grade": "warm",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 3.14
     },
@@ -34,8 +35,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.28
     },
@@ -51,8 +53,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.44
     },
@@ -68,8 +71,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 0.78
     },
@@ -85,8 +89,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.36
     },
@@ -102,8 +107,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 3.58
     },
@@ -119,8 +125,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.14
     },
@@ -136,8 +143,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.64
     },
@@ -153,8 +161,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 3.2
     },
@@ -170,8 +179,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.32
     },
@@ -187,8 +197,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.1
     },
@@ -204,8 +215,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.51
     },
@@ -221,8 +233,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.56
     },
@@ -238,8 +251,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.56
     },
@@ -255,8 +269,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.78
     },
@@ -272,8 +287,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 3.07
     },
@@ -289,8 +305,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.28
     },
@@ -306,8 +323,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.22
     },
@@ -323,8 +341,9 @@
       "grade": "cool",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.63
     },
@@ -340,8 +359,9 @@
       "grade": "cool",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.8
     },
@@ -357,8 +377,9 @@
       "grade": "warm",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.66
     },
@@ -374,8 +395,9 @@
       "grade": "warm",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.62
     },
@@ -391,8 +413,9 @@
       "grade": "warm",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.36
     },
@@ -408,8 +431,9 @@
       "grade": "warm",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.24
     },
@@ -425,8 +449,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.55
     },
@@ -442,8 +467,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 1.28
     },
@@ -459,8 +485,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.26
     },
@@ -476,8 +503,9 @@
       "grade": "neutral",
       "placeholder": null,
       "override": {
-        "motion": "drift",
-        "grade": "none"
+        "motion": "none",
+        "grade": "none",
+        "transition": "cut"
       },
       "dur": 2.917
     }
@@ -1999,124 +2027,6 @@
       "db": -7.5
     },
     "sfx_auto": false,
-    "sfx_extra": [
-      {
-        "sfx": "riser",
-        "shot": 1,
-        "at": 0.0,
-        "db": -18,
-        "dur": 3.0
-      },
-      {
-        "sfx": "magic_shimmer",
-        "shot": 2,
-        "at": 1.0,
-        "db": -16
-      },
-      {
-        "sfx": "boom",
-        "shot": 3,
-        "at": 1.4,
-        "db": -14
-      },
-      {
-        "sfx": "magic_shimmer",
-        "shot": 4,
-        "at": 0.2,
-        "db": -18
-      },
-      {
-        "sfx": "impact",
-        "shot": 6,
-        "at": 1.0,
-        "db": -11
-      },
-      {
-        "sfx": "impact",
-        "shot": 7,
-        "at": 0.5,
-        "db": -10
-      },
-      {
-        "sfx": "boom",
-        "shot": 8,
-        "at": 0.6,
-        "db": -11
-      },
-      {
-        "sfx": "rumble",
-        "shot": 9,
-        "at": 0.7,
-        "db": -12,
-        "dur": 2.0
-      },
-      {
-        "sfx": "whoosh",
-        "shot": 13,
-        "at": 0.0,
-        "db": -21
-      },
-      {
-        "sfx": "impact",
-        "shot": 14,
-        "at": 0.5,
-        "db": -10
-      },
-      {
-        "sfx": "boom",
-        "shot": 15,
-        "at": 1.6,
-        "db": -15
-      },
-      {
-        "sfx": "heartbeat",
-        "shot": 16,
-        "at": 0.5,
-        "db": -12
-      },
-      {
-        "sfx": "impact",
-        "shot": 19,
-        "at": 0.4,
-        "db": -12
-      },
-      {
-        "sfx": "whoosh",
-        "shot": 21,
-        "at": 0.0,
-        "db": -21
-      },
-      {
-        "sfx": "pop",
-        "shot": 23,
-        "at": 1.2,
-        "db": -15
-      },
-      {
-        "sfx": "click",
-        "shot": 25,
-        "at": 0.4,
-        "db": -13
-      },
-      {
-        "sfx": "impact",
-        "shot": 26,
-        "at": 0.2,
-        "db": -9
-      },
-      {
-        "sfx": "heartbeat",
-        "shot": 27,
-        "at": 0.0,
-        "db": -11
-      },
-      {
-        "sfx": "riser",
-        "shot": 28,
-        "at": 0.0,
-        "db": -15,
-        "dur": 2.6
-      }
-    ]
+    "sfx_extra": []
   }
 }
