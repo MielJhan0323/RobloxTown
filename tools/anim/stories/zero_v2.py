@@ -490,7 +490,7 @@ def s05(kit, F):
     k = Z.kai((0, 0, 0), 0)
     k.root.rotation_euler = (R(78), 0, R(-90)); k.root.keyframe_insert("rotation_euler", frame=1)
     k.pose(1, arm_l=(0, 0, 170), arm_r=(0, 0, 170), head=(-45, 0, 0))
-    k.place(1, (-70, 34, 34)); k.place(F, (80, 34, 30))
+    k.place(1, (-34, 16, 13)); k.place(F, (44, 16, 10))
     for fc in k.root.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
             kp.interpolation = "LINEAR"
@@ -500,7 +500,7 @@ def s05(kit, F):
         p.set_face(1, "neutral")
         p.pose(pas + 2, head=(-40, 0, 0))
         p.set_face(pas + 2, "shocked")
-    drone([(0.0, (1.5, 4, 1.4), (0, 34, 24)), (1.0, (1.0, 6, 1.5), (4, 34, 30))], F, lens=20, fstop=8)
+    drone([(0.0, (1.5, 3, 1.4), None), (1.0, (2.5, 4, 1.6), None)], F, lens=24, fstop=8, look=k.chest)
 
 
 # ------------------------------------------------------------------ scene 2: the legend
@@ -700,18 +700,29 @@ def grey_room():
 
 
 def s13(kit, F):
-    """Then, one morning, I woke up... Kai jolts upright in bed; top-down close on the bed."""
+    """Then, one morning, I woke up... CUT 1: close on his sleeping face on the pillow. CUT 2 (the jolt): he snaps
+    upright, arms flung, eyes wide, a '!' pops over his head."""
     grey_room()
-    k = Z.kai((-11, 4.5, 3.4), 0)
-    up = int(F * 0.4)
+    k = Z.kai((-11, 2.8, 3.9), 0)
+    up = int(F * 0.42)
     k.root.rotation_euler.x = R(-90); k.root.keyframe_insert("rotation_euler", frame=1)
-    k.root.keyframe_insert("rotation_euler", frame=up - 2)
-    k.root.rotation_euler.x = R(12); k.root.keyframe_insert("rotation_euler", frame=up + 3)    # overshoot
+    k.root.keyframe_insert("rotation_euler", frame=up - 1)
+    k.root.rotation_euler.x = R(14); k.root.keyframe_insert("rotation_euler", frame=up + 3)     # overshoot
     k.root.rotation_euler.x = 0; k.root.keyframe_insert("rotation_euler", frame=up + 8)
-    k.place(1, (-11, 4.5, 3.4)); k.place(up + 3, (-11, 3.0, 1.4))
-    k.pose(up + 3, leg_l=-85, leg_r=-85, arm_l=(-30, 0, 40), arm_r=(-30, 0, 40))
-    k.set_face(1, "blink"); k.set_face(up - 2, "shocked"); k.set_face(up + 12, "squint")
-    drone([(0.0, (-11, 3.5, 15), (-11, 4.2, 3.4)), (1.0, (-11, 1.6, 11.5), (-11, 3.6, 4.0))], F, lens=30, fstop=4)
+    k.place(1, (-11, 2.8, 3.9)); k.place(up - 1, (-11, 2.8, 3.9)); k.place(up + 3, (-11, 2.0, 1.8))
+    k.pose(1, arm_l=(0, 0, 8), arm_r=(0, 0, 8))
+    k.pose(up - 1, arm_l=(0, 0, 8), arm_r=(0, 0, 8))
+    k.pose(up + 3, leg_l=-85, leg_r=-85, arm_l=(-40, 0, 70), arm_r=(-40, 0, 70), el_l=30, el_r=30, head=(-8, 0, 0))
+    k.pose(up + 9, leg_l=-85, leg_r=-85, arm_l=(-30, 0, 50), arm_r=(-30, 0, 50), el_l=40, el_r=40)
+    k.set_face(1, "blink"); k.set_face(up, "shocked"); k.set_face(up + 16, "squint")
+    ex = Z.text3d("!", (-11, 1.8, 8.6), 1.6, (1.0, 0.85, 0.2), emit=2.0, rot=(R(90), 0, R(60)))
+    ex.scale = (0, 0, 0); ex.keyframe_insert("scale", frame=up + 1)
+    ex.scale = (1.3, 1.3, 1.3); ex.keyframe_insert("scale", frame=up + 4)
+    ex.scale = (1, 1, 1); ex.keyframe_insert("scale", frame=up + 7)
+    bpy.context.view_layer.update()
+    hp = k.head_pt()
+    Z.cuts([(1, (-11, 2.4, 14.0), (-11, 4.0, 3.8), 26),
+            (up, (-5.6, -3.4, 6.4), (-11, 2.0, 5.6), 30)], fstop=3.5)
 
 
 def s14(kit, F):
@@ -736,27 +747,28 @@ def s14(kit, F):
 
 
 def s15(kit, F):
-    """No glow. No spark. I couldn't even lift my backpack. He heaves, it doesn't budge, his grip slips and he
-    falls back onto the floor."""
+    """No glow. No spark. I couldn't even lift my backpack. Side-on, full body: he grabs the bag, leans back and
+    heaves, shaking; it does not move an inch; his grip slips and he flies back onto his butt."""
     grey_room()
-    Z.backpack(0.6, -1.6)
-    k = Z.kai((0, 0.8, 0), 0)
+    Z.backpack(0.0, -1.8)
+    k = Z.kai((0, 0.4, 0), 0)
     k.set_face(1, "determined")
-    slip = int(F * 0.72)
-    for f in range(1, slip, 5):
-        s_ = (f // 5) % 2
-        k.pose(f, arm_l=(-35, 0, 8), arm_r=(-35, 0, 8), el_l=10, el_r=10, chest=(22 if s_ else 26, 0, 3 if s_ else -3),
-               leg_l=-20, leg_r=10, kn_l=20, kn_r=20, head=(-15, 0, 0))
-    k.set_face(int(F * 0.35), "angry"); k.set_face(int(F * 0.55), "yell")
-    k.pose(slip, arm_l=(-80, 0, 30), arm_r=(-80, 0, 30), chest=(-30, 0, 0), leg_l=-40, leg_r=-40, head=(-20, 0, 0))
-    k.place(slip, (0, 0.8, 0)); k.place(slip + 5, (0, 1.8, -1.6))
-    k.pose(slip + 6, arm_l=(-30, 0, 45), arm_r=(-30, 0, 45), chest=(-12, 0, 0), leg_l=-85, leg_r=-85, kn_l=30, kn_r=30)
-    k.set_face(slip, "shocked"); k.set_face(slip + 8, "sad")
-    drone([(0.0, (6.5, -4.5, 4.0), (0.3, 0, 2.8)), (0.6, (3.5, -3.2, 2.2), (0.3, -0.4, 2.4)),
-           (1.0, (6.2, 2.2, 3.4), (0, 1.4, 2.0))], F, lens=30, fstop=3.0)
+    grab = 8
+    slip = int(F * 0.7)
+    k.pose(1, arm_l=(-20, 0, 8), arm_r=(-20, 0, 8))
+    k.pose(grab, arm_l=(-70, 0, 6), arm_r=(-70, 0, 6), el_l=10, el_r=10, chest=(40, 0, 0), kn_l=30, kn_r=30)
+    for n, f in enumerate(range(grab + 4, slip, 3)):                 # heave: lean BACK, shaking
+        sh = 3 if n % 2 else -3
+        k.pose(f, arm_l=(-60, 0, 6), arm_r=(-60, 0, 6), el_l=0, el_r=0, chest=(-14 + sh, sh, 0),
+               leg_l=-25, leg_r=8, kn_l=35, kn_r=15, head=(-12, sh * 2, 0))
+    k.set_face(grab + 4, "angry"); k.set_face(int(F * 0.45), "yell")
+    k.place(slip, (0, 0.4, 0)); k.place(slip + 4, (0, 2.6, -1.0)); k.place(slip + 7, (0, 2.8, -1.65))
+    k.pose(slip + 4, arm_l=(-120, 0, 60), arm_r=(-120, 0, 60), chest=(-35, 0, 0), leg_l=-70, leg_r=-60, head=(-20, 0, 0))
+    k.pose(slip + 7, arm_l=(-20, 0, 50), arm_r=(-20, 0, 50), chest=(-12, 0, 0), leg_l=-85, leg_r=-85, kn_l=25, kn_r=25)
+    k.set_face(slip, "shocked"); k.set_face(slip + 10, "sad")
+    Z.cuts([(1, (10.0, -1.6, 3.4), (0, -0.8, 2.6), 26), (slip + 2, (3.6, -3.6, 2.2), (0, 2.4, 2.6), 26)], fstop=3.5)
 
 
-# ------------------------------------------------------------------ scene 6: hunted (night)
 def night_city():
     Z.night()
     quality(volume=0.006, vol_col=(0.6, 0.65, 0.9))
@@ -813,6 +825,9 @@ def s20(kit, F):
     clear_area(8.5, 17, 11)
     k = Z.kai((8.5, 10, 0.55), 180)
     up = int(F * 0.28)
+    for o in hood_on(k):
+        o.scale = (0.01,) * 3; o.keyframe_insert("scale", frame=up - 4)
+        o.scale = (1, 1, 1); o.keyframe_insert("scale", frame=up)
     k.pose(1, arm_l=(-150, 0, 20), arm_r=(-150, 0, 20), el_l=60, el_r=60)
     k.pose(up, arm_l=(0, 0, 6), arm_r=(0, 0, 6))
     k.walk(up + 2, F, (8.5, 10, 0.55), (8.5, 24, 0.55), cadence=13)
@@ -825,9 +840,21 @@ def school():
     warm_room()
 
 
-def hood_on(k):
-    return      # the sphere hood floated off the head on the R6 rig; Kai's hood is dropped
-    attach(rbx2.sph(1.05, (0, 0.1, 5.0), m("hoodup", (0.1, 0.11, 0.16), 0.85), None, scale=(1.0, 1.0, 0.95)), k.neck)
+def hood_on(k, f=1):
+    """Hood up: a dark shell built in the neck's local space (head built at 1.5: centre z 0.86, half 0.9,
+    face front y -0.9) so it sits on the head; open at the front so the face shows. Hair goes away."""
+    if getattr(k, "hair", None):
+        bpy.data.objects.remove(k.hair)
+        k.hair = None
+    hm = rbx2.mat("kaihood", (0.1, 0.11, 0.15), 0.85, kind="cloth")
+    parts = [rbx2.rbox((2.3, 1.75, 2.35), (0, 0.42, 1.0), hm, None, 0.5),
+             rbx2.rbox((2.3, 0.5, 0.42), (0, -0.62, 1.95), hm, None, 0.15),
+             rbx2.rbox((0.32, 0.6, 2.0), (-1.02, -0.62, 0.95), hm, None, 0.1),
+             rbx2.rbox((0.32, 0.6, 2.0), (1.02, -0.62, 0.95), hm, None, 0.1)]
+    for o in parts:
+        o.parent = k.neck
+        o.matrix_parent_inverse.identity()
+    return parts
 
 
 def kids_in_class(n=6, skip=()):
@@ -864,21 +891,22 @@ def s21(kit, F):
 
 
 def s22(kit, F):
-    """The kid next to me asked if I was new. I said I was nobody. Milo leans over, curious; Kai looks away."""
+    """The kid next to me asked if I was new. I said I was nobody. CUT 1: Kai close, quiet. CUT 2: Milo leans
+    in, grinning and waving. CUT 3: back on Kai, who looks away."""
     school()
-    kids_in_class(skip=(2,))
+    kids_in_class(skip=(2, 3))
     k = Z.kai((3, -10.4, 0), 180); hood_on(k); Z.sit(k, 1); k.set_face(1, "neutral")
-    mi = Z.milo((9, -10.4, 0), 200); Z.sit(mi, 1)
-    lean = int(F * 0.12)
-    mi.pose(lean, chest=(12, -18, 0), head=(0, 0, 25), **SEAT)
-    mi.pose(lean + 4, chest=(10, -15, 0), head=(0, 0, 22), **SEAT)
-    mi.set_face(1, "smile"); mi.set_face(lean, "grin")
-    turn = int(F * 0.55)
-    k.place(turn, None, 150)
-    k.pose(turn, head=(10, 0, -20), arm_l=(-30, 0, 45), arm_r=(-30, 0, 45), el_l=60, el_r=60, **SEAT)
-    k.set_face(turn, "squint")
-    drone([(0.0, (6, -2.4, 6.0), (6, -10.4, 4.5)), (0.5, (5.0, -3.4, 5.8), (5, -10.4, 4.6)),
-           (1.0, (3.4, -5.2, 5.4), (3, -10.4, 4.9))], F, lens=32, fstop=3.0)
+    k.pose(1, **SEAT)
+    mi = Z.milo((9, -10.4, 0), 205); Z.sit(mi, 1)
+    c2, c3 = int(F * 0.25), int(F * 0.6)
+    mi.pose(c2 - 4, chest=(10, -16, 0), head=(0, 0, 22), **SEAT)
+    mi.set_face(1, "smile"); mi.set_face(c2, "grin")
+    mi.wave(c2, c3 - 2)
+    k.place(c3, None, 150)
+    k.pose(c3, head=(10, 0, -24), arm_l=(-30, 0, 45), arm_r=(-30, 0, 45), el_l=60, el_r=60, **SEAT)
+    k.set_face(c3, "squint")
+    Z.cuts([(1, (3.3, -5.2, 5.6), (3, -10.4, 5.0), 44), (c2, (9.4, -2.4, 6.0), (9.0, -10.4, 4.8), 26),
+            (c3, (3.6, -5.4, 5.6), (3, -10.4, 5.0), 46)], fstop=2.8)
 
 
 def s23(kit, F):
@@ -1014,10 +1042,42 @@ def s28(kit, F):
     mi.pose(up + 9, arm_l=(0, 0, 85), arm_r=(0, 0, 85), leg_l=-14, leg_r=14, chest=(-8, 0, 0))
     mi.pose(up + 13, arm_l=(0, 0, 80), arm_r=(0, 0, 80), leg_l=-12, leg_r=12, chest=(-5, 0, 0))
     mi.set_face(up, "determined"); mi.set_face(int(F * 0.7), "angry")
-    for i, (x, y) in enumerate([(-7.8, 9), (-4.6, 10.5), (-1.4, 9)]):
+    for i, (x, y) in enumerate([(-9.6, 7.5), (-6.2, 9.0), (-2.8, 7.5)]):
         Z.hunter(i, (x, y, 0), 0)
-    drone([(0.0, (-1.0, -14, 4.4), (-7, -3, 4.2)), (0.45, (-0.6, -11.6, 2.6), (-6.2, -0.6, 4.8)),
-           (1.0, (-0.5, -11.0, 2.4), (-6.2, -0.6, 5.2))], F, lens=22, fstop=4)
+    light("SPOT", (-6.2, 6, 9), (R(-50), 0, R(180)), (0.75, 0.85, 1.0), 4000, 40)       # rim on Milo
+    Z.cuts([(1, (-4.6, -11.5, 2.6), (-6.4, -1.5, 4.6), 26), (up + 10, (-3.2, 3.4, 2.6), (-6.2, -0.6, 5.2), 28)],
+           fstop=3.5)
 
 
-SHOTS = {n: globals()[f"s{n:02d}"] for n in range(1, 29)}
+def snappy(back=1.5):
+    """Cartoon timing pass: every big limb/body rotation snaps in fast and overshoots before settling
+    (BACK easing) instead of drifting with soft bezier curves."""
+    for ob in bpy.data.objects:
+        if ob.type in ("CAMERA", "LIGHT") or ob.name.startswith("drone"):
+            continue
+        ad = ob.animation_data
+        if not ad or not ad.action:
+            continue
+        for fc in ad.action.fcurves:
+            if fc.data_path != "rotation_euler":
+                continue
+            pts = fc.keyframe_points
+            for a, b in zip(pts, pts[1:]):
+                if a.interpolation == "CONSTANT":
+                    continue
+                if abs(b.co.y - a.co.y) > R(18) and 2 <= b.co.x - a.co.x <= 14:
+                    a.interpolation = "BACK"
+                    a.easing = "EASE_OUT"
+                    a.back = back
+
+
+def _toon(fn):
+    def run(kit, F):
+        r = fn(kit, F)
+        snappy()
+        return r
+    run.__doc__ = fn.__doc__
+    return run
+
+
+SHOTS = {n: _toon(globals()[f"s{n:02d}"]) for n in range(1, 29)}
