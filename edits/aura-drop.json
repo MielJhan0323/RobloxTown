@@ -1949,16 +1949,10 @@
     "db": -12
    },
    {
-    "sfx": "output/sfx/aura-drop/crickets.mp3",
-    "shot": 9,
-    "at": 0.2,
-    "db": -14
-   },
-   {
     "sfx": "output/sfx/aura-drop/point_down.mp3",
     "shot": 9,
     "at": 0.5,
-    "db": -11
+    "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/camera_click.mp3",
@@ -1976,7 +1970,7 @@
     "sfx": "output/sfx/aura-drop/point_down.mp3",
     "shot": 11,
     "at": 1.2,
-    "db": -11
+    "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/whoosh.mp3",
@@ -1988,7 +1982,7 @@
     "sfx": "output/sfx/aura-drop/point_down.mp3",
     "shot": 13,
     "at": 0.2,
-    "db": -11
+    "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/candle_out.mp3",
@@ -2007,12 +2001,6 @@
     "shot": 15,
     "at": 0.1,
     "db": -8
-   },
-   {
-    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
-    "shot": 16,
-    "at": 0.0,
-    "db": -9
    },
    {
     "sfx": "output/sfx/aura-drop/impact.mp3",
@@ -2198,12 +2186,6 @@
     "db": -10
    },
    {
-    "sfx": "output/sfx/aura-drop/record_scratch.mp3",
-    "shot": 38,
-    "at": 0.75,
-    "db": -9
-   },
-   {
     "sfx": "output/sfx/aura-drop/reverse.mp3",
     "shot": 37,
     "at": -1.02,
@@ -2213,6 +2195,12 @@
     "sfx": "output/sfx/aura-drop/reverse_short.mp3",
     "shot": 22,
     "at": 1.144,
+    "db": -7
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
+    "shot": 15,
+    "at": 2.155,
     "db": -7
    }
   ]

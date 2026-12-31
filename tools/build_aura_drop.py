@@ -24,14 +24,14 @@ BEATS = [
     (18.97, 23.15, 5, [("trip_whoosh", 0.9, -11), ("thud", 2.45, -8), ("gasp", 2.7, -12)], None),
     (23.15, 24.42, 6, [("slot_spin", 0.0, -11)], None),
     (24.42, 27.33, 7, [("glitch", 1.2, -12)], None),
-    (27.33, 29.0, 8, [("crickets", 0.2, -14), ("point_down", 0.5, -11)], None),
+    (27.33, 29.0, 8, [("point_down", 0.5, -18)], None),
     (29.0, 30.25, 9, [("camera_click", 0.15, -10)], None),
-    (30.25, 32.3, 10, [("coin_jingle", 0.3, -11), ("point_down", 1.2, -11)], None),
+    (30.25, 32.3, 10, [("coin_jingle", 0.3, -11), ("point_down", 1.2, -18)], None),
     (32.3, 33.75, 11, [("whoosh", 0.7, -13)], None),
-    (33.75, 36.48, 12, [("point_down", 0.2, -11), ("candle_out", -0.7, -9)], None),
+    (33.75, 36.48, 12, [("point_down", 0.2, -18), ("candle_out", -0.7, -9)], None),
     (36.48, 37.73, 13, [("drone", 0.0, -14)], None),
     (37.73, 39.6, 14, [("ominous_hit", 0.1, -8)], None),
-    (39.6, 40.85, None, [("heartbeat", 0.0, -9)], None),
+    (39.6, 40.85, None, [], None),
     (40.85, 47.4, None, [("impact", 0.6, -8)], (0.0, 99)),
     (47.4, 49.83, 15, [("crowd_ooh", 2.2, -12)], None),
     (49.83, 52.35, 16, [], None),
@@ -53,7 +53,7 @@ BEATS = [
     (86.88, 88.37, 29, [("slot_win", 0.0, -11)], None),
     (88.37, 90.22, 30, [("cheer", 0.0, -12), ("glint", 0.6, -10)], None),
     (90.22, 93.03, 31, [], None),
-    (93.03, 95.9, 32, [("record_scratch", 0.75, -9)], None),
+    (93.03, 95.9, 32, [], None),
 ]
 
 
@@ -171,7 +171,10 @@ def main():
     sfx_extra.append({"sfx": SFXD + "reverse_short.mp3", "shot": marry["n"], "at": round(lead + L_marry, 3), "db": -7})
     pathetic = next(sh for sh in shots if sh["line"] == 14)
     ellie_pose = shots[16]   # beat 17: her aura pose, where the Piccolo takes over
-    music_off = [(marry["start"] - 0.1, yes["start"] - 0.25), (pathetic["start"] - 0.1, ellie_pose["start"] + 0.5)]
+    # heartbeat starts the moment TEMPOREX drops out after "pathetic"
+    sfx_extra.append({"sfx": SFXD + "heartbeat.mp3", "shot": pathetic["n"], "at": round(lead + len(segs[14][2]) / SR, 3), "db": -7})
+    dad_peak = dad_shot["start"] + lead + dad_in_line + 0.25
+    music_off = [(dad_peak, 9999), (marry["start"] - 0.1, yes["start"] - 0.25), (pathetic["start"] - 0.1, ellie_pose["start"] + 0.5)]
     # black hard cut at the end
     blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
