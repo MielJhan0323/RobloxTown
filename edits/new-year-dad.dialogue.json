@@ -4,23 +4,27 @@
   "ELLIE": "output/voice_takes/new-year-dad/ellie.mp3",
   "LORD": "output/voice_takes/new-year-dad/lord.mp3",
   "KID": "output/voice_takes/new-year-dad/kid.mp3",
-  "FLASH": "output/voice_takes/aura-drop_el/ellie.mp3"
+  "FLASH": "output/voice_takes/aura-drop_el/ellie.mp3",
+  "LORD2": "output/voice_takes/new-year-dad/lord_forever.mp3",
+  "KID2": "output/voice_takes/new-year-dad/kid_three.mp3"
  },
  "pitch": {
-  "ZERO": 5.5
+  "ZERO": 5.5,
+  "LORD": -3.5,
+  "LORD2": -3.5
  },
  "gap": 0.3,
  "lines": [
   [
    "ZERO",
    0.0,
-   2.12,
+   1.98,
    "In this town, it's New Year's..."
   ],
   [
    "ZERO",
-   2.12,
-   4.38,
+   2.0,
+   4.58,
    "and I have to spend it with ELLIE'S FAMILY!"
   ],
   [
@@ -31,218 +35,218 @@
   ],
   [
    "ZERO",
-   5.02,
-   7.54,
+   4.9,
+   7.72,
    "Every New Year, your resolution comes true at midnight!"
   ],
   [
    "ZERO",
-   8.06,
-   8.52,
+   8.0,
+   8.62,
    "Lose weight?"
   ],
   [
    "ZERO",
-   8.94,
-   10.4,
+   8.8,
+   10.56,
    "The baker floated away!"
   ],
   [
    "ZERO",
-   10.84,
-   11.42,
+   10.86,
+   11.56,
    "Grow taller?"
   ],
   [
    "ZERO",
-   11.78,
-   13.48,
+   11.86,
+   13.6,
    "The kid's bigger than the town hall!"
   ],
   [
    "KID",
-   1.0,
-   4.25,
+   0.95,
+   4.3,
    "Hey Zero! I'm STILL posting it!"
   ],
   [
    "ZERO",
    13.92,
-   14.68,
+   14.78,
    "Never be late?"
   ],
   [
    "ZERO",
-   15.12,
-   17.28,
+   15.04,
+   17.48,
    "Grandma shows up everywhere. Early!"
   ],
   [
    "ZERO",
-   17.82,
-   19.4,
+   17.8,
+   19.68,
    "And Ellie's dad's resolution?"
   ],
   [
    "ZERO",
-   19.96,
-   22.02,
+   19.88,
+   22.3,
    "Stop anyone from marrying his daughter!"
   ],
   [
    "ELLIE",
-   0.0,
-   2.5,
+   0.08,
+   2.52,
    "Relax! He's a big softie."
   ],
   [
    "LORD",
-   1.7,
-   2.25,
+   1.6,
+   2.3,
    "You."
   ],
   [
    "ZERO",
-   22.5,
+   22.52,
    24.72,
    "Your DAD is the AURA LORD?!"
   ],
   [
    "ELLIE",
-   2.9,
+   2.92,
    4.0,
    "Surprise!"
   ],
   [
    "ZERO",
-   24.72,
-   25.72,
+   24.76,
+   25.92,
    "Ten minutes to midnight!"
   ],
   [
    "ZERO",
    26.16,
-   27.58,
+   27.56,
    "So I tried to impress him."
   ],
   [
    "ZERO",
-   27.92,
-   28.76,
+   27.82,
+   28.95,
    "Nice cape, sir!"
   ],
   [
    "LORD",
-   2.84,
-   3.68,
+   2.88,
+   3.66,
    "It's a curtain."
   ],
   [
    "ZERO",
-   28.76,
-   30.4,
+   29.15,
+   30.38,
    "I tried to cook for him."
   ],
   [
    "ZERO",
-   30.54,
-   31.62,
+   30.6,
+   32.3,
    "I challenged him to a pose-off!"
   ],
   [
    "ZERO",
-   32.68,
-   34.38,
+   32.54,
+   34.42,
    "I lost. Through a WINDOW!"
   ],
   [
    "ELLIE",
-   4.45,
-   7.62,
+   4.4,
+   7.66,
    "Stop changing him. Write YOUR resolution!"
   ],
   [
    "ZERO",
-   34.76,
+   34.74,
    35.26,
    "Thirty seconds!"
   ],
   [
    "ZERO",
    35.62,
-   36.24,
+   36.5,
    "I wrote fast!"
   ],
   [
-   "KID",
-   4.86,
-   5.2,
+   "KID2",
+   0.1,
+   1.15,
    "Three!"
   ],
   [
    "ELLIE",
-   8.12,
-   8.5,
+   7.95,
+   8.55,
    "Two!"
   ],
   [
    "ZERO",
-   36.78,
-   36.98,
+   36.66,
+   37.16,
    "One!"
   ],
   [
    "ZERO",
-   37.44,
-   38.2,
+   37.32,
+   38.42,
    "Happy New Year!"
   ],
   [
    "LORD",
-   4.7,
-   6.2,
+   4.55,
+   6.22,
    "Nobody marries my daughter..."
   ],
   [
    "LORD",
-   6.36,
+   6.32,
    8.3,
    "except my BEST FRIEND!"
   ],
   [
    "ZERO",
    38.6,
-   40.84,
+   41.0,
    "My card said: Become his best friend!"
   ],
   [
    "ELLIE",
-   8.66,
+   8.62,
    10.68,
    "Told you. Big softie."
   ],
   [
    "ZERO",
-   41.22,
-   43.24,
+   41.24,
+   43.38,
    "Then his card for NEXT year lit up!"
   ],
   [
    "LORD",
-   8.44,
-   10.52,
+   8.32,
+   10.6,
    "Zero does all my chores."
   ],
   [
    "ZERO",
    43.54,
-   44.6,
+   44.56,
    "For HOW LONG?!"
   ],
   [
-   "LORD",
-   11.24,
-   11.55,
+   "LORD2",
+   0.16,
+   3.45,
    "Forever."
   ]
  ]

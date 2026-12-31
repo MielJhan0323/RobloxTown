@@ -38,18 +38,17 @@ BEATS = [
     (30.42, 31.82, 15, [(A + "vine_boom", 0.0, SFX_DB)], {}),
     (31.82, 32.72, 16, [(N + "party_popper", 0.05, SFX_DB)], {}),
     (32.72, 33.92, 17, [(N + "clock_tick", 0.0, -18), (N + "clock_tick", 0.5, -18), (N + "clock_tick", 1.0, -18)], {}),
-    (33.92, 34.50, 18, [], {}),
+    (33.92, 34.50, 18, [], {"music_on": True}),      # TEMPOREX back for the impress attempts
     (34.50, 35.13, 19, [], {}),
     (35.13, 37.32, 20, [], {}),
     (37.32, 38.32, 21, [], {}),
     # the fire: no words - crickets, then the smoke alarm and the extinguisher
     (38.32, 39.72, None, [(N + "crickets", 0.0, -17), (N + "smoke_alarm", 0.7, SFX_DB), (N + "smoke_alarm", 1.7, SFX_DB),
-                          (N + "extinguisher", 1.2, SFX_DB)], {"slow": 0.5}),
+                          (N + "extinguisher", 1.2, SFX_DB)], {"slow": 0.5, "music_off2": True}),
     (39.72, 41.12, 22, [(A + "impact", "f39.75", SFX_DB)], {"pic_tape": "start", "shake": ["f39.75", "f40.35"]}),
     (41.12, 42.10, None, [(A + "impact", "f41.42", SFX_DB)], {"pic_tape": "stop", "shake": ["f41.42"], "slow": 0.8}),
     (42.10, 43.72, 23, [(N + "glass_break", 0.0, -14)], {}),
-    (43.72, 45.72, 24, [], {}),
-    (45.72, 46.62, 25, [(N + "clock_tick", 0.0, -18), (N + "clock_tick", 0.4, -18)], {}),
+    (45.72, 46.62, 25, [(N + "clock_tick", 0.0, -18), (N + "clock_tick", 0.4, -18)], {"music_on3": True}),   # TEMPOREX back after the window
     (46.62, 47.62, 26, [(N + "scribble", 0.1, -18), (N + "scribble", 0.5, -18)], {}),
     (47.63, 48.22, 27, [], {}),
     (48.22, 48.72, 28, [], {}),
@@ -62,7 +61,7 @@ BEATS = [
     (57.72, 59.32, 35, [(A + "twinkle", 0.1, -18)], {}),
     (59.32, 60.92, 36, [(A + "ding", 0.1, -18)], {}),
     (60.92, 61.92, 37, [(A + "record_scratch", 0.0, SFX_DB)], {}),
-    (61.97, 63.60, 38, [(A + "impact", "f62.00", SFX_DB), (A + "boom", "f62.00", -21)], {"shake": ["f62.00"]}),
+    (61.97, 64.50, 38, [(A + "impact", "f62.00", SFX_DB), (A + "boom", "f62.00", -21)], {"shake": ["f62.00"]}),
 ]
 
 
@@ -91,6 +90,8 @@ def tape_stop(y, n_norm, n_stop, end_rate=0.25):
     pos = np.cumsum(rate)
     pos = pos[pos < len(y) - 1]
     out = np.interp(pos, np.arange(len(y)), y).astype(np.float32)
+    g = np.ones(len(out), np.float32); g[n_norm:] = np.linspace(1.0, 2.2, len(out) - n_norm) if len(out) > n_norm else 1
+    out *= g                                    # the slow-down gets louder so it stays heard
     k = min(len(out), int(0.25 * SR)); out[-k:] *= np.linspace(1, 0, k)
     return out
 
@@ -145,12 +146,15 @@ def main():
         tt = lambda x: round((float(x[1:]) - a) / sp, 3) if isinstance(x, str) else (x if x >= 0 else d + x)
         shakes = [tt(x) for x in op.get("shake", [])]
         src = op.get("src", REC)
-        look = "hue=s=0.35,eq=brightness=0.03:contrast=0.92,noise=alls=18:allf=t,vignette=PI/4," if op.get("flash") else ""
+        look = ("hue=s=0.35,eq=brightness='0.03+0.04*sin(t*37)':contrast=0.92:eval=frame,noise=alls=34:allf=t+u,"
+                "drawgrid=w=iw:h=6:t=2:c=black@0.18,vignette=PI/4,"
+                "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='◀◀':fontsize=110:fontcolor=white:"
+                "borderw=5:bordercolor=black@0.6:x=110:y=h-330:alpha='if(lt(mod(t,0.8),0.55),1,0.25)',") if op.get("flash") else ""
         sx, sy = shake_expr(shakes)
         out = clipdir / f"shot_{n:02d}.mp4"
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{F:.3f}", "-i", src, "-an", "-vf",
-             f"crop=798:1300:0:0,setpts=PTS/{sp:.4f},fps=30,scale=1080:-2,crop=1080:1760:0:(ih-1760)/2,"
-             f"pad=1080:1920:0:80:black,{look}scale=1140:2027,crop=1080:1920:x='30+{sx}':y='53+{sy}',"
+             f"crop=728:1286:30:45,setpts=PTS/{sp:.4f},fps=30,scale=-2:2027,{look}"
+             f"crop=1080:1920:x='(iw-1080)/2+{sx}':y='53+{sy}',"
              f"trim=end={d:.3f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", out])
         shots.append({"n": n, "text": text, "start": round(t, 3), "end": round(t + d, 3), "dur": d,
                       "src": str(out.relative_to(ROOT)), "src_dur": d, "motion": "none",
@@ -163,6 +167,12 @@ def main():
             sfx_extra.append({"sfx": name + ".mp3", "shot": n, "at": tt(at), "db": db})
         if op.get("music_off"):
             music_off_at = t
+        if op.get("music_on"):
+            music_on2 = t
+        if op.get("music_off2"):
+            music_off2 = t
+        if op.get("music_on3"):
+            music_on3 = t
         if "reverse_to" in op:   # reverse cymbal peaks exactly when the door stops
             sfx_extra.append({"sfx": A + "reverse.mp3", "shot": n, "at": round(tt(f"f{op['reverse_to']}") - 2.9, 3), "db": -15})
         if op.get("pic_tape") == "start":
@@ -180,7 +190,7 @@ def main():
     stop_beat = next(sh for sh in shots if abs(sh["end"] - pic_stop) < 1e-3)
     tape = tape_stop(y, int((stop_beat["start"] - pabs) * SR), int(stop_beat["dur"] * SR))
     tp = cd / "piccolo_tapestop.wav"; sf.write(tp, tape, SR)
-    sfx_extra.append({"sfx": str(tp.relative_to(ROOT)), "shot": pn, "at": pat, "db": PIC_DB, "dur": round(len(tape) / SR, 3)})
+    sfx_extra.append({"sfx": str(tp.relative_to(ROOT)), "shot": pn, "at": pat, "db": PIC_DB + 3, "dur": round(len(tape) / SR, 3)})
 
     blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
@@ -223,14 +233,21 @@ def main():
     # TEMPOREX: only until the first doorstep shot
     bed = cd / "music_bed.wav"
     off = music_off_at
+    on2, off2 = music_on2, music_off2
+    gain = (f"if(lt(t,{off - 0.1:.3f}),1,if(lt(t,{off + 0.25:.3f}),1-(t-{off - 0.1:.3f})/0.35,"
+            f"if(lt(t,{on2:.3f}),0,if(lt(t,{on2 + 0.3:.3f}),(t-{on2:.3f})/0.3,if(lt(t,{off2:.3f}),1,"
+            f"if(lt(t,{music_on3:.3f}),0,if(lt(t,{music_on3 + 0.3:.3f}),(t-{music_on3:.3f})/0.3,1)))))))")
+    pw = [(sh["start"] + e["at"], sh["start"] + e["at"] + e["dur"]) for e in sfx_extra if e["sfx"] == PIC for sh in [shots[e["shot"] - 1]]]
+    for a_, b_ in pw:   # no TEMPOREX under Ellie's Piccolo
+        gain = f"({gain})*(1-min(1,max(0,min((t-{a_ - 0.3:.3f})/0.3,({b_ + 0.3:.3f}-t)/0.3))))"
     run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3",
-         "-af", f"aresample=48000,atrim=0:{off + 0.3:.3f},afade=t=in:d=0.8,afade=t=out:st={off - 0.1:.3f}:d=0.35,apad=whole_dur={D:.3f}",
+         "-af", f"aresample=48000,atrim=0:{D:.3f},volume='{gain}':eval=frame,afade=t=in:d=0.8,afade=t=out:st={D - 1.2:.3f}:d=1.2",
          "-ar", "48000", bed])
     data = {"slug": SLUG, "title": "New Year with Ellie's Dad", "timing": "voice", "voice": str(vw.relative_to(ROOT)),
             "duration": round(D, 3), "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -14},
             "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
-                                      "max_words": 4, "max_chars": 22,
+                                      "max_words": 3, "max_chars": 18,
                                       "emphasis": ["family", "dad", "aura", "lord", "daughter", "window", "friend", "forever",
                                                    "midnight", "zero", "chores"]},
                          "audio": {"voice_db": 2, "duck_ratio": 1, "ending_swell_db": 0},

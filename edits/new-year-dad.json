@@ -3,16 +3,16 @@
  "title": "New Year with Ellie's Dad",
  "timing": "voice",
  "voice": "output/cache/new-year-dad/voice_timeline.wav",
- "duration": 70.55,
+ "duration": 73.238,
  "shots": [
   {
    "n": 1,
    "text": "In this town, it's New Year's...",
    "start": 0.0,
-   "end": 1.843,
-   "dur": 1.843,
+   "end": 1.742,
+   "dur": 1.742,
    "src": "output/anim/new-year-dad/shot_01.mp4",
-   "src_dur": 1.843,
+   "src_dur": 1.742,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -27,11 +27,11 @@
   {
    "n": 2,
    "text": "and I have to spend it with ELLIE'S FAMILY!",
-   "start": 1.843,
+   "start": 1.742,
    "end": 3.986,
-   "dur": 2.143,
+   "dur": 2.244,
    "src": "output/anim/new-year-dad/shot_02.mp4",
-   "src_dur": 2.143,
+   "src_dur": 2.244,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -332,10 +332,10 @@
    "n": 18,
    "text": "Ten minutes to midnight!",
    "start": 32.276,
-   "end": 33.512,
-   "dur": 1.236,
+   "end": 33.497,
+   "dur": 1.221,
    "src": "output/anim/new-year-dad/shot_18.mp4",
-   "src_dur": 1.236,
+   "src_dur": 1.221,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -350,8 +350,8 @@
   {
    "n": 19,
    "text": "So I tried to impress him.",
-   "start": 33.512,
-   "end": 34.919,
+   "start": 33.497,
+   "end": 34.904,
    "dur": 1.407,
    "src": "output/anim/new-year-dad/shot_19.mp4",
    "src_dur": 1.407,
@@ -369,11 +369,11 @@
   {
    "n": 20,
    "text": "Nice cape, sir!",
-   "start": 34.919,
-   "end": 35.934,
-   "dur": 1.015,
+   "start": 34.904,
+   "end": 36.111,
+   "dur": 1.207,
    "src": "output/anim/new-year-dad/shot_20.mp4",
-   "src_dur": 1.015,
+   "src_dur": 1.207,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -388,8 +388,8 @@
   {
    "n": 21,
    "text": "It's a curtain.",
-   "start": 35.934,
-   "end": 37.394,
+   "start": 36.111,
+   "end": 37.571,
    "dur": 1.46,
    "src": "output/anim/new-year-dad/shot_21.mp4",
    "src_dur": 1.46,
@@ -407,11 +407,11 @@
   {
    "n": 22,
    "text": "I tried to cook for him.",
-   "start": 37.394,
-   "end": 38.906,
-   "dur": 1.512,
+   "start": 37.571,
+   "end": 38.804,
+   "dur": 1.233,
    "src": "output/anim/new-year-dad/shot_22.mp4",
-   "src_dur": 1.512,
+   "src_dur": 1.233,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -426,8 +426,8 @@
   {
    "n": 23,
    "text": "",
-   "start": 38.906,
-   "end": 41.706,
+   "start": 38.804,
+   "end": 41.604,
    "dur": 2.8,
    "src": "output/anim/new-year-dad/shot_23.mp4",
    "src_dur": 2.8,
@@ -445,11 +445,11 @@
   {
    "n": 24,
    "text": "I challenged him to a pose-off!",
-   "start": 41.706,
-   "end": 42.803,
-   "dur": 1.097,
+   "start": 41.604,
+   "end": 43.247,
+   "dur": 1.643,
    "src": "output/anim/new-year-dad/shot_24.mp4",
-   "src_dur": 1.097,
+   "src_dur": 1.643,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -464,8 +464,8 @@
   {
    "n": 25,
    "text": "",
-   "start": 42.803,
-   "end": 44.028,
+   "start": 43.247,
+   "end": 44.472,
    "dur": 1.225,
    "src": "output/anim/new-year-dad/shot_25.mp4",
    "src_dur": 1.225,
@@ -483,8 +483,8 @@
   {
    "n": 26,
    "text": "I lost. Through a WINDOW!",
-   "start": 44.028,
-   "end": 45.786,
+   "start": 44.472,
+   "end": 46.23,
    "dur": 1.758,
    "src": "output/anim/new-year-dad/shot_26.mp4",
    "src_dur": 1.758,
@@ -501,30 +501,11 @@
   },
   {
    "n": 27,
-   "text": "Stop changing him. Write YOUR resolution!",
-   "start": 45.786,
-   "end": 49.372,
-   "dur": 3.586,
-   "src": "output/anim/new-year-dad/shot_27.mp4",
-   "src_dur": 3.586,
-   "motion": "none",
-   "transition": "cut",
-   "grade": "none",
-   "placeholder": null,
-   "override": {
-    "motion": "none",
-    "grade": "none",
-    "transition": "cut"
-   },
-   "line": 24
-  },
-  {
-   "n": 28,
    "text": "Thirty seconds!",
-   "start": 49.372,
-   "end": 50.256,
+   "start": 46.23,
+   "end": 47.114,
    "dur": 0.884,
-   "src": "output/anim/new-year-dad/shot_28.mp4",
+   "src": "output/anim/new-year-dad/shot_27.mp4",
    "src_dur": 0.884,
    "motion": "none",
    "transition": "cut",
@@ -538,12 +519,12 @@
    "line": 25
   },
   {
-   "n": 29,
+   "n": 28,
    "text": "I wrote fast!",
-   "start": 50.256,
-   "end": 51.371,
+   "start": 47.114,
+   "end": 48.229,
    "dur": 1.115,
-   "src": "output/anim/new-year-dad/shot_29.mp4",
+   "src": "output/anim/new-year-dad/shot_28.mp4",
    "src_dur": 1.115,
    "motion": "none",
    "transition": "cut",
@@ -557,13 +538,13 @@
    "line": 26
   },
   {
-   "n": 30,
+   "n": 29,
    "text": "Three!",
-   "start": 51.371,
-   "end": 51.939,
-   "dur": 0.568,
-   "src": "output/anim/new-year-dad/shot_30.mp4",
-   "src_dur": 0.568,
+   "start": 48.229,
+   "end": 49.36,
+   "dur": 1.131,
+   "src": "output/anim/new-year-dad/shot_29.mp4",
+   "src_dur": 1.131,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -576,13 +557,13 @@
    "line": 27
   },
   {
-   "n": 31,
+   "n": 30,
    "text": "Two!",
-   "start": 51.939,
-   "end": 52.815,
-   "dur": 0.876,
-   "src": "output/anim/new-year-dad/shot_31.mp4",
-   "src_dur": 0.876,
+   "start": 49.36,
+   "end": 50.371,
+   "dur": 1.011,
+   "src": "output/anim/new-year-dad/shot_30.mp4",
+   "src_dur": 1.011,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -595,12 +576,12 @@
    "line": 28
   },
   {
-   "n": 32,
+   "n": 31,
    "text": "One!",
-   "start": 52.815,
-   "end": 53.553,
+   "start": 50.371,
+   "end": 51.109,
    "dur": 0.738,
-   "src": "output/anim/new-year-dad/shot_32.mp4",
+   "src": "output/anim/new-year-dad/shot_31.mp4",
    "src_dur": 0.738,
    "motion": "none",
    "transition": "cut",
@@ -614,12 +595,12 @@
    "line": 29
   },
   {
-   "n": 33,
+   "n": 32,
    "text": "Happy New Year!",
-   "start": 53.553,
-   "end": 54.753,
+   "start": 51.109,
+   "end": 52.309,
    "dur": 1.2,
-   "src": "output/anim/new-year-dad/shot_33.mp4",
+   "src": "output/anim/new-year-dad/shot_32.mp4",
    "src_dur": 1.2,
    "motion": "none",
    "transition": "cut",
@@ -633,13 +614,13 @@
    "line": 30
   },
   {
-   "n": 34,
+   "n": 33,
    "text": "Nobody marries my daughter...",
-   "start": 54.753,
-   "end": 56.628,
-   "dur": 1.875,
-   "src": "output/anim/new-year-dad/shot_34.mp4",
-   "src_dur": 1.875,
+   "start": 52.309,
+   "end": 55.01,
+   "dur": 2.701,
+   "src": "output/anim/new-year-dad/shot_33.mp4",
+   "src_dur": 2.701,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -652,13 +633,13 @@
    "line": 31
   },
   {
-   "n": 35,
+   "n": 34,
    "text": "except my BEST FRIEND!",
-   "start": 56.628,
-   "end": 58.867,
-   "dur": 2.239,
-   "src": "output/anim/new-year-dad/shot_35.mp4",
-   "src_dur": 2.239,
+   "start": 55.01,
+   "end": 57.661,
+   "dur": 2.651,
+   "src": "output/anim/new-year-dad/shot_34.mp4",
+   "src_dur": 2.651,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -671,12 +652,12 @@
    "line": 32
   },
   {
-   "n": 36,
+   "n": 35,
    "text": "My card said: Become his best friend!",
-   "start": 58.867,
-   "end": 61.025,
+   "start": 57.661,
+   "end": 59.819,
    "dur": 2.158,
-   "src": "output/anim/new-year-dad/shot_36.mp4",
+   "src": "output/anim/new-year-dad/shot_35.mp4",
    "src_dur": 2.158,
    "motion": "none",
    "transition": "cut",
@@ -690,12 +671,12 @@
    "line": 33
   },
   {
-   "n": 37,
+   "n": 36,
    "text": "Told you. Big softie.",
-   "start": 61.025,
-   "end": 63.158,
+   "start": 59.819,
+   "end": 61.952,
    "dur": 2.133,
-   "src": "output/anim/new-year-dad/shot_37.mp4",
+   "src": "output/anim/new-year-dad/shot_36.mp4",
    "src_dur": 2.133,
    "motion": "none",
    "transition": "cut",
@@ -709,12 +690,12 @@
    "line": 34
   },
   {
-   "n": 38,
+   "n": 37,
    "text": "Then his card for NEXT year lit up!",
-   "start": 63.158,
-   "end": 65.084,
+   "start": 61.952,
+   "end": 63.878,
    "dur": 1.926,
-   "src": "output/anim/new-year-dad/shot_38.mp4",
+   "src": "output/anim/new-year-dad/shot_37.mp4",
    "src_dur": 1.926,
    "motion": "none",
    "transition": "cut",
@@ -728,13 +709,13 @@
    "line": 35
   },
   {
-   "n": 39,
+   "n": 38,
    "text": "Zero does all my chores.",
-   "start": 65.084,
-   "end": 67.508,
-   "dur": 2.424,
-   "src": "output/anim/new-year-dad/shot_39.mp4",
-   "src_dur": 2.424,
+   "start": 63.878,
+   "end": 66.996,
+   "dur": 3.118,
+   "src": "output/anim/new-year-dad/shot_38.mp4",
+   "src_dur": 3.118,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -747,12 +728,12 @@
    "line": 36
   },
   {
-   "n": 40,
+   "n": 39,
    "text": "For HOW LONG?!",
-   "start": 67.508,
-   "end": 68.663,
+   "start": 66.996,
+   "end": 68.151,
    "dur": 1.155,
-   "src": "output/anim/new-year-dad/shot_40.mp4",
+   "src": "output/anim/new-year-dad/shot_39.mp4",
    "src_dur": 1.155,
    "motion": "none",
    "transition": "cut",
@@ -766,13 +747,13 @@
    "line": 37
   },
   {
-   "n": 41,
+   "n": 40,
    "text": "Forever.",
-   "start": 68.663,
-   "end": 69.75,
-   "dur": 1.087,
-   "src": "output/anim/new-year-dad/shot_41.mp4",
-   "src_dur": 1.087,
+   "start": 68.151,
+   "end": 72.438,
+   "dur": 4.287,
+   "src": "output/anim/new-year-dad/shot_40.mp4",
+   "src_dur": 4.287,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -785,12 +766,12 @@
    "line": 38
   },
   {
-   "n": 42,
+   "n": 41,
    "text": "",
-   "start": 69.75,
-   "end": 70.55,
+   "start": 72.438,
+   "end": 73.238,
    "dur": 0.8,
-   "src": "output/anim/new-year-dad/shot_42.mp4",
+   "src": "output/anim/new-year-dad/shot_41.mp4",
    "src_dur": 0.8,
    "motion": "none",
    "transition": "cut",
@@ -838,60 +819,60 @@
   {
    "w": "Year's...",
    "s": 1.12,
-   "e": 1.5,
+   "e": 1.46,
    "shot": 1
   },
   {
    "w": "and",
-   "s": 1.923,
-   "e": 2.128,
+   "s": 1.822,
+   "e": 2.038,
    "shot": 2
   },
   {
    "w": "I",
-   "s": 2.128,
-   "e": 2.333,
+   "s": 2.038,
+   "e": 2.254,
    "shot": 2
   },
   {
    "w": "have",
-   "s": 2.333,
-   "e": 2.537,
+   "s": 2.254,
+   "e": 2.47,
    "shot": 2
   },
   {
    "w": "to",
-   "s": 2.537,
-   "e": 2.742,
+   "s": 2.47,
+   "e": 2.686,
    "shot": 2
   },
   {
    "w": "spend",
-   "s": 2.742,
-   "e": 2.947,
+   "s": 2.686,
+   "e": 2.902,
    "shot": 2
   },
   {
    "w": "it",
-   "s": 2.947,
-   "e": 3.152,
+   "s": 2.902,
+   "e": 3.118,
    "shot": 2
   },
   {
    "w": "with",
-   "s": 3.152,
-   "e": 3.356,
+   "s": 3.118,
+   "e": 3.334,
    "shot": 2
   },
   {
    "w": "ELLIE'S",
-   "s": 3.356,
-   "e": 3.561,
+   "s": 3.334,
+   "e": 3.55,
    "shot": 2
   },
   {
    "w": "FAMILY!",
-   "s": 3.561,
+   "s": 3.55,
    "e": 3.766,
    "shot": 2
   },
@@ -1264,7 +1245,7 @@
   {
    "w": "You.",
    "s": 27.604,
-   "e": 28.084,
+   "e": 28.184,
    "shot": 15
   },
   {
@@ -1318,512 +1299,476 @@
   {
    "w": "minutes",
    "s": 32.536,
-   "e": 32.736,
+   "e": 32.716,
    "shot": 18
   },
   {
    "w": "to",
-   "s": 32.736,
-   "e": 32.876,
+   "s": 32.716,
+   "e": 32.856,
    "shot": 18
   },
   {
    "w": "midnight!",
-   "s": 32.876,
-   "e": 33.036,
+   "s": 32.856,
+   "e": 33.016,
    "shot": 18
   },
   {
    "w": "So",
-   "s": 33.512,
-   "e": 33.752,
+   "s": 33.497,
+   "e": 33.737,
    "shot": 19
   },
   {
    "w": "I",
-   "s": 33.752,
-   "e": 33.852,
+   "s": 33.737,
+   "e": 33.837,
    "shot": 19
   },
   {
    "w": "tried",
-   "s": 33.852,
-   "e": 34.052,
+   "s": 33.837,
+   "e": 34.037,
    "shot": 19
   },
   {
    "w": "to",
-   "s": 34.052,
-   "e": 34.192,
+   "s": 34.037,
+   "e": 34.177,
    "shot": 19
   },
   {
    "w": "impress",
-   "s": 34.192,
-   "e": 34.472,
+   "s": 34.177,
+   "e": 34.457,
    "shot": 19
   },
   {
    "w": "him.",
-   "s": 34.472,
-   "e": 34.652,
+   "s": 34.457,
+   "e": 34.637,
    "shot": 19
   },
   {
    "w": "Nice",
-   "s": 34.919,
-   "e": 35.239,
+   "s": 34.904,
+   "e": 35.224,
    "shot": 20
   },
   {
    "w": "cape,",
-   "s": 35.239,
-   "e": 35.479,
+   "s": 35.224,
+   "e": 35.464,
    "shot": 20
   },
   {
    "w": "sir!",
-   "s": 35.599,
-   "e": 35.699,
+   "s": 35.664,
+   "e": 35.704,
    "shot": 20
   },
   {
    "w": "It's",
-   "s": 35.934,
-   "e": 36.234,
+   "s": 36.111,
+   "e": 36.431,
    "shot": 21
   },
   {
    "w": "a",
-   "s": 36.234,
-   "e": 36.334,
+   "s": 36.431,
+   "e": 36.571,
    "shot": 21
   },
   {
    "w": "curtain.",
-   "s": 36.334,
-   "e": 36.654,
+   "s": 36.571,
+   "e": 36.971,
    "shot": 21
   },
   {
    "w": "I",
-   "s": 37.394,
-   "e": 37.854,
+   "s": 37.571,
+   "e": 37.771,
    "shot": 22
   },
   {
    "w": "tried",
-   "s": 37.854,
-   "e": 38.034,
+   "s": 37.771,
+   "e": 37.931,
    "shot": 22
   },
   {
    "w": "to",
-   "s": 38.034,
-   "e": 38.174,
+   "s": 37.931,
+   "e": 38.071,
    "shot": 22
   },
   {
    "w": "cook",
-   "s": 38.174,
-   "e": 38.314,
+   "s": 38.071,
+   "e": 38.191,
    "shot": 22
   },
   {
    "w": "for",
-   "s": 38.314,
-   "e": 38.514,
+   "s": 38.191,
+   "e": 38.411,
    "shot": 22
   },
   {
    "w": "him.",
-   "s": 38.514,
-   "e": 38.654,
+   "s": 38.411,
+   "e": 38.551,
    "shot": 22
   },
   {
    "w": "I",
-   "s": 41.706,
-   "e": 41.926,
+   "s": 41.684,
+   "e": 41.908,
    "shot": 24
   },
   {
    "w": "challenged",
-   "s": 41.926,
-   "e": 42.226,
+   "s": 41.908,
+   "e": 42.132,
    "shot": 24
   },
   {
    "w": "him",
-   "s": 42.226,
-   "e": 42.386,
+   "s": 42.132,
+   "e": 42.356,
    "shot": 24
   },
   {
    "w": "to",
-   "s": 42.386,
-   "e": 42.506,
+   "s": 42.356,
+   "e": 42.58,
    "shot": 24
   },
   {
    "w": "a",
-   "s": 42.506,
-   "e": 42.586,
+   "s": 42.58,
+   "e": 42.804,
    "shot": 24
   },
   {
    "w": "pose-off!",
-   "s": 42.586,
-   "e": 42.666,
+   "s": 42.804,
+   "e": 43.027,
    "shot": 24
   },
   {
    "w": "I",
-   "s": 44.028,
-   "e": 44.268,
+   "s": 44.472,
+   "e": 44.712,
    "shot": 26
   },
   {
    "w": "lost.",
-   "s": 44.268,
-   "e": 44.588,
+   "s": 44.712,
+   "e": 45.032,
    "shot": 26
   },
   {
    "w": "Through",
-   "s": 44.908,
-   "e": 44.948,
+   "s": 45.352,
+   "e": 45.392,
    "shot": 26
   },
   {
    "w": "a",
-   "s": 44.948,
-   "e": 45.108,
+   "s": 45.392,
+   "e": 45.552,
    "shot": 26
   },
   {
    "w": "WINDOW!",
-   "s": 45.108,
-   "e": 45.488,
+   "s": 45.552,
+   "e": 45.932,
    "shot": 26
   },
   {
-   "w": "Stop",
-   "s": 45.786,
-   "e": 46.226,
-   "shot": 27
-  },
-  {
-   "w": "changing",
-   "s": 46.226,
-   "e": 46.646,
-   "shot": 27
-  },
-  {
-   "w": "him.",
-   "s": 46.646,
-   "e": 47.086,
-   "shot": 27
-  },
-  {
-   "w": "Write",
-   "s": 47.626,
-   "e": 47.686,
-   "shot": 27
-  },
-  {
-   "w": "YOUR",
-   "s": 47.686,
-   "e": 48.226,
-   "shot": 27
-  },
-  {
-   "w": "resolution!",
-   "s": 48.226,
-   "e": 48.746,
-   "shot": 27
-  },
-  {
    "w": "Thirty",
-   "s": 49.372,
-   "e": 49.652,
-   "shot": 28
+   "s": 46.23,
+   "e": 46.51,
+   "shot": 27
   },
   {
    "w": "seconds!",
-   "s": 49.652,
-   "e": 49.932,
-   "shot": 28
+   "s": 46.51,
+   "e": 46.79,
+   "shot": 27
   },
   {
    "w": "I",
-   "s": 50.256,
-   "e": 50.516,
-   "shot": 29
+   "s": 47.114,
+   "e": 47.374,
+   "shot": 28
   },
   {
    "w": "wrote",
-   "s": 50.516,
-   "e": 50.616,
-   "shot": 29
+   "s": 47.374,
+   "e": 47.474,
+   "shot": 28
   },
   {
    "w": "fast!",
-   "s": 50.616,
-   "e": 50.916,
-   "shot": 29
+   "s": 47.474,
+   "e": 47.774,
+   "shot": 28
   },
   {
    "w": "Three!",
-   "s": 51.371,
-   "e": 51.571,
-   "shot": 30
+   "s": 48.229,
+   "e": 48.709,
+   "shot": 29
   },
   {
    "w": "Two!",
-   "s": 51.939,
-   "e": 52.239,
-   "shot": 31
+   "s": 49.36,
+   "e": 49.8,
+   "shot": 30
   },
   {
    "w": "One!",
-   "s": 52.815,
-   "e": 53.155,
-   "shot": 32
+   "s": 50.371,
+   "e": 50.711,
+   "shot": 31
   },
   {
    "w": "Happy",
-   "s": 53.553,
-   "e": 53.893,
-   "shot": 33
+   "s": 51.109,
+   "e": 51.449,
+   "shot": 32
   },
   {
    "w": "New",
-   "s": 53.893,
-   "e": 54.093,
-   "shot": 33
+   "s": 51.449,
+   "e": 51.649,
+   "shot": 32
   },
   {
    "w": "Year!",
-   "s": 54.093,
-   "e": 54.333,
-   "shot": 33
+   "s": 51.649,
+   "e": 51.889,
+   "shot": 32
   },
   {
    "w": "Nobody",
-   "s": 54.833,
-   "e": 55.227,
-   "shot": 34
+   "s": 52.309,
+   "e": 52.989,
+   "shot": 33
   },
   {
    "w": "marries",
-   "s": 55.227,
-   "e": 55.621,
-   "shot": 34
+   "s": 52.989,
+   "e": 53.689,
+   "shot": 33
   },
   {
    "w": "my",
-   "s": 55.621,
-   "e": 56.014,
-   "shot": 34
+   "s": 53.689,
+   "e": 53.969,
+   "shot": 33
   },
   {
    "w": "daughter...",
-   "s": 56.014,
-   "e": 56.408,
-   "shot": 34
+   "s": 53.969,
+   "e": 54.989,
+   "shot": 33
   },
   {
    "w": "except",
-   "s": 56.628,
-   "e": 57.108,
-   "shot": 35
+   "s": 55.01,
+   "e": 55.63,
+   "shot": 34
   },
   {
    "w": "my",
-   "s": 57.108,
-   "e": 57.368,
-   "shot": 35
+   "s": 55.63,
+   "e": 55.87,
+   "shot": 34
   },
   {
    "w": "BEST",
-   "s": 57.368,
-   "e": 57.748,
-   "shot": 35
+   "s": 55.87,
+   "e": 56.35,
+   "shot": 34
   },
   {
    "w": "FRIEND!",
-   "s": 57.748,
-   "e": 58.368,
-   "shot": 35
+   "s": 56.35,
+   "e": 57.11,
+   "shot": 34
   },
   {
    "w": "My",
-   "s": 58.867,
-   "e": 59.127,
-   "shot": 36
+   "s": 57.661,
+   "e": 57.921,
+   "shot": 35
   },
   {
    "w": "card",
-   "s": 59.127,
-   "e": 59.327,
-   "shot": 36
+   "s": 57.921,
+   "e": 58.121,
+   "shot": 35
   },
   {
    "w": "said:",
-   "s": 59.327,
-   "e": 59.527,
-   "shot": 36
+   "s": 58.121,
+   "e": 58.321,
+   "shot": 35
   },
   {
    "w": "Become",
-   "s": 59.527,
-   "e": 59.887,
-   "shot": 36
+   "s": 58.321,
+   "e": 58.681,
+   "shot": 35
   },
   {
    "w": "his",
-   "s": 59.887,
-   "e": 60.067,
-   "shot": 36
+   "s": 58.681,
+   "e": 58.861,
+   "shot": 35
   },
   {
    "w": "best",
-   "s": 60.067,
-   "e": 60.327,
-   "shot": 36
+   "s": 58.861,
+   "e": 59.121,
+   "shot": 35
   },
   {
    "w": "friend!",
-   "s": 60.327,
-   "e": 60.607,
-   "shot": 36
+   "s": 59.121,
+   "e": 59.401,
+   "shot": 35
   },
   {
    "w": "Told",
-   "s": 61.025,
-   "e": 61.425,
-   "shot": 37
+   "s": 59.819,
+   "e": 60.219,
+   "shot": 36
   },
   {
    "w": "you.",
-   "s": 61.425,
-   "e": 61.725,
-   "shot": 37
+   "s": 60.219,
+   "e": 60.519,
+   "shot": 36
   },
   {
    "w": "Big",
-   "s": 62.145,
-   "e": 62.265,
-   "shot": 37
+   "s": 60.939,
+   "e": 61.059,
+   "shot": 36
   },
   {
    "w": "softie.",
-   "s": 62.265,
-   "e": 62.845,
-   "shot": 37
+   "s": 61.059,
+   "e": 61.639,
+   "shot": 36
   },
   {
    "w": "Then",
-   "s": 63.158,
-   "e": 63.418,
-   "shot": 38
+   "s": 61.952,
+   "e": 62.212,
+   "shot": 37
   },
   {
    "w": "his",
-   "s": 63.418,
-   "e": 63.578,
-   "shot": 38
+   "s": 62.212,
+   "e": 62.372,
+   "shot": 37
   },
   {
    "w": "card",
-   "s": 63.578,
-   "e": 63.738,
-   "shot": 38
+   "s": 62.372,
+   "e": 62.532,
+   "shot": 37
   },
   {
    "w": "for",
-   "s": 63.738,
-   "e": 63.878,
-   "shot": 38
+   "s": 62.532,
+   "e": 62.672,
+   "shot": 37
   },
   {
    "w": "NEXT",
-   "s": 63.878,
-   "e": 64.138,
-   "shot": 38
+   "s": 62.672,
+   "e": 62.932,
+   "shot": 37
   },
   {
    "w": "year",
-   "s": 64.138,
-   "e": 64.338,
-   "shot": 38
+   "s": 62.932,
+   "e": 63.132,
+   "shot": 37
   },
   {
    "w": "lit",
-   "s": 64.338,
-   "e": 64.498,
-   "shot": 38
+   "s": 63.132,
+   "e": 63.292,
+   "shot": 37
   },
   {
    "w": "up!",
-   "s": 64.498,
-   "e": 64.718,
-   "shot": 38
+   "s": 63.292,
+   "e": 63.512,
+   "shot": 37
   },
   {
    "w": "Zero",
-   "s": 65.084,
-   "e": 65.624,
-   "shot": 39
+   "s": 63.878,
+   "e": 64.518,
+   "shot": 38
   },
   {
    "w": "does",
-   "s": 65.624,
-   "e": 65.924,
-   "shot": 39
+   "s": 64.518,
+   "e": 64.878,
+   "shot": 38
   },
   {
    "w": "all",
-   "s": 65.924,
-   "e": 66.364,
-   "shot": 39
+   "s": 64.878,
+   "e": 65.438,
+   "shot": 38
   },
   {
    "w": "my",
-   "s": 66.364,
-   "e": 66.604,
-   "shot": 39
+   "s": 65.438,
+   "e": 65.718,
+   "shot": 38
   },
   {
    "w": "chores.",
-   "s": 66.604,
-   "e": 66.964,
-   "shot": 39
+   "s": 65.718,
+   "e": 66.178,
+   "shot": 38
   },
   {
    "w": "For",
-   "s": 67.508,
-   "e": 67.728,
-   "shot": 40
+   "s": 66.996,
+   "e": 67.216,
+   "shot": 39
   },
   {
    "w": "HOW",
-   "s": 67.728,
-   "e": 67.968,
-   "shot": 40
+   "s": 67.216,
+   "e": 67.456,
+   "shot": 39
   },
   {
    "w": "LONG?!",
-   "s": 67.968,
-   "e": 68.528,
-   "shot": 40
+   "s": 67.456,
+   "e": 68.036,
+   "shot": 39
   },
   {
    "w": "Forever.",
-   "s": 68.663,
-   "e": 68.963,
-   "shot": 41
+   "s": 68.151,
+   "e": 69.051,
+   "shot": 40
   }
  ],
  "music": {
@@ -1838,8 +1783,8 @@
    "font": "Montserrat ExtraBold",
    "size": 84,
    "y_pct": 0.73,
-   "max_words": 4,
-   "max_chars": 22,
+   "max_words": 3,
+   "max_chars": 18,
    "emphasis": [
     "family",
     "dad",
@@ -1874,7 +1819,7 @@
    {
     "sfx": "output/sfx/aura-drop/record_scratch.mp3",
     "shot": 2,
-    "at": 1.7929999999999997,
+    "at": 1.8940000000000001,
     "db": -16
    },
    {
@@ -2036,7 +1981,7 @@
    {
     "sfx": "output/sfx/aura-drop/impact.mp3",
     "shot": 24,
-    "at": 0.024,
+    "at": 0.035,
     "db": -16
    },
    {
@@ -2053,101 +1998,101 @@
    },
    {
     "sfx": "output/sfx/new-year-dad/clock_tick.mp3",
-    "shot": 28,
+    "shot": 27,
     "at": 0.0,
     "db": -18
    },
    {
     "sfx": "output/sfx/new-year-dad/clock_tick.mp3",
-    "shot": 28,
+    "shot": 27,
     "at": 0.4,
     "db": -18
    },
    {
     "sfx": "output/sfx/new-year-dad/scribble.mp3",
-    "shot": 29,
+    "shot": 28,
     "at": 0.1,
     "db": -18
    },
    {
     "sfx": "output/sfx/new-year-dad/scribble.mp3",
-    "shot": 29,
+    "shot": 28,
     "at": 0.5,
     "db": -18
    },
    {
     "sfx": "output/sfx/new-year-dad/fireworks.mp3",
-    "shot": 33,
+    "shot": 32,
     "at": 0.0,
     "db": -17
    },
    {
     "sfx": "output/sfx/new-year-dad/crowd_cheer.mp3",
-    "shot": 33,
+    "shot": 32,
     "at": 0.1,
     "db": -19
    },
    {
     "sfx": "output/sfx/aura-drop/heart_pop.mp3",
-    "shot": 35,
+    "shot": 34,
     "at": 0.9,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/ding.mp3",
-    "shot": 36,
+    "shot": 35,
     "at": 0.1,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/impact.mp3",
-    "shot": 37,
+    "shot": 36,
     "at": 1.021,
     "db": -16
    },
    {
     "sfx": "output/music/piccolo_aura_loop.mp3",
-    "shot": 37,
+    "shot": 36,
     "at": 1.021,
     "db": -17,
     "dur": 2.712
    },
    {
     "sfx": "output/sfx/aura-drop/twinkle.mp3",
-    "shot": 38,
+    "shot": 37,
     "at": 0.1,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/ding.mp3",
-    "shot": 39,
+    "shot": 38,
     "at": 0.1,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/record_scratch.mp3",
-    "shot": 40,
+    "shot": 39,
     "at": 0.0,
     "db": -16
    },
    {
     "sfx": "output/sfx/aura-drop/impact.mp3",
-    "shot": 41,
-    "at": 0.02,
+    "shot": 40,
+    "at": 0.051,
     "db": -16
    },
    {
     "sfx": "output/sfx/aura-drop/boom.mp3",
-    "shot": 41,
-    "at": 0.02,
+    "shot": 40,
+    "at": 0.051,
     "db": -21
    },
    {
     "sfx": "output/cache/new-year-dad/piccolo_tapestop.wav",
     "shot": 24,
-    "at": 0.024,
-    "db": -17,
-    "dur": 2.298
+    "at": 0.035,
+    "db": -14,
+    "dur": 2.833
    }
   ]
  }
