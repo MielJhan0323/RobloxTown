@@ -227,11 +227,19 @@ def main():
         if e["sfx"] == PIC:
             st = shots[e["shot"] - 1]["start"] + e["at"]; wins.append((st, st + e["dur"]))
     wins += music_off
-    gain = "*".join(f"(1-min(1,max(0,min((t-{a - 0.35:.3f})/0.35,({b + 0.35:.3f}-t)/0.35))))" for a, b in wins) or "1"
+    def mute(ws):   # volume expression that is 1 except inside the windows (0.35 s fades)
+        return "*".join(f"(1-min(1,max(0,min((t-{a - 0.35:.3f})/0.35,({b + 0.35:.3f}-t)/0.35))))" for a, b in ws) or "1"
+    # the rooftop fight ("Aura isn't given" -> the beam) gets the heavenly piano; TEMPOREX everywhere else
+    fight = (shots[25]["start"] - 0.2, shots[34]["start"])
     bed = cd / "music_bed.wav"
-    run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3",
-         "-af", f"atrim=0:{D:.3f},volume='{gain}':eval=frame,afade=t=in:d=0.8,afade=t=out:st={D - 1.5:.3f}:d=1.5",
-         "-ar", "48000", bed])
+    run(["ffmpeg", "-v", "error", "-y",
+         "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3",
+         "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3",
+         "-filter_complex",
+         f"[0:a]aresample=48000,atrim=0:{D:.3f},volume='{mute(wins + [fight])}':eval=frame[t];"
+         f"[1:a]aresample=48000,atrim=0:{D:.3f},volume='(1-{mute([fight])})*{mute(wins)}*1.6':eval=frame[p];"
+         f"[t][p]amix=inputs=2:normalize=0,afade=t=in:d=0.8,afade=t=out:st={D - 1.5:.3f}:d=1.5[o]",
+         "-map", "[o]", "-ar", "48000", bed])
     data = {"slug": SLUG, "title": "Aura Drop", "timing": "voice", "voice": str(vw.relative_to(ROOT)), "duration": round(D, 3),
             "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -12}, "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
