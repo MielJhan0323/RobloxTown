@@ -1823,7 +1823,10 @@
    "shot": 38
   }
  ],
- "music": null,
+ "music": {
+  "file": "output/cache/aura-drop/music_bed.wav",
+  "db": -12
+ },
  "ambience": [],
  "sfx": [],
  "override": {
@@ -1853,7 +1856,7 @@
   },
   "music": {
    "file": "output/cache/aura-drop/music_bed.wav",
-   "db": -13
+   "db": -12
   },
   "sfx_auto": false,
   "sfx_extra": [
@@ -2202,6 +2205,42 @@
     "shot": 15,
     "at": 2.155,
     "db": -7
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 29,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 30,
+    "at": 1.45,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 31,
+    "at": 0.2,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 31,
+    "at": 1.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 31,
+    "at": 1.8,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 33,
+    "at": 0.233,
+    "db": -10
    }
   ]
  }

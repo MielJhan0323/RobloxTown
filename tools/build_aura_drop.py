@@ -175,6 +175,10 @@ def main():
     sfx_extra.append({"sfx": SFXD + "heartbeat.mp3", "shot": pathetic["n"], "at": round(lead + len(segs[14][2]) / SR, 3), "db": -7})
     dad_peak = dad_shot["start"] + lead + dad_in_line + 0.25
     music_off = [(dad_peak, 9999), (marry["start"] - 0.1, yes["start"] - 0.25), (pathetic["start"] - 0.1, ellie_pose["start"] + 0.5)]
+    # rizz sting on every pose of the final pose battle (same frame as its shake)
+    for n in (29, 30, 31, 33):
+        for at in SHAKE.get(n, []):
+            sfx_extra.append({"sfx": SFXD + "rizz.mp3", "shot": n, "at": at, "db": -10})
     # black hard cut at the end
     blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
@@ -225,16 +229,16 @@ def main():
     wins += music_off
     gain = "*".join(f"(1-min(1,max(0,min((t-{a - 0.35:.3f})/0.35,({b + 0.35:.3f}-t)/0.35))))" for a, b in wins) or "1"
     bed = cd / "music_bed.wav"
-    run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3",
+    run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3",
          "-af", f"atrim=0:{D:.3f},volume='{gain}':eval=frame,afade=t=in:d=0.8,afade=t=out:st={D - 1.5:.3f}:d=1.5",
          "-ar", "48000", bed])
     data = {"slug": SLUG, "title": "Aura Drop", "timing": "voice", "voice": str(vw.relative_to(ROOT)), "duration": round(D, 3),
-            "shots": shots, "words": words, "music": None, "ambience": [], "sfx": [],
+            "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -12}, "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
                                       "max_words": 4, "max_chars": 22,
                                       "emphasis": ["aura", "million", "pathetic", "ellie", "marry", "zero", "dad", "together", "mogged"]},
                          "audio": {"voice_db": 1, "duck_ratio": 1, "ending_swell_db": 0},
-                         "music": {"file": str(bed.relative_to(ROOT)), "db": -13}, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -12}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
 
