@@ -3,7 +3,7 @@
 Rule: In this town, your aura decides how strong you are.
 Music: user's Piccolo aura-farming loop (`output/music/piccolo_aura_loop.mp3`) - plays ONLY on aura moments (stings), silent otherwise
 Voice: user records (one voice per character - see Cast). Mixed first person (Ace narrates to camera / POV shots) and third person (dialogue scenes), like the El Silbon reference.
-Length: about 1:30-1:45, ~55 shots (~1.8 s each) - reference pace is one cut every ~1.9 s.
+Length: about 1:30-1:45, ~56 shots (~1.8 s each) - reference pace is one cut every ~1.9 s.
 
 ## Cast (R6 rigs, CLASSIC ROUND HEAD - never block heads; catalog hair)
 
@@ -25,13 +25,15 @@ ACE (narration): Wave back at someone who wasn't waving at you? Minus two hundre
 ACE (narration): Drop your ice cream in public? Minus five hundred.
 ACE (narration): And the guy at the top? That's me. One million aura.
 ACE (narration): Then, in the middle of the town square... I tripped. On nothing.
-ACE (narration): One million. Gone.
+ACE (narration): One million...
+ACE: No, no, no, no! My aura!
 ACE: Nobody saw that.
 KID: I saw that.
 ACE: Please. Forget it. I'll pay you.
 KID: I'm posting it.
 ACE: Please! I'm begging you!
-ELLIE: You look pathetic.
+ELLIE: Ha.
+ELLIE: You're so pathetic.
 ACE (narration): Her name was Ellie. And she just mogged me in front of the whole town.
 ACE: Teach me. I need my aura back.
 ELLIE: I'll help you. On one condition.
@@ -59,11 +61,13 @@ ACE: ...Your what?
 | Hold a door? / Wave back? / Drop your ice cream? | Ace | [playfully], quick |
 | That's me. One million aura. | Ace | [cocky, slow] |
 | I tripped. On nothing. | Ace | [deadpan] |
-| One million. Gone. | Ace | [whispering, devastated] |
+| One million... | Ace | [whispering, devastated] |
+| No, no, no, no! My aura! | Ace | [panicking, voice cracks] |
 | Nobody saw that. / Please. Forget it. | Ace | [nervous], fast |
 | I saw that. / I'm posting it. | Kid | [innocent, flat] |
 | Please! I'm begging you! | Ace | [desperate, voice cracks] |
-| You look pathetic. | Ellie | [cold, slow, low] |
+| Ha. | Ellie | [short dry laugh] |
+| You're so pathetic. | Ellie | [cold, slow, low] |
 | She just mogged me... | Ace | [dramatically] |
 | I'll help you. On one condition. / You marry me. | Ellie | [sweetly, then dead serious] |
 | What? | Ace | [shocked] |
@@ -95,48 +99,49 @@ Sec are estimates until the voice is in.
 | 11 | Then, in the middle of the town square... | Town square | Ace, crowd watching | strutting | wide | - | warm | - | **music cuts out** | 1.8 |
 | 12 | I tripped. | Town square | Ace | foot catches nothing, slow-mo fall | close on feet → body | - | warm | - | trip whoosh (slow-mo) | 1.2 |
 | 13 | On nothing. | Town square | Ace | face-plant, flat, arms out | top-down | dust puff | warm | - | thud, crowd gasp | 1.2 |
-| 14 | One million. | Town square | Ace's number | counter spins down fast | close on number | 1,000,000 → 0 | warm | - | slot-machine spin down | 1.0 |
-| 15 | Gone. | Town square | Ace | lying flat, gold glow pops out like a candle, "0" | wide, pull-out | 0 | cool | flash | candle-out "fwoop", silence | 1.4 |
-| 16 | Nobody saw that. | Town square | Ace | jumps up, brushing off, nervous grin | POV: crowd staring back | - | cool | - | crickets | 1.4 |
-| 17 | I saw that. | Town square | Kid | holding phone up, recording | POV: kid's phone screen pointed at us | phone with REC dot | cool | - | phone camera click | 1.0 |
-| 18 | Please. Forget it. I'll pay you. | Town square | Ace | holding out a fistful of Robux, sweating | close | Robux | cool | - | coin jingle | 1.8 |
-| 19 | I'm posting it. | Town square | Kid | taps "POST", smug | POV: phone screen, "Posting..." bar | phone | cool | - | swoosh send | 1.2 |
-| 20 | Please! | Town square | Ace | on knees, hands together | high angle looking down | - | cool | - | - | 0.8 |
-| 21 | I'm begging you! | Town square | Ace, crowd backing away | crawls toward people | wide | - | cool | - | crowd murmur | 1.2 |
-| 22 | (silent beat) | Alley behind the square | Ellie in shadow | leaning on the wall, arms crossed, only silhouette | slow push into dark alley | - | night | - | low drone, footstep | 1.2 |
-| 23 | You look pathetic. | Alley | Ellie | EXTREME close-up on her mouth only, smirk | static macro | - | night | - | ominous hit | 1.6 |
-| 24 | (silent beat) | Town square | Ace | freezes, slowly turns, terrified eyes | close, slow-mo | - | cool | - | heartbeat x2 | 1.0 |
-| 25 | (silent beat) | Alley mouth | Ellie | steps into the light → dramatic twisted standing pose (hand over face, hip out, leaning back), "9,999,999" shoots up | low angle, fast push-in + freeze frame | purple aura | night | flash | **Piccolo loop**, impact, "menacing" rumble | 2.2 |
-| 26 | Her name was Ellie. | Alley | Ellie | holds pose, hair blowing | slow orbit | - | night | - | - | 1.2 |
-| 27 | And she just mogged me in front of the whole town. | Town square | Ace, crowd | crowd turns from Ace to Ellie, Ace's "0" tiny | wide over Ellie's shoulder | - | cool | - | crowd "ooooh" | 2.2 |
-| 28 | Teach me. | Alley | Ace, Ellie | Ace grabs her sleeve | two-shot | - | warm | - | - | 0.8 |
-| 29 | I need my aura back. | Alley | Ace | puppy eyes | close | - | warm | - | - | 1.2 |
-| 30 | I'll help you. | Alley | Ellie | sweet smile | close | - | warm | - | - | 0.9 |
-| 31 | On one condition. | Alley | Ellie | finger up, eyes narrow | punch-in | - | warm | - | ding | 1.0 |
-| 32 | Anything. | Alley | Ace | nodding fast | close | - | warm | - | - | 0.7 |
-| 33 | You marry me. | Alley | Ellie | dead serious, leaning in | extreme close | - | warm | - | rizz sting / "vine boom" | 1.0 |
-| 34 | What? | Alley | Ace | jaw drop, eyes huge | punch-in | - | warm | - | record scratch | 0.6 |
-| 35 | Take it, or stay at zero. | Alley | Ellie | shrugs, points at his "0" | two-shot | 0 | warm | - | - | 1.4 |
-| 36 | I've never said yes so fast. | Alley | Ace, Ellie | handshake, little hearts pop | POV: our hand shaking hers | hearts | warm | sparkle | rizz sfx, heart pop | 1.6 |
-| 37 | Aura isn't given. | Rooftop at sunset | Ellie | walking toward edge, cape-like jacket blowing | tracking from behind | - | warm | - | wind | 1.2 |
-| 38 | It's taken. | Rooftop | Ellie | stops, looks over shoulder | close | - | warm | - | - | 0.9 |
-| 39 | We beat the Aura Lord. | Rooftop | Ellie, Ace | both look across the city at a giant figure on the tallest tower | over-shoulder wide | - | warm | - | thunder rumble | 1.6 |
-| 40 | (silent beat) | Tower top | Aura Lord | arms crossed, cape snapping, green-white aura, "100,000,000" | low angle, slow push-in, heavy clouds | - | night | flash | **Piccolo loop**, deep boom | 2.0 |
-| 41 | You two? | Tower top | Aura Lord | one eye opens | extreme close on eyes | - | night | - | - | 0.8 |
-| 42 | Pathetic. | Tower top | Aura Lord | shuts eye again, bored | close | - | night | - | bass drop | 1.0 |
-| 43 | Pose. | Rooftop | Ellie | slams into pose #2 (both arms pointing, knee up) | punch-in | - | night | flash | impact | 0.6 |
-| 44 | Now. | Rooftop | Ace | panics, copies her badly | medium | - | night | - | - | 0.6 |
-| 45 | So we posed. | Rooftop | Ace + Ellie | side-by-side pose, numbers climb +1,000 +5,000 | wide | +numbers | night | - | whoosh, point-up | 1.2 |
-| 46 | He posed harder. | Tower top | Aura Lord | ultra pose (back arch, cape flare), shockwave hits them | low angle | shockwave | night | flash | huge impact, wind blast | 1.4 |
-| 47 | Every pose, the numbers climbed. | Rooftop | Ace + Ellie | three quick-cut poses, numbers racing up | quick cuts, each a punch-in | numbers | night | flash | 3x impact, point-ups | 1.8 |
-| 48 | (silent beat) | Rooftop | Ace | gets knocked back, Ellie catches his hand | close on hands | - | night | - | grab whoosh | 1.0 |
-| 49 | Together! | Rooftop | Ace + Ellie | final combined pose, back to back, gold + purple aura merge | orbit 180° | merged aura | night | flash | **Piccolo loop (loudest)**, charge-up | 1.4 |
-| 50 | (silent beat) | City sky | all | gold-purple beam hits the tower, Aura Lord flies off into the sky, twinkle | wide | beam | night | - | beam blast, distant "ding" twinkle | 1.8 |
-| 51 | Ten million. | Rooftop | Ace | number rockets up to "10,000,000" | close on number | 10,000,000 | warm | sparkle | slot-machine win | 1.2 |
-| 52 | I'm back. | Town square, next day | Ace, crowd | walks in, crowd cheers, sunglasses on | low angle slow-mo | gold aura | warm | fog | crowd cheer, glint | 1.6 |
-| 53 | Great. | Town square | Ellie | appears beside him, arm hooked in his | two-shot | - | warm | - | - | 0.7 |
-| 54 | Now you have to meet my dad. | Town square | Ellie | big sweet smile | close | - | warm | - | - | 1.6 |
-| 55 | ...Your what? | Town square | Ace | horrified, sunglasses slide off, aura flickers | punch-in, freeze | - | warm | - | record scratch → **hard cut to black** | 1.2 |
+| 14 | One million... | Town square | Ace's number | counter spins down 1,000,000 → 600,000 | close on number | aura number | warm | - | slot-machine spin-down | 1.0 |
+| 15 | No, no, no, no! | Town square | Ace | scrambles up to his knees, grabbing at the number over his head | medium, handheld shake | - | cool | - | - | 1.4 |
+| 16 | My aura! | Town square | Ace | close on his face, eyes watering, number flickering | punch-in | 600,000 flickering | cool | - | glitch flicker | 1.0 |
+| 17 | Nobody saw that. | Town square | Ace, crowd | nervous grin; his number drops "-100,000" → 500,000 | POV: crowd staring back, number in corner of view | -100,000 | cool | - | crickets, point-down | 1.4 |
+| 18 | I saw that. | Town square | Kid | holding phone up, recording | POV: kid's phone screen pointed at us | phone with REC dot | cool | - | phone camera click | 1.0 |
+| 19 | Please. Forget it. I'll pay you. | Town square | Ace | holding out a fistful of Robux, sweating; "-200,000" → 300,000 | close | Robux, -200,000 | cool | - | coin jingle, point-down | 1.8 |
+| 20 | I'm posting it. | Town square | Kid | taps "POST", smug | POV: phone screen, "Posting..." bar | phone | cool | - | swoosh send | 1.2 |
+| 21 | Please! | Town square | Ace | on knees, hands together; "-150,000" → 150,000 | high angle looking down | -150,000 | cool | - | point-down | 0.8 |
+| 22 | I'm begging you! | Town square | Ace, crowd backing away | crawls toward people; last drop "-150,000" → 0, gold glow pops out like a candle | wide, pull-out | 0 | cool | flash | candle-out "fwoop", silence | 1.4 |
+| 23 | Ha. | Alley beside the square | Ellie | just her, side view, leaning against the wall, arms crossed, eyes closed | medium side view, static | - | night | - | low drone | 1.0 |
+| 24 | You're so pathetic. | Alley | Ellie | EXTREME close-up on her mouth only, smirk | static macro | - | night | - | ominous hit | 1.6 |
+| 25 | (silent beat) | Town square | Ace | freezes, slowly turns, terrified eyes | close, slow-mo | - | cool | - | heartbeat x2 | 1.0 |
+| 26 | (silent beat) | Alley mouth | Ellie | AURA SEGMENT: pushes off the wall, steps into the light, dramatic twisted standing pose (hand over face, hip out, leaning back), "9,999,999" shoots up | low angle, fast push-in + freeze frame | purple aura | night | flash | **Piccolo loop**, impact, "menacing" rumble | 2.4 |
+| 27 | Her name was Ellie. | Alley | Ellie | holds pose, hair blowing | slow orbit | - | night | - | - | 1.2 |
+| 28 | And she just mogged me in front of the whole town. | Town square | Ace, crowd | crowd turns from Ace to Ellie, Ace's "0" tiny | wide over Ellie's shoulder | - | cool | - | crowd "ooooh" | 2.2 |
+| 29 | Teach me. | Alley | Ace, Ellie | Ace grabs her sleeve | two-shot | - | warm | - | - | 0.8 |
+| 30 | I need my aura back. | Alley | Ace | puppy eyes | close | - | warm | - | - | 1.2 |
+| 31 | I'll help you. | Alley | Ellie | sweet smile | close | - | warm | - | - | 0.9 |
+| 32 | On one condition. | Alley | Ellie | finger up, eyes narrow | punch-in | - | warm | - | ding | 1.0 |
+| 33 | Anything. | Alley | Ace | nodding fast | close | - | warm | - | - | 0.7 |
+| 34 | You marry me. | Alley | Ellie | dead serious, leaning in | extreme close | - | warm | - | rizz sting / "vine boom" | 1.0 |
+| 35 | What? | Alley | Ace | jaw drop, eyes huge | punch-in | - | warm | - | record scratch | 0.6 |
+| 36 | Take it, or stay at zero. | Alley | Ellie | shrugs, points at his "0" | two-shot | 0 | warm | - | - | 1.4 |
+| 37 | I've never said yes so fast. | Alley | Ace, Ellie | handshake, little hearts pop | POV: our hand shaking hers | hearts | warm | sparkle | rizz sfx, heart pop | 1.6 |
+| 38 | Aura isn't given. | Rooftop at sunset | Ellie | walking toward edge, cape-like jacket blowing | tracking from behind | - | warm | - | wind | 1.2 |
+| 39 | It's taken. | Rooftop | Ellie | stops, looks over shoulder | close | - | warm | - | - | 0.9 |
+| 40 | We beat the Aura Lord. | Rooftop | Ellie, Ace | both look across the city at a giant figure on the tallest tower | over-shoulder wide | - | warm | - | thunder rumble | 1.6 |
+| 41 | (silent beat) | Tower top | Aura Lord | arms crossed, cape snapping, green-white aura, "100,000,000" | low angle, slow push-in, heavy clouds | - | night | flash | **Piccolo loop**, deep boom | 2.0 |
+| 42 | You two? | Tower top | Aura Lord | one eye opens | extreme close on eyes | - | night | - | - | 0.8 |
+| 43 | Pathetic. | Tower top | Aura Lord | shuts eye again, bored | close | - | night | - | bass drop | 1.0 |
+| 44 | Pose. | Rooftop | Ellie | slams into pose #2 (both arms pointing, knee up) | punch-in | - | night | flash | impact | 0.6 |
+| 45 | Now. | Rooftop | Ace | panics, copies her badly | medium | - | night | - | - | 0.6 |
+| 46 | So we posed. | Rooftop | Ace + Ellie | side-by-side pose, numbers climb +1,000 +5,000 | wide | +numbers | night | - | whoosh, point-up | 1.2 |
+| 47 | He posed harder. | Tower top | Aura Lord | ultra pose (back arch, cape flare), shockwave hits them | low angle | shockwave | night | flash | huge impact, wind blast | 1.4 |
+| 48 | Every pose, the numbers climbed. | Rooftop | Ace + Ellie | three quick-cut poses, numbers racing up | quick cuts, each a punch-in | numbers | night | flash | 3x impact, point-ups | 1.8 |
+| 49 | (silent beat) | Rooftop | Ace | gets knocked back, Ellie catches his hand | close on hands | - | night | - | grab whoosh | 1.0 |
+| 50 | Together! | Rooftop | Ace + Ellie | final combined pose, back to back, gold + purple aura merge | orbit 180° | merged aura | night | flash | **Piccolo loop (loudest)**, charge-up | 1.4 |
+| 51 | (silent beat) | City sky | all | gold-purple beam hits the tower, Aura Lord flies off into the sky, twinkle | wide | beam | night | - | beam blast, distant "ding" twinkle | 1.8 |
+| 52 | Ten million. | Rooftop | Ace | number rockets up to "10,000,000" | close on number | 10,000,000 | warm | sparkle | slot-machine win | 1.2 |
+| 53 | I'm back. | Town square, next day | Ace, crowd | walks in, crowd cheers, sunglasses on | low angle slow-mo | gold aura | warm | fog | crowd cheer, glint | 1.6 |
+| 54 | Great. | Town square | Ellie | appears beside him, arm hooked in his | two-shot | - | warm | - | - | 0.7 |
+| 55 | Now you have to meet my dad. | Town square | Ellie | big sweet smile | close | - | warm | - | - | 1.6 |
+| 56 | ...Your what? | Town square | Ace | horrified, sunglasses slide off, aura flickers | punch-in, freeze | - | warm | - | record scratch → **hard cut to black** | 1.2 |
 
 ## Sound effects to find (you said you'd source them)
 
@@ -144,42 +149,44 @@ Find these as real, royalty-free sounds (Pixabay, Freesound CC0, the YouTube Aud
 
 | SFX | Where |
 |---|---|
-| Swoosh / whoosh (short) | 1, 19, 45, 48 |
+| Swoosh / whoosh (short) | 1, 20, 46, 49 |
 | Door creak | 2 |
-| Ding / "point up" chime | 3, 31, 45, 47 |
-| Record scratch | 5, 34, 55 |
+| Ding / "point up" chime | 3, 32, 46, 48 |
+| Record scratch | 5, 35, 56 |
 | Splat | 6 |
 | Sad trombone (short) | 7 |
-| Deep bass hit / boom | 8, 40, 42 |
-| Sunglasses glint "ting" | 9, 52 |
-| Aura rumble (low, sustained) | 10, 25 |
+| Deep bass hit / boom | 8, 41, 43 |
+| Sunglasses glint "ting" | 9, 53 |
+| Aura rumble (low, sustained) | 10, 26 |
 | Slow-motion trip whoosh | 12 |
 | Body thud + crowd gasp | 13 |
-| Slot machine spin-down and win | 14, 51 |
-| Candle blow-out "fwoop" | 15 |
-| Crickets | 16 |
-| Phone camera click | 17 |
-| Coin jingle | 18 |
-| Crowd murmur / "ooooh" / cheer | 21, 27, 52 |
-| Low drone + single footstep | 22 |
-| Ominous hit | 23 |
-| Heartbeat | 24 |
-| Heavy impact / punch hit | 25, 43, 46, 47 |
-| Rizz sting / vine boom | 33, 36 |
-| Heart pop | 36 |
-| Wind (rooftop) | 37, 46 |
-| Thunder rumble | 39 |
-| Charge-up / power-up | 49 |
-| Energy beam blast | 50 |
-| Distant star twinkle | 50 |
+| Slot machine spin-down and win | 14, 52 |
+| Point-down / aura-loss tick | 17, 19, 21 |
+| Glitch flicker | 16 |
+| Candle blow-out "fwoop" | 22 |
+| Crickets | 17 |
+| Phone camera click | 18 |
+| Coin jingle | 19 |
+| Crowd murmur / "ooooh" / cheer | 22, 28, 53 |
+| Low drone | 23 |
+| Ominous hit | 24 |
+| Heartbeat | 25 |
+| Heavy impact / punch hit | 26, 44, 47, 48 |
+| Rizz sting / vine boom | 34, 37 |
+| Heart pop | 37 |
+| Wind (rooftop) | 38, 47 |
+| Thunder rumble | 40 |
+| Charge-up / power-up | 50 |
+| Energy beam blast | 51 |
+| Distant star twinkle | 51 |
 
-Music: the Piccolo loop plays only on aura moments (shots 9-10, 25, 40, 49-50) and cuts out hard after each, like the trend.
+Music: the Piccolo loop plays only on aura moments (shots 9-10, 26, 41, 50-51) and cuts out hard after each, like the trend.
 
 ## ElevenLabs prompt
 
-ACE: [confident, smug] In this town, your aura decides how strong you are. [playfully] Hold a door? Plus fifty. Wave back at someone who wasn't waving at you? Minus two hundred. Drop your ice cream in public? Minus five hundred. [cocky] And the guy at the top? That's me. One million aura. [deadpan] Then, in the middle of the town square... I tripped. On nothing. [whispering] One million. Gone. [nervous] Nobody saw that. Please. Forget it. I'll pay you. [desperate] Please! I'm begging you! [dramatically] Her name was Ellie. And she just mogged me in front of the whole town. Teach me. I need my aura back. Anything. [shocked] What? [deadpan] I've never said yes so fast. So we posed. He posed harder. Every pose, the numbers climbed. Ten million. [calm, cocky] I'm back. [horrified whisper] ...Your what?
+ACE: [confident, smug] In this town, your aura decides how strong you are. [playfully] Hold a door? Plus fifty. Wave back at someone who wasn't waving at you? Minus two hundred. Drop your ice cream in public? Minus five hundred. [cocky] And the guy at the top? That's me. One million aura. [deadpan] Then, in the middle of the town square... I tripped. On nothing. [whispering] One million... [panicking] No, no, no, no! My aura! [nervous] Nobody saw that. Please. Forget it. I'll pay you. [desperate] Please! I'm begging you! [dramatically] Her name was Ellie. And she just mogged me in front of the whole town. Teach me. I need my aura back. Anything. [shocked] What? [deadpan] I've never said yes so fast. So we posed. He posed harder. Every pose, the numbers climbed. Ten million. [calm, cocky] I'm back. [horrified whisper] ...Your what?
 
-ELLIE: [cold, slow] You look pathetic. [sweetly] I'll help you. On one condition. [dead serious] You marry me. Take it, or stay at zero. [intense] Aura isn't given. It's taken. We beat the Aura Lord. [shouting] Pose. Now. Together! [cheerful] Great. Now you have to meet my dad.
+ELLIE: [short dry laugh] Ha. [cold, slow] You're so pathetic. [sweetly] I'll help you. On one condition. [dead serious] You marry me. Take it, or stay at zero. [intense] Aura isn't given. It's taken. We beat the Aura Lord. [shouting] Pose. Now. Together! [cheerful] Great. Now you have to meet my dad.
 
 AURA LORD: [deep, bored] You two? Pathetic.
 
