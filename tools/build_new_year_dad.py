@@ -16,6 +16,7 @@ N = "output/sfx/new-year-dad/"
 PIC = "output/music/piccolo_aura_loop.mp3"
 SFX_DB = -16          # every effect sits well under the voice
 PIC_DB = -17
+SFX_BOOST = 5         # user: effects a bit louder (still under the voice)
 
 # (footage start, end, line or None, [(sfx file, at, db)], opts)
 # at < 0 counts back from the end of the beat; opts: src (other recording), flash (flashback look), slow (silent-beat speed)
@@ -47,7 +48,8 @@ BEATS = [
                           (N + "extinguisher", 1.2, SFX_DB)], {"slow": 0.5, "music_off2": True}),
     (39.72, 41.12, 22, [(A + "impact", "f39.75", SFX_DB)], {"pic_tape": "start", "shake": ["f39.75", "f40.35"]}),
     (41.12, 42.10, None, [(A + "impact", "f41.42", SFX_DB)], {"pic_tape": "stop", "shake": ["f41.42"], "slow": 0.8}),
-    (42.10, 43.72, 23, [(N + "glass_break", 0.0, -14)], {}),
+    (42.10, 43.72, None, [(N + "glass_break", 0.0, -14)], {}),      # no narration, just the glass
+    (43.72, 45.72, 24, [], {}),
     (45.72, 46.62, 25, [(N + "clock_tick", 0.0, -18), (N + "clock_tick", 0.4, -18)], {"music_on3": True}),   # TEMPOREX back after the window
     (46.62, 47.62, 26, [(N + "scribble", 0.1, -18), (N + "scribble", 0.5, -18)], {}),
     (47.63, 48.22, 27, [], {}),
@@ -164,7 +166,7 @@ def main():
                                    "transition": "flash" if op.get("flash") or (i and BEATS[i - 1][4].get("flash")) else "cut"},
                       "line": li})
         for name, at, db in fx:
-            sfx_extra.append({"sfx": name + ".mp3", "shot": n, "at": tt(at), "db": db})
+            sfx_extra.append({"sfx": name + ".mp3", "shot": n, "at": tt(at), "db": db + SFX_BOOST})
         if op.get("music_off"):
             music_off_at = t
         if op.get("music_on"):
@@ -174,7 +176,7 @@ def main():
         if op.get("music_on3"):
             music_on3 = t
         if "reverse_to" in op:   # reverse cymbal peaks exactly when the door stops
-            sfx_extra.append({"sfx": A + "reverse.mp3", "shot": n, "at": round(tt(f"f{op['reverse_to']}") - 2.9, 3), "db": -15})
+            sfx_extra.append({"sfx": A + "reverse.mp3", "shot": n, "at": round(tt(f"f{op['reverse_to']}") - 2.9, 3), "db": -15 + SFX_BOOST})
         if op.get("pic_tape") == "start":
             pic_start = (n, tt("f39.75"), t + tt("f39.75"))
         if op.get("pic_tape") == "stop":
