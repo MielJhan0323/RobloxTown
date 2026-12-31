@@ -18,3 +18,4 @@ Tell laptop Claude: **"record <slug>"**. Each script is `scripts/<slug>.md`.
 | shadow-ahead | The Shadow Ahead (Part 1 of 4) | done (Roger voice by Claude, preview quality, 1:08 with choice card) |
 | zero-1 | ZERO (Ep 1 of 7) — Zero | done (Roger voice by Claude, cinematic look, preview quality, 1:08 with choice card) |
 | aura-drop | Aura Drop (aura rule, Ace + Ellie) | edited - ElevenLabs voices + Studio footage |
+| new-year-dad | New Year with Ellie's Dad (Aura Drop 2, resolution rule) | script draft - waiting for approval |
