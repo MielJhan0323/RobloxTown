@@ -17,3 +17,4 @@ Tell laptop Claude: **"record <slug>"**. Each script is `scripts/<slug>.md`.
 | night-riders | Night Riders (Aneesa - Raat Ka Nasha lyric video) | done (2D perspective lyrics) |
 | shadow-ahead | The Shadow Ahead (Part 1 of 4) | done (Roger voice by Claude, preview quality, 1:08 with choice card) |
 | zero-1 | ZERO (Ep 1 of 7) — Zero | done (Roger voice by Claude, cinematic look, preview quality, 1:08 with choice card) |
+| aura-drop | Aura Drop (aura rule, Ace + Ellie) | script draft - waiting for approval / laptop recording |

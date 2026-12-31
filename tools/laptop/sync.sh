@@ -21,6 +21,8 @@ get scripts/_TEMPLATE.md
 for slug in $(grep -E '^\| [a-z0-9-]+ \|' "$DIR/scripts/INDEX.md" | awk -F'|' '{gsub(/ /,"",$2); print $2}'); do
   get "scripts/$slug.md"
   curl -fsSL "$BASE/scripts/$slug.setup.md" -o "$DIR/scripts/$slug.setup.md" 2>/dev/null && echo "  got scripts/$slug.setup.md" || rm -f "$DIR/scripts/$slug.setup.md"
+  mkdir -p "$DIR/tools/laptop/prompts"
+  curl -fsSL "$BASE/tools/laptop/prompts/$slug.md" -o "$DIR/tools/laptop/prompts/$slug.md" 2>/dev/null && echo "  got tools/laptop/prompts/$slug.md" || rm -f "$DIR/tools/laptop/prompts/$slug.md"
   true
   mkdir -p "$DIR/raw/$slug"
 done
