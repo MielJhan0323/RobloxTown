@@ -3,7 +3,8 @@
   "ACE": "output/voice_takes/aura-drop_el/ace.mp3",
   "ELLIE": "output/voice_takes/aura-drop_el/ellie.mp3",
   "AURA LORD": "output/voice_takes/aura-drop_el/lord.mp3",
-  "KID": "output/voice_takes/aura-drop_el/kid.mp3"
+  "KID": "output/voice_takes/aura-drop_el/kid.mp3",
+  "ELLIE2": "output/voice_takes/aura-drop_el/ellie_pathetic.mp3"
  },
  "pitch": {
   "ACE": 5.5
@@ -14,107 +15,107 @@
    "ACE",
    0.0,
    3.24,
-   "In this town, your aura decides how strong you are."
+   "In this town, your aura decides how strong you are!"
   ],
   [
    "ACE",
-   3.56,
+   3.58,
    5.08,
-   "Hold a door? Plus fifty."
+   "Hold a door? Plus fifty!"
   ],
   [
    "ACE",
-   6.04,
-   9.86,
-   "Wave back at someone who wasn't waving at you? Minus two hundred."
+   5.64,
+   9.5,
+   "Wave back at someone who wasn't waving at you? Minus two hundred!"
   ],
   [
    "ACE",
-   10.46,
-   13.58,
-   "Drop your ice cream in public? Minus five hundred."
+   9.88,
+   13.56,
+   "Drop your ice cream in public? Minus five hundred!"
   ],
   [
    "ACE",
-   14.04,
-   17.7,
-   "And the guy at the top? That's me. One million aura."
+   14.02,
+   17.58,
+   "And the guy at the top? That's me! ONE MILLION AURA!"
   ],
   [
    "ACE",
-   18.34,
-   23.6,
-   "Then, in the middle of the town square... AAAHHH! I tripped. On nothing."
+   18.0,
+   22.54,
+   "Then, in the middle of the town square... AAAHHH! I tripped! On NOTHING!"
   ],
   [
    "ACE",
-   24.24,
-   25.46,
-   "One million...",
+   22.98,
+   24.14,
+   "One million?!",
    0.2
   ],
   [
    "ACE",
-   25.46,
-   27.16,
+   24.14,
+   25.7,
    "NO, NO, NO, NO! MY AURA!"
   ],
   [
    "ACE",
-   27.98,
-   29.14,
-   "Nobody saw that."
+   26.18,
+   27.06,
+   "Nobody saw that!"
   ],
   [
    "KID",
    0.0,
-   1.06,
-   "I saw that."
+   3.25,
+   "Ohhh, I saw that."
   ],
   [
    "ACE",
-   29.5,
-   31.22,
-   "Please. Forget it. I'll pay you."
+   27.36,
+   28.98,
+   "Please! Forget it! I'll pay you!"
   ],
   [
    "KID",
-   1.54,
-   2.68,
-   "I'm posting it."
+   3.36,
+   5.4,
+   "Nah. I'm posting it."
   ],
   [
    "ACE",
-   31.54,
-   33.26,
-   "Please! I'm begging you!"
+   28.98,
+   30.78,
+   "PLEASE! I'm BEGGING you!"
   ],
   [
-   "ELLIE",
-   0.98,
-   1.26,
+   "ELLIE2",
+   0.16,
+   0.6,
    "Ha.",
    0.6
   ],
   [
-   "ELLIE",
-   1.92,
-   3.52,
-   "You're so pathetic.",
+   "ELLIE2",
+   1.36,
+   3.36,
+   "You're SO pathetic.",
    0.2
   ],
   [
    "ACE",
-   33.68,
-   37.64,
-   "Her name was Ellie. And she just mogged me in front of the whole town.",
+   31.22,
+   34.8,
+   "Her name was Ellie. And she just MOGGED me in front of the whole town!",
    0.3
   ],
   [
    "ACE",
-   38.16,
-   39.74,
-   "Teach me. I need my aura back."
+   35.34,
+   37.2,
+   "Teach me! I need my aura back!"
   ],
   [
    "ELLIE",
@@ -124,9 +125,9 @@
   ],
   [
    "ACE",
-   40.06,
-   40.28,
-   "Anything."
+   37.58,
+   38.06,
+   "ANYTHING!"
   ],
   [
    "ELLIE",
@@ -136,8 +137,8 @@
   ],
   [
    "ACE",
-   41.1,
-   41.66,
+   38.62,
+   39.18,
    "WHAT?!"
   ],
   [
@@ -148,9 +149,9 @@
   ],
   [
    "ACE",
-   41.66,
-   43.34,
-   "I've never said yes so fast."
+   39.18,
+   40.6,
+   "I've never said yes so fast!"
   ],
   [
    "ELLIE",
@@ -174,15 +175,15 @@
   ],
   [
    "ACE",
-   43.88,
-   45.9,
-   "So we posed. He posed harder."
+   41.06,
+   43.2,
+   "So we posed! He posed HARDER!"
   ],
   [
    "ACE",
-   46.28,
-   48.0,
-   "Every pose, the numbers climbed."
+   43.48,
+   45.2,
+   "Every pose, the numbers climbed!"
   ],
   [
    "ELLIE",
@@ -192,16 +193,16 @@
   ],
   [
    "ACE",
-   48.62,
-   49.22,
-   "Ten million.",
+   45.7,
+   46.48,
+   "TEN MILLION!",
    0.3
   ],
   [
    "ACE",
-   49.92,
-   50.44,
-   "I'm back.",
+   46.82,
+   47.58,
+   "I'm BACK!",
    0.2
   ],
   [
@@ -212,9 +213,9 @@
   ],
   [
    "ACE",
-   50.94,
-   51.46,
-   "...Your what?",
+   48.12,
+   49.02,
+   "YOUR WHAT?!",
    0.3
   ]
  ]

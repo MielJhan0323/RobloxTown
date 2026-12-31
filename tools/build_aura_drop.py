@@ -19,7 +19,7 @@ BEATS = [
     (1.77, 3.53, 0, [("whoosh", 0.0, -12)], None),
     (3.53, 5.67, 1, [("door_creak", 0.1, -12), ("ding", 1.2, -10)], None),
     (5.67, 8.88, 2, [("record_scratch", 2.45, -10)], None),
-    (8.88, 11.87, 3, [("splat", 0.8, -10), ("sad_trombone", 2.1, -12)], None),
+    (8.88, 11.87, 3, [("splat", 0.8, -10)], None),
     (11.87, 18.97, 4, [("boom", 0.0, -9), ("glint", 0.8, -10), ("aura_rumble", 1.8, -12)], (0.8, 99)),
     (18.97, 23.15, 5, [("trip_whoosh", 0.9, -11), ("thud", 2.45, -8), ("gasp", 2.7, -12)], None),
     (23.15, 24.42, 6, [("slot_spin", 0.0, -11)], None),
@@ -58,8 +58,10 @@ BEATS = [
 
 
 # screen shake on the big poses: beat number -> output-seconds into the beat (each has an impact SFX at that time)
-SHAKE = {5: [1.8], 17: [0.6], 29: [0.0], 30: [1.45], 31: [0.2, 1.0, 1.8], 33: [0.3]}
-EXTRA_HIT = {5: [1.8], 33: [0.3]}   # add impact sounds where the pose had none
+SHAKE = {29: [0.0], 30: [1.45], 31: [0.2, 1.0, 1.8]}
+EXTRA_HIT = {}
+# footage-time of the big pose snap in the aura beats: Piccolo, shake and impact all start on it
+POSE_AT = {5: 14.52, 17: 41.70, 27: 66.47, 33: 80.73}   # add impact sounds where the pose had none
 
 
 def shake_expr(times, amp=26, dur=0.35):
@@ -116,6 +118,11 @@ def main():
         n = i + 1
         out = clipdir / f"shot_{n:02d}.mp4"
         sp = F / d
+        if n in POSE_AT:
+            pt = round((POSE_AT[n] - a) / sp, 3)
+            SHAKE[n] = SHAKE.get(n, []) + [pt]
+            fx = [x for x in fx if x[0] not in ("impact",)] + [("impact", pt, -7)]
+            pic = (pt, 99) if pic else None
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{F:.3f}", "-i", REC, "-an", "-vf",
              f"crop=798:1300:0:0,setpts=PTS/{sp:.4f},fps=30,scale=1080:-2,crop=1080:1760:0:(ih-1760)/2,"
              f"pad=1080:1920:0:80:black,scale=1140:2027,"
@@ -131,7 +138,7 @@ def main():
         for at in EXTRA_HIT.get(n, []):
             sfx_extra.append({"sfx": SFXD + "impact.mp3", "shot": n, "at": at, "db": -8})
         if pic:
-            sfx_extra.append({"sfx": PIC, "shot": n, "at": pic[0], "db": -9, "dur": 0})
+            sfx_extra.append({"sfx": PIC, "shot": n, "at": pic[0], "db": -6, "dur": 0})
         t += d
     # Piccolo durations: run until the next beat that has no piccolo and has a non-aura line change -> fixed per spot
     pic_len = {5: 4.0, 17: None, 27: None, 33: None}
@@ -146,6 +153,16 @@ def main():
                 e["dur"] = sh["dur"] + 0.4
             else:   # Together -> through the beam
                 e["dur"] = sh["dur"] + shots[33]["dur"] + 0.3
+    # reverse cymbal swelling into Ellie's "dad" (its peak lands on the word)
+    dad_shot = next(sh for sh in shots if sh["line"] == 31)
+    w = [l for l in cfg["lines"]][31]
+    dad_in_line = 1.55   # "dad" starts ~1.55 s into "Great. Now you have to meet my dad."
+    sfx_extra.append({"sfx": SFXD + "reverse.mp3", "shot": dad_shot["n"], "at": round(lead + dad_in_line + 0.25 - 2.9, 3), "db": -8})
+    # "You marry me.": reverse cymbal peaks on "marry", TEMPOREX drops out until "I've never said yes so fast!"
+    marry = next(sh for sh in shots if sh["line"] == 19)
+    yes = next(sh for sh in shots if sh["line"] == 22)
+    sfx_extra.append({"sfx": SFXD + "reverse.mp3", "shot": marry["n"], "at": round(lead + 0.3 - 2.9, 3), "db": -8})
+    music_off = [(marry["start"] - 0.1, yes["start"] - 0.25)]
     # black hard cut at the end
     blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
@@ -193,6 +210,7 @@ def main():
     for e in sfx_extra:
         if e["sfx"] == PIC:
             st = shots[e["shot"] - 1]["start"] + e["at"]; wins.append((st, st + e["dur"]))
+    wins += music_off
     gain = "*".join(f"(1-min(1,max(0,min((t-{a - 0.35:.3f})/0.35,({b + 0.35:.3f}-t)/0.35))))" for a, b in wins) or "1"
     bed = cd / "music_bed.wav"
     run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3",
@@ -203,8 +221,8 @@ def main():
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
                                       "max_words": 4, "max_chars": 22,
                                       "emphasis": ["aura", "million", "pathetic", "ellie", "marry", "zero", "dad", "together", "mogged"]},
-                         "audio": {"voice_db": 0, "duck_ratio": 4, "ending_swell_db": 0},
-                         "music": {"file": str(bed.relative_to(ROOT)), "db": -10}, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "audio": {"voice_db": 1, "duck_ratio": 1, "ending_swell_db": 0},
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -7}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
 
