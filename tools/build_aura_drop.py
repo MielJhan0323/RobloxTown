@@ -61,6 +61,8 @@ BEATS = [
 SHAKE = {29: [0.0], 30: [1.45], 31: [0.2, 1.0, 1.8]}
 EXTRA_HIT = {}
 # footage-time of the big pose snap in the aura beats: Piccolo, shake and impact all start on it
+TAIL = {22: 0.78, 23: 0.12}         # beat -> silence after its line (default 0.22 s)
+TAIL_SPEED = {22: 2.0, 23: 2.0}     # allow faster footage there so the beat can be short
 POSE_AT = {5: 14.52, 17: 41.70, 27: 66.47, 33: 80.73}   # add impact sounds where the pose had none
 
 
@@ -100,6 +102,10 @@ def main():
             s0 = quiet(max(pa, a - 0.35), a)
             s1 = quiet(b, min(nb, b + 0.45))
             seg = y[s0:s1].copy()
+            loud = np.where(np.abs(seg) > 10 ** (-42 / 20))[0]
+            if len(loud):
+                k0, k1 = max(0, loud[0] - int(0.04 * SR)), min(len(seg), loud[-1] + int(0.06 * SR))
+                seg = seg[k0:k1]
             n = int(0.012 * SR); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
             segs[i] = (who, cfg["lines"][i][3], seg)
     clipdir = ROOT / "output" / "anim" / SLUG; clipdir.mkdir(parents=True, exist_ok=True)
@@ -112,7 +118,7 @@ def main():
             text = ""
         else:
             L = len(segs[li][2]) / SR
-            d = max(L + lead + 0.22, F / 1.5)
+            d = max(L + lead + TAIL.get(i + 1, 0.22), F / TAIL_SPEED.get(i + 1, 1.5))
             text = segs[li][1]
         d = round(d, 3)
         n = i + 1
@@ -161,8 +167,11 @@ def main():
     # "You marry me.": reverse cymbal peaks on "marry", TEMPOREX drops out until "I've never said yes so fast!"
     marry = next(sh for sh in shots if sh["line"] == 19)
     yes = next(sh for sh in shots if sh["line"] == 22)
-    sfx_extra.append({"sfx": SFXD + "reverse.mp3", "shot": marry["n"], "at": round(lead + 0.3 - 2.9, 3), "db": -8})
-    music_off = [(marry["start"] - 0.1, yes["start"] - 0.25)]
+    L_marry = len(segs[19][2]) / SR
+    sfx_extra.append({"sfx": SFXD + "reverse_short.mp3", "shot": marry["n"], "at": round(lead + L_marry, 3), "db": -7})
+    pathetic = next(sh for sh in shots if sh["line"] == 14)
+    ellie_pose = shots[16]   # beat 17: her aura pose, where the Piccolo takes over
+    music_off = [(marry["start"] - 0.1, yes["start"] - 0.25), (pathetic["start"] - 0.1, ellie_pose["start"] + 0.5)]
     # black hard cut at the end
     blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
     run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
@@ -222,7 +231,7 @@ def main():
                                       "max_words": 4, "max_chars": 22,
                                       "emphasis": ["aura", "million", "pathetic", "ellie", "marry", "zero", "dad", "together", "mogged"]},
                          "audio": {"voice_db": 1, "duck_ratio": 1, "ending_swell_db": 0},
-                         "music": {"file": str(bed.relative_to(ROOT)), "db": -7}, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -13}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
 
