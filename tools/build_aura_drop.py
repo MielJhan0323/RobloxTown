@@ -237,7 +237,7 @@ def main():
          "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3",
          "-filter_complex",
          f"[0:a]aresample=48000,atrim=0:{D:.3f},volume='{mute(wins + [fight])}':eval=frame[t];"
-         f"[1:a]aresample=48000,atrim=0:{D:.3f},volume='(1-{mute([fight])})*{mute(wins)}*1.6':eval=frame[p];"
+         f"[1:a]aresample=48000,atrim=0:{D:.3f},volume='(1-{mute([fight])})*{mute(wins)}*0.45':eval=frame[p];"
          f"[t][p]amix=inputs=2:normalize=0,afade=t=in:d=0.8,afade=t=out:st={D - 1.5:.3f}:d=1.5[o]",
          "-map", "[o]", "-ar", "48000", bed])
     data = {"slug": SLUG, "title": "Aura Drop", "timing": "voice", "voice": str(vw.relative_to(ROOT)), "duration": round(D, 3),
