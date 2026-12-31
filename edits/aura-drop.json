@@ -3,16 +3,16 @@
  "title": "Aura Drop",
  "timing": "voice",
  "voice": "output/cache/aura-drop/voice_timeline.wav",
- "duration": 90.822,
+ "duration": 87.252,
  "shots": [
   {
    "n": 1,
    "text": "In this town, your aura decides how strong you are.",
    "start": 0.0,
-   "end": 3.338,
-   "dur": 3.338,
+   "end": 2.732,
+   "dur": 2.732,
    "src": "output/anim/aura-drop/shot_01.mp4",
-   "src_dur": 3.338,
+   "src_dur": 2.732,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -27,11 +27,11 @@
   {
    "n": 2,
    "text": "Hold a door? Plus fifty.",
-   "start": 3.338,
-   "end": 5.571,
-   "dur": 2.233,
+   "start": 2.732,
+   "end": 4.624,
+   "dur": 1.892,
    "src": "output/anim/aura-drop/shot_02.mp4",
-   "src_dur": 2.233,
+   "src_dur": 1.892,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -46,11 +46,11 @@
   {
    "n": 3,
    "text": "Wave back at someone who wasn't waving at you? Minus two hundred.",
-   "start": 5.571,
-   "end": 9.515,
-   "dur": 3.944,
+   "start": 4.624,
+   "end": 8.15,
+   "dur": 3.526,
    "src": "output/anim/aura-drop/shot_03.mp4",
-   "src_dur": 3.944,
+   "src_dur": 3.526,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -65,11 +65,11 @@
   {
    "n": 4,
    "text": "Drop your ice cream in public? Minus five hundred.",
-   "start": 9.515,
-   "end": 12.826,
-   "dur": 3.311,
+   "start": 8.15,
+   "end": 11.037,
+   "dur": 2.887,
    "src": "output/anim/aura-drop/shot_04.mp4",
-   "src_dur": 3.311,
+   "src_dur": 2.887,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -84,8 +84,8 @@
   {
    "n": 5,
    "text": "And the guy at the top? That's me. One million aura.",
-   "start": 12.826,
-   "end": 17.559,
+   "start": 11.037,
+   "end": 15.77,
    "dur": 4.733,
    "src": "output/anim/aura-drop/shot_05.mp4",
    "src_dur": 4.733,
@@ -102,12 +102,12 @@
   },
   {
    "n": 6,
-   "text": "Then, in the middle of the town square... I tripped. On nothing.",
-   "start": 17.559,
-   "end": 22.287,
-   "dur": 4.728,
+   "text": "Then, in the middle of the town square... AAAHHH! I tripped. On nothing.",
+   "start": 15.77,
+   "end": 20.201,
+   "dur": 4.431,
    "src": "output/anim/aura-drop/shot_06.mp4",
-   "src_dur": 4.728,
+   "src_dur": 4.431,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -122,11 +122,11 @@
   {
    "n": 7,
    "text": "One million...",
-   "start": 22.287,
-   "end": 23.879,
-   "dur": 1.592,
+   "start": 20.201,
+   "end": 21.441,
+   "dur": 1.24,
    "src": "output/anim/aura-drop/shot_07.mp4",
-   "src_dur": 1.592,
+   "src_dur": 1.24,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -140,12 +140,12 @@
   },
   {
    "n": 8,
-   "text": "No, no, no, no! My aura!",
-   "start": 23.879,
-   "end": 26.112,
-   "dur": 2.233,
+   "text": "NO, NO, NO, NO! MY AURA!",
+   "start": 21.441,
+   "end": 23.381,
+   "dur": 1.94,
    "src": "output/anim/aura-drop/shot_08.mp4",
-   "src_dur": 2.233,
+   "src_dur": 1.94,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -160,11 +160,11 @@
   {
    "n": 9,
    "text": "Nobody saw that.",
-   "start": 26.112,
-   "end": 27.356,
-   "dur": 1.244,
+   "start": 23.381,
+   "end": 24.733,
+   "dur": 1.352,
    "src": "output/anim/aura-drop/shot_09.mp4",
-   "src_dur": 1.244,
+   "src_dur": 1.352,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -179,11 +179,11 @@
   {
    "n": 10,
    "text": "I saw that.",
-   "start": 27.356,
-   "end": 28.987,
-   "dur": 1.631,
+   "start": 24.733,
+   "end": 26.493,
+   "dur": 1.76,
    "src": "output/anim/aura-drop/shot_10.mp4",
-   "src_dur": 1.631,
+   "src_dur": 1.76,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -198,11 +198,11 @@
   {
    "n": 11,
    "text": "Please. Forget it. I'll pay you.",
-   "start": 28.987,
-   "end": 31.078,
-   "dur": 2.091,
+   "start": 26.493,
+   "end": 28.24,
+   "dur": 1.747,
    "src": "output/anim/aura-drop/shot_11.mp4",
-   "src_dur": 2.091,
+   "src_dur": 1.747,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -217,11 +217,11 @@
   {
    "n": 12,
    "text": "I'm posting it.",
-   "start": 31.078,
-   "end": 32.633,
-   "dur": 1.555,
+   "start": 28.24,
+   "end": 29.96,
+   "dur": 1.72,
    "src": "output/anim/aura-drop/shot_12.mp4",
-   "src_dur": 1.555,
+   "src_dur": 1.72,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -236,11 +236,11 @@
   {
    "n": 13,
    "text": "Please! I'm begging you!",
-   "start": 32.633,
-   "end": 34.474,
-   "dur": 1.841,
+   "start": 29.96,
+   "end": 31.808,
+   "dur": 1.848,
    "src": "output/anim/aura-drop/shot_13.mp4",
-   "src_dur": 1.841,
+   "src_dur": 1.848,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -255,11 +255,11 @@
   {
    "n": 14,
    "text": "Ha.",
-   "start": 34.474,
-   "end": 35.535,
-   "dur": 1.061,
+   "start": 31.808,
+   "end": 32.641,
+   "dur": 0.833,
    "src": "output/anim/aura-drop/shot_14.mp4",
-   "src_dur": 1.061,
+   "src_dur": 0.833,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -274,11 +274,11 @@
   {
    "n": 15,
    "text": "You're so pathetic.",
-   "start": 35.535,
-   "end": 38.045,
-   "dur": 2.51,
+   "start": 32.641,
+   "end": 34.871,
+   "dur": 2.23,
    "src": "output/anim/aura-drop/shot_15.mp4",
-   "src_dur": 2.51,
+   "src_dur": 2.23,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -293,8 +293,8 @@
   {
    "n": 16,
    "text": "",
-   "start": 38.045,
-   "end": 39.007,
+   "start": 34.871,
+   "end": 35.833,
    "dur": 0.962,
    "src": "output/anim/aura-drop/shot_16.mp4",
    "src_dur": 0.962,
@@ -312,8 +312,8 @@
   {
    "n": 17,
    "text": "",
-   "start": 39.007,
-   "end": 44.045,
+   "start": 35.833,
+   "end": 40.871,
    "dur": 5.038,
    "src": "output/anim/aura-drop/shot_17.mp4",
    "src_dur": 5.038,
@@ -331,11 +331,11 @@
   {
    "n": 18,
    "text": "Her name was Ellie. And she just mogged me in front of the whole town.",
-   "start": 44.045,
-   "end": 48.06,
-   "dur": 4.015,
+   "start": 40.871,
+   "end": 44.433,
+   "dur": 3.562,
    "src": "output/anim/aura-drop/shot_18.mp4",
-   "src_dur": 4.015,
+   "src_dur": 3.562,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -350,11 +350,11 @@
   {
    "n": 19,
    "text": "Teach me. I need my aura back.",
-   "start": 48.06,
-   "end": 50.329,
-   "dur": 2.269,
+   "start": 44.433,
+   "end": 46.156,
+   "dur": 1.723,
    "src": "output/anim/aura-drop/shot_19.mp4",
-   "src_dur": 2.269,
+   "src_dur": 1.723,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -369,11 +369,11 @@
   {
    "n": 20,
    "text": "I'll help you. On one condition.",
-   "start": 50.329,
-   "end": 53.233,
-   "dur": 2.904,
+   "start": 46.156,
+   "end": 49.261,
+   "dur": 3.105,
    "src": "output/anim/aura-drop/shot_20.mp4",
-   "src_dur": 2.904,
+   "src_dur": 3.105,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -388,11 +388,11 @@
   {
    "n": 21,
    "text": "Anything.",
-   "start": 53.233,
-   "end": 54.468,
-   "dur": 1.235,
+   "start": 49.261,
+   "end": 50.09,
+   "dur": 0.829,
    "src": "output/anim/aura-drop/shot_21.mp4",
-   "src_dur": 1.235,
+   "src_dur": 0.829,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -407,11 +407,11 @@
   {
    "n": 22,
    "text": "You marry me.",
-   "start": 54.468,
-   "end": 55.988,
-   "dur": 1.52,
+   "start": 50.09,
+   "end": 51.778,
+   "dur": 1.688,
    "src": "output/anim/aura-drop/shot_22.mp4",
-   "src_dur": 1.52,
+   "src_dur": 1.688,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -425,12 +425,12 @@
   },
   {
    "n": 23,
-   "text": "What?",
-   "start": 55.988,
-   "end": 57.081,
-   "dur": 1.093,
+   "text": "WHAT?!",
+   "start": 51.778,
+   "end": 52.687,
+   "dur": 0.909,
    "src": "output/anim/aura-drop/shot_23.mp4",
-   "src_dur": 1.093,
+   "src_dur": 0.909,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -445,11 +445,11 @@
   {
    "n": 24,
    "text": "Take it, or stay at zero.",
-   "start": 57.081,
-   "end": 59.444,
-   "dur": 2.363,
+   "start": 52.687,
+   "end": 55.381,
+   "dur": 2.694,
    "src": "output/anim/aura-drop/shot_24.mp4",
-   "src_dur": 2.363,
+   "src_dur": 2.694,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -464,11 +464,11 @@
   {
    "n": 25,
    "text": "I've never said yes so fast.",
-   "start": 59.444,
-   "end": 61.82,
-   "dur": 2.376,
+   "start": 55.381,
+   "end": 57.167,
+   "dur": 1.786,
    "src": "output/anim/aura-drop/shot_25.mp4",
-   "src_dur": 2.376,
+   "src_dur": 1.786,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -483,11 +483,11 @@
   {
    "n": 26,
    "text": "Aura isn't given. It's taken. We beat the Aura Lord.",
-   "start": 61.82,
-   "end": 66.127,
-   "dur": 4.307,
+   "start": 57.167,
+   "end": 62.076,
+   "dur": 4.909,
    "src": "output/anim/aura-drop/shot_26.mp4",
-   "src_dur": 4.307,
+   "src_dur": 4.909,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -502,8 +502,8 @@
   {
    "n": 27,
    "text": "",
-   "start": 66.127,
-   "end": 69.25,
+   "start": 62.076,
+   "end": 65.199,
    "dur": 3.123,
    "src": "output/anim/aura-drop/shot_27.mp4",
    "src_dur": 3.123,
@@ -521,11 +521,11 @@
   {
    "n": 28,
    "text": "You two? Pathetic.",
-   "start": 69.25,
-   "end": 71.84,
-   "dur": 2.59,
+   "start": 65.199,
+   "end": 67.979,
+   "dur": 2.78,
    "src": "output/anim/aura-drop/shot_28.mp4",
-   "src_dur": 2.59,
+   "src_dur": 2.78,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -540,11 +540,11 @@
   {
    "n": 29,
    "text": "Pose. Now.",
-   "start": 71.84,
-   "end": 73.048,
-   "dur": 1.208,
+   "start": 67.979,
+   "end": 69.831,
+   "dur": 1.852,
    "src": "output/anim/aura-drop/shot_29.mp4",
-   "src_dur": 1.208,
+   "src_dur": 1.852,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -559,11 +559,11 @@
   {
    "n": 30,
    "text": "So we posed. He posed harder.",
-   "start": 73.048,
-   "end": 75.709,
-   "dur": 2.661,
+   "start": 69.831,
+   "end": 71.877,
+   "dur": 2.046,
    "src": "output/anim/aura-drop/shot_30.mp4",
-   "src_dur": 2.661,
+   "src_dur": 2.046,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -578,11 +578,11 @@
   {
    "n": 31,
    "text": "Every pose, the numbers climbed.",
-   "start": 75.709,
-   "end": 78.085,
-   "dur": 2.376,
+   "start": 71.877,
+   "end": 74.05,
+   "dur": 2.173,
    "src": "output/anim/aura-drop/shot_31.mp4",
-   "src_dur": 2.376,
+   "src_dur": 2.173,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -597,8 +597,8 @@
   {
    "n": 32,
    "text": "",
-   "start": 78.085,
-   "end": 78.677,
+   "start": 74.05,
+   "end": 74.642,
    "dur": 0.592,
    "src": "output/anim/aura-drop/shot_32.mp4",
    "src_dur": 0.592,
@@ -616,8 +616,8 @@
   {
    "n": 33,
    "text": "Together!",
-   "start": 78.677,
-   "end": 81.657,
+   "start": 74.642,
+   "end": 77.622,
    "dur": 2.98,
    "src": "output/anim/aura-drop/shot_33.mp4",
    "src_dur": 2.98,
@@ -635,8 +635,8 @@
   {
    "n": 34,
    "text": "",
-   "start": 81.657,
-   "end": 83.219,
+   "start": 77.622,
+   "end": 79.184,
    "dur": 1.562,
    "src": "output/anim/aura-drop/shot_34.mp4",
    "src_dur": 1.562,
@@ -654,11 +654,11 @@
   {
    "n": 35,
    "text": "Ten million.",
-   "start": 83.219,
-   "end": 84.704,
-   "dur": 1.485,
+   "start": 79.184,
+   "end": 80.365,
+   "dur": 1.181,
    "src": "output/anim/aura-drop/shot_35.mp4",
-   "src_dur": 1.485,
+   "src_dur": 1.181,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -673,11 +673,11 @@
   {
    "n": 36,
    "text": "I'm back.",
-   "start": 84.704,
-   "end": 86.011,
-   "dur": 1.307,
+   "start": 80.365,
+   "end": 81.598,
+   "dur": 1.233,
    "src": "output/anim/aura-drop/shot_36.mp4",
-   "src_dur": 1.307,
+   "src_dur": 1.233,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -692,11 +692,11 @@
   {
    "n": 37,
    "text": "Great. Now you have to meet my dad.",
-   "start": 86.011,
-   "end": 88.109,
-   "dur": 2.098,
+   "start": 81.598,
+   "end": 84.539,
+   "dur": 2.941,
    "src": "output/anim/aura-drop/shot_37.mp4",
-   "src_dur": 2.098,
+   "src_dur": 2.941,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -711,8 +711,8 @@
   {
    "n": 38,
    "text": "...Your what?",
-   "start": 88.109,
-   "end": 90.022,
+   "start": 84.539,
+   "end": 86.452,
    "dur": 1.913,
    "src": "output/anim/aura-drop/shot_38.mp4",
    "src_dur": 1.913,
@@ -730,8 +730,8 @@
   {
    "n": 39,
    "text": "",
-   "start": 90.022,
-   "end": 90.822,
+   "start": 86.452,
+   "end": 87.252,
    "dur": 0.8,
    "src": "output/anim/aura-drop/shot_39.mp4",
    "src_dur": 0.8,
@@ -751,1063 +751,1069 @@
   {
    "w": "In",
    "s": 0.0,
-   "e": 0.26,
+   "e": 0.24,
    "shot": 1
   },
   {
    "w": "this",
-   "s": 0.26,
-   "e": 0.42,
+   "s": 0.24,
+   "e": 0.38,
    "shot": 1
   },
   {
    "w": "town,",
-   "s": 0.42,
-   "e": 0.76,
+   "s": 0.38,
+   "e": 0.66,
    "shot": 1
   },
   {
    "w": "your",
-   "s": 1.1,
-   "e": 1.18,
+   "s": 0.9,
+   "e": 0.98,
    "shot": 1
   },
   {
    "w": "aura",
-   "s": 1.18,
-   "e": 1.6,
+   "s": 0.98,
+   "e": 1.28,
    "shot": 1
   },
   {
    "w": "decides",
-   "s": 1.6,
-   "e": 1.98,
+   "s": 1.28,
+   "e": 1.56,
    "shot": 1
   },
   {
    "w": "how",
-   "s": 1.98,
-   "e": 2.18,
+   "s": 1.56,
+   "e": 1.74,
    "shot": 1
   },
   {
    "w": "strong",
-   "s": 2.18,
-   "e": 2.42,
+   "s": 1.74,
+   "e": 1.94,
    "shot": 1
   },
   {
    "w": "you",
-   "s": 2.42,
-   "e": 2.62,
+   "s": 1.94,
+   "e": 2.12,
    "shot": 1
   },
   {
    "w": "are.",
-   "s": 2.62,
-   "e": 2.82,
+   "s": 2.12,
+   "e": 2.28,
    "shot": 1
   },
   {
    "w": "Hold",
-   "s": 3.338,
-   "e": 3.498,
+   "s": 2.732,
+   "e": 3.052,
    "shot": 2
   },
   {
    "w": "a",
-   "s": 3.498,
-   "e": 3.618,
+   "s": 3.052,
+   "e": 3.192,
    "shot": 2
   },
   {
    "w": "door?",
-   "s": 3.618,
-   "e": 3.878,
+   "s": 3.192,
+   "e": 3.392,
    "shot": 2
   },
   {
    "w": "Plus",
-   "s": 4.198,
-   "e": 4.458,
+   "s": 3.632,
+   "e": 3.792,
    "shot": 2
   },
   {
    "w": "fifty.",
-   "s": 4.458,
-   "e": 4.798,
+   "s": 3.792,
+   "e": 4.072,
    "shot": 2
   },
   {
    "w": "Wave",
-   "s": 5.651,
-   "e": 5.955,
+   "s": 4.624,
+   "e": 5.144,
    "shot": 3
   },
   {
    "w": "back",
-   "s": 5.955,
-   "e": 6.258,
+   "s": 5.144,
+   "e": 5.364,
    "shot": 3
   },
   {
    "w": "at",
-   "s": 6.258,
-   "e": 6.562,
+   "s": 5.364,
+   "e": 5.464,
    "shot": 3
   },
   {
    "w": "someone",
-   "s": 6.562,
-   "e": 6.866,
+   "s": 5.464,
+   "e": 5.624,
    "shot": 3
   },
   {
    "w": "who",
-   "s": 6.866,
-   "e": 7.169,
+   "s": 5.624,
+   "e": 5.784,
    "shot": 3
   },
   {
    "w": "wasn't",
-   "s": 7.169,
-   "e": 7.473,
+   "s": 5.784,
+   "e": 6.064,
    "shot": 3
   },
   {
    "w": "waving",
-   "s": 7.473,
-   "e": 7.777,
+   "s": 6.064,
+   "e": 6.184,
    "shot": 3
   },
   {
    "w": "at",
-   "s": 7.777,
-   "e": 8.08,
+   "s": 6.184,
+   "e": 6.364,
    "shot": 3
   },
   {
    "w": "you?",
-   "s": 8.08,
-   "e": 8.384,
+   "s": 6.364,
+   "e": 6.604,
    "shot": 3
   },
   {
    "w": "Minus",
-   "s": 8.384,
-   "e": 8.687,
+   "s": 6.884,
+   "e": 7.164,
    "shot": 3
   },
   {
    "w": "two",
-   "s": 8.687,
-   "e": 8.991,
+   "s": 7.164,
+   "e": 7.324,
    "shot": 3
   },
   {
    "w": "hundred.",
-   "s": 8.991,
-   "e": 9.295,
+   "s": 7.324,
+   "e": 7.644,
    "shot": 3
   },
   {
    "w": "Drop",
-   "s": 9.515,
-   "e": 9.715,
+   "s": 8.15,
+   "e": 8.45,
    "shot": 4
   },
   {
    "w": "your",
-   "s": 9.715,
-   "e": 9.815,
+   "s": 8.45,
+   "e": 8.57,
    "shot": 4
   },
   {
    "w": "ice",
-   "s": 9.815,
-   "e": 10.015,
+   "s": 8.57,
+   "e": 8.73,
    "shot": 4
   },
   {
    "w": "cream",
-   "s": 10.015,
-   "e": 10.215,
+   "s": 8.73,
+   "e": 8.89,
    "shot": 4
   },
   {
    "w": "in",
-   "s": 10.215,
-   "e": 10.355,
+   "s": 8.89,
+   "e": 9.03,
    "shot": 4
   },
   {
    "w": "public?",
-   "s": 10.355,
-   "e": 10.695,
+   "s": 9.03,
+   "e": 9.37,
    "shot": 4
   },
   {
    "w": "Minus",
-   "s": 11.075,
-   "e": 11.475,
+   "s": 9.69,
+   "e": 10.03,
    "shot": 4
   },
   {
    "w": "five",
-   "s": 11.475,
-   "e": 11.735,
+   "s": 10.03,
+   "e": 10.23,
    "shot": 4
   },
   {
    "w": "hundred.",
-   "s": 11.735,
-   "e": 12.155,
+   "s": 10.23,
+   "e": 10.55,
    "shot": 4
   },
   {
    "w": "And",
-   "s": 12.826,
-   "e": 13.026,
+   "s": 11.037,
+   "e": 11.357,
    "shot": 5
   },
   {
    "w": "the",
-   "s": 13.026,
-   "e": 13.086,
+   "s": 11.357,
+   "e": 11.437,
    "shot": 5
   },
   {
    "w": "guy",
-   "s": 13.086,
-   "e": 13.226,
+   "s": 11.437,
+   "e": 11.537,
    "shot": 5
   },
   {
    "w": "at",
-   "s": 13.226,
-   "e": 13.346,
+   "s": 11.537,
+   "e": 11.677,
    "shot": 5
   },
   {
    "w": "the",
-   "s": 13.346,
-   "e": 13.506,
+   "s": 11.677,
+   "e": 11.757,
    "shot": 5
   },
   {
    "w": "top?",
-   "s": 13.506,
-   "e": 13.666,
+   "s": 11.757,
+   "e": 11.957,
    "shot": 5
   },
   {
    "w": "That's",
-   "s": 14.106,
-   "e": 14.286,
+   "s": 12.337,
+   "e": 12.477,
    "shot": 5
   },
   {
    "w": "me.",
-   "s": 14.286,
-   "e": 14.466,
+   "s": 12.477,
+   "e": 12.637,
    "shot": 5
   },
   {
    "w": "One",
-   "s": 14.926,
-   "e": 15.066,
+   "s": 13.097,
+   "e": 13.157,
    "shot": 5
   },
   {
    "w": "million",
-   "s": 15.066,
-   "e": 15.586,
+   "s": 13.157,
+   "e": 13.577,
    "shot": 5
   },
   {
    "w": "aura.",
-   "s": 15.586,
-   "e": 15.946,
+   "s": 13.577,
+   "e": 13.857,
    "shot": 5
   },
   {
    "w": "Then,",
-   "s": 17.559,
-   "e": 17.879,
+   "s": 15.77,
+   "e": 16.15,
    "shot": 6
   },
   {
    "w": "in",
-   "s": 18.099,
-   "e": 18.339,
+   "s": 16.35,
+   "e": 16.45,
    "shot": 6
   },
   {
    "w": "the",
-   "s": 18.339,
-   "e": 18.419,
+   "s": 16.45,
+   "e": 16.57,
    "shot": 6
   },
   {
    "w": "middle",
-   "s": 18.419,
-   "e": 18.579,
+   "s": 16.57,
+   "e": 16.67,
    "shot": 6
   },
   {
    "w": "of",
-   "s": 18.579,
-   "e": 18.739,
+   "s": 16.67,
+   "e": 16.81,
    "shot": 6
   },
   {
    "w": "the",
-   "s": 18.739,
-   "e": 18.859,
+   "s": 16.81,
+   "e": 16.91,
    "shot": 6
   },
   {
    "w": "town",
-   "s": 18.859,
-   "e": 19.039,
+   "s": 16.91,
+   "e": 17.07,
    "shot": 6
   },
   {
    "w": "square...",
-   "s": 19.039,
-   "e": 19.999,
+   "s": 17.07,
+   "e": 17.77,
+   "shot": 6
+  },
+  {
+   "w": "AAAHHH!",
+   "s": 17.77,
+   "e": 18.59,
    "shot": 6
   },
   {
    "w": "I",
-   "s": 19.999,
-   "e": 20.099,
+   "s": 18.61,
+   "e": 18.75,
    "shot": 6
   },
   {
    "w": "tripped.",
-   "s": 20.099,
-   "e": 20.579,
+   "s": 18.75,
+   "e": 19.09,
    "shot": 6
   },
   {
    "w": "On",
-   "s": 20.959,
-   "e": 21.039,
+   "s": 19.33,
+   "e": 19.45,
    "shot": 6
   },
   {
    "w": "nothing.",
-   "s": 21.039,
-   "e": 21.479,
+   "s": 19.45,
+   "e": 19.69,
    "shot": 6
   },
   {
    "w": "One",
-   "s": 22.287,
-   "e": 22.587,
+   "s": 20.201,
+   "e": 20.481,
    "shot": 7
   },
   {
    "w": "million...",
-   "s": 22.587,
-   "e": 23.567,
+   "s": 20.481,
+   "e": 21.261,
    "shot": 7
   },
   {
-   "w": "No,",
-   "s": 23.879,
-   "e": 24.159,
+   "w": "NO,",
+   "s": 21.441,
+   "e": 21.761,
    "shot": 8
   },
   {
-   "w": "no,",
-   "s": 24.379,
-   "e": 24.379,
+   "w": "NO,",
+   "s": 21.941,
+   "e": 21.941,
    "shot": 8
   },
   {
-   "w": "no,",
-   "s": 24.379,
-   "e": 24.539,
+   "w": "NO,",
+   "s": 22.161,
+   "e": 22.181,
    "shot": 8
   },
   {
-   "w": "no!",
-   "s": 24.699,
-   "e": 24.699,
+   "w": "NO!",
+   "s": 22.301,
+   "e": 22.301,
    "shot": 8
   },
   {
-   "w": "My",
-   "s": 24.859,
-   "e": 25.039,
+   "w": "MY",
+   "s": 22.401,
+   "e": 22.521,
    "shot": 8
   },
   {
-   "w": "aura!",
-   "s": 25.039,
-   "e": 25.319,
+   "w": "AURA!",
+   "s": 22.521,
+   "e": 22.801,
    "shot": 8
   },
   {
    "w": "Nobody",
-   "s": 26.192,
-   "e": 26.507,
+   "s": 23.381,
+   "e": 23.861,
    "shot": 9
   },
   {
    "w": "saw",
-   "s": 26.507,
-   "e": 26.822,
+   "s": 23.861,
+   "e": 24.141,
    "shot": 9
   },
   {
    "w": "that.",
-   "s": 26.822,
-   "e": 27.136,
+   "s": 24.141,
+   "e": 24.361,
    "shot": 9
   },
   {
    "w": "I",
-   "s": 27.356,
-   "e": 27.616,
+   "s": 24.733,
+   "e": 25.033,
    "shot": 10
   },
   {
    "w": "saw",
-   "s": 27.616,
-   "e": 27.976,
+   "s": 25.033,
+   "e": 25.413,
    "shot": 10
   },
   {
    "w": "that.",
-   "s": 27.976,
-   "e": 28.376,
+   "s": 25.413,
+   "e": 25.833,
    "shot": 10
   },
   {
    "w": "Please.",
-   "s": 29.067,
-   "e": 29.365,
+   "s": 26.493,
+   "e": 26.813,
    "shot": 11
   },
   {
    "w": "Forget",
-   "s": 29.365,
-   "e": 29.664,
+   "s": 27.093,
+   "e": 27.173,
    "shot": 11
   },
   {
    "w": "it.",
-   "s": 29.664,
-   "e": 29.962,
+   "s": 27.173,
+   "e": 27.333,
    "shot": 11
   },
   {
    "w": "I'll",
-   "s": 29.962,
-   "e": 30.261,
+   "s": 27.433,
+   "e": 27.553,
    "shot": 11
   },
   {
    "w": "pay",
-   "s": 30.261,
-   "e": 30.559,
+   "s": 27.553,
+   "e": 27.673,
    "shot": 11
   },
   {
    "w": "you.",
-   "s": 30.559,
-   "e": 30.858,
+   "s": 27.673,
+   "e": 27.833,
    "shot": 11
   },
   {
    "w": "I'm",
-   "s": 31.078,
-   "e": 31.498,
+   "s": 28.24,
+   "e": 28.78,
    "shot": 12
   },
   {
    "w": "posting",
-   "s": 31.498,
-   "e": 31.878,
+   "s": 28.78,
+   "e": 29.18,
    "shot": 12
   },
   {
    "w": "it.",
-   "s": 31.878,
-   "e": 32.238,
+   "s": 29.18,
+   "e": 29.58,
    "shot": 12
   },
   {
    "w": "Please!",
-   "s": 32.633,
-   "e": 33.013,
+   "s": 29.96,
+   "e": 30.38,
    "shot": 13
   },
   {
    "w": "I'm",
-   "s": 33.333,
-   "e": 33.433,
+   "s": 30.66,
+   "e": 30.82,
    "shot": 13
   },
   {
    "w": "begging",
-   "s": 33.433,
-   "e": 33.613,
+   "s": 30.82,
+   "e": 31.04,
    "shot": 13
   },
   {
    "w": "you!",
-   "s": 33.613,
-   "e": 33.953,
+   "s": 31.04,
+   "e": 31.36,
    "shot": 13
   },
   {
    "w": "Ha.",
-   "s": 34.474,
-   "e": 34.934,
+   "s": 31.808,
+   "e": 32.228,
    "shot": 14
   },
   {
    "w": "You're",
-   "s": 35.535,
-   "e": 35.935,
+   "s": 32.641,
+   "e": 33.121,
    "shot": 15
   },
   {
    "w": "so",
-   "s": 35.935,
-   "e": 36.395,
+   "s": 33.121,
+   "e": 33.621,
    "shot": 15
   },
   {
    "w": "pathetic.",
-   "s": 36.395,
-   "e": 37.055,
+   "s": 33.621,
+   "e": 34.341,
    "shot": 15
   },
   {
    "w": "Her",
-   "s": 44.045,
-   "e": 44.265,
+   "s": 40.871,
+   "e": 41.151,
    "shot": 18
   },
   {
    "w": "name",
-   "s": 44.265,
-   "e": 44.465,
+   "s": 41.151,
+   "e": 41.331,
    "shot": 18
   },
   {
    "w": "was",
-   "s": 44.465,
-   "e": 44.665,
+   "s": 41.331,
+   "e": 41.511,
    "shot": 18
   },
   {
    "w": "Ellie.",
-   "s": 44.665,
-   "e": 45.005,
+   "s": 41.511,
+   "e": 41.871,
    "shot": 18
   },
   {
    "w": "And",
-   "s": 45.385,
-   "e": 45.445,
+   "s": 42.191,
+   "e": 42.271,
    "shot": 18
   },
   {
    "w": "she",
-   "s": 45.445,
-   "e": 45.545,
+   "s": 42.271,
+   "e": 42.391,
    "shot": 18
   },
   {
    "w": "just",
-   "s": 45.545,
-   "e": 45.705,
+   "s": 42.391,
+   "e": 42.531,
    "shot": 18
   },
   {
    "w": "mogged",
-   "s": 45.705,
-   "e": 46.105,
+   "s": 42.531,
+   "e": 42.991,
    "shot": 18
   },
   {
    "w": "me",
-   "s": 46.105,
-   "e": 46.185,
+   "s": 42.991,
+   "e": 43.051,
    "shot": 18
   },
   {
    "w": "in",
-   "s": 46.185,
-   "e": 46.305,
+   "s": 43.051,
+   "e": 43.191,
    "shot": 18
   },
   {
    "w": "front",
-   "s": 46.305,
-   "e": 46.385,
+   "s": 43.191,
+   "e": 43.251,
    "shot": 18
   },
   {
    "w": "of",
-   "s": 46.385,
-   "e": 46.525,
+   "s": 43.251,
+   "e": 43.391,
    "shot": 18
   },
   {
    "w": "the",
-   "s": 46.525,
-   "e": 46.585,
+   "s": 43.391,
+   "e": 43.411,
    "shot": 18
   },
   {
    "w": "whole",
-   "s": 46.585,
-   "e": 46.885,
+   "s": 43.411,
+   "e": 43.631,
    "shot": 18
   },
   {
    "w": "town.",
-   "s": 46.885,
-   "e": 47.225,
+   "s": 43.631,
+   "e": 43.931,
    "shot": 18
   },
   {
    "w": "Teach",
-   "s": 48.06,
-   "e": 48.32,
+   "s": 44.433,
+   "e": 44.713,
    "shot": 19
   },
   {
    "w": "me.",
-   "s": 48.32,
-   "e": 48.56,
+   "s": 44.713,
+   "e": 44.893,
    "shot": 19
   },
   {
    "w": "I",
-   "s": 48.94,
-   "e": 48.98,
+   "s": 45.093,
+   "e": 45.153,
    "shot": 19
   },
   {
    "w": "need",
-   "s": 48.98,
-   "e": 49.12,
+   "s": 45.153,
+   "e": 45.253,
    "shot": 19
   },
   {
    "w": "my",
-   "s": 49.12,
-   "e": 49.3,
+   "s": 45.253,
+   "e": 45.393,
    "shot": 19
   },
   {
    "w": "aura",
-   "s": 49.3,
-   "e": 49.52,
+   "s": 45.393,
+   "e": 45.553,
    "shot": 19
   },
   {
    "w": "back.",
-   "s": 49.52,
-   "e": 49.8,
+   "s": 45.553,
+   "e": 45.753,
    "shot": 19
   },
   {
    "w": "I'll",
-   "s": 50.329,
-   "e": 50.669,
+   "s": 46.156,
+   "e": 46.716,
    "shot": 20
   },
   {
    "w": "help",
-   "s": 50.669,
-   "e": 50.869,
+   "s": 46.716,
+   "e": 46.936,
    "shot": 20
   },
   {
    "w": "you.",
-   "s": 50.869,
-   "e": 51.209,
+   "s": 46.936,
+   "e": 47.316,
    "shot": 20
   },
   {
    "w": "On",
-   "s": 51.729,
-   "e": 51.849,
+   "s": 47.896,
+   "e": 47.996,
    "shot": 20
   },
   {
    "w": "one",
-   "s": 51.849,
-   "e": 52.069,
+   "s": 47.996,
+   "e": 48.236,
    "shot": 20
   },
   {
    "w": "condition.",
-   "s": 52.069,
-   "e": 52.469,
+   "s": 48.236,
+   "e": 48.656,
    "shot": 20
   },
   {
    "w": "Anything.",
-   "s": 53.233,
-   "e": 53.713,
+   "s": 49.261,
+   "e": 49.641,
    "shot": 21
   },
   {
    "w": "You",
-   "s": 54.468,
-   "e": 54.748,
+   "s": 50.09,
+   "e": 50.49,
    "shot": 22
   },
   {
    "w": "marry",
-   "s": 54.748,
-   "e": 55.068,
+   "s": 50.49,
+   "e": 50.85,
    "shot": 22
   },
   {
    "w": "me.",
-   "s": 55.068,
-   "e": 55.388,
+   "s": 50.85,
+   "e": 51.17,
    "shot": 22
   },
   {
-   "w": "What?",
-   "s": 55.988,
-   "e": 56.688,
+   "w": "WHAT?!",
+   "s": 51.778,
+   "e": 52.518,
    "shot": 23
   },
   {
    "w": "Take",
-   "s": 57.081,
-   "e": 57.381,
+   "s": 52.687,
+   "e": 53.147,
    "shot": 24
   },
   {
    "w": "it,",
-   "s": 57.381,
-   "e": 57.641,
+   "s": 53.147,
+   "e": 53.447,
    "shot": 24
   },
   {
    "w": "or",
-   "s": 57.941,
-   "e": 58.021,
+   "s": 53.687,
+   "e": 53.867,
    "shot": 24
   },
   {
    "w": "stay",
-   "s": 58.021,
-   "e": 58.341,
+   "s": 53.867,
+   "e": 54.207,
    "shot": 24
   },
   {
    "w": "at",
-   "s": 58.341,
-   "e": 58.481,
+   "s": 54.207,
+   "e": 54.367,
    "shot": 24
   },
   {
    "w": "zero.",
-   "s": 58.481,
-   "e": 58.721,
+   "s": 54.367,
+   "e": 54.607,
    "shot": 24
   },
   {
    "w": "I've",
-   "s": 59.524,
-   "e": 59.87,
+   "s": 55.381,
+   "e": 55.701,
    "shot": 25
   },
   {
    "w": "never",
-   "s": 59.87,
-   "e": 60.216,
+   "s": 55.701,
+   "e": 55.881,
    "shot": 25
   },
   {
    "w": "said",
-   "s": 60.216,
-   "e": 60.562,
+   "s": 55.881,
+   "e": 56.081,
    "shot": 25
   },
   {
    "w": "yes",
-   "s": 60.562,
-   "e": 60.908,
+   "s": 56.081,
+   "e": 56.241,
    "shot": 25
   },
   {
    "w": "so",
-   "s": 60.908,
-   "e": 61.254,
+   "s": 56.241,
+   "e": 56.401,
    "shot": 25
   },
   {
    "w": "fast.",
-   "s": 61.254,
-   "e": 61.6,
+   "s": 56.401,
+   "e": 56.661,
    "shot": 25
   },
   {
    "w": "Aura",
-   "s": 61.82,
-   "e": 62.04,
+   "s": 57.167,
+   "e": 57.627,
    "shot": 26
   },
   {
    "w": "isn't",
-   "s": 62.04,
-   "e": 62.46,
+   "s": 57.627,
+   "e": 58.187,
    "shot": 26
   },
   {
    "w": "given.",
-   "s": 62.46,
-   "e": 62.74,
+   "s": 58.187,
+   "e": 58.487,
    "shot": 26
   },
   {
    "w": "It's",
-   "s": 63.18,
-   "e": 63.42,
+   "s": 58.947,
+   "e": 59.187,
    "shot": 26
   },
   {
    "w": "taken.",
-   "s": 63.42,
-   "e": 63.78,
+   "s": 59.187,
+   "e": 59.567,
    "shot": 26
   },
   {
    "w": "We",
-   "s": 64.32,
-   "e": 64.54,
+   "s": 60.227,
+   "e": 60.447,
    "shot": 26
   },
   {
    "w": "beat",
-   "s": 64.54,
-   "e": 64.82,
+   "s": 60.447,
+   "e": 60.767,
    "shot": 26
   },
   {
    "w": "the",
-   "s": 64.82,
-   "e": 65.02,
+   "s": 60.767,
+   "e": 61.007,
    "shot": 26
   },
   {
    "w": "Aura",
-   "s": 65.02,
-   "e": 65.28,
+   "s": 61.007,
+   "e": 61.247,
    "shot": 26
   },
   {
    "w": "Lord.",
-   "s": 65.28,
-   "e": 65.52,
+   "s": 61.247,
+   "e": 61.527,
    "shot": 26
   },
   {
    "w": "You",
-   "s": 69.25,
-   "e": 69.53,
+   "s": 65.199,
+   "e": 65.679,
    "shot": 28
   },
   {
    "w": "two?",
-   "s": 69.53,
-   "e": 69.91,
+   "s": 65.679,
+   "e": 66.039,
    "shot": 28
   },
   {
    "w": "Pathetic.",
-   "s": 70.71,
-   "e": 71.27,
+   "s": 66.839,
+   "e": 67.419,
    "shot": 28
   },
   {
    "w": "Pose.",
-   "s": 71.92,
-   "e": 72.374,
+   "s": 67.979,
+   "e": 68.539,
    "shot": 29
   },
   {
    "w": "Now.",
-   "s": 72.374,
-   "e": 72.828,
+   "s": 68.959,
+   "e": 69.259,
    "shot": 29
   },
   {
    "w": "So",
-   "s": 73.048,
-   "e": 73.268,
+   "s": 69.831,
+   "e": 70.091,
    "shot": 30
   },
   {
    "w": "we",
-   "s": 73.268,
-   "e": 73.388,
+   "s": 70.091,
+   "e": 70.191,
    "shot": 30
   },
   {
    "w": "posed.",
-   "s": 73.388,
-   "e": 73.728,
+   "s": 70.191,
+   "e": 70.451,
    "shot": 30
   },
   {
    "w": "He",
-   "s": 74.208,
-   "e": 74.328,
+   "s": 70.751,
+   "e": 70.891,
    "shot": 30
   },
   {
    "w": "posed",
-   "s": 74.328,
-   "e": 74.588,
+   "s": 70.891,
+   "e": 71.091,
    "shot": 30
   },
   {
    "w": "harder.",
-   "s": 74.588,
-   "e": 74.968,
+   "s": 71.091,
+   "e": 71.371,
    "shot": 30
   },
   {
    "w": "Every",
-   "s": 75.709,
-   "e": 76.029,
+   "s": 71.877,
+   "e": 72.217,
    "shot": 31
   },
   {
    "w": "pose,",
-   "s": 76.029,
-   "e": 76.389,
+   "s": 72.217,
+   "e": 72.477,
    "shot": 31
   },
   {
    "w": "the",
-   "s": 76.609,
-   "e": 76.649,
+   "s": 72.697,
+   "e": 72.737,
    "shot": 31
   },
   {
    "w": "numbers",
-   "s": 76.649,
-   "e": 76.889,
+   "s": 72.737,
+   "e": 72.897,
    "shot": 31
   },
   {
    "w": "climbed.",
-   "s": 76.889,
-   "e": 77.289,
+   "s": 72.897,
+   "e": 73.257,
    "shot": 31
   },
   {
    "w": "Together!",
-   "s": 78.677,
-   "e": 79.197,
+   "s": 74.642,
+   "e": 75.182,
    "shot": 33
   },
   {
    "w": "Ten",
-   "s": 83.219,
-   "e": 83.479,
+   "s": 79.184,
+   "e": 79.524,
    "shot": 35
   },
   {
    "w": "million.",
-   "s": 83.479,
-   "e": 83.879,
+   "s": 79.524,
+   "e": 79.844,
    "shot": 35
   },
   {
    "w": "I'm",
-   "s": 84.704,
-   "e": 84.984,
+   "s": 80.365,
+   "e": 80.665,
    "shot": 36
   },
   {
    "w": "back.",
-   "s": 84.984,
-   "e": 85.284,
+   "s": 80.665,
+   "e": 80.885,
    "shot": 36
   },
   {
    "w": "Great.",
-   "s": 86.091,
-   "e": 86.316,
+   "s": 81.598,
+   "e": 82.258,
    "shot": 37
   },
   {
    "w": "Now",
-   "s": 86.316,
-   "e": 86.54,
+   "s": 82.898,
+   "e": 83.038,
    "shot": 37
   },
   {
    "w": "you",
-   "s": 86.54,
-   "e": 86.765,
+   "s": 83.038,
+   "e": 83.198,
    "shot": 37
   },
   {
    "w": "have",
-   "s": 86.765,
-   "e": 86.99,
+   "s": 83.198,
+   "e": 83.318,
    "shot": 37
   },
   {
    "w": "to",
-   "s": 86.99,
-   "e": 87.214,
+   "s": 83.318,
+   "e": 83.458,
    "shot": 37
   },
   {
    "w": "meet",
-   "s": 87.214,
-   "e": 87.439,
+   "s": 83.458,
+   "e": 83.578,
    "shot": 37
   },
   {
    "w": "my",
-   "s": 87.439,
-   "e": 87.664,
+   "s": 83.578,
+   "e": 83.758,
    "shot": 37
   },
   {
    "w": "dad.",
-   "s": 87.664,
-   "e": 87.888,
+   "s": 83.758,
+   "e": 84.038,
    "shot": 37
   },
   {
    "w": "...",
-   "s": 88.189,
-   "e": 88.513,
+   "s": 84.619,
+   "e": 84.865,
    "shot": 38
   },
   {
    "w": "Your",
-   "s": 88.513,
-   "e": 88.837,
+   "s": 84.865,
+   "e": 85.111,
    "shot": 38
   },
   {
    "w": "what?",
-   "s": 88.837,
-   "e": 89.161,
+   "s": 85.111,
+   "e": 85.358,
    "shot": 38
   }
  ],
@@ -1835,12 +1841,14 @@
    ]
   },
   "audio": {
-   "voice_comp": true,
-   "voice_db": 2,
-   "voice_clarity": true,
+   "voice_db": 0,
+   "duck_ratio": 4,
    "ending_swell_db": 0
   },
-  "music": null,
+  "music": {
+   "file": "output/cache/aura-drop/music_bed.wav",
+   "db": -10
+  },
   "sfx_auto": false,
   "sfx_extra": [
    {
@@ -1888,38 +1896,44 @@
    {
     "sfx": "output/sfx/aura-drop/glint.mp3",
     "shot": 5,
-    "at": 1.25,
+    "at": 0.8,
     "db": -10
    },
    {
     "sfx": "output/sfx/aura-drop/aura_rumble.mp3",
     "shot": 5,
-    "at": 2.3,
+    "at": 1.8,
     "db": -12
+   },
+   {
+    "sfx": "output/sfx/aura-drop/impact.mp3",
+    "shot": 5,
+    "at": 1.8,
+    "db": -8
    },
    {
     "sfx": "output/music/piccolo_aura_loop.mp3",
     "shot": 5,
-    "at": 1.2,
+    "at": 0.8,
     "db": -9,
-    "dur": 3.8329999999999993
+    "dur": 4.233
    },
    {
     "sfx": "output/sfx/aura-drop/trip_whoosh.mp3",
     "shot": 6,
-    "at": 2.55,
+    "at": 0.9,
     "db": -11
    },
    {
     "sfx": "output/sfx/aura-drop/thud.mp3",
     "shot": 6,
-    "at": 3.7,
+    "at": 2.45,
     "db": -8
    },
    {
     "sfx": "output/sfx/aura-drop/gasp.mp3",
     "shot": 6,
-    "at": 3.9,
+    "at": 2.7,
     "db": -12
    },
    {
@@ -1979,7 +1993,7 @@
    {
     "sfx": "output/sfx/aura-drop/candle_out.mp3",
     "shot": 13,
-    "at": 1.141,
+    "at": 1.1480000000000001,
     "db": -9
    },
    {
@@ -2011,7 +2025,7 @@
     "shot": 17,
     "at": 0.0,
     "db": -9,
-    "dur": 7.447
+    "dur": 7.1752
    },
    {
     "sfx": "output/sfx/aura-drop/crowd_ooh.mp3",
@@ -2133,6 +2147,12 @@
     "shot": 33,
     "at": 0.3,
     "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/impact.mp3",
+    "shot": 33,
+    "at": 0.3,
+    "db": -8
    },
    {
     "sfx": "output/music/piccolo_aura_loop.mp3",

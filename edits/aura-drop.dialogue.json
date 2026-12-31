@@ -1,39 +1,221 @@
-{"takes": {"ACE": "output/voice_takes/aura-drop_el/ace.mp3", "ELLIE": "output/voice_takes/aura-drop_el/ellie.mp3",
-           "AURA LORD": "output/voice_takes/aura-drop_el/lord.mp3", "KID": "output/voice_takes/aura-drop_el/kid.mp3"},
- "pitch": {"ACE": 2.0, "ELLIE": 1.5, "KID": 1.0},
+{
+ "takes": {
+  "ACE": "output/voice_takes/aura-drop_el/ace.mp3",
+  "ELLIE": "output/voice_takes/aura-drop_el/ellie.mp3",
+  "AURA LORD": "output/voice_takes/aura-drop_el/lord.mp3",
+  "KID": "output/voice_takes/aura-drop_el/kid.mp3"
+ },
+ "pitch": {
+  "ACE": 5.5
+ },
  "gap": 0.3,
  "lines": [
-  ["ACE", 0.08, 3.32, "In this town, your aura decides how strong you are."],
-  ["ACE", 3.72, 5.72, "Hold a door? Plus fifty."],
-  ["ACE", 5.92, 9.84, "Wave back at someone who wasn't waving at you? Minus two hundred."],
-  ["ACE", 9.92, 13.13, "Drop your ice cream in public? Minus five hundred."],
-  ["ACE", 13.2, 17.12, "And the guy at the top? That's me. One million aura."],
-  ["ACE", 17.2, 22.0, "Then, in the middle of the town square... I tripped. On nothing."],
-  ["ACE", 22.08, 23.36, "One million...", 0.2],
-  ["ACE", 23.44, 25.44, "No, no, no, no! My aura!"],
-  ["ACE", 25.75, 26.64, "Nobody saw that."],
-  ["KID", 0.08, 1.32, "I saw that."],
-  ["ACE", 26.8, 28.64, "Please. Forget it. I'll pay you."],
-  ["KID", 1.6, 2.96, "I'm posting it."],
-  ["ACE", 28.72, 30.28, "Please! I'm begging you!"],
-  ["ELLIE", 0.9, 1.56, "Ha.", 0.6],
-  ["ELLIE", 2.0, 4.24, "You're so pathetic.", 0.2],
-  ["ACE", 30.56, 34.56, "Her name was Ellie. And she just mogged me in front of the whole town.", 0.3],
-  ["ACE", 34.6, 36.64, "Teach me. I need my aura back."],
-  ["ELLIE", 4.69, 7.36, "I'll help you. On one condition."],
-  ["ACE", 36.72, 37.6, "Anything."],
-  ["ELLIE", 7.76, 8.92, "You marry me."],
-  ["ACE", 37.68, 38.4, "What?"],
-  ["ELLIE", 9.2, 11.28, "Take it, or stay at zero."],
-  ["ACE", 38.48, 40.64, "I've never said yes so fast."],
-  ["ELLIE", 11.84, 16.04, "Aura isn't given. It's taken. We beat the Aura Lord.", 0.2],
-  ["AURA LORD", 0.24, 2.56, "You two? Pathetic.", 0.3],
-  ["ELLIE", 16.7, 17.52, "Pose. Now."],
-  ["ACE", 40.72, 43.2, "So we posed. He posed harder."],
-  ["ACE", 43.28, 45.44, "Every pose, the numbers climbed."],
-  ["ELLIE", 17.68, 18.24, "Together!"],
-  ["ACE", 45.56, 46.72, "Ten million.", 0.3],
-  ["ACE", 46.8, 47.76, "I'm back.", 0.2],
-  ["ELLIE", 19.05, 21.04, "Great. Now you have to meet my dad."],
-  ["ACE", 47.84, 48.96, "...Your what?", 0.3]
- ]}
+  [
+   "ACE",
+   0.0,
+   3.24,
+   "In this town, your aura decides how strong you are."
+  ],
+  [
+   "ACE",
+   3.56,
+   5.08,
+   "Hold a door? Plus fifty."
+  ],
+  [
+   "ACE",
+   6.04,
+   9.86,
+   "Wave back at someone who wasn't waving at you? Minus two hundred."
+  ],
+  [
+   "ACE",
+   10.46,
+   13.58,
+   "Drop your ice cream in public? Minus five hundred."
+  ],
+  [
+   "ACE",
+   14.04,
+   17.7,
+   "And the guy at the top? That's me. One million aura."
+  ],
+  [
+   "ACE",
+   18.34,
+   23.6,
+   "Then, in the middle of the town square... AAAHHH! I tripped. On nothing."
+  ],
+  [
+   "ACE",
+   24.24,
+   25.46,
+   "One million...",
+   0.2
+  ],
+  [
+   "ACE",
+   25.46,
+   27.16,
+   "NO, NO, NO, NO! MY AURA!"
+  ],
+  [
+   "ACE",
+   27.98,
+   29.14,
+   "Nobody saw that."
+  ],
+  [
+   "KID",
+   0.0,
+   1.06,
+   "I saw that."
+  ],
+  [
+   "ACE",
+   29.5,
+   31.22,
+   "Please. Forget it. I'll pay you."
+  ],
+  [
+   "KID",
+   1.54,
+   2.68,
+   "I'm posting it."
+  ],
+  [
+   "ACE",
+   31.54,
+   33.26,
+   "Please! I'm begging you!"
+  ],
+  [
+   "ELLIE",
+   0.98,
+   1.26,
+   "Ha.",
+   0.6
+  ],
+  [
+   "ELLIE",
+   1.92,
+   3.52,
+   "You're so pathetic.",
+   0.2
+  ],
+  [
+   "ACE",
+   33.68,
+   37.64,
+   "Her name was Ellie. And she just mogged me in front of the whole town.",
+   0.3
+  ],
+  [
+   "ACE",
+   38.16,
+   39.74,
+   "Teach me. I need my aura back."
+  ],
+  [
+   "ELLIE",
+   4.66,
+   6.88,
+   "I'll help you. On one condition."
+  ],
+  [
+   "ACE",
+   40.06,
+   40.28,
+   "Anything."
+  ],
+  [
+   "ELLIE",
+   7.72,
+   8.76,
+   "You marry me."
+  ],
+  [
+   "ACE",
+   41.1,
+   41.66,
+   "WHAT?!"
+  ],
+  [
+   "ELLIE",
+   9.16,
+   10.94,
+   "Take it, or stay at zero."
+  ],
+  [
+   "ACE",
+   41.66,
+   43.34,
+   "I've never said yes so fast."
+  ],
+  [
+   "ELLIE",
+   11.8,
+   15.74,
+   "Aura isn't given. It's taken. We beat the Aura Lord.",
+   0.2
+  ],
+  [
+   "AURA LORD",
+   0.0,
+   2.14,
+   "You two? Pathetic.",
+   0.3
+  ],
+  [
+   "ELLIE",
+   16.24,
+   17.3,
+   "Pose. Now."
+  ],
+  [
+   "ACE",
+   43.88,
+   45.9,
+   "So we posed. He posed harder."
+  ],
+  [
+   "ACE",
+   46.28,
+   48.0,
+   "Every pose, the numbers climbed."
+  ],
+  [
+   "ELLIE",
+   17.72,
+   17.96,
+   "Together!"
+  ],
+  [
+   "ACE",
+   48.62,
+   49.22,
+   "Ten million.",
+   0.3
+  ],
+  [
+   "ACE",
+   49.92,
+   50.44,
+   "I'm back.",
+   0.2
+  ],
+  [
+   "ELLIE",
+   18.66,
+   20.64,
+   "Great. Now you have to meet my dad."
+  ],
+  [
+   "ACE",
+   50.94,
+   51.46,
+   "...Your what?",
+   0.3
+  ]
+ ]
+}

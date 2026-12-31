@@ -20,8 +20,8 @@ BEATS = [
     (3.53, 5.67, 1, [("door_creak", 0.1, -12), ("ding", 1.2, -10)], None),
     (5.67, 8.88, 2, [("record_scratch", 2.45, -10)], None),
     (8.88, 11.87, 3, [("splat", 0.8, -10), ("sad_trombone", 2.1, -12)], None),
-    (11.87, 18.97, 4, [("boom", 0.0, -9), ("glint", 1.25, -10), ("aura_rumble", 2.3, -12)], (1.2, 99)),
-    (18.97, 23.15, 5, [("trip_whoosh", 2.55, -11), ("thud", 3.7, -8), ("gasp", 3.9, -12)], None),
+    (11.87, 18.97, 4, [("boom", 0.0, -9), ("glint", 0.8, -10), ("aura_rumble", 1.8, -12)], (0.8, 99)),
+    (18.97, 23.15, 5, [("trip_whoosh", 0.9, -11), ("thud", 2.45, -8), ("gasp", 2.7, -12)], None),
     (23.15, 24.42, 6, [("slot_spin", 0.0, -11)], None),
     (24.42, 27.33, 7, [("glitch", 1.2, -12)], None),
     (27.33, 29.0, 8, [("crickets", 0.2, -14), ("point_down", 0.5, -11)], None),
@@ -57,6 +57,19 @@ BEATS = [
 ]
 
 
+# screen shake on the big poses: beat number -> output-seconds into the beat (each has an impact SFX at that time)
+SHAKE = {5: [1.8], 17: [0.6], 29: [0.0], 30: [1.45], 31: [0.2, 1.0, 1.8], 33: [0.3]}
+EXTRA_HIT = {5: [1.8], 33: [0.3]}   # add impact sounds where the pose had none
+
+
+def shake_expr(times, amp=26, dur=0.35):
+    if not times:
+        return "0", "0"
+    tx = "+".join(f"if(between(t,{a:.3f},{a + dur:.3f}),{amp}*sin((t-{a:.3f})*95)*(1-(t-{a:.3f})/{dur}),0)" for a in times)
+    ty = "+".join(f"if(between(t,{a:.3f},{a + dur:.3f}),{amp * 0.8}*cos((t-{a:.3f})*80)*(1-(t-{a:.3f})/{dur}),0)" for a in times)
+    return tx, ty
+
+
 def run(cmd):
     subprocess.run([str(c) for c in cmd], check=True)
 
@@ -65,13 +78,28 @@ def main():
     from assemble_dialogue import load
     cfg = json.loads((ROOT / "edits" / f"{SLUG}.dialogue.json").read_text())
     takes = {k: load(v, cfg.get("pitch", {}).get(k, 0)) for k, v in cfg["takes"].items()}
-    segs = []
-    for who, a, b, text, *_ in cfg["lines"]:
+    # cut each line at the quietest point of the pause before/after it (never into a neighbouring line)
+    segs = [None] * len(cfg["lines"])
+    by_take = {}
+    for i, (who, a, b, *_r) in enumerate(cfg["lines"]):
+        by_take.setdefault(who, []).append((a, b, i))
+    for who, items in by_take.items():
         y, f = takes[who]
-        s = y[int(max(0, a - 0.05) / f * SR):int((b + 0.12) / f * SR)].copy()
-        n = int(0.01 * SR); s[:n] *= np.linspace(0, 1, n); s[-n:] *= np.linspace(1, 0, n)
-        segs.append((who, text, s))
+        items.sort()
+        env = np.convolve(y ** 2, np.ones(int(0.02 * SR)) / int(0.02 * SR), mode="same")
 
+        def quiet(t0, t1):   # take-seconds -> sample index of the quietest 20 ms in [t0, t1]
+            i0, i1 = int(t0 / f * SR), max(int(t0 / f * SR) + 1, int(t1 / f * SR))
+            i1 = min(i1, len(env) - 1)
+            return i0 + int(np.argmin(env[i0:i1])) if i1 > i0 else i0
+        for k, (a, b, i) in enumerate(items):
+            pa = items[k - 1][1] if k else max(0.0, a - 0.4)
+            nb = items[k + 1][0] if k + 1 < len(items) else b + 0.5
+            s0 = quiet(max(pa, a - 0.35), a)
+            s1 = quiet(b, min(nb, b + 0.45))
+            seg = y[s0:s1].copy()
+            n = int(0.012 * SR); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
+            segs[i] = (who, cfg["lines"][i][3], seg)
     clipdir = ROOT / "output" / "anim" / SLUG; clipdir.mkdir(parents=True, exist_ok=True)
     shots, sfx_extra, t = [], [], 0.0
     lead = 0.08
@@ -90,7 +118,9 @@ def main():
         sp = F / d
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{F:.3f}", "-i", REC, "-an", "-vf",
              f"crop=798:1300:0:0,setpts=PTS/{sp:.4f},fps=30,scale=1080:-2,crop=1080:1760:0:(ih-1760)/2,"
-             f"pad=1080:1920:0:80:black,trim=end={d:.3f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", out])
+             f"pad=1080:1920:0:80:black,scale=1140:2027,"
+             f"crop=1080:1920:x='30+{shake_expr(SHAKE.get(i + 1, []))[0]}':y='53+{shake_expr(SHAKE.get(i + 1, []))[1]}',"
+             f"trim=end={d:.3f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", out])
         shots.append({"n": n, "text": text, "start": round(t, 3), "end": round(t + d, 3), "dur": d,
                       "src": str(out.relative_to(ROOT)), "src_dur": d, "motion": "none", "transition": "cut",
                       "grade": "none", "placeholder": None, "override": {"motion": "none", "grade": "none", "transition": "cut"},
@@ -98,6 +128,8 @@ def main():
         for name, at, db in fx:
             at2 = at if at >= 0 else d + at
             sfx_extra.append({"sfx": SFXD + name + ".mp3", "shot": n, "at": at2, "db": db})
+        for at in EXTRA_HIT.get(n, []):
+            sfx_extra.append({"sfx": SFXD + "impact.mp3", "shot": n, "at": at, "db": -8})
         if pic:
             sfx_extra.append({"sfx": PIC, "shot": n, "at": pic[0], "db": -9, "dur": 0})
         t += d
@@ -157,13 +189,22 @@ def main():
                 s0 = a + lead + L * j / len(ref); e0 = a + lead + L * (j + 1) / len(ref)
             words.append({"w": rw.replace("…", "..."), "s": round(s0, 3), "e": round(e0, 3), "shot": sh["n"]})
 
+    wins = []
+    for e in sfx_extra:
+        if e["sfx"] == PIC:
+            st = shots[e["shot"] - 1]["start"] + e["at"]; wins.append((st, st + e["dur"]))
+    gain = "*".join(f"(1-min(1,max(0,min((t-{a - 0.35:.3f})/0.35,({b + 0.35:.3f}-t)/0.35))))" for a, b in wins) or "1"
+    bed = cd / "music_bed.wav"
+    run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3",
+         "-af", f"atrim=0:{D:.3f},volume='{gain}':eval=frame,afade=t=in:d=0.8,afade=t=out:st={D - 1.5:.3f}:d=1.5",
+         "-ar", "48000", bed])
     data = {"slug": SLUG, "title": "Aura Drop", "timing": "voice", "voice": str(vw.relative_to(ROOT)), "duration": round(D, 3),
             "shots": shots, "words": words, "music": None, "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
                                       "max_words": 4, "max_chars": 22,
                                       "emphasis": ["aura", "million", "pathetic", "ellie", "marry", "zero", "dad", "together", "mogged"]},
-                         "audio": {"voice_comp": True, "voice_db": 2, "voice_clarity": True, "ending_swell_db": 0},
-                         "music": None, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "audio": {"voice_db": 0, "duck_ratio": 4, "ending_swell_db": 0},
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -10}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
 

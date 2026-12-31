@@ -13,8 +13,9 @@ SR = 48000
 
 def load(path, semi):
     f = 2 ** (semi / 12)
-    af = f"asetrate={int(44100 * f)},aresample={SR}" if semi else f"aresample={SR}"
-    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / path), "-ar", "44100", "-ac", "1", "-f", "wav", "-"],
+    af = (f"asetrate={int(44100 * f)},aresample={SR}:resampler=soxr:precision=28" if semi
+          else f"aresample={SR}:resampler=soxr")
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / path), "-ar", "44100", "-ac", "1", "-c:a", "pcm_f32le", "-f", "wav", "-"],
                        capture_output=True, check=True).stdout
     tmp = ROOT / "output" / "cache" / "dlg_tmp.wav"; tmp.parent.mkdir(parents=True, exist_ok=True); tmp.write_bytes(r)
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(tmp), "-af", af, "-ac", "1", "-f", "f32le", "-"],
