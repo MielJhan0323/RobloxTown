@@ -1,0 +1,178 @@
+"""Aura Drop: cut the user's Studio recording into story beats, retime each beat to its voice line,
+place the ElevenLabs lines on that timeline, write edits/aura-drop.json (Piccolo loop + CC0 SFX), then
+render captions + mix + video with the normal pipeline (no planner, no voice_fx pitch).
+python tools/build_aura_drop.py [--preview]"""
+import json, subprocess, sys
+from pathlib import Path
+import numpy as np, soundfile as sf
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+SLUG = "aura-drop"
+REC = "/mnt/user-data/uploads/d2ecd7cb-01a1-4cec-a3dc-d66f619ff8ff/Screen Recording 2026-12-31 at 4.07.03 PM.mov"
+SR = 48000
+SFXD = "output/sfx/aura-drop/"
+PIC = "output/music/piccolo_aura_loop.mp3"
+
+# (footage start, footage end, dialogue line index or None, [(sfx, at, db), ...], piccolo (at, dur) or None)
+BEATS = [
+    (1.77, 3.53, 0, [("whoosh", 0.0, -12)], None),
+    (3.53, 5.67, 1, [("door_creak", 0.1, -12), ("ding", 1.2, -10)], None),
+    (5.67, 8.88, 2, [("record_scratch", 2.45, -10)], None),
+    (8.88, 11.87, 3, [("splat", 0.8, -10), ("sad_trombone", 2.1, -12)], None),
+    (11.87, 18.97, 4, [("boom", 0.0, -9), ("glint", 1.25, -10), ("aura_rumble", 2.3, -12)], (1.2, 99)),
+    (18.97, 23.15, 5, [("trip_whoosh", 2.55, -11), ("thud", 3.7, -8), ("gasp", 3.9, -12)], None),
+    (23.15, 24.42, 6, [("slot_spin", 0.0, -11)], None),
+    (24.42, 27.33, 7, [("glitch", 1.2, -12)], None),
+    (27.33, 29.0, 8, [("crickets", 0.2, -14), ("point_down", 0.5, -11)], None),
+    (29.0, 30.25, 9, [("camera_click", 0.15, -10)], None),
+    (30.25, 32.3, 10, [("coin_jingle", 0.3, -11), ("point_down", 1.2, -11)], None),
+    (32.3, 33.75, 11, [("whoosh", 0.7, -13)], None),
+    (33.75, 36.48, 12, [("point_down", 0.2, -11), ("candle_out", -0.7, -9)], None),
+    (36.48, 37.73, 13, [("drone", 0.0, -14)], None),
+    (37.73, 39.6, 14, [("ominous_hit", 0.1, -8)], None),
+    (39.6, 40.85, None, [("heartbeat", 0.0, -9)], None),
+    (40.85, 47.4, None, [("impact", 0.6, -8)], (0.0, 99)),
+    (47.4, 49.83, 15, [("crowd_ooh", 2.2, -12)], None),
+    (49.83, 52.35, 16, [], None),
+    (52.35, 54.77, 17, [("ding", 1.45, -11)], None),
+    (54.77, 55.72, 18, [], None),
+    (55.72, 56.97, 19, [("vine_boom", 0.05, -8)], None),
+    (56.97, 57.83, 20, [("record_scratch", 0.0, -10)], None),
+    (57.83, 59.48, 21, [], None),
+    (59.48, 61.35, 22, [("rizz", 0.2, -11), ("heart_pop", 0.9, -11)], None),
+    (61.35, 65.82, 23, [("wind", 0.0, -16), ("thunder", 3.4, -11)], None),
+    (65.82, 69.88, None, [("boom", 0.0, -8)], (0.0, 99)),
+    (69.88, 72.21, 24, [("impact", 1.25, -9)], None),
+    (72.21, 73.93, 25, [("impact", 0.0, -9)], None),
+    (73.93, 76.35, 26, [("whoosh", 0.0, -12), ("ding", 0.7, -12), ("impact", 1.45, -8)], None),
+    (76.35, 79.61, 27, [("impact", 0.2, -9), ("impact", 1.0, -9), ("impact", 1.8, -9)], None),
+    (79.61, 80.38, None, [("whoosh", 0.0, -12)], None),
+    (80.38, 84.85, 28, [("charge_up", 0.3, -10)], (0.0, 99)),
+    (84.85, 86.88, None, [("beam", 0.0, -9), ("twinkle", 1.4, -11)], None),
+    (86.88, 88.37, 29, [("slot_win", 0.0, -11)], None),
+    (88.37, 90.22, 30, [("cheer", 0.0, -12), ("glint", 0.6, -10)], None),
+    (90.22, 93.03, 31, [], None),
+    (93.03, 95.9, 32, [("record_scratch", 0.75, -9)], None),
+]
+
+
+def run(cmd):
+    subprocess.run([str(c) for c in cmd], check=True)
+
+
+def main():
+    from assemble_dialogue import load
+    cfg = json.loads((ROOT / "edits" / f"{SLUG}.dialogue.json").read_text())
+    takes = {k: load(v, cfg.get("pitch", {}).get(k, 0)) for k, v in cfg["takes"].items()}
+    segs = []
+    for who, a, b, text, *_ in cfg["lines"]:
+        y, f = takes[who]
+        s = y[int(max(0, a - 0.05) / f * SR):int((b + 0.12) / f * SR)].copy()
+        n = int(0.01 * SR); s[:n] *= np.linspace(0, 1, n); s[-n:] *= np.linspace(1, 0, n)
+        segs.append((who, text, s))
+
+    clipdir = ROOT / "output" / "anim" / SLUG; clipdir.mkdir(parents=True, exist_ok=True)
+    shots, sfx_extra, t = [], [], 0.0
+    lead = 0.08
+    for i, (a, b, li, fx, pic) in enumerate(BEATS):
+        F = b - a
+        if li is None:
+            d = F / 1.3
+            text = ""
+        else:
+            L = len(segs[li][2]) / SR
+            d = max(L + lead + 0.22, F / 1.5)
+            text = segs[li][1]
+        d = round(d, 3)
+        n = i + 1
+        out = clipdir / f"shot_{n:02d}.mp4"
+        sp = F / d
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{F:.3f}", "-i", REC, "-an", "-vf",
+             f"crop=798:1300:0:0,setpts=PTS/{sp:.4f},fps=30,scale=1080:-2,crop=1080:1760:0:(ih-1760)/2,"
+             f"pad=1080:1920:0:80:black,trim=end={d:.3f}", "-c:v", "libx264", "-crf", "16", "-preset", "fast", out])
+        shots.append({"n": n, "text": text, "start": round(t, 3), "end": round(t + d, 3), "dur": d,
+                      "src": str(out.relative_to(ROOT)), "src_dur": d, "motion": "none", "transition": "cut",
+                      "grade": "none", "placeholder": None, "override": {"motion": "none", "grade": "none", "transition": "cut"},
+                      "line": li})
+        for name, at, db in fx:
+            at2 = at if at >= 0 else d + at
+            sfx_extra.append({"sfx": SFXD + name + ".mp3", "shot": n, "at": at2, "db": db})
+        if pic:
+            sfx_extra.append({"sfx": PIC, "shot": n, "at": pic[0], "db": -9, "dur": 0})
+        t += d
+    # Piccolo durations: run until the next beat that has no piccolo and has a non-aura line change -> fixed per spot
+    pic_len = {5: 4.0, 17: None, 27: None, 33: None}
+    for e in sfx_extra:
+        if e["sfx"] == PIC:
+            sh = shots[e["shot"] - 1]
+            if e["shot"] == 5:
+                e["dur"] = sh["dur"] - e["at"] + 0.3
+            elif e["shot"] == 17:
+                e["dur"] = sh["dur"] + shots[17]["dur"] * 0.6
+            elif e["shot"] == 27:
+                e["dur"] = sh["dur"] + 0.4
+            else:   # Together -> through the beam
+                e["dur"] = sh["dur"] + shots[33]["dur"] + 0.3
+    # black hard cut at the end
+    blk = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=1080x1920:r=30:d=0.8", "-c:v", "libx264", blk])
+    shots.append({"n": len(BEATS) + 1, "text": "", "start": round(t, 3), "end": round(t + 0.8, 3), "dur": 0.8,
+                  "src": str(blk.relative_to(ROOT)), "src_dur": 0.8, "motion": "none", "transition": "cut", "grade": "none",
+                  "placeholder": None, "override": {"motion": "none", "grade": "none", "transition": "cut"}, "line": None})
+    D = t + 0.8
+
+    # voice timeline
+    v = np.zeros(int((D + 0.5) * SR), np.float32)
+    for sh in shots:
+        if sh["line"] is None:
+            continue
+        s = segs[sh["line"]][2]
+        k = int((sh["start"] + lead) * SR)
+        v[k:k + len(s)] += s[:max(0, len(v) - k)]
+    cd = ROOT / "output" / "cache" / SLUG; cd.mkdir(parents=True, exist_ok=True)
+    vw = cd / "voice_timeline.wav"; sf.write(vw, v, SR)
+
+    # words for captions (whisper word timestamps on the timeline)
+    from faster_whisper import WhisperModel
+    m = WhisperModel("small.en", compute_type="int8")
+    words = []
+    for sh in shots:
+        if sh["line"] is None:
+            continue
+        a, b = sh["start"], sh["end"]
+        seg = v[int(a * SR):int(b * SR)]
+        import scipy.signal as ss  # noqa
+        y16 = ss.resample_poly(seg, 1, 3).astype(np.float32)
+        res, _ = m.transcribe(y16, word_timestamps=True, language="en", initial_prompt=sh["text"])
+        ws = [w for g in res for w in g.words]
+        ref = sh["text"].replace("...", "… ").split()
+        if len(ws) != len(ref):   # fall back: spread the script words over the line
+            L = len(segs[sh["line"]][2]) / SR
+            ws = None
+        for j, rw in enumerate(ref):
+            if ws:
+                s0, e0 = a + ws[j].start, a + ws[j].end
+            else:
+                s0 = a + lead + L * j / len(ref); e0 = a + lead + L * (j + 1) / len(ref)
+            words.append({"w": rw.replace("…", "..."), "s": round(s0, 3), "e": round(e0, 3), "shot": sh["n"]})
+
+    data = {"slug": SLUG, "title": "Aura Drop", "timing": "voice", "voice": str(vw.relative_to(ROOT)), "duration": round(D, 3),
+            "shots": shots, "words": words, "music": None, "ambience": [], "sfx": [],
+            "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 84, "y_pct": 0.73,
+                                      "max_words": 4, "max_chars": 22,
+                                      "emphasis": ["aura", "million", "pathetic", "ellie", "marry", "zero", "dad", "together", "mogged"]},
+                         "audio": {"voice_comp": True, "voice_db": 2, "voice_clarity": True, "ending_swell_db": 0},
+                         "music": None, "sfx_auto": False, "sfx_extra": sfx_extra}}
+    (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
+    print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
+
+    import captions, audio, video
+    captions.build(SLUG)
+    mix = audio.mix(SLUG)
+    out = video.render(SLUG, preview="--preview" in sys.argv, audio=mix)
+    print("OUTPUT", out)
+
+
+if __name__ == "__main__":
+    main()
