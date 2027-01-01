@@ -3,7 +3,7 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 ## Camera rules (every shot)
 1. **The speaker is the subject.** Whoever talks fills the frame: close-up or medium close-up, face on a third line (left or right), eyes in the top third, background soft. Never a wide, centred frame of the set while someone talks.
 2. **Cut between the two speakers** (shot / reverse shot, over the shoulder of the listener). Each line is its own take.
-3. **Mix three kinds of shot:** close-ups (face, hands, props), first-person POV (Zero's eyes: camera at his head height, a small handheld sway, his hands/arms sometimes in frame), and a few wides only to open a new place (max 2 s).
+3. **Mix three kinds of shot:** close-ups (face, hands, props), first-person POV from Zero OR Ellie (camera at that person's head height, a small handheld sway, their hands/arms sometimes in frame; Ellie's POV is a touch lower, Zero's is a touch higher), and a few wides only to open a new place (max 2 s).
 4. **Always moving:** slow push-in on emotional lines, a handheld drift on POV, tracking next to people running. No still tripod frames.
 5. **Real action in every take:** walk, turn, grab, hug, wipe eyes, sit down, stand up. Faces change on the key word.
 6. **Long enough, never looped:** record each take at least as long as the "Rec" seconds below (those are the real voice lengths + 1.5 s). The edit will never reverse footage again.
@@ -26,7 +26,7 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 ### 4. Z+E + ice cream, dusk
 - 04_a, 3 s, top-down close: "Z + E" in the sand, a wave stops short. (no line)
 - 04_b, 4.5 s, Ellie close over Zero's shoulder, taking the strawberry cone, surprised. ("You got me strawberry. You hate strawberry.")
-- 04_c, 3 s, Zero close, hiding a grimace at his own cone, then a small smile. ("Yeah. But you don't.")
+- 04_c, 3 s, ELLIE'S POV: Zero close, hiding a grimace at his own cone, then a small smile. ("Yeah. But you don't.")
 ### 5. Pier at night
 - 05_a, 4.5 s, top-down close on both faces lying on the pier, pinkies linked; Ellie turns her head to him. ("If I ever move away... will you still call me?")
 - 05_b, 3 s, Zero close, turns to her. ("Every day.") Then crane up into the stars, 2 s.
@@ -39,15 +39,15 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 - 07_a, 5 s, Aura Lord close, sits down heavy, sealed letter in his hand. ("Ellie. The town across the ocean lost its guardian.")
 - 07_b, 5 s, Aura Lord closer, eyes down. ("Nobody else is strong enough to protect it. We leave on Sunday.")
 - 07_c, 3.5 s, Ellie close, stands up from the table, voice breaking. ("But everything I have is here.")
-- 07_d, 3.5 s, two-shot over Ellie's shoulder: he takes her hand. ("I know. I'm sorry, sweetheart.")
+- 07_d, 3.5 s, ELLIE'S POV: her dad reaches across the table and takes her hand (her hand in frame). ("I know. I'm sorry, sweetheart.")
 ### 8. Her bedroom, night (no words)
 - 08_a, 5 s, close on Ellie curled on the bed hugging the polaroids, shoulders shaking.
-- 08_b, 5 s, from the dark doorway: the door opens a crack, the Aura Lord peeks in, almost steps in, closes it softly.
+- 08_b, 5 s, ELLIE'S POV from the bed, blurry with tears: the door opens a crack, the Aura Lord peeks in, almost steps in, closes it softly.
 ### 9. Porch with moving boxes - the big one
 - 09_a, 3.5 s, Ellie close, not looking at him. ("Zero... I have to tell you something.")
 - 09_b, 8.5 s, Ellie close, slow push-in, she looks up at him halfway; cut-in 2 s of Zero's face listening is a bonus take (09_b2). ("My dad has to go abroad. A town across the ocean lost its guardian...")
 - 09_c, 3.5 s, Ellie close, tears. ("And he wants me to come with him.")
-- 09_d, 2.5 s, Zero close, the smile falls. ("Wait... that means?")
+- 09_d, 2.5 s, ELLIE'S POV: Zero close, the smile falls. ("Wait... that means?")
 - 09_e, 7 s, ZERO'S POV: Ellie slowly nods, tears falling, talks right to the camera. ("We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late.")
 - 09_f, 4 s, POV close: she slides off her lilac bracelet and puts it in Zero's hand (his hand in frame). ("And keep my bracelet. So you don't forget me.")
 - 09_g, 4 s, back to normal camera: Zero close, closes his fist on the bracelet. ("I could never. I'll be there. I promise.")
@@ -58,13 +58,13 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 - 10_d, 3 s, tracking beside Zero sprinting down the pier.
 ### 11. Pier at night - the fight
 - 11_a, 2.5 s, Ellie close, alone under the pier lamp, turns with wet eyes. ("You promised.")
-- 11_b, 3 s, Zero medium, arms thrown out. ("It's just a sunset!")
+- 11_b, 3 s, ELLIE'S POV: Zero walks up, arms thrown out. ("It's just a sunset!")
 - 11_c, 4 s, Ellie close, crying, then walks past him out of frame. ("It was our LAST sunset.")
 ### 12. Front yard at dawn (no words)
 - 12_a, 3 s, Zero runs up to the van, out of breath (tracking).
 - 12_b, 4 s, close two-shot: they stand, not knowing what to say; she hugs him hard.
 - 12_c, 3 s, Ellie through the van's back window, watching him.
-- 12_d, 4 s, Zero close, holds up his wrist with the bracelet as the van turns the corner.
+- 12_d, 4 s, ELLIE'S POV through the van's back window: Zero getting smaller, holds up his wrist with the bracelet as the van turns the corner.
 ### 13. Zero's room + video call
 - 13_a, 3 s, phone insert: "landed. still mad at you." then "...call me?"
 - 13_b, 3 s, split screen, Ellie close under her blanket. ("It's three AM here!")
@@ -90,11 +90,11 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 ### 18-20. Cafe
 - 18_a, 3 s, from outside the window dolly in to Zero at the table; the bell rings.
 - 18_b, 3 s, Ellie close, stops in the doorway. ("Zero. You're... on time.")
-- 18_c, 2 s, Zero close, stands too fast, bumps the table. ("I learned.")
+- 18_c, 2 s, ELLIE'S POV from the doorway: Zero stands too fast, bumps the table. ("I learned.")
 - 19_a, 3.5 s, Ellie close, slides a white envelope over. ("I wanted you to have the first one.")
 - 19_b, 3 s, POV: his hands open it, push down to the gold card "Ellie & Theo". ("Ellie and Theo...?")
 - 20_a, 3.5 s, Ellie close, holding her breath. ("He's really kind. Will you come?")
-- 20_b, 4 s, Zero close, slow push: eyes wet, then a real smile; slides the flowers to her. ("...I wouldn't miss it.")
+- 20_b, 4 s, ELLIE'S POV, slow push on Zero: eyes wet, then a real smile; slides the flowers to her. ("...I wouldn't miss it.")
 ### 21-22. Wedding garden
 - 21_a, 4 s, crane from the arch over the garden to Zero alone at table 9.
 - 21_b, 4 s, Ellie on her dad's arm walking the aisle; halfway she turns to the back and smiles (close). ("She looked at me. And smiled.")
@@ -102,7 +102,7 @@ Read ~/RobloxTown/CLAUDE.md, ~/RobloxTown/tools/laptop/RECORDING.md and ~/Roblox
 ### 24. What if (EVERYDAY -> SUMMER)
 - 24_a, 4 s, the pose-off again, but Zero turns away from the kids and runs (tracking). ("Sometimes I wonder... what if I was on time?")
 - 24_b, 2.5 s, Ellie close on the pier, the sun still up, turns with happy tears. ("You came.")
-- 24_c, 3 s, Zero close, out of breath, smiling. ("I'll always come.")
+- 24_c, 3 s, ELLIE'S POV: Zero runs up the pier to her, out of breath, smiling. ("I'll always come.")
 ### 25. The orbit (keep as before, it worked)
 - 25_a, 7 s, clockwise orbit from Ellie in the dress; when the camera passes behind Zero both switch to SUMMER fits and the garden becomes the pier at sunset. ("For a second... it was summer again.")
 ### 26. Ending
