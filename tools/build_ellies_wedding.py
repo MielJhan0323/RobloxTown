@@ -12,9 +12,9 @@ from build_new_year_dad import run, decode, SR   # same helpers as the last epis
 SLUG = "ellies-wedding"
 REC = "/mnt/user-data/uploads/377896ee-dfef-466b-93c8-246843b74ea1/Screen Recording 2027-01-01 at 7.18.30 PM.mov"   # re-shoot
 CD = ROOT / "output" / "cache" / SLUG
-POL = {68.9: CD / "polaroid_68.9.mp4", 305.8: CD / "polaroid_305.8.mp4"}   # made by tools/ew_polaroid.py
+POL = {t: CD / f"polaroid_{t}.mp4" for t in (68.9, 94.8, 305.8)}   # made by tools/ew_polaroid.py
 A, N, E = "output/sfx/aura-drop/", "output/sfx/new-year-dad/", "output/sfx/ellies-wedding/"
-GAP, LEAD, MIN_SP = 0.35, 0.15, 0.0   # MIN_SP 0: never loop/reverse footage (user rule)
+GAP, LEAD, MIN_SP = 0.2, 0.05, 0.0   # MIN_SP 0: never loop/reverse footage (user rule)
 CROP = "crop=726:1290:31:76"        # the Studio viewport inside the 798x1384 re-shoot (measured)
 
 # (footage start, end, [line ids], [(sfx, at, db)], opts)   at: seconds into the beat, or "f<footage time>"
@@ -27,7 +27,7 @@ BEATS = [
     # 2 race
     (12.60, 16.40, [2], [(E + "footsteps_wood", 0.2, -28)], {}),
     (16.40, 20.20, [3], [], {}),
-    (20.20, 25.20, [4], [], {"song": True}),                          # Zero POV: she looks back - numbers fade into Sailor Song
+    (20.20, 25.20, [4], [], {"song": 21.3}),   # 21.3 = she turns back to Zero                          # Zero POV: she looks back - numbers fade into Sailor Song
     # 3 sea + towels
     (25.20, 28.20, [5], [(E + "splash", 0.0, -20)], {}),
     (28.20, 32.80, [6], [], {}),
@@ -51,7 +51,7 @@ BEATS = [
     (86.60, 90.70, [19], [], {}),
     (90.70, 94.80, [20], [], {}),
     # 8 bedroom
-    (94.80, 98.40, [], [], {}),
+    (94.80, 98.40, [], [], {"pol": 94.8}),
     (98.40, 102.40, [], [(A + "door_creak", 0.2, -20)], {}),
     # 9 porch
     (102.40, 104.70, [], [], {}),
@@ -97,7 +97,8 @@ BEATS = [
     (225.20, 229.20, [], [(E + "text_ping", 0.3, -24), (E + "text_ping", 1.6, -26), (E + "text_ping", 2.9, -28)], {}),
     (229.20, 234.20, [], [(A + "wind", 0.0, -26), (A + "point_down", 1.5, -30)], {}),
     # 17 five years later
-    (234.20, 237.20, [45], [(E + "phone_buzz", 0.0, -22)], {}),
+    (234.20, 236.40, [], [], {"card": "5 years later", "trans": "flash"}),   # black title card, no voice line
+    (234.20, 237.20, [], [(E + "phone_buzz", 0.0, -22)], {"trans": "flash"}),
     (237.20, 240.50, [46], [], {}),
     (240.50, 245.20, [47], [(A + "ding", 0.6, -24), (A + "ding", 2.2, -24)], {}),
     # 18-20 cafe
@@ -131,7 +132,7 @@ BEATS = [
     (291.70, 298.70, [58], [(A + "twinkle", 0.5, -24)], {"keep": True}),
     # 26 ending
     (298.70, 305.80, [59, 60], [(A + "slot_win", 2.0, -26)], {"keep": True}),
-    (305.80, 308.20, [61], [], {"pol": 305.8, "end": True}),
+    (305.80, 307.50, [61], [], {"pol": 305.8, "end": True}),
 ]
 
 
@@ -179,7 +180,7 @@ def main():
             pos.append(s); cur = s + len(segs[li][1]) / SR + GAP
         need = (cur - GAP + 0.3) if lines else 0
         if lines and "pol" not in op and not op.get("keep"):
-            F = min(F, need + 0.6)              # cut dead air after the last word (keep a short reaction beat)
+            F = min(F, need - 0.1)              # cut right after the last word so lines answer each other fast
         d = max(F, need) if not op.get("flash") else F / 0.85
         k_loop = 1 if F / d >= MIN_SP else min(3, int(np.ceil(MIN_SP * d / F)))     # boomerang short shots under long lines
         sp = k_loop * F / d
@@ -194,6 +195,10 @@ def main():
         if op.get("flash"):
             look = ("hue=s=0.35,eq=brightness='0.03+0.04*sin(t*37)':contrast=0.92:eval=frame,noise=alls=34:allf=t+u,"
                     "drawgrid=w=iw:h=6:t=2:c=black@0.18,vignette=PI/4,")
+        if op.get("card"):                 # flashing white serif text on black, the footage fully covered
+            look = ("drawbox=x=0:y=0:w=iw:h=ih:c=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf:"
+                    f"text='{op['card']}':fontsize=104:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-120:"
+                    "alpha='if(lt(t,0.12),t/0.12,if(lt(mod(t,0.55),0.07),0.25,1))',")
         chain = f"{CROP},fps=30,scale=1080:1920"
         if k_loop > 1:
             parts = "".join(f"[p{j}]" if j % 2 == 0 else f"[r{j}]" for j in range(k_loop))
@@ -217,7 +222,7 @@ def main():
         for name, at, db in fx:
             sfx_extra.append({"sfx": name + ".mp3", "shot": n, "at": tt(at), "db": db + 6})
         if op.get("song"):
-            song_at = t + pos[0] * (d / F if k_loop == 1 else 1)
+            song_at = t + (op["song"] - a) * (d / F)
         if op.get("mute"):
             mutes.append((t, t + d))
         t += d
@@ -270,30 +275,41 @@ def main():
                 s0, e0 = s + (e - s) * j / len(ref), s + (e - s) * (j + 1) / len(ref)
             words.append({"w": rw.replace("…", "..."), "s": round(s0, 3), "e": round(e0, 3), "shot": shot})
 
-    # music: TEMPOREX from the start, crossfade (1.5 s) into Sailor Song on "Because every summer...", out where muted
-    X = 1.5
+    # music: TEMPOREX from the start, crossfade into Sailor Song so its first "ahh" lands as she turns back to Zero
+    X, AHH = 1.0, 5.03                  # AHH: first vocal onset in sailor_song.mp3 (measured)
+    t0 = song_at - X
     tp, sl = CD / "m_temporex.wav", CD / "m_sailor.wav"
     run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3", "-af",
-         f"aresample=48000,atrim=0:{song_at + X:.3f},afade=t=out:st={song_at:.3f}:d={X}", "-ac", "2", tp])
-    run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
-         f"aresample=48000,atrim=0:{D - song_at:.3f},afade=t=in:d={X},afade=t=out:st={max(0, D - song_at - 3):.3f}:d=3,"
-         f"adelay={int(song_at * 1000)}|{int(song_at * 1000)}", "-ac", "2", sl])
+         f"aresample=48000,atrim=0:{song_at:.3f},afade=t=out:st={t0:.3f}:d={X}", "-ac", "2", tp])
+    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{AHH - X:.3f}", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
+         f"aresample=48000,atrim=0:{D - t0:.3f},afade=t=in:d={X * 0.8:.2f},afade=t=out:st={max(0, D - t0 - 3):.3f}:d=3,"
+         f"adelay={int(t0 * 1000)}|{int(t0 * 1000)}", "-ac", "2", sl])
+    # when Sailor Song runs out, crossfade (2 s) into the heavenly piano until the end - no TEMPOREX there
+    song_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                     ROOT / "output/music/sailor_song.mp3"], capture_output=True, text=True).stdout)
+    p_at = t0 + song_len - (AHH - X) - 2.0
+    pn = CD / "m_piano.wav"
+    if p_at < D:
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3", "-af",
+             f"aresample=48000,atrim=0:{D - p_at:.3f},afade=t=in:d=2,afade=t=out:st={max(0, D - p_at - 3):.3f}:d=3,"
+             f"adelay={int(p_at * 1000)}|{int(p_at * 1000)}", "-ac", "2", pn])
     gain = "1"
     for a_, b_ in mutes:
         gain = f"({gain})*(1-0.9*min(1,max(0,min((t-{a_ - 0.4:.3f})/0.4,({b_ + 0.4:.3f}-t)/0.4))))"
     bed = CD / "music_bed.wav"
-    run(["ffmpeg", "-v", "error", "-y", "-i", tp, "-i", sl, "-filter_complex",
-         f"[0][1]amix=inputs=2:normalize=0:duration=longest,atrim=0:{D:.3f},volume='{gain}':eval=frame[m]", "-map", "[m]",
+    ins = ["-i", tp, "-i", sl] + (["-i", pn] if p_at < D else [])
+    run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex",
+         f"amix=inputs={len(ins) // 2}:normalize=0:duration=longest,atrim=0:{D:.3f},volume='{gain}':eval=frame[m]", "-map", "[m]",
          "-ar", "48000", bed])
 
     data = {"slug": SLUG, "title": "Ellie's Wedding", "timing": "voice", "voice": str(vw.relative_to(ROOT)),
-            "duration": round(D, 3), "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -15},
+            "duration": round(D, 3), "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -18},
             "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 80, "y_pct": 0.74,
                                       "max_words": 3, "max_chars": 18,
                                       "emphasis": ["summer", "sunset", "last", "ellie", "promise", "miss", "theo", "aura", "smiled"]},
-                         "audio": {"voice_db": 2, "duck_ratio": 1, "ending_swell_db": 0},
-                         "music": {"file": str(bed.relative_to(ROOT)), "db": -15}, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "audio": {"voice_db": 3, "duck_ratio": 6, "ending_swell_db": 0},
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -18}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx, song at {song_at:.2f}s")
     assert all(f[2] <= fixed[j + 1][1] for j, f in enumerate(fixed[:-1])), "voice lines overlap"   # self-check
