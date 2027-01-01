@@ -49,12 +49,12 @@ Props that repeat: **the pier photo** (a polaroid of them in summer fits at suns
 4. Ellie's front yard (REUSED from New Year) for the moving van.
 
 ## Music
-- Soft CC0 piano (`output/music/heavenly_piano.mp3`) through the whole video, quiet, under the voice.
-- Summer segment: a little brighter (piano + soft waves ambience).
-- Argument: music out, just waves.
-- "A wedding invitation.": music out for 1.5 s.
-- Montage + what-if + orbit: no voice for most of it - piano up front (still under the lines that are there).
-- No Piccolo, no TEMPOREX (except a faint TEMPOREX under the pose-off, far away).
+- **"Sailor Song" by Gigi Perez** for the whole video (user pick), file `output/music/sailor_song.mp3` (not in git).
+  Cut and place the song parts in the edit (later). Keep it under the voice lines at all times.
+- Suggested: soft verse under the summer + breakup, quiet/drop-out on "A wedding invitation.", the big part of the song
+  on the eye push-in -> montage -> orbit.
+- Copyrighted song: on Instagram add it from the in-app music library when posting (safer); on YouTube it may get a
+  Content ID claim (ads go to the song owner, video usually stays up).
 
 ## Narration / dialogue
 
