@@ -14,7 +14,7 @@ REC = "/mnt/user-data/uploads/377896ee-dfef-466b-93c8-246843b74ea1/Screen Record
 CD = ROOT / "output" / "cache" / SLUG
 POL = {t: CD / f"polaroid_{t}.mp4" for t in (68.9, 94.8, 305.8)}   # made by tools/ew_polaroid.py
 A, N, E = "output/sfx/aura-drop/", "output/sfx/new-year-dad/", "output/sfx/ellies-wedding/"
-GAP, LEAD, MIN_SP = 0.2, 0.05, 0.0   # MIN_SP 0: never loop/reverse footage (user rule)
+GAP, LEAD, MIN_SP = 0.25, 0.1, 0.0   # MIN_SP 0: never loop/reverse footage (user rule)
 CROP = "crop=726:1290:31:76"        # the Studio viewport inside the 798x1384 re-shoot (measured)
 
 # (footage start, end, [line ids], [(sfx, at, db)], opts)   at: seconds into the beat, or "f<footage time>"
@@ -90,7 +90,7 @@ BEATS = [
     (208.80, 212.40, [40], [], {}),
     (212.40, 215.10, [41], [], {}),
     # 15 busy
-    (215.10, 219.00, [42], [], {}),
+    (215.10, 219.00, [62, 42], [], {}),   # Zero asks "Wanna call?", she is busy
     (219.00, 223.00, [43], [], {}),
     (223.00, 225.20, [44], [], {}),
     # 16 losing touch
@@ -180,7 +180,7 @@ def main():
             pos.append(s); cur = s + len(segs[li][1]) / SR + GAP
         need = (cur - GAP + 0.3) if lines else 0
         if lines and "pol" not in op and not op.get("keep"):
-            F = min(F, need - 0.1)              # cut right after the last word so lines answer each other fast
+            F = min(F, need + 0.1)              # cut ~0.4 s after the last word: fast replies, but the sentence lands
         d = max(F, need) if not op.get("flash") else F / 0.85
         k_loop = 1 if F / d >= MIN_SP else min(3, int(np.ceil(MIN_SP * d / F)))     # boomerang short shots under long lines
         sp = k_loop * F / d
@@ -303,13 +303,13 @@ def main():
          "-ar", "48000", bed])
 
     data = {"slug": SLUG, "title": "Ellie's Wedding", "timing": "voice", "voice": str(vw.relative_to(ROOT)),
-            "duration": round(D, 3), "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -18},
+            "duration": round(D, 3), "shots": shots, "words": words, "music": {"file": str(bed.relative_to(ROOT)), "db": -20},
             "ambience": [], "sfx": [],
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 80, "y_pct": 0.74,
                                       "max_words": 3, "max_chars": 18,
                                       "emphasis": ["summer", "sunset", "last", "ellie", "promise", "miss", "theo", "aura", "smiled"]},
                          "audio": {"voice_db": 3, "duck_ratio": 6, "ending_swell_db": 0},
-                         "music": {"file": str(bed.relative_to(ROOT)), "db": -18}, "sfx_auto": False, "sfx_extra": sfx_extra}}
+                         "music": {"file": str(bed.relative_to(ROOT)), "db": -20}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx, song at {song_at:.2f}s")
     assert all(f[2] <= fixed[j + 1][1] for j, f in enumerate(fixed[:-1])), "voice lines overlap"   # self-check
