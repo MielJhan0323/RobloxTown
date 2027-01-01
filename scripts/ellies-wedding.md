@@ -6,7 +6,7 @@ Length: ~2:00, 64 shots (longer than the others so the story can breathe, but cu
 
 ## The idea
 - **Told in scene, not narrated (user rule for this one):** the characters talk to each other. Zero narrates ONLY
-  (1) the opening rule, (2) "Ten years later." and (3) the ending over the pans, the montage and the orbit.
+  (1) the opening rule + "Because every summer... was with her.", (2) "Ten years later." and (3) the ending over the pans, the montage and the orbit.
 - **The highlight viewers remember = SUMMER AT THE BEACH.** Every summer, same beach, same pier, same sunset, one photo.
   Their summer outfits are the "fit" of the relationship - shown again and again so the viewer links them to "Zero + Ellie".
 - **What broke them:** a stupid mistake. On the last night before she moves, Ellie asks him to meet at the pier at
@@ -62,6 +62,7 @@ Props that repeat: **the pier photo** (a polaroid of them in summer fits at suns
 
 ZERO (N): In this town, your aura decides how strong you are.
 ZERO (N): Mine was always highest in the summer.
+ZERO (N): Because every summer... was with her.
 ELLIE: Race you to the water!
 ZERO: Hey! You started early!
 ELLIE: You're just slow!
@@ -110,7 +111,7 @@ ZERO (N): Turns out, being happy for someone... counts too.
 
 | Line | Who | Tag |
 |---|---|---|
-| In this town... / highest in the summer | Zero (N) | [warm, nostalgic] |
+| In this town... / highest in the summer / Because every summer... was with her. | Zero (N) | [warm, nostalgic], soft smile on "her" |
 | Race you to the water! / You're just slow! | Ellie | [laughing, excited] |
 | Hey! You started early! / Okay, okay. You win. Again. | Zero | [laughing, out of breath] |
 | There. Now you're cute. | Ellie | [playful, teasing] |
@@ -151,8 +152,8 @@ ZERO (N): Turns out, being happy for someone... counts too.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | (N) In this town, your aura decides how strong you are. | Pier, sunset | Zero (SUMMER) | sits at the end of the pier, back to us, aura number over head | slow drone in over the water | aura number | golden | - | waves | 2.4 |
 | 2 | (N) Mine was always highest in the summer. | Beach | Zero (SUMMER) | number ticking up as he looks at the sea | push-in on the number | - | golden | sparkle | soft ding | 2.0 |
-| 3 | (silent) | Beach | - | straw hat blowing across the sand | low, tracking the hat | straw hat | golden | - | wind | 1.2 |
-| 4 | (silent) | Beach | Ellie (SUMMER) | catches the hat, turns to camera, big smile | close, slow push | straw hat | golden | sparkle | - | 1.2 |
+| 3 | (N) Because every summer... | Beach | - | straw hat blowing across the sand | low, tracking the hat | straw hat | golden | - | wind | 1.2 |
+| 4 | (N) ...was with her. | Beach | Ellie (SUMMER) | catches the hat, turns to camera, big smile | close, slow push | straw hat | golden | sparkle | - | 1.2 |
 | 5 | Race you to the water! | Beach | Ellie | already sprinting, looking back laughing | POV (Zero's eyes) chasing her | - | bright | - | footsteps in sand | 1.4 |
 | 6 | Hey! You started early! | Beach | Zero | running, laughing | medium tracking | - | bright | - | - | 1.2 |
 | 7 | You're just slow! | Water | Ellie | splashes in first, arms up | wide | - | bright | - | splash | 1.2 |
@@ -216,7 +217,7 @@ ZERO (N): Turns out, being happy for someone... counts too.
 
 ## ElevenLabs prompt
 
-ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. [laughing, out of breath] Hey! You started early! Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [warm] Same pose. Every year. [soft, happy] Same time next year. [sincere] I'll be there. I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [out of breath, shouting] Ellie! I'm here! [frustrated, defensive, loud] It's just a sunset! [calm, casual] Ten years later. [excited, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
+ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. Because every summer... was with her. [laughing, out of breath] Hey! You started early! Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [warm] Same pose. Every year. [soft, happy] Same time next year. [sincere] I'll be there. I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [out of breath, shouting] Ellie! I'm here! [frustrated, defensive, loud] It's just a sunset! [calm, casual] Ten years later. [excited, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
 
 ELLIE: [laughing, excited] Race you to the water! You're just slow! [playful, teasing] There. Now you're cute. [happy] Photo! Same pose as last year. [soft, happy] Same time next year? [shocked, upset] Sunday?! [soft, serious] Meet me at the pier. Sunset. Don't be late. [hurt, shaky] You promised. [crying, angry] It was OUR sunset. [quiet, broken] Goodbye, Zero. [nervous, soft] I'm back. Can we meet? At the pier? [surprised, warm] Zero. You're... on time. [nervous, gentle] I wanted you to have the first one. [gentle, hopeful] He's really kind. Will you come? [happy, emotional] You came.
 
