@@ -135,6 +135,15 @@ BEATS = [
     (305.80, 307.50, [61], [], {"pol": 305.8, "end": True}),
 ]
 
+# --part1: a Short that stops on Zero's run to the pier (before the fight) and ends on his POV run down the pier
+PART1 = "--part1" in sys.argv
+if PART1:
+    SLUG = "ellies-wedding-1"
+    BEATS = BEATS[:[b[:2] for b in BEATS].index((158.40, 161.40)) + 1] + [
+        (2.30, 8.30, [], [(E + "footsteps_wood", 0.0, -22), (A + "heartbeat", 0.4, -20)],
+         {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
+          "crop": "crop=752:1336:18:28"})]   # POV pier run, cut before he reaches Ellie
+
 
 def cut_lines(cfg):
     from assemble_dialogue import load
@@ -164,7 +173,7 @@ def cut_lines(cfg):
 
 
 def main():
-    cfg = json.loads((ROOT / "edits" / f"{SLUG}.dialogue.json").read_text())
+    cfg = json.loads((ROOT / "edits" / "ellies-wedding.dialogue.json").read_text())
     segs = cut_lines(cfg)
     clipdir = ROOT / "output" / "anim" / SLUG; clipdir.mkdir(parents=True, exist_ok=True)
     CD.mkdir(parents=True, exist_ok=True)
@@ -188,7 +197,7 @@ def main():
         if k_loop > 1:
             stretch = 1.0                                   # boomerang keeps real speed-ish; lines keep their spacing
         tt = lambda x: round(((float(x[1:]) - a) if isinstance(x, str) else (x if x >= 0 else F + x)) * (d / F if k_loop == 1 else 1), 3)
-        src, ss = REC, a
+        src, ss = op.get("src", REC), a
         if "pol" in op:
             src, ss = POL[op["pol"]], a - op["pol"]
         look = ""
@@ -199,7 +208,7 @@ def main():
             look = ("drawbox=x=0:y=0:w=iw:h=ih:c=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf:"
                     f"text='{op['card']}':fontsize=104:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-120:"
                     "alpha='if(lt(t,0.12),t/0.12,if(lt(mod(t,0.55),0.07),0.25,1))',")
-        chain = f"{CROP},fps=30,scale=1080:1920"
+        chain = f"{op.get('crop', CROP)},fps=30,scale=1080:1920"
         if k_loop > 1:
             parts = "".join(f"[p{j}]" if j % 2 == 0 else f"[r{j}]" for j in range(k_loop))
             rev = "".join(f"[p{j}]reverse[r{j}];" for j in range(1, k_loop, 2))
@@ -233,27 +242,28 @@ def main():
         if fixed and s < fixed[-1][2] + 0.15:
             s = fixed[-1][2] + 0.15
         fixed.append((li, s, s + len(segs[li][1]) / SR))
-    tail = 2.0                                          # white hold at the end
+    tail = 1.0 if PART1 else 2.0                        # end hold: black cut (part 1) or white
     D = max(t, fixed[-1][2] + 0.5) + tail
     wht = clipdir / f"shot_{len(BEATS) + 1:02d}.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0xFCFAF0:s=1080x1920:r=30:d={D - t:.3f}", "-c:v", "libx264",
+    run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c={'black' if PART1 else '0xFCFAF0'}:s=1080x1920:r=30:d={D - t:.3f}", "-c:v", "libx264",
          "-pix_fmt", "yuv420p", wht])
     shots.append({"n": len(BEATS) + 1, "text": "", "start": round(t, 3), "end": round(D, 3), "dur": round(D - t, 3),
-                  "src": str(wht.relative_to(ROOT)), "src_dur": round(D - t, 3), "motion": "none", "transition": "fog",
-                  "grade": "none", "placeholder": None, "override": {"motion": "none", "grade": "none", "transition": "fog"},
+                  "src": str(wht.relative_to(ROOT)), "src_dur": round(D - t, 3), "motion": "none", "transition": "cut" if PART1 else "fog",
+                  "grade": "none", "placeholder": None, "override": {"motion": "none", "grade": "none", "transition": "cut" if PART1 else "fog"},
                   "line": None})
 
     v = np.zeros(int((D + 0.5) * SR), np.float32)
     for li, s, e in fixed:
         k = int(s * SR); seg = segs[li][1]
         v[k:k + len(seg)] += seg[:max(0, len(v) - k)]
-    echo_line = next(op["echo"] for *_x, op in BEATS if "echo" in op)
-    es = next(s for li, s, e in fixed if li == echo_line)
-    sf.write(CD / "shout_dry.wav", segs[echo_line][1], SR)
-    run(["ffmpeg", "-v", "error", "-y", "-i", CD / "shout_dry.wav", "-af", "apad=pad_dur=3,aecho=0.8:0.7:450|900|1350:0.45|0.3|0.18,"
-         "highpass=f=300,volume=0.6", CD / "shout_echo.wav"])
-    echo = decode(str((CD / "shout_echo.wav").relative_to(ROOT)))
-    k = int((es + 0.35) * SR); v[k:k + len(echo)] += 0.5 * echo[:max(0, len(v) - k)]
+    echo_line = next((op["echo"] for *_x, op in BEATS if "echo" in op), None)
+    es = next((s for li, s, e in fixed if li == echo_line), None)
+    if es is not None:
+        sf.write(CD / "shout_dry.wav", segs[echo_line][1], SR)
+        run(["ffmpeg", "-v", "error", "-y", "-i", CD / "shout_dry.wav", "-af", "apad=pad_dur=3,aecho=0.8:0.7:450|900|1350:0.45|0.3|0.18,"
+             "highpass=f=300,volume=0.6", CD / "shout_echo.wav"])
+        echo = decode(str((CD / "shout_echo.wav").relative_to(ROOT)))
+        k = int((es + 0.35) * SR); v[k:k + len(echo)] += 0.5 * echo[:max(0, len(v) - k)]
     vw = CD / "voice_timeline.wav"; sf.write(vw, v, SR)
 
     # words for captions: spread each line's words over its audio (whisper refines below)
