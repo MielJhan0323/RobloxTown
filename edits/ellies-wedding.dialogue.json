@@ -4,7 +4,7 @@
   "ELLIE": "output/voice_takes/ellies-wedding/ellie.mp3",
   "LORD": "output/voice_takes/ellies-wedding/lord.mp3",
   "KID": "output/voice_takes/ellies-wedding/kid.mp3",
-  "ZERO_S": "output/voice_takes/ellies-wedding/zero_sunset.mp3",
+  "ZERO_S": "output/voice_takes/ellies-wedding/zero_sunset2.mp3",
   "ZERO_C": "output/voice_takes/ellies-wedding/zero_call.mp3"
  },
  "pitch": {
@@ -17,104 +17,104 @@
  "lines": [
   [
    "ZERO",
-   0.0,
-   3.32,
+   0.08,
+   3.26,
    "In this town, your aura decides how strong you are."
   ],
   [
    "ZERO",
-   3.76,
-   5.54,
+   3.62,
+   5.66,
    "Mine was always highest in the summer."
   ],
   [
    "ELLIE",
    0.0,
-   1.82,
+   2.04,
    "Race you to the water!"
   ],
   [
    "ZERO",
-   6.14,
-   7.96,
+   5.96,
+   8.22,
    "Hey! You started early!"
   ],
   [
    "ZERO",
    8.46,
-   10.58,
+   10.7,
    "Because every summer... was with her."
   ],
   [
    "ELLIE",
-   2.26,
-   3.12,
+   2.14,
+   3.4,
    "You're just slow!"
   ],
   [
    "ZERO",
-   11.56,
-   14.14,
+   10.98,
+   14.34,
    "Okay, okay. You win. Again."
   ],
   [
    "ELLIE",
-   3.76,
-   5.52,
+   3.74,
+   5.68,
    "There. Now you're cute."
   ],
   [
    "ZERO",
    14.6,
-   15.82,
+   16.0,
    "I was already cute."
   ],
   [
    "ELLIE",
-   6.22,
-   8.92,
+   6.1,
+   9.1,
    "You got me strawberry. You hate strawberry."
   ],
   [
    "ZERO",
    16.32,
-   17.9,
+   18.0,
    "Yeah. But you don't."
   ],
   [
    "ELLIE",
    9.6,
-   12.64,
+   12.58,
    "If I ever move away... will you still call me?"
   ],
   [
    "ZERO",
    18.34,
-   18.94,
+   19.08,
    "Every day."
   ],
   [
    "ELLIE",
-   13.08,
-   15.06,
+   13.02,
+   15.12,
    "Photo! Same pose as last year."
   ],
   [
    "ZERO",
-   19.48,
-   21.16,
+   19.32,
+   21.3,
    "Same pose. Every year."
   ],
   [
    "ELLIE",
-   15.56,
-   16.64,
+   15.52,
+   16.7,
    "Same time next year?"
   ],
   [
    "ZERO",
-   21.7,
-   22.64,
+   21.58,
+   22.72,
    "Same time next year."
   ],
   [
@@ -131,8 +131,8 @@
   ],
   [
    "ELLIE",
-   17.06,
-   19.04,
+   17.16,
+   19.12,
    "But everything I have is here."
   ],
   [
@@ -143,44 +143,44 @@
   ],
   [
    "ELLIE",
-   19.98,
-   21.86,
+   19.56,
+   22.1,
    "Zero... I have to tell you something."
   ],
   [
    "ELLIE",
-   22.5,
-   29.48,
+   22.54,
+   29.64,
    "My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it."
   ],
   [
    "ELLIE",
-   29.48,
-   31.64,
+   30.02,
+   31.52,
    "And he wants me to come with him."
   ],
   [
    "ZERO",
-   23.46,
-   24.44,
+   23.12,
+   24.72,
    "Wait... that means?"
   ],
   [
    "ELLIE",
-   32.08,
-   37.66,
+   31.96,
+   37.72,
    "We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late."
   ],
   [
    "ELLIE",
-   38.92,
+   38.8,
    41.62,
    "And keep my bracelet. So you don't forget me."
   ],
   [
    "ZERO",
-   25.02,
-   27.76,
+   25.08,
+   28.08,
    "I could never. I'll be there. I promise."
   ],
   [
@@ -191,199 +191,199 @@
   ],
   [
    "ZERO",
-   27.76,
-   29.34,
+   28.36,
+   29.5,
    "...One quick pose."
   ],
   [
    "ZERO",
-   29.88,
-   31.24,
+   29.7,
+   31.64,
    "No, no, no... the sunset!"
   ],
   [
    "ELLIE",
-   42.06,
-   42.72,
+   42.28,
+   43.06,
    "You promised."
   ],
   [
    "ZERO_S",
    0.0,
-   4.62,
-   "It was just the sunset. Like, it was just the sunset."
+   2.75,
+   "I mean... it was just a sunset."
   ],
   [
    "ELLIE",
    43.38,
-   45.1,
+   45.22,
    "It was our LAST sunset."
   ],
   [
    "ELLIE",
-   45.7,
-   47.24,
+   45.76,
+   47.34,
    "It's three AM here!"
   ],
   [
    "ZERO",
    33.64,
-   34.7,
+   34.8,
    "Then why'd you pick up?"
   ],
   [
    "ELLIE",
-   47.8,
-   48.5,
+   47.66,
+   48.42,
    "...Shut up."
   ],
   [
    "ZERO",
    35.12,
-   37.58,
+   37.68,
    "Look. Your sunset. I'm on time."
   ],
   [
    "ELLIE",
-   48.86,
-   50.02,
+   48.84,
+   50.16,
    "You're so dumb."
   ],
   [
    "ZERO",
    38.02,
-   39.16,
+   39.34,
    "I MISS YOU, ELLIE!"
   ],
   [
    "ELLIE",
-   51.08,
-   52.76,
+   50.52,
+   52.92,
    "Zero! The whole town heard that!"
   ],
   [
    "ZERO",
-   39.84,
-   40.4,
+   39.48,
+   40.72,
    "Good!"
   ],
   [
    "ELLIE",
-   52.76,
-   54.66,
+   53.18,
+   54.88,
    "Sorry! Class. Tonight?"
   ],
   [
    "ZERO",
-   41.02,
-   43.02,
+   40.98,
+   43.22,
    "Sorry, work ran late. Tomorrow?"
   ],
   [
    "ELLIE",
-   55.22,
-   55.46,
+   55.18,
+   55.76,
    "Tomorrow."
   ],
   [
    "ZERO",
-   43.58,
-   44.4,
+   43.5,
+   44.5,
    "Five years later."
   ],
   [
    "ZERO",
-   44.8,
-   46.08,
+   44.78,
+   46.4,
    "She wants to get back together..."
   ],
   [
    "ZERO",
-   46.94,
-   49.52,
+   46.64,
+   49.76,
    "I'm coming an hour early. Just in case."
   ],
   [
    "ELLIE",
-   56.3,
-   58.04,
+   56.16,
+   58.26,
    "Zero. You're... on time."
   ],
   [
    "ZERO",
    50.1,
-   50.54,
+   50.76,
    "I learned."
   ],
   [
    "ELLIE",
-   58.54,
-   60.36,
+   58.64,
+   60.42,
    "I wanted you to have the first one."
   ],
   [
    "ZERO",
-   51.34,
-   51.82,
+   51.04,
+   52.12,
    "Ellie and Theo...?"
   ],
   [
    "ELLIE",
    60.86,
-   62.94,
+   63.04,
    "He's really kind. Will you come?"
   ],
   [
    "ZERO",
-   52.44,
-   53.78,
+   52.36,
+   53.76,
    "...I wouldn't miss it."
   ],
   [
    "ZERO",
    53.78,
-   55.86,
+   56.08,
    "She looked at me. And smiled."
   ],
   [
    "ZERO",
-   56.46,
-   59.06,
+   56.38,
+   59.18,
    "Sometimes I wonder... what if I was on time?"
   ],
   [
    "ELLIE",
-   63.46,
+   63.4,
    63.94,
    "You came."
   ],
   [
    "ZERO",
    59.44,
-   60.5,
+   60.6,
    "I'll always come."
   ],
   [
    "ZERO",
-   60.84,
-   62.92,
+   60.88,
+   63.02,
    "For a second... it was summer again."
   ],
   [
    "ZERO",
-   63.24,
-   64.52,
+   63.26,
+   64.7,
    "So I smiled back."
   ],
   [
    "ZERO",
-   64.96,
-   67.7,
+   64.98,
+   67.78,
    "And my aura went higher than it has ever gone."
   ],
   [
    "ZERO",
-   68.16,
+   68.1,
    71.04,
    "Turns out, being happy for someone... counts too."
   ],

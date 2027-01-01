@@ -284,13 +284,13 @@ def main():
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{AHH - X:.3f}", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
          f"aresample=48000,atrim=0:{D - t0:.3f},afade=t=in:d={X * 0.8:.2f},afade=t=out:st={max(0, D - t0 - 3):.3f}:d=3,"
          f"adelay={int(t0 * 1000)}|{int(t0 * 1000)}", "-ac", "2", sl])
-    # when Sailor Song runs out, crossfade (2 s) into the heavenly piano until the end - no TEMPOREX there
+    # when Sailor Song runs out, crossfade (2 s) into Sailor Song again from the top (user: just repeat the song)
     song_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                      ROOT / "output/music/sailor_song.mp3"], capture_output=True, text=True).stdout)
     p_at = t0 + song_len - (AHH - X) - 2.0
     pn = CD / "m_piano.wav"
     if p_at < D:
-        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3", "-af",
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
              f"aresample=48000,atrim=0:{D - p_at:.3f},afade=t=in:d=2,afade=t=out:st={max(0, D - p_at - 3):.3f}:d=3,"
              f"adelay={int(p_at * 1000)}|{int(p_at * 1000)}", "-ac", "2", pn])
     gain = "1"
