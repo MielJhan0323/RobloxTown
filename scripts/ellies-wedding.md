@@ -2,11 +2,11 @@
 
 Rule: In this town, your aura decides how strong you are.
 Sequel to `aura-drop` and `new-year-dad`. Same rule, same yellow aura numbers - quiet and bittersweet this time.
-Length: ~2:00, 64 shots (longer than the others so the story can breathe, but cuts stay ~1.5-2.5 s so the pace never dies).
+Length: ~2:00, 65 shots (longer than the others so the story can breathe, but cuts stay ~1.5-2.5 s so the pace never dies).
 
 ## The idea
 - **Told in scene, not narrated (user rule for this one):** the characters talk to each other. Zero narrates ONLY
-  (1) the opening rule + "Because every summer... was with her.", (2) "Ten years later." and (3) the ending over the pans, the montage and the orbit.
+  (1) the opening rule, plus "Because every summer... was with her." right after his first line in scene, (2) "Ten years later." and (3) the ending over the pans, the montage and the orbit.
 - **The highlight viewers remember = SUMMER AT THE BEACH.** Every summer, same beach, same pier, same sunset, one photo.
   Their summer outfits are the "fit" of the relationship - shown again and again so the viewer links them to "Zero + Ellie".
 - **What broke them:** a stupid mistake. On the last night before she moves, Ellie asks him to meet at the pier at
@@ -62,9 +62,9 @@ Props that repeat: **the pier photo** (a polaroid of them in summer fits at suns
 
 ZERO (N): In this town, your aura decides how strong you are.
 ZERO (N): Mine was always highest in the summer.
-ZERO (N): Because every summer... was with her.
 ELLIE: Race you to the water!
 ZERO: Hey! You started early!
+ZERO (N): Because every summer... was with her.
 ELLIE: You're just slow!
 ZERO: Okay, okay. You win. Again.
 ELLIE: There. Now you're cute.
@@ -111,7 +111,8 @@ ZERO (N): Turns out, being happy for someone... counts too.
 
 | Line | Who | Tag |
 |---|---|---|
-| In this town... / highest in the summer / Because every summer... was with her. | Zero (N) | [warm, nostalgic], soft smile on "her" |
+| In this town... / highest in the summer | Zero (N) | [warm, nostalgic] |
+| Because every summer... was with her. | Zero (N) | [warm, nostalgic], soft smile on "her" |
 | Race you to the water! / You're just slow! | Ellie | [laughing, excited] |
 | Hey! You started early! / Okay, okay. You win. Again. | Zero | [laughing, out of breath] |
 | There. Now you're cute. | Ellie | [playful, teasing] |
@@ -152,72 +153,73 @@ ZERO (N): Turns out, being happy for someone... counts too.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | (N) In this town, your aura decides how strong you are. | Pier, sunset | Zero (SUMMER) | sits at the end of the pier, back to us, aura number over head | slow drone in over the water | aura number | golden | - | waves | 2.4 |
 | 2 | (N) Mine was always highest in the summer. | Beach | Zero (SUMMER) | number ticking up as he looks at the sea | push-in on the number | - | golden | sparkle | soft ding | 2.0 |
-| 3 | (N) Because every summer... | Beach | - | straw hat blowing across the sand | low, tracking the hat | straw hat | golden | - | wind | 1.2 |
-| 4 | (N) ...was with her. | Beach | Ellie (SUMMER) | catches the hat, turns to camera, big smile | close, slow push | straw hat | golden | sparkle | - | 1.2 |
+| 3 | (silent) | Beach | - | straw hat blowing across the sand | low, tracking the hat | straw hat | golden | - | wind | 1.2 |
+| 4 | (silent) | Beach | Ellie (SUMMER) | catches the hat, turns to camera, big smile | close, slow push | straw hat | golden | sparkle | - | 1.2 |
 | 5 | Race you to the water! | Beach | Ellie | already sprinting, looking back laughing | POV (Zero's eyes) chasing her | - | bright | - | footsteps in sand | 1.4 |
 | 6 | Hey! You started early! | Beach | Zero | running, laughing | medium tracking | - | bright | - | - | 1.2 |
-| 7 | You're just slow! | Water | Ellie | splashes in first, arms up | wide | - | bright | - | splash | 1.2 |
-| 8 | Okay, okay. You win. Again. | Water | Zero | arrives second, gets splashed in the face | close | - | bright | - | splash, laugh | 1.6 |
-| 9 | There. Now you're cute. | Beach | Ellie, Zero | puts her straw hat on his head | POV: her hands + hat coming at camera, then her grin | straw hat | golden | - | - | 1.8 |
-| 10 | I was already cute. | Beach | Zero | blushing under the hat, arms crossed | close | straw hat | golden | - | - | 1.4 |
-| 11 | (silent) | Beach | both | "Z + E" written in the sand | top-down insert | stick | golden | - | waves | 1.0 |
-| 12 | Photo! Same pose as last year. | Pier end, sunset | Ellie | holds the phone up, pulls him in | POV phone screen, both in frame | phone | sunset | - | - | 1.8 |
-| 13 | Same pose. Every year. | Pier end | both | same peace-sign pose | POV phone | phone | sunset | flash | camera click | 1.4 |
-| 14 | (silent) | - | - | the polaroid: them at sunset, summer fits | insert, slow push | polaroid | sunset | - | - | 1.0 |
-| 15 | Same time next year? | Pier end | Ellie | head on his shoulder, looking up | close | - | sunset | - | waves | 1.4 |
-| 16 | Same time next year. | Pier end | Zero | nods, smiling at the sea | close | - | sunset | - | waves | 1.4 |
-| 17 | Pack your things, Ellie. We move across the ocean on Sunday. | Ellie's front yard | Aura Lord (EVERYDAY) | holding a moving box, gentle but firm | low angle | boxes, van | dusk | - | - | 2.8 |
-| 18 | Sunday?! | Front yard | Ellie (EVERYDAY) | drops her bag | punch-in | bag | dusk | - | thud (soft) | 0.9 |
-| 19 | Meet me at the pier. Sunset. Don't be late. | Front yard | Ellie, Zero (EVERYDAY) | Ellie holds his sleeve, serious | POV (Zero's eyes) on Ellie | - | dusk | - | - | 2.4 |
-| 20 | I'll be there. I promise. | Front yard | Zero | hand on heart | close | - | dusk | - | - | 1.6 |
-| 21 | Zero! Pose-off! Right now! | Square | Kid + 2 kids | pointing at him, posing | medium | - | bright | - | crowd (far) | 1.6 |
-| 22 | ...One quick pose. | Square | Zero | smirks, cracks knuckles | close | - | bright | flash | TEMPOREX faint | 1.2 |
-| 23 | (silent) | Square | Zero vs kids | pose, pose, pose, crowd cheering | quick cuts | aura | bright | flash | impacts (soft) | 1.6 |
-| 24 | No, no, no... the sunset! | Square | Zero | sees the clock tower past sunset, face drops | POV up at the clock, then his face | clock | cool | - | record scratch | 1.8 |
-| 25 | Ellie! I'm here! | Pier, night | Zero | running onto the pier, sky dark blue | POV running down the pier toward her | lamp on | night | - | footsteps on wood | 1.8 |
-| 26 | You promised. | Pier end | Ellie (EVERYDAY) | sitting alone, turns, eyes wet | POV close on her | - | night | - | waves only (music out) | 1.2 |
-| 27 | It's just a sunset! | Pier end | Zero | arms out, frustrated | medium | - | night | - | - | 1.2 |
-| 28 | It was OUR sunset. | Pier end | Ellie | stands, crying | close | - | night | - | - | 1.4 |
-| 29 | Goodbye, Zero. | Pier end | Ellie | walks past him and away | POV: she walks past the camera | - | night | - | footsteps | 1.6 |
-| 30 | (silent) | Street | van | van drives away at dawn | wide, static | van | grey | - | car pulling away | 1.6 |
-| 31 | (silent) | Zero's window | Zero | watches from behind the curtain, lets it fall | over-shoulder through window | curtain | grey | - | - | 1.6 |
-| 32 | (silent text) "miss u already!!" | Bench | - | phone, many bubbles | POV phone | phone | autumn | - | ping x3 | 1.2 |
-| 33 | (silent text) "hey" | Bench | - | fewer bubbles, leaves falling | POV phone | phone | autumn | - | ping | 1.0 |
-| 34 | (silent text) "happy birthday" | Bench | - | one bubble, snow on the screen | POV phone | phone | winter | - | soft ping | 1.4 |
-| 35 | (silent) | Bench | Zero | aura ticks down 10,000,000 -> 1,200 as seasons flick past | slow pull-out | aura number | grey | - | soft tick down | 2.4 |
-| 36 | (N) Ten years later. | Bench | Zero (10 YEARS) | phone lights up next to him | close on phone | phone | day | - | buzz | 1.6 |
-| 37 | I'm back. Can we meet? At the pier? | Bench | - | text from "Ellie 💜" (Ellie's voice reads it) | POV phone push-in | phone | day | - | ping | 2.2 |
-| 38 | She wants to get back together... | Bench | Zero | huge grin, number +1,000 | punch-in | aura number | bright | - | ding | 1.8 |
-| 39 | I'm coming an hour early. Just in case. | Flower stand | Zero | grabs the biggest bouquet, fixes hair in the shop window | medium, then reflection | bouquet | bright | - | ding | 2.2 |
-| 40 | (silent) | Pier | Zero (10 YEARS) | waiting at the end of the pier, checks watch | wide | bouquet, watch | sunset | - | waves | 1.4 |
-| 41 | Zero. You're... on time. | Pier | Ellie (10 YEARS) | walks up, surprised smile | POV: she walks toward the camera | - | sunset | - | - | 1.8 |
-| 42 | I learned. | Pier | Zero | small sad smile | close | bouquet | sunset | - | - | 1.0 |
-| 43 | I wanted you to have the first one. | Pier | Ellie | holds out a white envelope | POV close on her hands | envelope | sunset | - | - | 2.0 |
-| 44 | "Ellie and Theo"...? | Pier | - | card "Ellie & Theo - please join us" in his hands | POV extreme close, slow push; music out | invitation | sunset | - | silence | 2.0 |
-| 45 | He's really kind. Will you come? | Pier | Ellie | nervous small smile | POV close | - | sunset | - | - | 2.2 |
-| 46 | ...I wouldn't miss it. | Pier | Zero | eyes wet, real smile | slow push-in; music back | bouquet | sunset | - | - | 2.0 |
-| 47 | (silent) | Wedding garden | Zero (WEDDING) | sits down at table 9, all the way at the back | wide from behind, card "9" | table card | soft day | - | birds | 1.8 |
-| 48 | (silent) | Aisle | Ellie (WEDDING), Aura Lord | walks in with her dad (he's crying) | slow push down the aisle | veil, bouquet | soft day | sparkle | - | 2.2 |
-| 49 | (N) She looked at me. | Aisle | Ellie | turns her head to the back | close | - | soft day | - | - | 1.2 |
-| 50 | (N) And smiled. | Aisle | Ellie | soft smile | extreme close | - | soft day | - | - | 1.0 |
-| 51 | (silent) | Garden | Zero <-> Ellie | they smile at each other | slow pan Ellie -> Zero -> Ellie -> Zero | - | soft day | - | - | 2.2 |
-| 52 | (silent) | Table 9 | Zero | still smiling | push into his eye, fill the frame | - | soft day | flash white | heartbeat, whoosh | 1.2 |
-| 53 | MONTAGE | beach | SUMMER | the race into the water | quick | - | golden, soft glow | film grain | piano up | 1.0 |
-| 54 | MONTAGE | beach | SUMMER | hat on his head, he blushes | quick | hat | golden | - | - | 1.0 |
-| 55 | MONTAGE | pier | SUMMER | the polaroid | quick | polaroid | golden | - | - | 0.9 |
-| 56 | MONTAGE | rooftop | EVERYDAY | pose battle together (Aura Drop) | quick | - | golden | - | - | 0.9 |
-| 57 | MONTAGE | rooftop | - | New Year fireworks, dad's bear hug | quick | fireworks | golden | - | - | 0.9 |
-| 58 | MONTAGE | pier, night | EVERYDAY | Ellie walking past him, crying (same angle as #29, faded) | quick | - | night | - | waves | 1.2 |
-| 59 | (N) Sometimes I wonder... what if I was on time? | Square -> pier | Zero (EVERYDAY) | walks AWAY from the pose-off, runs to the pier | fast tracking | - | golden | rewind flash | rewind | 2.6 |
-| 60 | You came. | Pier end, SUNSET | Ellie (SUMMER) | turns, happy tears, sun still up | POV close | hat | sunset | sparkle | waves | 1.4 |
-| 61 | I'll always come. | Pier end | Zero (SUMMER) | sits next to her; she puts the hat on him; photo | two-shot, then POV phone | hat, phone | sunset | flash | camera click | 2.2 |
-| 62 | (ORBIT) (N) For a second... it was summer again. | Wedding aisle | Ellie (WEDDING), Zero side | camera orbits clockwise from Ellie-in-dress + Zero's side; when it passes BEHIND Zero (frame covered) both switch to SUMMER fits and the background becomes the pier at sunset; keep orbiting | 360 orbit, one take, slow | hat appears on Ellie | wedding -> sunset | - | piano swell | 5.0 |
-| 63 | (N) So I smiled back. / And my aura went higher than it has ever gone. | Garden | Zero (WEDDING) | back in the suit, smiles and claps; his number climbs past 10,000,000; Ellie at the arch with Theo far away | close, then slow pull-out | glass, aura number | soft day | sparkle | rising chime | 4.0 |
-| 64 | (N) Turns out, being happy for someone... counts too. | Table 9 | - | the old summer polaroid on the table next to the "9" card | slow push, fade to white | polaroid | soft day | fade | - | 3.2 |
+| 7 | (N) Because every summer... was with her. | Beach | Ellie (SUMMER) | running ahead in slow motion, laughing back at him, hat ribbon flying, sun behind her | POV (Zero's eyes), slow-mo, soft glow | straw hat | golden | sparkle | music swells, waves | 2.2 |
+| 8 | You're just slow! | Water | Ellie | splashes in first, arms up | wide | - | bright | - | splash | 1.2 |
+| 9 | Okay, okay. You win. Again. | Water | Zero | arrives second, gets splashed in the face | close | - | bright | - | splash, laugh | 1.6 |
+| 10 | There. Now you're cute. | Beach | Ellie, Zero | puts her straw hat on his head | POV: her hands + hat coming at camera, then her grin | straw hat | golden | - | - | 1.8 |
+| 11 | I was already cute. | Beach | Zero | blushing under the hat, arms crossed | close | straw hat | golden | - | - | 1.4 |
+| 12 | (silent) | Beach | both | "Z + E" written in the sand | top-down insert | stick | golden | - | waves | 1.0 |
+| 13 | Photo! Same pose as last year. | Pier end, sunset | Ellie | holds the phone up, pulls him in | POV phone screen, both in frame | phone | sunset | - | - | 1.8 |
+| 14 | Same pose. Every year. | Pier end | both | same peace-sign pose | POV phone | phone | sunset | flash | camera click | 1.4 |
+| 15 | (silent) | - | - | the polaroid: them at sunset, summer fits | insert, slow push | polaroid | sunset | - | - | 1.0 |
+| 16 | Same time next year? | Pier end | Ellie | head on his shoulder, looking up | close | - | sunset | - | waves | 1.4 |
+| 17 | Same time next year. | Pier end | Zero | nods, smiling at the sea | close | - | sunset | - | waves | 1.4 |
+| 18 | Pack your things, Ellie. We move across the ocean on Sunday. | Ellie's front yard | Aura Lord (EVERYDAY) | holding a moving box, gentle but firm | low angle | boxes, van | dusk | - | - | 2.8 |
+| 19 | Sunday?! | Front yard | Ellie (EVERYDAY) | drops her bag | punch-in | bag | dusk | - | thud (soft) | 0.9 |
+| 20 | Meet me at the pier. Sunset. Don't be late. | Front yard | Ellie, Zero (EVERYDAY) | Ellie holds his sleeve, serious | POV (Zero's eyes) on Ellie | - | dusk | - | - | 2.4 |
+| 21 | I'll be there. I promise. | Front yard | Zero | hand on heart | close | - | dusk | - | - | 1.6 |
+| 22 | Zero! Pose-off! Right now! | Square | Kid + 2 kids | pointing at him, posing | medium | - | bright | - | crowd (far) | 1.6 |
+| 23 | ...One quick pose. | Square | Zero | smirks, cracks knuckles | close | - | bright | flash | TEMPOREX faint | 1.2 |
+| 24 | (silent) | Square | Zero vs kids | pose, pose, pose, crowd cheering | quick cuts | aura | bright | flash | impacts (soft) | 1.6 |
+| 25 | No, no, no... the sunset! | Square | Zero | sees the clock tower past sunset, face drops | POV up at the clock, then his face | clock | cool | - | record scratch | 1.8 |
+| 26 | Ellie! I'm here! | Pier, night | Zero | running onto the pier, sky dark blue | POV running down the pier toward her | lamp on | night | - | footsteps on wood | 1.8 |
+| 27 | You promised. | Pier end | Ellie (EVERYDAY) | sitting alone, turns, eyes wet | POV close on her | - | night | - | waves only (music out) | 1.2 |
+| 28 | It's just a sunset! | Pier end | Zero | arms out, frustrated | medium | - | night | - | - | 1.2 |
+| 29 | It was OUR sunset. | Pier end | Ellie | stands, crying | close | - | night | - | - | 1.4 |
+| 30 | Goodbye, Zero. | Pier end | Ellie | walks past him and away | POV: she walks past the camera | - | night | - | footsteps | 1.6 |
+| 31 | (silent) | Street | van | van drives away at dawn | wide, static | van | grey | - | car pulling away | 1.6 |
+| 32 | (silent) | Zero's window | Zero | watches from behind the curtain, lets it fall | over-shoulder through window | curtain | grey | - | - | 1.6 |
+| 33 | (silent text) "miss u already!!" | Bench | - | phone, many bubbles | POV phone | phone | autumn | - | ping x3 | 1.2 |
+| 34 | (silent text) "hey" | Bench | - | fewer bubbles, leaves falling | POV phone | phone | autumn | - | ping | 1.0 |
+| 35 | (silent text) "happy birthday" | Bench | - | one bubble, snow on the screen | POV phone | phone | winter | - | soft ping | 1.4 |
+| 36 | (silent) | Bench | Zero | aura ticks down 10,000,000 -> 1,200 as seasons flick past | slow pull-out | aura number | grey | - | soft tick down | 2.4 |
+| 37 | (N) Ten years later. | Bench | Zero (10 YEARS) | phone lights up next to him | close on phone | phone | day | - | buzz | 1.6 |
+| 38 | I'm back. Can we meet? At the pier? | Bench | - | text from "Ellie 💜" (Ellie's voice reads it) | POV phone push-in | phone | day | - | ping | 2.2 |
+| 39 | She wants to get back together... | Bench | Zero | huge grin, number +1,000 | punch-in | aura number | bright | - | ding | 1.8 |
+| 40 | I'm coming an hour early. Just in case. | Flower stand | Zero | grabs the biggest bouquet, fixes hair in the shop window | medium, then reflection | bouquet | bright | - | ding | 2.2 |
+| 41 | (silent) | Pier | Zero (10 YEARS) | waiting at the end of the pier, checks watch | wide | bouquet, watch | sunset | - | waves | 1.4 |
+| 42 | Zero. You're... on time. | Pier | Ellie (10 YEARS) | walks up, surprised smile | POV: she walks toward the camera | - | sunset | - | - | 1.8 |
+| 43 | I learned. | Pier | Zero | small sad smile | close | bouquet | sunset | - | - | 1.0 |
+| 44 | I wanted you to have the first one. | Pier | Ellie | holds out a white envelope | POV close on her hands | envelope | sunset | - | - | 2.0 |
+| 45 | "Ellie and Theo"...? | Pier | - | card "Ellie & Theo - please join us" in his hands | POV extreme close, slow push; music out | invitation | sunset | - | silence | 2.0 |
+| 46 | He's really kind. Will you come? | Pier | Ellie | nervous small smile | POV close | - | sunset | - | - | 2.2 |
+| 47 | ...I wouldn't miss it. | Pier | Zero | eyes wet, real smile | slow push-in; music back | bouquet | sunset | - | - | 2.0 |
+| 48 | (silent) | Wedding garden | Zero (WEDDING) | sits down at table 9, all the way at the back | wide from behind, card "9" | table card | soft day | - | birds | 1.8 |
+| 49 | (silent) | Aisle | Ellie (WEDDING), Aura Lord | walks in with her dad (he's crying) | slow push down the aisle | veil, bouquet | soft day | sparkle | - | 2.2 |
+| 50 | (N) She looked at me. | Aisle | Ellie | turns her head to the back | close | - | soft day | - | - | 1.2 |
+| 51 | (N) And smiled. | Aisle | Ellie | soft smile | extreme close | - | soft day | - | - | 1.0 |
+| 52 | (silent) | Garden | Zero <-> Ellie | they smile at each other | slow pan Ellie -> Zero -> Ellie -> Zero | - | soft day | - | - | 2.2 |
+| 53 | (silent) | Table 9 | Zero | still smiling | push into his eye, fill the frame | - | soft day | flash white | heartbeat, whoosh | 1.2 |
+| 54 | MONTAGE | beach | SUMMER | the race into the water | quick | - | golden, soft glow | film grain | piano up | 1.0 |
+| 55 | MONTAGE | beach | SUMMER | hat on his head, he blushes | quick | hat | golden | - | - | 1.0 |
+| 56 | MONTAGE | pier | SUMMER | the polaroid | quick | polaroid | golden | - | - | 0.9 |
+| 57 | MONTAGE | rooftop | EVERYDAY | pose battle together (Aura Drop) | quick | - | golden | - | - | 0.9 |
+| 58 | MONTAGE | rooftop | - | New Year fireworks, dad's bear hug | quick | fireworks | golden | - | - | 0.9 |
+| 59 | MONTAGE | pier, night | EVERYDAY | Ellie walking past him, crying (same angle as #30, faded) | quick | - | night | - | waves | 1.2 |
+| 60 | (N) Sometimes I wonder... what if I was on time? | Square -> pier | Zero (EVERYDAY) | walks AWAY from the pose-off, runs to the pier | fast tracking | - | golden | rewind flash | rewind | 2.6 |
+| 61 | You came. | Pier end, SUNSET | Ellie (SUMMER) | turns, happy tears, sun still up | POV close | hat | sunset | sparkle | waves | 1.4 |
+| 62 | I'll always come. | Pier end | Zero (SUMMER) | sits next to her; she puts the hat on him; photo | two-shot, then POV phone | hat, phone | sunset | flash | camera click | 2.2 |
+| 63 | (ORBIT) (N) For a second... it was summer again. | Wedding aisle | Ellie (WEDDING), Zero side | camera orbits clockwise from Ellie-in-dress + Zero's side; when it passes BEHIND Zero (frame covered) both switch to SUMMER fits and the background becomes the pier at sunset; keep orbiting | 360 orbit, one take, slow | hat appears on Ellie | wedding -> sunset | - | piano swell | 5.0 |
+| 64 | (N) So I smiled back. / And my aura went higher than it has ever gone. | Garden | Zero (WEDDING) | back in the suit, smiles and claps; his number climbs past 10,000,000; Ellie at the arch with Theo far away | close, then slow pull-out | glass, aura number | soft day | sparkle | rising chime | 4.0 |
+| 65 | (N) Turns out, being happy for someone... counts too. | Table 9 | - | the old summer polaroid on the table next to the "9" card | slow push, fade to white | polaroid | soft day | fade | - | 3.2 |
 
 ## ElevenLabs prompt
 
-ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. Because every summer... was with her. [laughing, out of breath] Hey! You started early! Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [warm] Same pose. Every year. [soft, happy] Same time next year. [sincere] I'll be there. I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [out of breath, shouting] Ellie! I'm here! [frustrated, defensive, loud] It's just a sunset! [calm, casual] Ten years later. [excited, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
+ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. [laughing, out of breath] Hey! You started early! [warm, nostalgic] Because every summer... was with her. [laughing, out of breath] Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [warm] Same pose. Every year. [soft, happy] Same time next year. [sincere] I'll be there. I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [out of breath, shouting] Ellie! I'm here! [frustrated, defensive, loud] It's just a sunset! [calm, casual] Ten years later. [excited, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
 
 ELLIE: [laughing, excited] Race you to the water! You're just slow! [playful, teasing] There. Now you're cute. [happy] Photo! Same pose as last year. [soft, happy] Same time next year? [shocked, upset] Sunday?! [soft, serious] Meet me at the pier. Sunset. Don't be late. [hurt, shaky] You promised. [crying, angry] It was OUR sunset. [quiet, broken] Goodbye, Zero. [nervous, soft] I'm back. Can we meet? At the pier? [surprised, warm] Zero. You're... on time. [nervous, gentle] I wanted you to have the first one. [gentle, hopeful] He's really kind. Will you come? [happy, emotional] You came.
 
