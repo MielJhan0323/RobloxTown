@@ -64,88 +64,88 @@ Props that repeat: **the pier polaroid** (one per summer), **the straw hat**, **
 
 ## Narration / dialogue
 
-(N) = narration. Everything else is said in the scene.
+(N) = narration. Everything else is said in the scene.  
 
 ### 1. US
-ZERO (N): In this town, your aura decides how strong you are.
-ZERO (N): Mine was always highest in the summer.
-ELLIE: Race you to the water!
-ZERO: Hey! You started early!
-ZERO (N): Because every summer... was with her.
-ELLIE: You're just slow!
-ZERO: Okay, okay. You win. Again.
-ELLIE: There. Now you're cute.
-ZERO: I was already cute.
-ELLIE: You got me strawberry. You hate strawberry.
-ZERO: Yeah. But you don't.
-ELLIE: If I ever move away... will you still call me?
-ZERO: Every day.
-ELLIE: Photo! Same pose as last year.
-ZERO: Same pose. Every year.
-ELLIE: Same time next year?
-ZERO: Same time next year.
+ZERO (N): In this town, your aura decides how strong you are.  
+ZERO (N): Mine was always highest in the summer.  
+ELLIE: Race you to the water!  
+ZERO: Hey! You started early!  
+ZERO (N): Because every summer... was with her.  
+ELLIE: You're just slow!  
+ZERO: Okay, okay. You win. Again.  
+ELLIE: There. Now you're cute.  
+ZERO: I was already cute.  
+ELLIE: You got me strawberry. You hate strawberry.  
+ZERO: Yeah. But you don't.  
+ELLIE: If I ever move away... will you still call me?  
+ZERO: Every day.  
+ELLIE: Photo! Same pose as last year.  
+ZERO: Same pose. Every year.  
+ELLIE: Same time next year?  
+ZERO: Same time next year.  
 
 ### 2. FALLING APART
-AURA LORD: Ellie. The town across the ocean lost its guardian.
-AURA LORD: Nobody else is strong enough to protect it. We leave on Sunday.
-ELLIE: But everything I have is here.
-AURA LORD: I know. I'm sorry, sweetheart.
-(no words: Ellie crying in her room at night, her dad peeks in)
-ELLIE: Zero... I have to tell you something.
-ELLIE: My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it.
-ELLIE: And he wants me to come with him.
-ZERO: Wait... that means?
-(Ellie nods - ZERO'S POV from here)
-ELLIE: We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late.
-ELLIE: And keep my bracelet. So you don't forget me.
-(back to normal camera)
-ZERO: I could never. I'll be there. I promise.
-KID: Zero! Pose-off! Right now!
-ZERO: ...One quick pose.
-ZERO: No, no, no... the sunset!
-ELLIE: You promised.
-ZERO: It's just a sunset!
-ELLIE: It was our LAST sunset.
-(dawn, the van is packed - no words)
+AURA LORD: Ellie. The town across the ocean lost its guardian.  
+AURA LORD: Nobody else is strong enough to protect it. We leave on Sunday.  
+ELLIE: But everything I have is here.  
+AURA LORD: I know. I'm sorry, sweetheart.  
+(no words: Ellie crying in her room at night, her dad peeks in)  
+ELLIE: Zero... I have to tell you something.  
+ELLIE: My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it.  
+ELLIE: And he wants me to come with him.  
+ZERO: Wait... that means?  
+(Ellie nods - ZERO'S POV from here)  
+ELLIE: We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late.  
+ELLIE: And keep my bracelet. So you don't forget me.  
+(back to normal camera)  
+ZERO: I could never. I'll be there. I promise.  
+KID: Zero! Pose-off! Right now!  
+ZERO: ...One quick pose.  
+ZERO: No, no, no... the sunset!  
+ELLIE: You promised.  
+ZERO: It's just a sunset!  
+ELLIE: It was our LAST sunset.  
+(dawn, the van is packed - no words)  
 
 ### 3. TIME APART
-(text on screen) Ellie 💜: landed. still mad at you.
-(text on screen) Ellie 💜: ...call me?
-ELLIE: It's three AM here!
-ZERO: Then why'd you pick up?
-ELLIE: ...Shut up.
-ZERO: Look. Your sunset. I'm on time.
-ELLIE: You're so dumb.
-ZERO: I MISS YOU, ELLIE!
-ELLIE: Zero! The whole town heard that!
-ZERO: Good!
-ELLIE: Sorry! Class. Tonight?
-ZERO: Sorry, work ran late. Tomorrow?
-ELLIE: Tomorrow.
-(no words: missed calls, shorter calls, just birthdays, his aura drops)
-ZERO (N): Five years later.
+(text on screen) Ellie 💜: landed. still mad at you.  
+(text on screen) Ellie 💜: ...call me?  
+ELLIE: It's three AM here!  
+ZERO: Then why'd you pick up?  
+ELLIE: ...Shut up.  
+ZERO: Look. Your sunset. I'm on time.  
+ELLIE: You're so dumb.  
+ZERO: I MISS YOU, ELLIE!  
+ELLIE: Zero! The whole town heard that!  
+ZERO: Good!  
+ELLIE: Sorry! Class. Tonight?  
+ZERO: Sorry, work ran late. Tomorrow?  
+ELLIE: Tomorrow.  
+(no words: missed calls, shorter calls, just birthdays, his aura drops)  
+ZERO (N): Five years later.  
 
 ### 4. REUNION / REVEAL
-(text on screen) Ellie 💜: I'm back. Coffee? Our cafe?
-ZERO: She wants to get back together...
-ZERO: I'm coming an hour early. Just in case.
-ELLIE: Zero. You're... on time.
-ZERO: I learned.
-ELLIE: I wanted you to have the first one.
-ZERO: "Ellie and Theo"...?
-ELLIE: He's really kind. Will you come?
-ZERO: ...I wouldn't miss it.
+(text on screen) Ellie 💜: I'm back. Coffee? Our cafe?  
+ZERO: She wants to get back together...  
+ZERO: I'm coming an hour early. Just in case.  
+ELLIE: Zero. You're... on time.  
+ZERO: I learned.  
+ELLIE: I wanted you to have the first one.  
+ZERO: "Ellie and Theo"...?  
+ELLIE: He's really kind. Will you come?  
+ZERO: ...I wouldn't miss it.  
 
 ### 5. THE WEDDING
-ZERO (N): She looked at me. And smiled.
-(montage - no voice)
-ZERO (N): Sometimes I wonder... what if I was on time?
-ELLIE (what-if): You came.
-ZERO (what-if): I'll always come.
-ZERO (N): For a second... it was summer again.
-ZERO (N): So I smiled back.
-ZERO (N): And my aura went higher than it has ever gone.
-ZERO (N): Turns out, being happy for someone... counts too.
+ZERO (N): She looked at me. And smiled.  
+(montage - no voice)  
+ZERO (N): Sometimes I wonder... what if I was on time?  
+ELLIE (what-if): You came.  
+ZERO (what-if): I'll always come.  
+ZERO (N): For a second... it was summer again.  
+ZERO (N): So I smiled back.  
+ZERO (N): And my aura went higher than it has ever gone.  
+ZERO (N): Turns out, being happy for someone... counts too.  
 
 ## Delivery
 
