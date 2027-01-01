@@ -142,7 +142,7 @@ SAILOR_BEATS = {20.20, 25.20, 28.20, 32.80, 36.60,          # the "ahh" on her t
                 }
 TEMPOREX_BEATS = set()                                      # TEMPOREX only at the start
 PICC_BEATS = {143.80, 148.50, 151.10}                       # Piccolo theme on the pose-off, stops at "the sunset!"
-LETDOWN_BEATS = {75.90, 81.00, 86.60, 90.70, 94.80, 98.40}  # "Let Down": dad breaks the news -> Ellie crying in her room
+LETDOWN_BEATS = {75.90, 81.00, 86.60, 90.70, 94.80, 98.40}  # sad piano+violin (was Let Down): dad breaks the news -> Ellie crying
 RUN_BEATS = {158.40, 2.30}                                  # Zero runs to the pier (3rd person + POV)
 SAD_BEATS = {102.40, 104.70, 108.60, 117.60, 119.60, 123.80, 126.80}   # porch: sad piano low + crickets
 
@@ -348,7 +348,7 @@ def main():
         print("Piccolo windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_c])
         g_l, w_l = gate(LETDOWN_BEATS); l0 = w_l[0][0] - 0.3
         ld = CD / "m_letdown.wav"
-        run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / "output/music/let_down.mp3", "-af",
+        run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / "output/music/sad_piano_violin.mp3", "-af",   # was Let Down (copyright claim)
              f"aresample=48000,adelay={int(l0 * 1000)}|{int(l0 * 1000)},atrim=0:{D:.3f},volume='{g_l}':eval=frame", "-ac", "2", ld])
         print("Let Down windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_l])
         print("Sailor Song windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_s], "=", round(sum(b_ - a_ for a_, b_ in w_s), 1), "s")
