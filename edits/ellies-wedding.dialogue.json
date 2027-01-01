@@ -1,0 +1,387 @@
+{
+ "takes": {
+  "ZERO": "output/voice_takes/ellies-wedding/zero.mp3",
+  "ELLIE": "output/voice_takes/ellies-wedding/ellie.mp3",
+  "LORD": "output/voice_takes/ellies-wedding/lord.mp3",
+  "KID": "output/voice_takes/ellies-wedding/kid.mp3"
+ },
+ "pitch": {
+  "ZERO": 5.5,
+  "LORD": -3.5
+ },
+ "gap": 0.3,
+ "lines": [
+  [
+   "ZERO",
+   0.0,
+   3.32,
+   "In this town, your aura decides how strong you are."
+  ],
+  [
+   "ZERO",
+   3.76,
+   5.54,
+   "Mine was always highest in the summer."
+  ],
+  [
+   "ELLIE",
+   0.0,
+   1.82,
+   "Race you to the water!"
+  ],
+  [
+   "ZERO",
+   6.14,
+   7.96,
+   "Hey! You started early!"
+  ],
+  [
+   "ZERO",
+   8.46,
+   10.58,
+   "Because every summer... was with her."
+  ],
+  [
+   "ELLIE",
+   2.26,
+   3.12,
+   "You're just slow!"
+  ],
+  [
+   "ZERO",
+   11.56,
+   14.14,
+   "Okay, okay. You win. Again."
+  ],
+  [
+   "ELLIE",
+   3.76,
+   5.52,
+   "There. Now you're cute."
+  ],
+  [
+   "ZERO",
+   14.6,
+   15.82,
+   "I was already cute."
+  ],
+  [
+   "ELLIE",
+   6.22,
+   8.92,
+   "You got me strawberry. You hate strawberry."
+  ],
+  [
+   "ZERO",
+   16.32,
+   17.9,
+   "Yeah. But you don't."
+  ],
+  [
+   "ELLIE",
+   9.6,
+   12.64,
+   "If I ever move away... will you still call me?"
+  ],
+  [
+   "ZERO",
+   18.34,
+   18.94,
+   "Every day."
+  ],
+  [
+   "ELLIE",
+   13.08,
+   15.06,
+   "Photo! Same pose as last year."
+  ],
+  [
+   "ZERO",
+   19.48,
+   21.16,
+   "Same pose. Every year."
+  ],
+  [
+   "ELLIE",
+   15.56,
+   16.64,
+   "Same time next year?"
+  ],
+  [
+   "ZERO",
+   21.7,
+   22.64,
+   "Same time next year."
+  ],
+  [
+   "LORD",
+   0.0,
+   3.26,
+   "Ellie. The town across the ocean lost its guardian."
+  ],
+  [
+   "LORD",
+   4.0,
+   7.36,
+   "Nobody else is strong enough to protect it. We leave on Sunday."
+  ],
+  [
+   "ELLIE",
+   17.06,
+   19.04,
+   "But everything I have is here."
+  ],
+  [
+   "LORD",
+   8.04,
+   10.2,
+   "I know. I'm sorry, sweetheart."
+  ],
+  [
+   "ELLIE",
+   19.98,
+   21.86,
+   "Zero... I have to tell you something."
+  ],
+  [
+   "ELLIE",
+   22.5,
+   29.48,
+   "My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it."
+  ],
+  [
+   "ELLIE",
+   29.48,
+   31.64,
+   "And he wants me to come with him."
+  ],
+  [
+   "ZERO",
+   23.46,
+   24.44,
+   "Wait... that means?"
+  ],
+  [
+   "ELLIE",
+   32.08,
+   37.66,
+   "We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late."
+  ],
+  [
+   "ELLIE",
+   38.92,
+   41.62,
+   "And keep my bracelet. So you don't forget me."
+  ],
+  [
+   "ZERO",
+   25.02,
+   27.76,
+   "I could never. I'll be there. I promise."
+  ],
+  [
+   "KID",
+   0.0,
+   2.62,
+   "Zero! Pose-off! Right now!"
+  ],
+  [
+   "ZERO",
+   27.76,
+   29.34,
+   "...One quick pose."
+  ],
+  [
+   "ZERO",
+   29.88,
+   31.24,
+   "No, no, no... the sunset!"
+  ],
+  [
+   "ELLIE",
+   42.06,
+   42.72,
+   "You promised."
+  ],
+  [
+   "ZERO",
+   31.86,
+   33.12,
+   "It's just a sunset!"
+  ],
+  [
+   "ELLIE",
+   43.38,
+   45.1,
+   "It was our LAST sunset."
+  ],
+  [
+   "ELLIE",
+   45.7,
+   47.24,
+   "It's three AM here!"
+  ],
+  [
+   "ZERO",
+   33.64,
+   34.7,
+   "Then why'd you pick up?"
+  ],
+  [
+   "ELLIE",
+   47.8,
+   48.5,
+   "...Shut up."
+  ],
+  [
+   "ZERO",
+   35.12,
+   37.58,
+   "Look. Your sunset. I'm on time."
+  ],
+  [
+   "ELLIE",
+   48.86,
+   50.02,
+   "You're so dumb."
+  ],
+  [
+   "ZERO",
+   38.02,
+   39.16,
+   "I MISS YOU, ELLIE!"
+  ],
+  [
+   "ELLIE",
+   51.08,
+   52.76,
+   "Zero! The whole town heard that!"
+  ],
+  [
+   "ZERO",
+   39.84,
+   40.4,
+   "Good!"
+  ],
+  [
+   "ELLIE",
+   52.76,
+   54.66,
+   "Sorry! Class. Tonight?"
+  ],
+  [
+   "ZERO",
+   41.02,
+   43.02,
+   "Sorry, work ran late. Tomorrow?"
+  ],
+  [
+   "ELLIE",
+   55.22,
+   55.46,
+   "Tomorrow."
+  ],
+  [
+   "ZERO",
+   43.58,
+   44.4,
+   "Five years later."
+  ],
+  [
+   "ZERO",
+   44.8,
+   46.08,
+   "She wants to get back together..."
+  ],
+  [
+   "ZERO",
+   46.94,
+   49.52,
+   "I'm coming an hour early. Just in case."
+  ],
+  [
+   "ELLIE",
+   56.3,
+   58.04,
+   "Zero. You're... on time."
+  ],
+  [
+   "ZERO",
+   50.1,
+   50.54,
+   "I learned."
+  ],
+  [
+   "ELLIE",
+   58.54,
+   60.36,
+   "I wanted you to have the first one."
+  ],
+  [
+   "ZERO",
+   51.34,
+   51.82,
+   "Ellie and Theo...?"
+  ],
+  [
+   "ELLIE",
+   60.86,
+   62.94,
+   "He's really kind. Will you come?"
+  ],
+  [
+   "ZERO",
+   52.44,
+   53.78,
+   "...I wouldn't miss it."
+  ],
+  [
+   "ZERO",
+   53.78,
+   55.86,
+   "She looked at me. And smiled."
+  ],
+  [
+   "ZERO",
+   56.46,
+   59.06,
+   "Sometimes I wonder... what if I was on time?"
+  ],
+  [
+   "ELLIE",
+   63.46,
+   63.94,
+   "You came."
+  ],
+  [
+   "ZERO",
+   59.44,
+   60.5,
+   "I'll always come."
+  ],
+  [
+   "ZERO",
+   60.84,
+   62.92,
+   "For a second... it was summer again."
+  ],
+  [
+   "ZERO",
+   63.24,
+   64.52,
+   "So I smiled back."
+  ],
+  [
+   "ZERO",
+   64.96,
+   67.7,
+   "And my aura went higher than it has ever gone."
+  ],
+  [
+   "ZERO",
+   68.16,
+   71.04,
+   "Turns out, being happy for someone... counts too."
+  ]
+ ]
+}
