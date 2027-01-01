@@ -68,7 +68,7 @@ BEATS = [
     (148.50, 151.10, [29], [], {}),
     (151.10, 155.00, [], [(A + "rizz", 0.1, -22), (A + "impact", 1.6, -22), (A + "cheer", 0.0, -26)], {}),
     (155.00, 158.40, [30], [(A + "record_scratch", 0.0, -22)], {}),
-    (158.40, 161.40, [], [(E + "footsteps_wood", 0.0, -22), (A + "heartbeat", 0.3, -22)], {}),
+    (158.40, 161.40, [], [], {}),
     # 11 the fight
     (161.40, 164.20, [31], [(E + "waves", 0.0, -26)], {"mute": True}),
     (164.20, 167.50, [32], [], {"mute": True}),
@@ -135,12 +135,22 @@ BEATS = [
     (305.80, 307.50, [61], [], {"pol": 305.8, "end": True}),
 ]
 
+# Part 1 music windows (copyright claim): Sailor Song only on these beats (footage start), TEMPOREX on the pose-off
+SAILOR_BEATS = {20.20, 25.20, 28.20, 32.80, 36.60,          # the "ahh" on her turn -> beach fun
+                65.20, 68.90,                               # "Same pose. Every year." (cut before "Same time next year?")
+                134.40, 139.10,                             # the bracelet -> "I promise."
+                }
+TEMPOREX_BEATS = set()                                      # TEMPOREX only at the start
+PICC_BEATS = {143.80, 148.50, 151.10}                       # Piccolo theme on the pose-off, stops at "the sunset!"
+LETDOWN_BEATS = {75.90, 81.00, 86.60, 90.70, 94.80, 98.40}  # "Let Down": dad breaks the news -> Ellie crying in her room
+SAD_BEATS = {102.40, 104.70, 108.60, 117.60, 119.60, 123.80, 126.80}   # porch: sad piano low + crickets
+
 # --part1: a Short that stops on Zero's run to the pier (before the fight) and ends on his POV run down the pier
 PART1 = "--part1" in sys.argv
 if PART1:
     SLUG = "ellies-wedding-1"
     BEATS = BEATS[:[b[:2] for b in BEATS].index((158.40, 161.40)) + 1] + [
-        (2.30, 8.30, [], [(E + "footsteps_wood", 0.0, -22), (A + "heartbeat", 0.4, -20)],
+        (2.30, 8.30, [], [(E + "footsteps_wood", 0.0, -12), (A + "heartbeat", 0.0, -10)],
          {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
           "crop": "crop=752:1336:18:28"})]   # POV pier run, cut before he reaches Ellie
 
@@ -306,8 +316,43 @@ def main():
     gain = "1"
     for a_, b_ in mutes:
         gain = f"({gain})*(1-0.9*min(1,max(0,min((t-{a_ - 0.4:.3f})/0.4,({b_ + 0.4:.3f}-t)/0.4))))"
+
+    def gate(keys, pre=()):                       # 0..1 volume expr: on during the beats whose footage start is in keys
+        win = list(pre) + [(sh["start"], sh["end"]) for sh, bt in zip(shots, BEATS) if bt[0] in keys]
+        win.sort(); merged = []
+        for w in win:
+            if merged and w[0] <= merged[-1][1] + 0.05: merged[-1] = (merged[-1][0], max(merged[-1][1], w[1]))
+            else: merged.append(w)
+        e = "0"
+        for a_, b_ in merged:
+            e = f"max({e},min(1,max(0,min((t-{a_ - 0.3:.3f})/0.6,({b_ + 0.3:.3f}-t)/0.6))))"
+        return e, merged
+    if PART1:                                     # Sailor only on the key moments, TEMPOREX at the start + pose-off
+        g_s, w_s = gate(SAILOR_BEATS)
+        g_t, w_t = gate(TEMPOREX_BEATS, [(0.0, song_at)])
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/temporex_numbers.mp3", "-af",
+             f"aresample=48000,atrim=0:{D:.3f},volume='{g_t}':eval=frame", "-ac", "2", tp])
+        run(["ffmpeg", "-v", "error", "-y", "-i", sl, "-af", f"volume='{g_s}':eval=frame", "-ac", "2", CD / "m_sailor_g.wav"])
+        sl = CD / "m_sailor_g.wav"
+        g_p, w_p = gate(SAD_BEATS)
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3", "-af",
+             f"aresample=48000,atrim=0:{D:.3f},volume='0.35*{g_p}':eval=frame", "-ac", "2", pn])   # quiet, in the bg
+        for sh, bt in zip(shots, BEATS):          # crickets under the porch talk
+            if bt[0] in SAD_BEATS: sfx_extra.append({"shot": sh["n"], "at": 0.0, "sfx": A + "crickets.mp3", "db": -26})
+        print("Sad piano windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_p])
+        g_c, w_c = gate(PICC_BEATS); pc = CD / "m_piccolo.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/piccolo_aura_loop.mp3", "-af",
+             f"aresample=48000,atrim=0:{D:.3f},volume='{g_c}':eval=frame", "-ac", "2", pc])
+        print("Piccolo windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_c])
+        g_l, w_l = gate(LETDOWN_BEATS); l0 = w_l[0][0] - 0.3
+        ld = CD / "m_letdown.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-i", ROOT / "output/music/let_down.mp3", "-af",
+             f"aresample=48000,adelay={int(l0 * 1000)}|{int(l0 * 1000)},atrim=0:{D:.3f},volume='{g_l}':eval=frame", "-ac", "2", ld])
+        print("Let Down windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_l])
+        print("Sailor Song windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_s], "=", round(sum(b_ - a_ for a_, b_ in w_s), 1), "s")
+        print("TEMPOREX windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_t])
     bed = CD / "music_bed.wav"
-    ins = ["-i", tp, "-i", sl] + (["-i", pn] if p_at < D else [])
+    ins = ["-i", tp, "-i", sl] + (["-i", pn] if p_at < D or PART1 else []) + (["-i", ld, "-i", pc] if PART1 else [])
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex",
          f"amix=inputs={len(ins) // 2}:normalize=0:duration=longest,atrim=0:{D:.3f},volume='{gain}':eval=frame[m]", "-map", "[m]",
          "-ar", "48000", bed])

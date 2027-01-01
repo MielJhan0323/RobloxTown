@@ -2257,27 +2257,57 @@
    },
    {
     "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
-    "shot": 38,
-    "at": 0.0,
-    "db": -16
-   },
-   {
-    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
-    "shot": 38,
-    "at": 0.3,
-    "db": -16
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
     "shot": 39,
     "at": 0.0,
-    "db": -16
+    "db": -6
    },
    {
     "sfx": "output/sfx/aura-drop/heartbeat.mp3",
     "shot": 39,
-    "at": 0.4,
-    "db": -14
+    "at": 0.0,
+    "db": -4
+   },
+   {
+    "shot": 25,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 26,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 27,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 28,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 29,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 30,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
+   },
+   {
+    "shot": 31,
+    "at": 0.0,
+    "sfx": "output/sfx/aura-drop/crickets.mp3",
+    "db": -26
    }
   ]
  }
