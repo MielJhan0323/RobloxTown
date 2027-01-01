@@ -31,7 +31,7 @@ Narration (Zero to the viewer) ONLY: the rule, "Because every summer... was with
 | **5 YEARS LATER** | navy jacket over white tee, hair a bit neater | cream coat, hair longer | segment 4 |
 | **WEDDING** | dark suit, cyan tie | white wedding dress + veil, small lilac bouquet | segment 5 |
 
-Props that repeat: **the pier polaroid** (one per summer), **the straw hat**, **"Z + E" in the sand**, **the phone**
+Props that repeat: **the pier polaroid** (one per summer), **the straw hat**, **"Z + E" in the sand**, **Ellie's lilac bead bracelet** (she gives it to Zero; he wears it through the time apart and at the wedding), **the phone**
 (video-call screen with a call timer; Ellie's contact "Ellie 💜").
 
 ## Cast
@@ -92,21 +92,21 @@ ELLIE: But everything I have is here.
 AURA LORD: I know. I'm sorry, sweetheart.
 (no words: Ellie crying in her room at night, her dad peeks in)
 ELLIE: Zero... I have to tell you something.
-ELLIE: The town across the ocean lost its guardian. Nobody else is strong enough to protect it. Only my dad.
-ELLIE: So we have to move. On Sunday.
-ZERO: Sunday?! For how long?
-ELLIE: He doesn't know. Years, maybe.
-ELLIE: Meet me at the pier tomorrow. Our last sunset. Don't be late.
-ZERO: I promise.
+ELLIE: My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it.
+ELLIE: And he wants me to come with him.
+ZERO: Wait... that means?
+(Ellie nods - ZERO'S POV from here)
+ELLIE: We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late.
+ELLIE: And keep my bracelet. So you don't forget me.
+(back to normal camera)
+ZERO: I could never. I'll be there. I promise.
 KID: Zero! Pose-off! Right now!
 ZERO: ...One quick pose.
 ZERO: No, no, no... the sunset!
 ELLIE: You promised.
 ZERO: It's just a sunset!
 ELLIE: It was our LAST sunset.
-(dawn, the van is packed)
-ELLIE: Keep it. So you don't forget me.
-ZERO: I could never.
+(dawn, the van is packed - no words)
 
 ### 3. TIME APART
 (text on screen) Ellie 💜: landed. still mad at you.
@@ -167,19 +167,17 @@ ZERO (N): Turns out, being happy for someone... counts too.
 | But everything I have is here. | Ellie | [hurt, quiet, holding back tears] |
 | I know. I'm sorry, sweetheart. | Aura Lord | [deep, soft, sad] |
 | Zero... I have to tell you something. | Ellie | [nervous, quiet] |
-| The town across the ocean lost its guardian... Only my dad. / So we have to move. On Sunday. | Ellie | [sad, trying to stay calm, voice cracking] |
-| Sunday?! For how long? | Zero | [shocked] |
-| He doesn't know. Years, maybe. | Ellie | [quiet, holding back tears] |
-| Meet me at the pier tomorrow. Our last sunset. Don't be late. | Ellie | [soft, serious] |
-| I promise. | Zero | [sincere] |
+| My dad has to go abroad... protect it. / And he wants me to come with him. | Ellie | [sad, trying to stay calm, voice cracking] |
+| Wait... that means? | Zero | [slow realization, scared] |
+| We leave on Sunday... Don't be late. | Ellie | [soft, serious, teary] |
+| And keep my bracelet. So you don't forget me. | Ellie | [crying softly, tender] |
+| I could never. I'll be there. I promise. | Zero | [quiet, voice breaking, then sincere] |
 | Zero! Pose-off! Right now! | Kid | [arrogant, shouting] |
 | ...One quick pose. | Zero | [tempted, cocky] |
 | No, no, no... the sunset! | Zero | [panicking] |
 | You promised. | Ellie | [hurt, shaky] |
 | It's just a sunset! | Zero | [frustrated, defensive, loud] |
 | It was our LAST sunset. | Ellie | [crying, angry] |
-| Keep it. So you don't forget me. | Ellie | [crying softly, tender] |
-| I could never. | Zero | [quiet, voice breaking] |
 | It's three AM here! | Ellie | [sleepy, laughing] |
 | Then why'd you pick up? | Zero | [smug, happy] |
 | ...Shut up. | Ellie | [embarrassed, smiling] |
@@ -218,10 +216,10 @@ ZERO (N): Turns out, being happy for someone... counts too.
 | 6 | 1 | Photo! Same pose as last year. / Same pose. Every year. / Same time next year? / Same time next year. | Pier end, sunset | SUMMER | same peace-sign pose, flash, the polaroid slides out; then her head on his shoulder, feet swinging over the water | POV phone -> flash -> slow pull-out from behind until they are small against the sunset | flash | camera click, waves | 6.0 |
 | 7 | 2 | Ellie. The town across the ocean lost its guardian. / Nobody else is strong enough... Sunday. / But everything I have is here. / I know. I'm sorry, sweetheart. | Ellie's kitchen, evening | EVERYDAY | JUST THE TWO OF THEM. The Aura Lord sits down heavy at the table, a letter with a seal in his hand; Ellie stops, sits across; he slides the letter over; her eyes fill; he reaches for her hand | slow push from the doorway, then over-shoulder on each | warm lamp, cool window light | clock ticking | 7.0 |
 | 8 | 2 | (no words - soft crying) | Ellie's bedroom, night | EVERYDAY | Ellie curled on her bed hugging the summer polaroids, shoulders shaking; the door opens a crack, the Aura Lord peeks in, sad, almost steps in, then softly closes the door | from the dark hallway through the crack, then inside from the window side; moonlight | moonlight, string lights | soft sobs, door creak | 5.0 |
-| 9 | 2 | Zero... I have to tell you something. / The town across the ocean lost its guardian... Only my dad. / So we have to move. On Sunday. / Sunday?! For how long? / He doesn't know. Years, maybe. / Meet me at the pier tomorrow. Our last sunset. Don't be late. / I promise. | Front yard | EVERYDAY | moving boxes everywhere; Ellie sits on the porch step with red eyes, Zero skates up happy; she explains, looking at the boxes, not at him; he drops his skateboard; she grabs his sleeve; he puts his hand on his heart | slow push on the two on the steps, over-shoulder on Ellie while she explains, punch-in on Zero's shock, reverse on his promise | - | board clatter | 10.0 |
+| 9 | 2 | Zero... I have to tell you something. / My dad has to go abroad... / And he wants me to come with him. / Wait... that means? / (nod) / We leave on Sunday... Don't be late. / And keep my bracelet. So you don't forget me. / I could never. I'll be there. I promise. | Ellie's porch, moving boxes | EVERYDAY | Ellie sits on the porch step with red eyes; Zero skates up happy, sees her face, sits next to her; she explains looking at the boxes, not at him; "Wait... that means?" -> **switch to ZERO'S POV**: Ellie slowly nods, tears falling; she slides her lilac bead bracelet off and puts it into his hand (his POV hands in frame); **back to normal camera** on Zero for his last line: he closes his hand around the bracelet, hand on his heart | slow push on the two on the step; over-shoulder on Ellie while she explains; hard cut to first-person POV (slight handheld, shallow focus) from the nod to the bracelet; cut back to a close two-shot for "I could never..." | soft dusk light | board clatter, quiet street | 12.0 |
 | 10 | 2 | Zero! Pose-off! Right now! / ...One quick pose. / No, no, no... the sunset! | Square -> street -> pier | EVERYDAY | the kid points, Zero smirks and steps in; pose, pose, crowd cheering, the sky speeds from gold to blue; he sees the clock and sprints through the street and down the pier; as he reaches the pier the last sliver of sun sinks under the sea and the sky goes dark blue - he missed it | orbit around the pose-off with a time-lapse sky, then chase-cam behind him, ending on the sun disappearing past his shoulder | flash, shake, street lights flicking on | crowd, impacts, faint TEMPOREX, heartbeat | 6.0 |
 | 11 | 2 | You promised. / It's just a sunset! / It was our LAST sunset. | Pier end, night | EVERYDAY | no sun left, only the dark sea and the pier lamp; Ellie alone, turns with wet eyes; Zero throws his arms out; she stands, crying, and walks past him | slow orbit; she exits frame, camera stays on Zero alone | - | waves only (music out) | 6.0 |
-| 12 | 2 | Keep it. So you don't forget me. / I could never. | Ellie's front yard, dawn | EVERYDAY | THE LAST MOMENT: the van is packed, the engine running; Zero runs up out of breath; they stand there not knowing what to say; Ellie puts her straw hat on his head one last time, then hugs him hard; she gets in; the van pulls away; she watches him through the back window, he holds the hat to his chest and doesn't wave until it turns the corner | slow push-in on the two of them, hold on the hug, then the camera stays with Zero as the van shrinks; cut to inside the van on Ellie looking back | dawn haze, soft glow | engine idling, car pulling away | 9.0 |
+| 12 | 2 | (no words) | Ellie's front yard, dawn | EVERYDAY | THE LAST MOMENT: the van is packed, engine running; Zero runs up out of breath; they stand there not knowing what to say; Ellie hugs him hard; she gets in; the van pulls away; she watches him through the back window; he holds up his wrist with her bracelet on it and doesn't lower it until the van turns the corner | slow push-in, hold on the hug, camera stays with Zero as the van shrinks; cut inside the van on Ellie looking back | dawn haze, soft glow | engine idling, car pulling away | 8.0 |
 | 13 | 3 | (text) landed. still mad at you. / ...call me? / It's three AM here! / Then why'd you pick up? / ...Shut up. | Zero's room + split screen | EVERYDAY | phone buzzes on his bed, he sits up grinning; it turns into a video call split screen, Ellie under a blanket with messy hair laughing | over-shoulder on the phone, then slide into split screen | text bubbles, call UI | buzz, ping | 6.0 |
 | 14 | 3 | Look. Your sunset. I'm on time. / You're so dumb. / I MISS YOU, ELLIE! / Zero! The whole town heard that! / Good! | Cliff over the lake, sunset | EVERYDAY | he turns the phone to the sunset, she wipes an eye smiling; then he cups his hands and shouts at the lake, the echo rolls, birds burst out of the trees | drone rises up the cliff and reveals him + the sunset, settles on the phone, then a fast pull-back to a huge wide on the shout | lens flare, echo rings | wind, shout echo, birds | 8.0 |
 | 15 | 3 | Sorry! Class. Tonight? / Sorry, work ran late. Tomorrow? / Tomorrow. | split screen | WORK | quick clips: both asleep on a call (timer 4:12:09), she shows her city, he shows his aura class; then she runs out with a laptop, he blows a whistle at kids, both tired at night; the two halves slowly drift apart with a growing gap | split-screen slides; the gap widens | call timers | whistle, door | 6.0 |
@@ -239,9 +237,9 @@ ZERO (N): Turns out, being happy for someone... counts too.
 
 ## ElevenLabs prompt
 
-ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. [laughing, out of breath] Hey! You started early! [warm, nostalgic] Because every summer... was with her. [laughing, out of breath] Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [soft, shy] Yeah. But you don't. [sincere] Every day. [warm] Same pose. Every year. Same time next year. [shocked] Sunday?! For how long? [sincere] I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [frustrated, defensive, loud] It's just a sunset! [quiet, voice breaking] I could never. [smug, happy] Then why'd you pick up? [soft, proud] Look. Your sunset. I'm on time. [shouting with all his chest, happy] I MISS YOU, ELLIE! [laughing] Good! [tired] Sorry, work ran late. Tomorrow? [calm, casual] Five years later. [excited whisper, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
+ZERO: [warm, nostalgic] In this town, your aura decides how strong you are. Mine was always highest in the summer. [laughing, out of breath] Hey! You started early! [warm, nostalgic] Because every summer... was with her. [laughing, out of breath] Okay, okay. You win. Again. [playful, embarrassed] I was already cute. [soft, shy] Yeah. But you don't. [sincere] Every day. [warm] Same pose. Every year. Same time next year. [slow realization, scared] Wait... that means? [quiet, voice breaking, then sincere] I could never. I'll be there. I promise. [tempted, cocky] ...One quick pose. [panicking] No, no, no... the sunset! [frustrated, defensive, loud] It's just a sunset! [smug, happy] Then why'd you pick up? [soft, proud] Look. Your sunset. I'm on time. [shouting with all his chest, happy] I MISS YOU, ELLIE! [laughing] Good! [tired] Sorry, work ran late. Tomorrow? [calm, casual] Five years later. [excited whisper, hopeful] She wants to get back together... [proud, soft laugh] I'm coming an hour early. Just in case. [soft, a little sad] I learned. [confused, quiet, heartbroken] Ellie and Theo...? [emotional, smiling through it] ...I wouldn't miss it. [emotional, soft] She looked at me. And smiled. [emotional, soft but clear] Sometimes I wonder... what if I was on time? [warm, emotional] I'll always come. [emotional, warm] For a second... it was summer again. [emotional, proud, slow] So I smiled back. And my aura went higher than it has ever gone. Turns out, being happy for someone... counts too.
 
-ELLIE: [laughing, excited] Race you to the water! You're just slow! [playful, teasing] There. Now you're cute. [surprised, touched] You got me strawberry. You hate strawberry. [quiet, serious] If I ever move away... will you still call me? [happy] Photo! Same pose as last year. [soft, happy] Same time next year? [hurt, quiet, holding back tears] But everything I have is here. [nervous, quiet] Zero... I have to tell you something. [sad, trying to stay calm, voice cracking] The town across the ocean lost its guardian. Nobody else is strong enough to protect it. Only my dad. So we have to move. On Sunday. [quiet, holding back tears] He doesn't know. Years, maybe. [soft, serious] Meet me at the pier tomorrow. Our last sunset. Don't be late. [hurt, shaky] You promised. [crying, angry] It was our LAST sunset. [crying softly, tender] Keep it. So you don't forget me. [sleepy, laughing] It's three AM here! [embarrassed, smiling] ...Shut up. [emotional, smiling, sniffling] You're so dumb. [laughing, embarrassed] Zero! The whole town heard that! [rushed, busy] Sorry! Class. Tonight? [tired, soft] Tomorrow. [surprised, warm] Zero. You're... on time. [nervous, gentle] I wanted you to have the first one. [gentle, hopeful] He's really kind. Will you come? [happy, emotional] You came.
+ELLIE: [laughing, excited] Race you to the water! You're just slow! [playful, teasing] There. Now you're cute. [surprised, touched] You got me strawberry. You hate strawberry. [quiet, serious] If I ever move away... will you still call me? [happy] Photo! Same pose as last year. [soft, happy] Same time next year? [hurt, quiet, holding back tears] But everything I have is here. [nervous, quiet] Zero... I have to tell you something. [sad, trying to stay calm, voice cracking] My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it. And he wants me to come with him. [soft, serious, teary] We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late. [crying softly, tender] And keep my bracelet. So you don't forget me. [hurt, shaky] You promised. [crying, angry] It was our LAST sunset. [sleepy, laughing] It's three AM here! [embarrassed, smiling] ...Shut up. [emotional, smiling, sniffling] You're so dumb. [laughing, embarrassed] Zero! The whole town heard that! [rushed, busy] Sorry! Class. Tonight? [tired, soft] Tomorrow. [surprised, warm] Zero. You're... on time. [nervous, gentle] I wanted you to have the first one. [gentle, hopeful] He's really kind. Will you come? [happy, emotional] You came.
 
 AURA LORD: [deep, heavy, gentle] Ellie. The town across the ocean lost its guardian. Nobody else is strong enough to protect it. We leave on Sunday. [deep, soft, sad] I know. I'm sorry, sweetheart.
 
