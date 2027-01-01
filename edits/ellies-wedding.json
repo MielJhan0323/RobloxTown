@@ -3,16 +3,16 @@
  "title": "Ellie's Wedding",
  "timing": "voice",
  "voice": "output/cache/ellies-wedding/voice_timeline.wav",
- "duration": 228.132,
+ "duration": 263.825,
  "shots": [
   {
    "n": 1,
-   "text": "In this town, your aura decides how strong you are. Mine was always highest in the summer.",
+   "text": "In this town, your aura decides how strong you are.",
    "start": 0.0,
-   "end": 4.755,
-   "dur": 4.755,
+   "end": 3.434,
+   "dur": 3.434,
    "src": "output/anim/ellies-wedding/shot_01.mp4",
-   "src_dur": 4.755,
+   "src_dur": 3.434,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -24,18 +24,39 @@
    },
    "line": 0,
    "line_ids": [
-    0,
-    1
+    0
    ]
   },
   {
    "n": 2,
-   "text": "Race you to the water! Hey! You started early!",
-   "start": 4.755,
-   "end": 9.346,
-   "dur": 4.591,
+   "text": "Mine was always highest in the summer.",
+   "start": 3.434,
+   "end": 6.056,
+   "dur": 2.622,
    "src": "output/anim/ellies-wedding/shot_02.mp4",
-   "src_dur": 4.591,
+   "src_dur": 2.622,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 1,
+   "line_ids": [
+    1
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Race you to the water!",
+   "start": 6.056,
+   "end": 9.179,
+   "dur": 3.123,
+   "src": "output/anim/ellies-wedding/shot_03.mp4",
+   "src_dur": 3.123,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -47,18 +68,39 @@
    },
    "line": 2,
    "line_ids": [
-    2,
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Hey! You started early!",
+   "start": 9.179,
+   "end": 11.947,
+   "dur": 2.768,
+   "src": "output/anim/ellies-wedding/shot_04.mp4",
+   "src_dur": 2.768,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 3,
+   "line_ids": [
     3
    ]
   },
   {
-   "n": 3,
+   "n": 5,
    "text": "Because every summer... was with her.",
-   "start": 9.346,
-   "end": 12.946,
-   "dur": 3.6,
-   "src": "output/anim/ellies-wedding/shot_03.mp4",
-   "src_dur": 3.6,
+   "start": 11.947,
+   "end": 14.715,
+   "dur": 2.768,
+   "src": "output/anim/ellies-wedding/shot_05.mp4",
+   "src_dur": 2.768,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -74,13 +116,13 @@
    ]
   },
   {
-   "n": 4,
-   "text": "You're just slow! Okay, okay. You win. Again.",
-   "start": 12.946,
-   "end": 17.147,
-   "dur": 4.201,
-   "src": "output/anim/ellies-wedding/shot_04.mp4",
-   "src_dur": 4.201,
+   "n": 6,
+   "text": "You're just slow!",
+   "start": 14.715,
+   "end": 17.074,
+   "dur": 2.359,
+   "src": "output/anim/ellies-wedding/shot_06.mp4",
+   "src_dur": 2.359,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -92,18 +134,39 @@
    },
    "line": 5,
    "line_ids": [
-    5,
+    5
+   ]
+  },
+  {
+   "n": 7,
+   "text": "Okay, okay. You win. Again.",
+   "start": 17.074,
+   "end": 20.216,
+   "dur": 3.142,
+   "src": "output/anim/ellies-wedding/shot_07.mp4",
+   "src_dur": 3.142,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 6,
+   "line_ids": [
     6
    ]
   },
   {
-   "n": 5,
+   "n": 8,
    "text": "There. Now you're cute.",
-   "start": 17.147,
-   "end": 20.443,
-   "dur": 3.296,
-   "src": "output/anim/ellies-wedding/shot_05.mp4",
-   "src_dur": 3.296,
+   "start": 20.216,
+   "end": 23.292,
+   "dur": 3.076,
+   "src": "output/anim/ellies-wedding/shot_08.mp4",
+   "src_dur": 3.076,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -119,13 +182,13 @@
    ]
   },
   {
-   "n": 6,
+   "n": 9,
    "text": "I was already cute.",
-   "start": 20.443,
-   "end": 22.383,
-   "dur": 1.94,
-   "src": "output/anim/ellies-wedding/shot_06.mp4",
-   "src_dur": 1.94,
+   "start": 23.292,
+   "end": 25.459,
+   "dur": 2.167,
+   "src": "output/anim/ellies-wedding/shot_09.mp4",
+   "src_dur": 2.167,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -141,13 +204,33 @@
    ]
   },
   {
-   "n": 7,
-   "text": "You got me strawberry. You hate strawberry. Yeah. But you don't.",
-   "start": 22.383,
-   "end": 31.133,
-   "dur": 8.75,
-   "src": "output/anim/ellies-wedding/shot_07.mp4",
-   "src_dur": 8.75,
+   "n": 10,
+   "text": "",
+   "start": 25.459,
+   "end": 28.659,
+   "dur": 3.2,
+   "src": "output/anim/ellies-wedding/shot_10.mp4",
+   "src_dur": 3.2,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 11,
+   "text": "You got me strawberry. You hate strawberry.",
+   "start": 28.659,
+   "end": 32.758,
+   "dur": 4.099,
+   "src": "output/anim/ellies-wedding/shot_11.mp4",
+   "src_dur": 4.099,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -159,18 +242,39 @@
    },
    "line": 9,
    "line_ids": [
-    9,
+    9
+   ]
+  },
+  {
+   "n": 12,
+   "text": "Yeah. But you don't.",
+   "start": 32.758,
+   "end": 35.079,
+   "dur": 2.321,
+   "src": "output/anim/ellies-wedding/shot_12.mp4",
+   "src_dur": 2.321,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 10,
+   "line_ids": [
     10
    ]
   },
   {
-   "n": 8,
-   "text": "If I ever move away... will you still call me? Every day.",
-   "start": 31.133,
-   "end": 35.583,
-   "dur": 4.45,
-   "src": "output/anim/ellies-wedding/shot_08.mp4",
-   "src_dur": 4.45,
+   "n": 13,
+   "text": "If I ever move away... will you still call me?",
+   "start": 35.079,
+   "end": 39.177,
+   "dur": 4.098,
+   "src": "output/anim/ellies-wedding/shot_13.mp4",
+   "src_dur": 4.098,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -182,18 +286,39 @@
    },
    "line": 11,
    "line_ids": [
-    11,
+    11
+   ]
+  },
+  {
+   "n": 14,
+   "text": "Every day.",
+   "start": 39.177,
+   "end": 40.83,
+   "dur": 1.653,
+   "src": "output/anim/ellies-wedding/shot_14.mp4",
+   "src_dur": 1.653,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 12,
+   "line_ids": [
     12
    ]
   },
   {
-   "n": 9,
+   "n": 15,
    "text": "Photo! Same pose as last year.",
-   "start": 35.583,
-   "end": 38.223,
-   "dur": 2.64,
-   "src": "output/anim/ellies-wedding/shot_09.mp4",
-   "src_dur": 2.64,
+   "start": 40.83,
+   "end": 44.07,
+   "dur": 3.24,
+   "src": "output/anim/ellies-wedding/shot_15.mp4",
+   "src_dur": 3.24,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -209,13 +334,13 @@
    ]
   },
   {
-   "n": 10,
+   "n": 16,
    "text": "Same pose. Every year.",
-   "start": 38.223,
-   "end": 40.183,
-   "dur": 1.96,
-   "src": "output/anim/ellies-wedding/shot_10.mp4",
-   "src_dur": 1.96,
+   "start": 44.07,
+   "end": 46.63,
+   "dur": 2.56,
+   "src": "output/anim/ellies-wedding/shot_16.mp4",
+   "src_dur": 2.56,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -231,13 +356,33 @@
    ]
   },
   {
-   "n": 11,
+   "n": 17,
+   "text": "",
+   "start": 46.63,
+   "end": 48.63,
+   "dur": 2.0,
+   "src": "output/anim/ellies-wedding/shot_17.mp4",
+   "src_dur": 2.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 18,
    "text": "Same time next year? Same time next year.",
-   "start": 40.183,
-   "end": 43.353,
-   "dur": 3.17,
-   "src": "output/anim/ellies-wedding/shot_11.mp4",
-   "src_dur": 3.17,
+   "start": 48.63,
+   "end": 52.167,
+   "dur": 3.537,
+   "src": "output/anim/ellies-wedding/shot_18.mp4",
+   "src_dur": 3.537,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -254,13 +399,13 @@
    ]
   },
   {
-   "n": 12,
+   "n": 19,
    "text": "Ellie. The town across the ocean lost its guardian.",
-   "start": 43.353,
-   "end": 47.992,
-   "dur": 4.639,
-   "src": "output/anim/ellies-wedding/shot_12.mp4",
-   "src_dur": 4.639,
+   "start": 52.167,
+   "end": 57.267,
+   "dur": 5.1,
+   "src": "output/anim/ellies-wedding/shot_19.mp4",
+   "src_dur": 5.1,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -276,13 +421,13 @@
    ]
   },
   {
-   "n": 13,
+   "n": 20,
    "text": "Nobody else is strong enough to protect it. We leave on Sunday.",
-   "start": 47.992,
-   "end": 52.976,
-   "dur": 4.984,
-   "src": "output/anim/ellies-wedding/shot_13.mp4",
-   "src_dur": 4.984,
+   "start": 57.267,
+   "end": 62.851,
+   "dur": 5.584,
+   "src": "output/anim/ellies-wedding/shot_20.mp4",
+   "src_dur": 5.584,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -298,13 +443,13 @@
    ]
   },
   {
-   "n": 14,
-   "text": "But everything I have is here. I know. I'm sorry, sweetheart.",
-   "start": 52.976,
-   "end": 58.638,
-   "dur": 5.662,
-   "src": "output/anim/ellies-wedding/shot_14.mp4",
-   "src_dur": 5.662,
+   "n": 21,
+   "text": "But everything I have is here.",
+   "start": 62.851,
+   "end": 65.9,
+   "dur": 3.049,
+   "src": "output/anim/ellies-wedding/shot_21.mp4",
+   "src_dur": 3.049,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -316,18 +461,39 @@
    },
    "line": 19,
    "line_ids": [
-    19,
+    19
+   ]
+  },
+  {
+   "n": 22,
+   "text": "I know. I'm sorry, sweetheart.",
+   "start": 65.9,
+   "end": 69.813,
+   "dur": 3.913,
+   "src": "output/anim/ellies-wedding/shot_22.mp4",
+   "src_dur": 3.913,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 20,
+   "line_ids": [
     20
    ]
   },
   {
-   "n": 15,
+   "n": 23,
    "text": "",
-   "start": 58.638,
-   "end": 62.138,
-   "dur": 3.5,
-   "src": "output/anim/ellies-wedding/shot_15.mp4",
-   "src_dur": 3.5,
+   "start": 69.813,
+   "end": 73.413,
+   "dur": 3.6,
+   "src": "output/anim/ellies-wedding/shot_23.mp4",
+   "src_dur": 3.6,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -341,13 +507,13 @@
    "line_ids": []
   },
   {
-   "n": 16,
+   "n": 24,
    "text": "",
-   "start": 62.138,
-   "end": 66.148,
-   "dur": 4.01,
-   "src": "output/anim/ellies-wedding/shot_16.mp4",
-   "src_dur": 4.01,
+   "start": 73.413,
+   "end": 77.413,
+   "dur": 4.0,
+   "src": "output/anim/ellies-wedding/shot_24.mp4",
+   "src_dur": 4.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -361,13 +527,33 @@
    "line_ids": []
   },
   {
-   "n": 17,
+   "n": 25,
+   "text": "",
+   "start": 77.413,
+   "end": 79.713,
+   "dur": 2.3,
+   "src": "output/anim/ellies-wedding/shot_25.mp4",
+   "src_dur": 2.3,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 26,
    "text": "Zero... I have to tell you something.",
-   "start": 66.148,
-   "end": 70.385,
-   "dur": 4.237,
-   "src": "output/anim/ellies-wedding/shot_17.mp4",
-   "src_dur": 4.237,
+   "start": 79.713,
+   "end": 83.28,
+   "dur": 3.567,
+   "src": "output/anim/ellies-wedding/shot_26.mp4",
+   "src_dur": 3.567,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -383,13 +569,13 @@
    ]
   },
   {
-   "n": 18,
-   "text": "My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it. And he wants me to come with him.",
-   "start": 70.385,
-   "end": 80.185,
-   "dur": 9.8,
-   "src": "output/anim/ellies-wedding/shot_18.mp4",
-   "src_dur": 9.8,
+   "n": 27,
+   "text": "My dad has to go abroad. A town across the ocean lost its guardian, and nobody else is strong enough to protect it.",
+   "start": 83.28,
+   "end": 91.258,
+   "dur": 7.978,
+   "src": "output/anim/ellies-wedding/shot_27.mp4",
+   "src_dur": 7.978,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -401,18 +587,59 @@
    },
    "line": 22,
    "line_ids": [
-    22,
+    22
+   ]
+  },
+  {
+   "n": 28,
+   "text": "",
+   "start": 91.258,
+   "end": 93.258,
+   "dur": 2.0,
+   "src": "output/anim/ellies-wedding/shot_28.mp4",
+   "src_dur": 2.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 29,
+   "text": "And he wants me to come with him.",
+   "start": 93.258,
+   "end": 96.381,
+   "dur": 3.123,
+   "src": "output/anim/ellies-wedding/shot_29.mp4",
+   "src_dur": 3.123,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 23,
+   "line_ids": [
     23
    ]
   },
   {
-   "n": 19,
+   "n": 30,
    "text": "Wait... that means?",
-   "start": 80.185,
-   "end": 81.878,
-   "dur": 1.693,
-   "src": "output/anim/ellies-wedding/shot_19.mp4",
-   "src_dur": 1.693,
+   "start": 96.381,
+   "end": 98.674,
+   "dur": 2.293,
+   "src": "output/anim/ellies-wedding/shot_30.mp4",
+   "src_dur": 2.293,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -428,13 +655,13 @@
    ]
   },
   {
-   "n": 20,
-   "text": "We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late. And keep my bracelet. So you don't forget me.",
-   "start": 81.878,
-   "end": 91.372,
-   "dur": 9.494,
-   "src": "output/anim/ellies-wedding/shot_20.mp4",
-   "src_dur": 9.494,
+   "n": 31,
+   "text": "We leave on Sunday. Meet me at the pier tomorrow. Our last sunset. Don't be late.",
+   "start": 98.674,
+   "end": 105.57,
+   "dur": 6.896,
+   "src": "output/anim/ellies-wedding/shot_31.mp4",
+   "src_dur": 6.896,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -446,18 +673,39 @@
    },
    "line": 25,
    "line_ids": [
-    25,
+    25
+   ]
+  },
+  {
+   "n": 32,
+   "text": "And keep my bracelet. So you don't forget me.",
+   "start": 105.57,
+   "end": 109.468,
+   "dur": 3.898,
+   "src": "output/anim/ellies-wedding/shot_32.mp4",
+   "src_dur": 3.898,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 26,
+   "line_ids": [
     26
    ]
   },
   {
-   "n": 21,
+   "n": 33,
    "text": "I could never. I'll be there. I promise.",
-   "start": 91.372,
-   "end": 94.642,
-   "dur": 3.27,
-   "src": "output/anim/ellies-wedding/shot_21.mp4",
-   "src_dur": 3.27,
+   "start": 109.468,
+   "end": 112.495,
+   "dur": 3.027,
+   "src": "output/anim/ellies-wedding/shot_33.mp4",
+   "src_dur": 3.027,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -473,13 +721,13 @@
    ]
   },
   {
-   "n": 22,
-   "text": "Zero! Pose-off! Right now! ...One quick pose.",
-   "start": 94.642,
-   "end": 99.58,
-   "dur": 4.938,
-   "src": "output/anim/ellies-wedding/shot_22.mp4",
-   "src_dur": 4.938,
+   "n": 34,
+   "text": "Zero! Pose-off! Right now!",
+   "start": 112.495,
+   "end": 116.355,
+   "dur": 3.86,
+   "src": "output/anim/ellies-wedding/shot_34.mp4",
+   "src_dur": 3.86,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -491,18 +739,39 @@
    },
    "line": 28,
    "line_ids": [
-    28,
+    28
+   ]
+  },
+  {
+   "n": 35,
+   "text": "...One quick pose.",
+   "start": 116.355,
+   "end": 118.733,
+   "dur": 2.378,
+   "src": "output/anim/ellies-wedding/shot_35.mp4",
+   "src_dur": 2.378,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 29,
+   "line_ids": [
     29
    ]
   },
   {
-   "n": 23,
+   "n": 36,
    "text": "",
-   "start": 99.58,
-   "end": 100.28,
-   "dur": 0.7,
-   "src": "output/anim/ellies-wedding/shot_23.mp4",
-   "src_dur": 0.7,
+   "start": 118.733,
+   "end": 122.633,
+   "dur": 3.9,
+   "src": "output/anim/ellies-wedding/shot_36.mp4",
+   "src_dur": 3.9,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -516,13 +785,13 @@
    "line_ids": []
   },
   {
-   "n": 24,
+   "n": 37,
    "text": "No, no, no... the sunset!",
-   "start": 100.28,
-   "end": 103.53,
-   "dur": 3.25,
-   "src": "output/anim/ellies-wedding/shot_24.mp4",
-   "src_dur": 3.25,
+   "start": 122.633,
+   "end": 125.162,
+   "dur": 2.529,
+   "src": "output/anim/ellies-wedding/shot_37.mp4",
+   "src_dur": 2.529,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -538,13 +807,33 @@
    ]
   },
   {
-   "n": 25,
-   "text": "You promised. It's just a sunset! It was our LAST sunset.",
-   "start": 103.53,
-   "end": 110.7,
-   "dur": 7.17,
-   "src": "output/anim/ellies-wedding/shot_25.mp4",
-   "src_dur": 7.17,
+   "n": 38,
+   "text": "",
+   "start": 125.162,
+   "end": 128.162,
+   "dur": 3.0,
+   "src": "output/anim/ellies-wedding/shot_38.mp4",
+   "src_dur": 3.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 39,
+   "text": "You promised.",
+   "start": 128.162,
+   "end": 130.335,
+   "dur": 2.173,
+   "src": "output/anim/ellies-wedding/shot_39.mp4",
+   "src_dur": 2.173,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -556,19 +845,61 @@
    },
    "line": 31,
    "line_ids": [
-    31,
-    32,
+    31
+   ]
+  },
+  {
+   "n": 40,
+   "text": "It's just a sunset!",
+   "start": 130.335,
+   "end": 132.624,
+   "dur": 2.289,
+   "src": "output/anim/ellies-wedding/shot_40.mp4",
+   "src_dur": 2.289,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 32,
+   "line_ids": [
+    32
+   ]
+  },
+  {
+   "n": 41,
+   "text": "It was our LAST sunset.",
+   "start": 132.624,
+   "end": 135.769,
+   "dur": 3.145,
+   "src": "output/anim/ellies-wedding/shot_41.mp4",
+   "src_dur": 3.145,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 33,
+   "line_ids": [
     33
    ]
   },
   {
-   "n": 26,
+   "n": 42,
    "text": "",
-   "start": 110.7,
-   "end": 112.68,
-   "dur": 1.98,
-   "src": "output/anim/ellies-wedding/shot_26.mp4",
-   "src_dur": 1.98,
+   "start": 135.769,
+   "end": 138.769,
+   "dur": 3.0,
+   "src": "output/anim/ellies-wedding/shot_42.mp4",
+   "src_dur": 3.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -582,13 +913,13 @@
    "line_ids": []
   },
   {
-   "n": 27,
+   "n": 43,
    "text": "",
-   "start": 112.68,
-   "end": 115.61,
-   "dur": 2.93,
-   "src": "output/anim/ellies-wedding/shot_27.mp4",
-   "src_dur": 2.93,
+   "start": 138.769,
+   "end": 142.769,
+   "dur": 4.0,
+   "src": "output/anim/ellies-wedding/shot_43.mp4",
+   "src_dur": 4.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -602,13 +933,13 @@
    "line_ids": []
   },
   {
-   "n": 28,
+   "n": 44,
    "text": "",
-   "start": 115.61,
-   "end": 117.01,
-   "dur": 1.4,
-   "src": "output/anim/ellies-wedding/shot_28.mp4",
-   "src_dur": 1.4,
+   "start": 142.769,
+   "end": 145.769,
+   "dur": 3.0,
+   "src": "output/anim/ellies-wedding/shot_44.mp4",
+   "src_dur": 3.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -622,13 +953,13 @@
    "line_ids": []
   },
   {
-   "n": 29,
+   "n": 45,
    "text": "",
-   "start": 117.01,
-   "end": 119.7,
-   "dur": 2.69,
-   "src": "output/anim/ellies-wedding/shot_29.mp4",
-   "src_dur": 2.69,
+   "start": 145.769,
+   "end": 149.869,
+   "dur": 4.1,
+   "src": "output/anim/ellies-wedding/shot_45.mp4",
+   "src_dur": 4.1,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -642,13 +973,13 @@
    "line_ids": []
   },
   {
-   "n": 30,
+   "n": 46,
    "text": "",
-   "start": 119.7,
-   "end": 120.7,
-   "dur": 1.0,
-   "src": "output/anim/ellies-wedding/shot_30.mp4",
-   "src_dur": 1.0,
+   "start": 149.869,
+   "end": 152.869,
+   "dur": 3.0,
+   "src": "output/anim/ellies-wedding/shot_46.mp4",
+   "src_dur": 3.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -662,33 +993,13 @@
    "line_ids": []
   },
   {
-   "n": 31,
-   "text": "",
-   "start": 120.7,
-   "end": 122.8,
-   "dur": 2.1,
-   "src": "output/anim/ellies-wedding/shot_31.mp4",
-   "src_dur": 2.1,
-   "motion": "none",
-   "transition": "cut",
-   "grade": "none",
-   "placeholder": null,
-   "override": {
-    "motion": "none",
-    "grade": "none",
-    "transition": "cut"
-   },
-   "line": null,
-   "line_ids": []
-  },
-  {
-   "n": 32,
-   "text": "It's three AM here! Then why'd you pick up? ...Shut up.",
-   "start": 122.8,
-   "end": 127.577,
-   "dur": 4.777,
-   "src": "output/anim/ellies-wedding/shot_32.mp4",
-   "src_dur": 4.777,
+   "n": 47,
+   "text": "It's three AM here!",
+   "start": 152.869,
+   "end": 155.597,
+   "dur": 2.728,
+   "src": "output/anim/ellies-wedding/shot_47.mp4",
+   "src_dur": 2.728,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -700,19 +1011,61 @@
    },
    "line": 34,
    "line_ids": [
-    34,
-    35,
+    34
+   ]
+  },
+  {
+   "n": 48,
+   "text": "Then why'd you pick up?",
+   "start": 155.597,
+   "end": 157.582,
+   "dur": 1.985,
+   "src": "output/anim/ellies-wedding/shot_48.mp4",
+   "src_dur": 1.985,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 35,
+   "line_ids": [
+    35
+   ]
+  },
+  {
+   "n": 49,
+   "text": "...Shut up.",
+   "start": 157.582,
+   "end": 159.646,
+   "dur": 2.064,
+   "src": "output/anim/ellies-wedding/shot_49.mp4",
+   "src_dur": 2.064,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 36,
+   "line_ids": [
     36
    ]
   },
   {
-   "n": 33,
-   "text": "Look. Your sunset. I'm on time. You're so dumb.",
-   "start": 127.577,
-   "end": 132.987,
-   "dur": 5.41,
-   "src": "output/anim/ellies-wedding/shot_33.mp4",
-   "src_dur": 5.41,
+   "n": 50,
+   "text": "Look. Your sunset. I'm on time.",
+   "start": 159.646,
+   "end": 162.648,
+   "dur": 3.002,
+   "src": "output/anim/ellies-wedding/shot_50.mp4",
+   "src_dur": 3.002,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -724,18 +1077,39 @@
    },
    "line": 37,
    "line_ids": [
-    37,
+    37
+   ]
+  },
+  {
+   "n": 51,
+   "text": "You're so dumb.",
+   "start": 162.648,
+   "end": 165.106,
+   "dur": 2.458,
+   "src": "output/anim/ellies-wedding/shot_51.mp4",
+   "src_dur": 2.458,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 38,
+   "line_ids": [
     38
    ]
   },
   {
-   "n": 34,
-   "text": "I MISS YOU, ELLIE! Zero! The whole town heard that! Good!",
-   "start": 132.987,
-   "end": 137.844,
-   "dur": 4.857,
-   "src": "output/anim/ellies-wedding/shot_34.mp4",
-   "src_dur": 4.857,
+   "n": 52,
+   "text": "I MISS YOU, ELLIE!",
+   "start": 165.106,
+   "end": 167.197,
+   "dur": 2.091,
+   "src": "output/anim/ellies-wedding/shot_52.mp4",
+   "src_dur": 2.091,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -747,19 +1121,61 @@
    },
    "line": 39,
    "line_ids": [
-    39,
-    40,
+    39
+   ]
+  },
+  {
+   "n": 53,
+   "text": "Zero! The whole town heard that!",
+   "start": 167.197,
+   "end": 170.215,
+   "dur": 3.018,
+   "src": "output/anim/ellies-wedding/shot_53.mp4",
+   "src_dur": 3.018,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 40,
+   "line_ids": [
+    40
+   ]
+  },
+  {
+   "n": 54,
+   "text": "Good!",
+   "start": 170.215,
+   "end": 171.963,
+   "dur": 1.748,
+   "src": "output/anim/ellies-wedding/shot_54.mp4",
+   "src_dur": 1.748,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 41,
+   "line_ids": [
     41
    ]
   },
   {
-   "n": 35,
-   "text": "Sorry! Class. Tonight? Sorry, work ran late. Tomorrow? Tomorrow.",
-   "start": 137.844,
-   "end": 146.528,
-   "dur": 8.684,
-   "src": "output/anim/ellies-wedding/shot_35.mp4",
-   "src_dur": 8.684,
+   "n": 55,
+   "text": "Sorry! Class. Tonight?",
+   "start": 171.963,
+   "end": 175.19,
+   "dur": 3.227,
+   "src": "output/anim/ellies-wedding/shot_55.mp4",
+   "src_dur": 3.227,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -771,19 +1187,61 @@
    },
    "line": 42,
    "line_ids": [
-    42,
-    43,
+    42
+   ]
+  },
+  {
+   "n": 56,
+   "text": "Sorry, work ran late. Tomorrow?",
+   "start": 175.19,
+   "end": 177.951,
+   "dur": 2.761,
+   "src": "output/anim/ellies-wedding/shot_56.mp4",
+   "src_dur": 2.761,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 43,
+   "line_ids": [
+    43
+   ]
+  },
+  {
+   "n": 57,
+   "text": "Tomorrow.",
+   "start": 177.951,
+   "end": 179.616,
+   "dur": 1.665,
+   "src": "output/anim/ellies-wedding/shot_57.mp4",
+   "src_dur": 1.665,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 44,
+   "line_ids": [
     44
    ]
   },
   {
-   "n": 36,
+   "n": 58,
    "text": "",
-   "start": 146.528,
-   "end": 149.708,
-   "dur": 3.18,
-   "src": "output/anim/ellies-wedding/shot_36.mp4",
-   "src_dur": 3.18,
+   "start": 179.616,
+   "end": 183.616,
+   "dur": 4.0,
+   "src": "output/anim/ellies-wedding/shot_58.mp4",
+   "src_dur": 4.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -797,13 +1255,13 @@
    "line_ids": []
   },
   {
-   "n": 37,
+   "n": 59,
    "text": "",
-   "start": 149.708,
-   "end": 153.528,
-   "dur": 3.82,
-   "src": "output/anim/ellies-wedding/shot_37.mp4",
-   "src_dur": 3.82,
+   "start": 183.616,
+   "end": 188.616,
+   "dur": 5.0,
+   "src": "output/anim/ellies-wedding/shot_59.mp4",
+   "src_dur": 5.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -817,13 +1275,13 @@
    "line_ids": []
   },
   {
-   "n": 38,
+   "n": 60,
    "text": "Five years later.",
-   "start": 153.528,
-   "end": 155.478,
-   "dur": 1.95,
-   "src": "output/anim/ellies-wedding/shot_38.mp4",
-   "src_dur": 1.95,
+   "start": 188.616,
+   "end": 190.462,
+   "dur": 1.846,
+   "src": "output/anim/ellies-wedding/shot_60.mp4",
+   "src_dur": 1.846,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -839,13 +1297,13 @@
    ]
   },
   {
-   "n": 39,
-   "text": "She wants to get back together... I'm coming an hour early. Just in case.",
-   "start": 155.478,
-   "end": 160.528,
-   "dur": 5.05,
-   "src": "output/anim/ellies-wedding/shot_39.mp4",
-   "src_dur": 5.05,
+   "n": 61,
+   "text": "She wants to get back together...",
+   "start": 190.462,
+   "end": 192.769,
+   "dur": 2.307,
+   "src": "output/anim/ellies-wedding/shot_61.mp4",
+   "src_dur": 2.307,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -857,18 +1315,59 @@
    },
    "line": 46,
    "line_ids": [
-    46,
+    46
+   ]
+  },
+  {
+   "n": 62,
+   "text": "I'm coming an hour early. Just in case.",
+   "start": 192.769,
+   "end": 196.177,
+   "dur": 3.408,
+   "src": "output/anim/ellies-wedding/shot_62.mp4",
+   "src_dur": 3.408,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 47,
+   "line_ids": [
     47
    ]
   },
   {
-   "n": 40,
+   "n": 63,
+   "text": "",
+   "start": 196.177,
+   "end": 199.177,
+   "dur": 3.0,
+   "src": "output/anim/ellies-wedding/shot_63.mp4",
+   "src_dur": 3.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 64,
    "text": "Zero. You're... on time.",
-   "start": 160.528,
-   "end": 165.087,
-   "dur": 4.559,
-   "src": "output/anim/ellies-wedding/shot_40.mp4",
-   "src_dur": 4.559,
+   "start": 199.177,
+   "end": 202.386,
+   "dur": 3.209,
+   "src": "output/anim/ellies-wedding/shot_64.mp4",
+   "src_dur": 3.209,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -884,13 +1383,13 @@
    ]
   },
   {
-   "n": 41,
+   "n": 65,
    "text": "I learned.",
-   "start": 165.087,
-   "end": 167.467,
-   "dur": 2.38,
-   "src": "output/anim/ellies-wedding/shot_41.mp4",
-   "src_dur": 2.38,
+   "start": 202.386,
+   "end": 203.984,
+   "dur": 1.598,
+   "src": "output/anim/ellies-wedding/shot_65.mp4",
+   "src_dur": 1.598,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -906,13 +1405,13 @@
    ]
   },
   {
-   "n": 42,
+   "n": 66,
    "text": "I wanted you to have the first one.",
-   "start": 167.467,
-   "end": 169.776,
-   "dur": 2.309,
-   "src": "output/anim/ellies-wedding/shot_42.mp4",
-   "src_dur": 2.309,
+   "start": 203.984,
+   "end": 206.893,
+   "dur": 2.909,
+   "src": "output/anim/ellies-wedding/shot_66.mp4",
+   "src_dur": 2.909,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -928,13 +1427,13 @@
    ]
   },
   {
-   "n": 43,
+   "n": 67,
    "text": "Ellie and Theo...?",
-   "start": 169.776,
-   "end": 173.776,
-   "dur": 4.0,
-   "src": "output/anim/ellies-wedding/shot_43.mp4",
-   "src_dur": 4.0,
+   "start": 206.893,
+   "end": 208.766,
+   "dur": 1.873,
+   "src": "output/anim/ellies-wedding/shot_67.mp4",
+   "src_dur": 1.873,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -950,13 +1449,13 @@
    ]
   },
   {
-   "n": 44,
+   "n": 68,
    "text": "He's really kind. Will you come?",
-   "start": 173.776,
-   "end": 176.454,
-   "dur": 2.678,
-   "src": "output/anim/ellies-wedding/shot_44.mp4",
-   "src_dur": 2.678,
+   "start": 208.766,
+   "end": 212.044,
+   "dur": 3.278,
+   "src": "output/anim/ellies-wedding/shot_68.mp4",
+   "src_dur": 3.278,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -972,13 +1471,13 @@
    ]
   },
   {
-   "n": 45,
+   "n": 69,
    "text": "...I wouldn't miss it.",
-   "start": 176.454,
-   "end": 179.554,
-   "dur": 3.1,
-   "src": "output/anim/ellies-wedding/shot_45.mp4",
-   "src_dur": 3.1,
+   "start": 212.044,
+   "end": 216.144,
+   "dur": 4.1,
+   "src": "output/anim/ellies-wedding/shot_69.mp4",
+   "src_dur": 4.1,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -994,13 +1493,13 @@
    ]
   },
   {
-   "n": 46,
+   "n": 70,
    "text": "",
-   "start": 179.554,
-   "end": 181.424,
-   "dur": 1.87,
-   "src": "output/anim/ellies-wedding/shot_46.mp4",
-   "src_dur": 1.87,
+   "start": 216.144,
+   "end": 218.944,
+   "dur": 2.8,
+   "src": "output/anim/ellies-wedding/shot_70.mp4",
+   "src_dur": 2.8,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1014,13 +1513,13 @@
    "line_ids": []
   },
   {
-   "n": 47,
+   "n": 71,
    "text": "",
-   "start": 181.424,
-   "end": 184.204,
-   "dur": 2.78,
-   "src": "output/anim/ellies-wedding/shot_47.mp4",
-   "src_dur": 2.78,
+   "start": 218.944,
+   "end": 221.244,
+   "dur": 2.3,
+   "src": "output/anim/ellies-wedding/shot_71.mp4",
+   "src_dur": 2.3,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1034,33 +1533,13 @@
    "line_ids": []
   },
   {
-   "n": 48,
-   "text": "",
-   "start": 184.204,
-   "end": 186.454,
-   "dur": 2.25,
-   "src": "output/anim/ellies-wedding/shot_48.mp4",
-   "src_dur": 2.25,
-   "motion": "none",
-   "transition": "cut",
-   "grade": "none",
-   "placeholder": null,
-   "override": {
-    "motion": "none",
-    "grade": "none",
-    "transition": "cut"
-   },
-   "line": null,
-   "line_ids": []
-  },
-  {
-   "n": 49,
+   "n": 72,
    "text": "She looked at me. And smiled.",
-   "start": 186.454,
-   "end": 188.974,
-   "dur": 2.52,
-   "src": "output/anim/ellies-wedding/shot_49.mp4",
-   "src_dur": 2.52,
+   "start": 221.244,
+   "end": 223.544,
+   "dur": 2.3,
+   "src": "output/anim/ellies-wedding/shot_72.mp4",
+   "src_dur": 2.3,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1076,13 +1555,13 @@
    ]
   },
   {
-   "n": 50,
+   "n": 73,
    "text": "",
-   "start": 188.974,
-   "end": 192.684,
-   "dur": 3.71,
-   "src": "output/anim/ellies-wedding/shot_50.mp4",
-   "src_dur": 3.71,
+   "start": 223.544,
+   "end": 226.944,
+   "dur": 3.4,
+   "src": "output/anim/ellies-wedding/shot_73.mp4",
+   "src_dur": 3.4,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1096,13 +1575,13 @@
    "line_ids": []
   },
   {
-   "n": 51,
+   "n": 74,
    "text": "",
-   "start": 192.684,
-   "end": 193.184,
-   "dur": 0.5,
-   "src": "output/anim/ellies-wedding/shot_51.mp4",
-   "src_dur": 0.5,
+   "start": 226.944,
+   "end": 227.744,
+   "dur": 0.8,
+   "src": "output/anim/ellies-wedding/shot_74.mp4",
+   "src_dur": 0.8,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1116,13 +1595,33 @@
    "line_ids": []
   },
   {
-   "n": 52,
+   "n": 75,
    "text": "",
-   "start": 193.184,
-   "end": 194.713,
-   "dur": 1.529,
-   "src": "output/anim/ellies-wedding/shot_52.mp4",
-   "src_dur": 1.529,
+   "start": 227.744,
+   "end": 229.391,
+   "dur": 1.647,
+   "src": "output/anim/ellies-wedding/shot_75.mp4",
+   "src_dur": 1.647,
+   "motion": "none",
+   "transition": "flash",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "flash"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 76,
+   "text": "",
+   "start": 229.391,
+   "end": 230.567,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_76.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1136,13 +1635,13 @@
    "line_ids": []
   },
   {
-   "n": 53,
+   "n": 77,
    "text": "",
-   "start": 194.713,
-   "end": 195.772,
-   "dur": 1.059,
-   "src": "output/anim/ellies-wedding/shot_53.mp4",
-   "src_dur": 1.059,
+   "start": 230.567,
+   "end": 231.743,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_77.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1156,13 +1655,13 @@
    "line_ids": []
   },
   {
-   "n": 54,
+   "n": 78,
    "text": "",
-   "start": 195.772,
-   "end": 196.831,
-   "dur": 1.059,
-   "src": "output/anim/ellies-wedding/shot_54.mp4",
-   "src_dur": 1.059,
+   "start": 231.743,
+   "end": 232.919,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_78.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1176,13 +1675,13 @@
    "line_ids": []
   },
   {
-   "n": 55,
+   "n": 79,
    "text": "",
-   "start": 196.831,
-   "end": 197.89,
-   "dur": 1.059,
-   "src": "output/anim/ellies-wedding/shot_55.mp4",
-   "src_dur": 1.059,
+   "start": 232.919,
+   "end": 234.095,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_79.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1196,13 +1695,13 @@
    "line_ids": []
   },
   {
-   "n": 56,
+   "n": 80,
    "text": "",
-   "start": 197.89,
-   "end": 198.949,
-   "dur": 1.059,
-   "src": "output/anim/ellies-wedding/shot_56.mp4",
-   "src_dur": 1.059,
+   "start": 234.095,
+   "end": 235.271,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_80.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1216,13 +1715,13 @@
    "line_ids": []
   },
   {
-   "n": 57,
+   "n": 81,
    "text": "",
-   "start": 198.949,
-   "end": 200.008,
-   "dur": 1.059,
-   "src": "output/anim/ellies-wedding/shot_57.mp4",
-   "src_dur": 1.059,
+   "start": 235.271,
+   "end": 236.447,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_81.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1236,13 +1735,13 @@
    "line_ids": []
   },
   {
-   "n": 58,
+   "n": 82,
    "text": "",
-   "start": 200.008,
-   "end": 200.949,
-   "dur": 0.941,
-   "src": "output/anim/ellies-wedding/shot_58.mp4",
-   "src_dur": 0.941,
+   "start": 236.447,
+   "end": 237.623,
+   "dur": 1.176,
+   "src": "output/anim/ellies-wedding/shot_82.mp4",
+   "src_dur": 1.176,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1256,21 +1755,21 @@
    "line_ids": []
   },
   {
-   "n": 59,
+   "n": 83,
    "text": "Sometimes I wonder... what if I was on time?",
-   "start": 200.949,
-   "end": 203.509,
-   "dur": 2.56,
-   "src": "output/anim/ellies-wedding/shot_59.mp4",
-   "src_dur": 2.56,
+   "start": 237.623,
+   "end": 240.783,
+   "dur": 3.16,
+   "src": "output/anim/ellies-wedding/shot_83.mp4",
+   "src_dur": 3.16,
    "motion": "none",
-   "transition": "cut",
+   "transition": "flash",
    "grade": "none",
    "placeholder": null,
    "override": {
     "motion": "none",
     "grade": "none",
-    "transition": "cut"
+    "transition": "flash"
    },
    "line": 55,
    "line_ids": [
@@ -1278,13 +1777,13 @@
    ]
   },
   {
-   "n": 60,
-   "text": "You came. I'll always come.",
-   "start": 203.509,
-   "end": 209.039,
-   "dur": 5.53,
-   "src": "output/anim/ellies-wedding/shot_60.mp4",
-   "src_dur": 5.53,
+   "n": 84,
+   "text": "You came.",
+   "start": 240.783,
+   "end": 242.771,
+   "dur": 1.988,
+   "src": "output/anim/ellies-wedding/shot_84.mp4",
+   "src_dur": 1.988,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1296,18 +1795,39 @@
    },
    "line": 56,
    "line_ids": [
-    56,
+    56
+   ]
+  },
+  {
+   "n": 85,
+   "text": "I'll always come.",
+   "start": 242.771,
+   "end": 244.729,
+   "dur": 1.958,
+   "src": "output/anim/ellies-wedding/shot_85.mp4",
+   "src_dur": 1.958,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 57,
+   "line_ids": [
     57
    ]
   },
   {
-   "n": 61,
+   "n": 86,
    "text": "For a second... it was summer again.",
-   "start": 209.039,
-   "end": 216.029,
-   "dur": 6.99,
-   "src": "output/anim/ellies-wedding/shot_61.mp4",
-   "src_dur": 6.99,
+   "start": 244.729,
+   "end": 251.729,
+   "dur": 7.0,
+   "src": "output/anim/ellies-wedding/shot_86.mp4",
+   "src_dur": 7.0,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1323,13 +1843,13 @@
    ]
   },
   {
-   "n": 62,
+   "n": 87,
    "text": "So I smiled back. And my aura went higher than it has ever gone.",
-   "start": 216.029,
-   "end": 223.159,
-   "dur": 7.13,
-   "src": "output/anim/ellies-wedding/shot_62.mp4",
-   "src_dur": 7.13,
+   "start": 251.729,
+   "end": 258.829,
+   "dur": 7.1,
+   "src": "output/anim/ellies-wedding/shot_87.mp4",
+   "src_dur": 7.1,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1346,13 +1866,13 @@
    ]
   },
   {
-   "n": 63,
+   "n": 88,
    "text": "Turns out, being happy for someone... counts too.",
-   "start": 223.159,
-   "end": 225.959,
-   "dur": 2.8,
-   "src": "output/anim/ellies-wedding/shot_63.mp4",
-   "src_dur": 2.8,
+   "start": 258.829,
+   "end": 261.602,
+   "dur": 2.773,
+   "src": "output/anim/ellies-wedding/shot_88.mp4",
+   "src_dur": 2.773,
    "motion": "none",
    "transition": "cut",
    "grade": "none",
@@ -1368,13 +1888,13 @@
    ]
   },
   {
-   "n": 64,
+   "n": 89,
    "text": "",
-   "start": 225.959,
-   "end": 228.132,
-   "dur": 2.173,
-   "src": "output/anim/ellies-wedding/shot_64.mp4",
-   "src_dur": 2.173,
+   "start": 261.602,
+   "end": 263.825,
+   "dur": 2.223,
+   "src": "output/anim/ellies-wedding/shot_89.mp4",
+   "src_dur": 2.223,
    "motion": "none",
    "transition": "fog",
    "grade": "none",
@@ -1390,2133 +1910,2133 @@
  "words": [
   {
    "w": "In",
-   "s": 0.172,
-   "e": 0.332,
+   "s": 0.15,
+   "e": 0.31,
    "shot": 1
   },
   {
    "w": "this",
-   "s": 0.332,
-   "e": 0.452,
+   "s": 0.31,
+   "e": 0.43,
    "shot": 1
   },
   {
    "w": "town,",
-   "s": 0.452,
-   "e": 0.752,
+   "s": 0.43,
+   "e": 0.73,
    "shot": 1
   },
   {
    "w": "your",
-   "s": 1.012,
-   "e": 1.112,
+   "s": 0.99,
+   "e": 1.09,
    "shot": 1
   },
   {
    "w": "aura",
-   "s": 1.112,
-   "e": 1.392,
+   "s": 1.09,
+   "e": 1.37,
    "shot": 1
   },
   {
    "w": "decides",
-   "s": 1.392,
-   "e": 1.712,
+   "s": 1.37,
+   "e": 1.69,
    "shot": 1
   },
   {
    "w": "how",
-   "s": 1.712,
-   "e": 1.892,
+   "s": 1.69,
+   "e": 1.87,
    "shot": 1
   },
   {
    "w": "strong",
-   "s": 1.892,
-   "e": 2.092,
+   "s": 1.87,
+   "e": 2.07,
    "shot": 1
   },
   {
    "w": "you",
-   "s": 2.092,
-   "e": 2.272,
+   "s": 2.07,
+   "e": 2.25,
    "shot": 1
   },
   {
    "w": "are.",
-   "s": 2.272,
-   "e": 2.432,
+   "s": 2.25,
+   "e": 2.41,
    "shot": 1
   },
   {
    "w": "Mine",
-   "s": 3.304,
-   "e": 3.464,
-   "shot": 1
+   "s": 3.584,
+   "e": 3.744,
+   "shot": 2
   },
   {
    "w": "was",
-   "s": 3.464,
-   "e": 3.624,
-   "shot": 1
+   "s": 3.744,
+   "e": 3.904,
+   "shot": 2
   },
   {
    "w": "always",
-   "s": 3.624,
-   "e": 3.964,
-   "shot": 1
+   "s": 3.904,
+   "e": 4.244,
+   "shot": 2
   },
   {
    "w": "highest",
-   "s": 3.964,
-   "e": 4.264,
-   "shot": 1
+   "s": 4.244,
+   "e": 4.544,
+   "shot": 2
   },
   {
    "w": "in",
-   "s": 4.264,
-   "e": 4.424,
-   "shot": 1
+   "s": 4.544,
+   "e": 4.704,
+   "shot": 2
   },
   {
    "w": "the",
-   "s": 4.424,
-   "e": 4.504,
-   "shot": 1
+   "s": 4.704,
+   "e": 4.784,
+   "shot": 2
   },
   {
    "w": "summer.",
-   "s": 4.504,
-   "e": 4.684,
-   "shot": 1
+   "s": 4.784,
+   "e": 4.964,
+   "shot": 2
   },
   {
    "w": "Race",
-   "s": 5.566,
-   "e": 6.046,
-   "shot": 2
+   "s": 6.746,
+   "e": 7.226,
+   "shot": 3
   },
   {
    "w": "you",
-   "s": 6.046,
-   "e": 6.266,
-   "shot": 2
+   "s": 7.226,
+   "e": 7.446,
+   "shot": 3
   },
   {
    "w": "to",
-   "s": 6.266,
-   "e": 6.406,
-   "shot": 2
+   "s": 7.446,
+   "e": 7.586,
+   "shot": 3
   },
   {
    "w": "the",
-   "s": 6.406,
-   "e": 6.506,
-   "shot": 2
+   "s": 7.586,
+   "e": 7.686,
+   "shot": 3
   },
   {
    "w": "water!",
-   "s": 6.506,
-   "e": 6.766,
-   "shot": 2
+   "s": 7.686,
+   "e": 7.946,
+   "shot": 3
   },
   {
    "w": "Hey!",
-   "s": 7.328,
-   "e": 7.868,
-   "shot": 2
+   "s": 9.329,
+   "e": 9.869,
+   "shot": 4
   },
   {
    "w": "You",
-   "s": 8.148,
-   "e": 8.308,
-   "shot": 2
+   "s": 10.149,
+   "e": 10.309,
+   "shot": 4
   },
   {
    "w": "started",
-   "s": 8.308,
-   "e": 8.508,
-   "shot": 2
+   "s": 10.309,
+   "e": 10.509,
+   "shot": 4
   },
   {
    "w": "early!",
-   "s": 8.508,
-   "e": 8.748,
-   "shot": 2
+   "s": 10.509,
+   "e": 10.749,
+   "shot": 4
   },
   {
    "w": "Because",
-   "s": 9.496,
-   "e": 9.716,
-   "shot": 3
+   "s": 12.097,
+   "e": 12.317,
+   "shot": 5
   },
   {
    "w": "every",
-   "s": 9.716,
-   "e": 10.016,
-   "shot": 3
+   "s": 12.317,
+   "e": 12.617,
+   "shot": 5
   },
   {
    "w": "summer...",
-   "s": 10.016,
-   "e": 10.716,
-   "shot": 3
+   "s": 12.617,
+   "e": 13.317,
+   "shot": 5
   },
   {
    "w": "was",
-   "s": 10.716,
-   "e": 10.736,
-   "shot": 3
+   "s": 13.317,
+   "e": 13.337,
+   "shot": 5
   },
   {
    "w": "with",
-   "s": 10.736,
-   "e": 10.876,
-   "shot": 3
+   "s": 13.337,
+   "e": 13.477,
+   "shot": 5
   },
   {
    "w": "her.",
-   "s": 10.876,
-   "e": 11.056,
-   "shot": 3
+   "s": 13.477,
+   "e": 13.657,
+   "shot": 5
   },
   {
    "w": "You're",
-   "s": 13.161,
-   "e": 13.501,
-   "shot": 4
+   "s": 14.865,
+   "e": 15.205,
+   "shot": 6
   },
   {
    "w": "just",
-   "s": 13.501,
-   "e": 13.621,
-   "shot": 4
+   "s": 15.205,
+   "e": 15.325,
+   "shot": 6
   },
   {
    "w": "slow!",
-   "s": 13.621,
-   "e": 14.121,
-   "shot": 4
+   "s": 15.325,
+   "e": 15.825,
+   "shot": 6
   },
   {
    "w": "Okay,",
-   "s": 15.54,
-   "e": 15.92,
-   "shot": 4
+   "s": 17.224,
+   "e": 17.604,
+   "shot": 7
   },
   {
    "w": "okay.",
-   "s": 16.22,
-   "e": 16.22,
-   "shot": 4
+   "s": 17.904,
+   "e": 17.904,
+   "shot": 7
   },
   {
    "w": "You",
-   "s": 16.58,
-   "e": 16.74,
-   "shot": 4
+   "s": 18.264,
+   "e": 18.424,
+   "shot": 7
   },
   {
    "w": "win.",
-   "s": 16.74,
-   "e": 16.92,
-   "shot": 4
+   "s": 18.424,
+   "e": 18.604,
+   "shot": 7
   },
   {
    "w": "Again.",
-   "s": 17.22,
-   "e": 17.42,
-   "shot": 4
+   "s": 18.904,
+   "e": 19.104,
+   "shot": 7
   },
   {
    "w": "There.",
-   "s": 18.178,
-   "e": 18.678,
-   "shot": 5
+   "s": 20.366,
+   "e": 20.866,
+   "shot": 8
   },
   {
    "w": "Now",
-   "s": 19.078,
-   "e": 19.338,
-   "shot": 5
+   "s": 21.266,
+   "e": 21.526,
+   "shot": 8
   },
   {
    "w": "you're",
-   "s": 19.338,
-   "e": 19.718,
-   "shot": 5
+   "s": 21.526,
+   "e": 21.906,
+   "shot": 8
   },
   {
    "w": "cute.",
-   "s": 19.718,
-   "e": 19.898,
-   "shot": 5
+   "s": 21.906,
+   "e": 22.086,
+   "shot": 8
   },
   {
    "w": "I",
-   "s": 20.593,
-   "e": 20.793,
-   "shot": 6
+   "s": 23.442,
+   "e": 23.642,
+   "shot": 9
   },
   {
    "w": "was",
-   "s": 20.793,
-   "e": 20.873,
-   "shot": 6
+   "s": 23.642,
+   "e": 23.722,
+   "shot": 9
   },
   {
    "w": "already",
-   "s": 20.873,
-   "e": 21.193,
-   "shot": 6
+   "s": 23.722,
+   "e": 24.042,
+   "shot": 9
   },
   {
    "w": "cute.",
-   "s": 21.193,
-   "e": 21.513,
-   "shot": 6
+   "s": 24.042,
+   "e": 24.362,
+   "shot": 9
   },
   {
    "w": "You",
-   "s": 25.313,
-   "e": 25.473,
-   "shot": 7
+   "s": 28.809,
+   "e": 28.969,
+   "shot": 11
   },
   {
    "w": "got",
-   "s": 25.473,
-   "e": 25.653,
-   "shot": 7
+   "s": 28.969,
+   "e": 29.149,
+   "shot": 11
   },
   {
    "w": "me",
-   "s": 25.653,
-   "e": 25.833,
-   "shot": 7
+   "s": 29.149,
+   "e": 29.329,
+   "shot": 11
   },
   {
    "w": "strawberry.",
-   "s": 25.833,
-   "e": 26.373,
-   "shot": 7
+   "s": 29.329,
+   "e": 29.869,
+   "shot": 11
   },
   {
    "w": "You",
-   "s": 27.013,
-   "e": 27.213,
-   "shot": 7
+   "s": 30.509,
+   "e": 30.709,
+   "shot": 11
   },
   {
    "w": "hate",
-   "s": 27.213,
-   "e": 27.493,
-   "shot": 7
+   "s": 30.709,
+   "e": 30.989,
+   "shot": 11
   },
   {
    "w": "strawberry.",
-   "s": 27.493,
-   "e": 27.993,
-   "shot": 7
+   "s": 30.989,
+   "e": 31.489,
+   "shot": 11
   },
   {
    "w": "Yeah.",
-   "s": 28.712,
-   "e": 29.012,
-   "shot": 7
+   "s": 32.908,
+   "e": 33.208,
+   "shot": 12
   },
   {
    "w": "But",
-   "s": 29.372,
-   "e": 29.472,
-   "shot": 7
+   "s": 33.568,
+   "e": 33.668,
+   "shot": 12
   },
   {
    "w": "you",
-   "s": 29.472,
-   "e": 29.592,
-   "shot": 7
+   "s": 33.668,
+   "e": 33.788,
+   "shot": 12
   },
   {
    "w": "don't.",
-   "s": 29.592,
-   "e": 29.892,
-   "shot": 7
+   "s": 33.788,
+   "e": 34.088,
+   "shot": 12
   },
   {
    "w": "If",
-   "s": 31.378,
-   "e": 31.598,
-   "shot": 8
+   "s": 35.229,
+   "e": 35.449,
+   "shot": 13
   },
   {
    "w": "I",
-   "s": 31.598,
-   "e": 31.758,
-   "shot": 8
+   "s": 35.449,
+   "e": 35.609,
+   "shot": 13
   },
   {
    "w": "ever",
-   "s": 31.758,
-   "e": 31.978,
-   "shot": 8
+   "s": 35.609,
+   "e": 35.829,
+   "shot": 13
   },
   {
    "w": "move",
-   "s": 31.978,
-   "e": 32.178,
-   "shot": 8
+   "s": 35.829,
+   "e": 36.029,
+   "shot": 13
   },
   {
    "w": "away...",
-   "s": 32.178,
-   "e": 33.318,
-   "shot": 8
+   "s": 36.029,
+   "e": 37.169,
+   "shot": 13
   },
   {
    "w": "will",
-   "s": 33.318,
-   "e": 33.398,
-   "shot": 8
+   "s": 37.169,
+   "e": 37.249,
+   "shot": 13
   },
   {
    "w": "you",
-   "s": 33.398,
-   "e": 33.558,
-   "shot": 8
+   "s": 37.249,
+   "e": 37.409,
+   "shot": 13
   },
   {
    "w": "still",
-   "s": 33.558,
-   "e": 33.818,
-   "shot": 8
+   "s": 37.409,
+   "e": 37.669,
+   "shot": 13
   },
   {
    "w": "call",
-   "s": 33.818,
-   "e": 34.058,
-   "shot": 8
+   "s": 37.669,
+   "e": 37.909,
+   "shot": 13
   },
   {
    "w": "me?",
-   "s": 34.058,
-   "e": 34.318,
-   "shot": 8
-  },
-  {
-   "w": "Photo!",
-   "s": 35.733,
-   "e": 36.153,
-   "shot": 9
-  },
-  {
-   "w": "Same",
-   "s": 36.553,
-   "e": 36.833,
-   "shot": 9
-  },
-  {
-   "w": "pose",
-   "s": 36.833,
-   "e": 37.073,
-   "shot": 9
-  },
-  {
-   "w": "as",
-   "s": 37.073,
-   "e": 37.273,
-   "shot": 9
-  },
-  {
-   "w": "last",
-   "s": 37.273,
-   "e": 37.493,
-   "shot": 9
-  },
-  {
-   "w": "year.",
-   "s": 37.493,
-   "e": 37.793,
-   "shot": 9
+   "s": 37.909,
+   "e": 38.169,
+   "shot": 13
   },
   {
    "w": "Every",
-   "s": 38.073,
-   "e": 38.333,
-   "shot": 9
+   "s": 39.327,
+   "e": 39.587,
+   "shot": 14
   },
   {
    "w": "day.",
-   "s": 38.333,
-   "e": 38.533,
-   "shot": 9
+   "s": 39.587,
+   "e": 39.787,
+   "shot": 14
+  },
+  {
+   "w": "Photo!",
+   "s": 40.98,
+   "e": 41.4,
+   "shot": 15
   },
   {
    "w": "Same",
-   "s": 38.826,
-   "e": 39.086,
-   "shot": 10
+   "s": 41.8,
+   "e": 42.08,
+   "shot": 15
   },
   {
-   "w": "pose.",
-   "s": 39.086,
-   "e": 39.426,
-   "shot": 10
+   "w": "pose",
+   "s": 42.08,
+   "e": 42.32,
+   "shot": 15
   },
   {
-   "w": "Every",
-   "s": 39.786,
-   "e": 39.946,
-   "shot": 10
-  },
-  {
-   "w": "year.",
-   "s": 39.946,
-   "e": 40.206,
-   "shot": 10
-  },
-  {
-   "w": "Same",
-   "s": 40.486,
-   "e": 40.766,
-   "shot": 11
-  },
-  {
-   "w": "time",
-   "s": 40.766,
-   "e": 41.046,
-   "shot": 11
-  },
-  {
-   "w": "next",
-   "s": 41.046,
-   "e": 41.286,
-   "shot": 11
-  },
-  {
-   "w": "year?",
-   "s": 41.286,
-   "e": 41.566,
-   "shot": 11
-  },
-  {
-   "w": "Same",
-   "s": 41.926,
-   "e": 42.146,
-   "shot": 11
-  },
-  {
-   "w": "time",
-   "s": 42.146,
-   "e": 42.326,
-   "shot": 11
-  },
-  {
-   "w": "next",
-   "s": 42.326,
-   "e": 42.506,
-   "shot": 11
-  },
-  {
-   "w": "year.",
-   "s": 42.506,
-   "e": 42.686,
-   "shot": 11
-  },
-  {
-   "w": "Ellie.",
-   "s": 43.503,
-   "e": 43.903,
-   "shot": 12
-  },
-  {
-   "w": "The",
-   "s": 44.663,
-   "e": 44.783,
-   "shot": 12
-  },
-  {
-   "w": "town",
-   "s": 44.783,
-   "e": 45.083,
-   "shot": 12
-  },
-  {
-   "w": "across",
-   "s": 45.083,
-   "e": 45.443,
-   "shot": 12
-  },
-  {
-   "w": "the",
-   "s": 45.443,
-   "e": 45.763,
-   "shot": 12
-  },
-  {
-   "w": "ocean",
-   "s": 45.763,
-   "e": 46.103,
-   "shot": 12
-  },
-  {
-   "w": "lost",
-   "s": 46.103,
-   "e": 46.543,
-   "shot": 12
-  },
-  {
-   "w": "its",
-   "s": 46.543,
-   "e": 46.923,
-   "shot": 12
-  },
-  {
-   "w": "guardian.",
-   "s": 46.923,
-   "e": 47.383,
-   "shot": 12
-  },
-  {
-   "w": "Nobody",
-   "s": 48.142,
-   "e": 48.562,
-   "shot": 13
-  },
-  {
-   "w": "else",
-   "s": 48.562,
-   "e": 48.882,
-   "shot": 13
-  },
-  {
-   "w": "is",
-   "s": 48.882,
-   "e": 49.122,
-   "shot": 13
-  },
-  {
-   "w": "strong",
-   "s": 49.122,
-   "e": 49.462,
-   "shot": 13
-  },
-  {
-   "w": "enough",
-   "s": 49.462,
-   "e": 49.722,
-   "shot": 13
-  },
-  {
-   "w": "to",
-   "s": 49.722,
-   "e": 49.962,
-   "shot": 13
-  },
-  {
-   "w": "protect",
-   "s": 49.962,
-   "e": 50.322,
-   "shot": 13
-  },
-  {
-   "w": "it.",
-   "s": 50.322,
-   "e": 50.762,
-   "shot": 13
-  },
-  {
-   "w": "We",
-   "s": 51.402,
-   "e": 51.582,
-   "shot": 13
-  },
-  {
-   "w": "leave",
-   "s": 51.582,
-   "e": 51.762,
-   "shot": 13
-  },
-  {
-   "w": "on",
-   "s": 51.762,
-   "e": 51.982,
-   "shot": 13
-  },
-  {
-   "w": "Sunday.",
-   "s": 51.982,
-   "e": 52.382,
-   "shot": 13
-  },
-  {
-   "w": "But",
-   "s": 53.143,
-   "e": 53.323,
-   "shot": 14
-  },
-  {
-   "w": "everything",
-   "s": 53.323,
-   "e": 53.803,
-   "shot": 14
-  },
-  {
-   "w": "I",
-   "s": 53.803,
-   "e": 54.063,
-   "shot": 14
-  },
-  {
-   "w": "have",
-   "s": 54.063,
-   "e": 54.363,
-   "shot": 14
-  },
-  {
-   "w": "is",
-   "s": 54.363,
-   "e": 54.583,
-   "shot": 14
-  },
-  {
-   "w": "here.",
-   "s": 54.583,
-   "e": 54.963,
-   "shot": 14
-  },
-  {
-   "w": "I",
-   "s": 55.755,
-   "e": 55.975,
-   "shot": 14
-  },
-  {
-   "w": "know.",
-   "s": 55.975,
-   "e": 56.215,
-   "shot": 14
-  },
-  {
-   "w": "I'm",
-   "s": 57.175,
-   "e": 57.315,
-   "shot": 14
-  },
-  {
-   "w": "sorry,",
-   "s": 57.315,
-   "e": 57.735,
-   "shot": 14
-  },
-  {
-   "w": "sweetheart.",
-   "s": 57.815,
-   "e": 58.415,
-   "shot": 14
-  },
-  {
-   "w": "Zero...",
-   "s": 68.477,
-   "e": 68.917,
-   "shot": 17
-  },
-  {
-   "w": "I",
-   "s": 68.917,
-   "e": 69.177,
-   "shot": 17
-  },
-  {
-   "w": "have",
-   "s": 69.177,
-   "e": 69.357,
-   "shot": 17
-  },
-  {
-   "w": "to",
-   "s": 69.357,
-   "e": 69.517,
-   "shot": 17
-  },
-  {
-   "w": "tell",
-   "s": 69.517,
-   "e": 69.697,
-   "shot": 17
-  },
-  {
-   "w": "you",
-   "s": 69.697,
-   "e": 69.877,
-   "shot": 17
-  },
-  {
-   "w": "something.",
-   "s": 69.877,
-   "e": 70.157,
-   "shot": 17
-  },
-  {
-   "w": "My",
-   "s": 70.643,
-   "e": 70.843,
-   "shot": 18
-  },
-  {
-   "w": "dad",
-   "s": 70.843,
-   "e": 71.063,
-   "shot": 18
-  },
-  {
-   "w": "has",
-   "s": 71.063,
-   "e": 71.303,
-   "shot": 18
-  },
-  {
-   "w": "to",
-   "s": 71.303,
-   "e": 71.483,
-   "shot": 18
-  },
-  {
-   "w": "go",
-   "s": 71.483,
-   "e": 71.623,
-   "shot": 18
-  },
-  {
-   "w": "abroad.",
-   "s": 71.623,
-   "e": 72.043,
-   "shot": 18
-  },
-  {
-   "w": "A",
-   "s": 72.723,
-   "e": 72.843,
-   "shot": 18
-  },
-  {
-   "w": "town",
-   "s": 72.843,
-   "e": 73.083,
-   "shot": 18
-  },
-  {
-   "w": "across",
-   "s": 73.083,
-   "e": 73.363,
-   "shot": 18
-  },
-  {
-   "w": "the",
-   "s": 73.363,
-   "e": 73.603,
-   "shot": 18
-  },
-  {
-   "w": "ocean",
-   "s": 73.603,
-   "e": 73.883,
-   "shot": 18
-  },
-  {
-   "w": "lost",
-   "s": 73.883,
-   "e": 74.163,
-   "shot": 18
-  },
-  {
-   "w": "its",
-   "s": 74.163,
-   "e": 74.423,
-   "shot": 18
-  },
-  {
-   "w": "guardian,",
-   "s": 74.423,
-   "e": 74.863,
-   "shot": 18
-  },
-  {
-   "w": "and",
-   "s": 75.323,
-   "e": 75.523,
-   "shot": 18
-  },
-  {
-   "w": "nobody",
-   "s": 75.523,
-   "e": 75.783,
-   "shot": 18
-  },
-  {
-   "w": "else",
-   "s": 75.783,
-   "e": 76.103,
-   "shot": 18
-  },
-  {
-   "w": "is",
-   "s": 76.103,
-   "e": 76.283,
-   "shot": 18
-  },
-  {
-   "w": "strong",
-   "s": 76.283,
-   "e": 76.563,
-   "shot": 18
-  },
-  {
-   "w": "enough",
-   "s": 76.563,
-   "e": 76.763,
-   "shot": 18
-  },
-  {
-   "w": "to",
-   "s": 76.763,
-   "e": 76.943,
-   "shot": 18
-  },
-  {
-   "w": "protect",
-   "s": 76.943,
-   "e": 77.283,
-   "shot": 18
-  },
-  {
-   "w": "it.",
-   "s": 77.283,
-   "e": 77.543,
-   "shot": 18
-  },
-  {
-   "w": "And",
-   "s": 77.813,
-   "e": 78.433,
-   "shot": 18
-  },
-  {
-   "w": "he",
-   "s": 78.433,
-   "e": 78.593,
-   "shot": 18
-  },
-  {
-   "w": "wants",
-   "s": 78.593,
-   "e": 78.773,
-   "shot": 18
-  },
-  {
-   "w": "me",
-   "s": 78.773,
-   "e": 79.033,
-   "shot": 18
-  },
-  {
-   "w": "to",
-   "s": 79.033,
-   "e": 79.213,
-   "shot": 18
-  },
-  {
-   "w": "come",
-   "s": 79.213,
-   "e": 79.353,
-   "shot": 18
-  },
-  {
-   "w": "with",
-   "s": 79.353,
-   "e": 79.533,
-   "shot": 18
-  },
-  {
-   "w": "him.",
-   "s": 79.533,
-   "e": 79.753,
-   "shot": 18
-  },
-  {
-   "w": "Wait...",
-   "s": 80.346,
-   "e": 81.086,
-   "shot": 19
-  },
-  {
-   "w": "that",
-   "s": 81.086,
-   "e": 81.106,
-   "shot": 19
-  },
-  {
-   "w": "means?",
-   "s": 81.106,
-   "e": 81.346,
-   "shot": 19
-  },
-  {
-   "w": "We",
-   "s": 82.028,
-   "e": 82.168,
-   "shot": 20
-  },
-  {
-   "w": "leave",
-   "s": 82.168,
-   "e": 82.368,
-   "shot": 20
-  },
-  {
-   "w": "on",
-   "s": 82.368,
-   "e": 82.548,
-   "shot": 20
-  },
-  {
-   "w": "Sunday.",
-   "s": 82.548,
-   "e": 82.988,
-   "shot": 20
-  },
-  {
-   "w": "Meet",
-   "s": 83.768,
-   "e": 83.868,
-   "shot": 20
-  },
-  {
-   "w": "me",
-   "s": 83.868,
-   "e": 84.028,
-   "shot": 20
-  },
-  {
-   "w": "at",
-   "s": 84.028,
-   "e": 84.148,
-   "shot": 20
-  },
-  {
-   "w": "the",
-   "s": 84.148,
-   "e": 84.248,
-   "shot": 20
-  },
-  {
-   "w": "pier",
-   "s": 84.248,
-   "e": 84.468,
-   "shot": 20
-  },
-  {
-   "w": "tomorrow.",
-   "s": 84.468,
-   "e": 84.848,
-   "shot": 20
-  },
-  {
-   "w": "Our",
-   "s": 85.468,
-   "e": 85.588,
-   "shot": 20
+   "w": "as",
+   "s": 42.32,
+   "e": 42.52,
+   "shot": 15
   },
   {
    "w": "last",
-   "s": 85.588,
-   "e": 85.828,
-   "shot": 20
+   "s": 42.52,
+   "e": 42.74,
+   "shot": 15
   },
   {
-   "w": "sunset.",
-   "s": 85.828,
-   "e": 86.328,
-   "shot": 20
+   "w": "year.",
+   "s": 42.74,
+   "e": 43.04,
+   "shot": 15
   },
   {
-   "w": "Don't",
-   "s": 87.128,
-   "e": 87.288,
-   "shot": 20
-  },
-  {
-   "w": "be",
-   "s": 87.288,
-   "e": 87.408,
-   "shot": 20
-  },
-  {
-   "w": "late.",
-   "s": 87.408,
-   "e": 87.668,
-   "shot": 20
-  },
-  {
-   "w": "And",
-   "s": 88.224,
-   "e": 88.384,
-   "shot": 20
-  },
-  {
-   "w": "keep",
-   "s": 88.384,
-   "e": 88.604,
-   "shot": 20
-  },
-  {
-   "w": "my",
-   "s": 88.604,
-   "e": 88.844,
-   "shot": 20
-  },
-  {
-   "w": "bracelet.",
-   "s": 88.844,
-   "e": 89.244,
-   "shot": 20
-  },
-  {
-   "w": "So",
-   "s": 89.824,
-   "e": 90.044,
-   "shot": 20
-  },
-  {
-   "w": "you",
-   "s": 90.044,
-   "e": 90.184,
-   "shot": 20
-  },
-  {
-   "w": "don't",
-   "s": 90.184,
-   "e": 90.704,
-   "shot": 20
-  },
-  {
-   "w": "forget",
-   "s": 90.704,
-   "e": 90.704,
-   "shot": 20
-  },
-  {
-   "w": "me.",
-   "s": 90.704,
-   "e": 90.964,
-   "shot": 20
-  },
-  {
-   "w": "I",
-   "s": 91.522,
-   "e": 91.702,
-   "shot": 21
-  },
-  {
-   "w": "could",
-   "s": 91.702,
-   "e": 91.822,
-   "shot": 21
-  },
-  {
-   "w": "never.",
-   "s": 91.822,
-   "e": 92.102,
-   "shot": 21
-  },
-  {
-   "w": "I'll",
-   "s": 92.502,
-   "e": 92.602,
-   "shot": 21
-  },
-  {
-   "w": "be",
-   "s": 92.602,
-   "e": 92.722,
-   "shot": 21
-  },
-  {
-   "w": "there.",
-   "s": 92.722,
-   "e": 92.922,
-   "shot": 21
-  },
-  {
-   "w": "I",
-   "s": 93.222,
-   "e": 93.282,
-   "shot": 21
-  },
-  {
-   "w": "promise.",
-   "s": 93.282,
-   "e": 93.442,
-   "shot": 21
-  },
-  {
-   "w": "Zero!",
-   "s": 94.792,
-   "e": 95.495,
-   "shot": 22
-  },
-  {
-   "w": "Pose-off!",
-   "s": 95.495,
-   "e": 96.197,
-   "shot": 22
-  },
-  {
-   "w": "Right",
-   "s": 96.197,
-   "e": 96.9,
-   "shot": 22
-  },
-  {
-   "w": "now!",
-   "s": 96.9,
-   "e": 97.602,
-   "shot": 22
-  },
-  {
-   "w": "...",
-   "s": 97.952,
-   "e": 98.284,
-   "shot": 22
-  },
-  {
-   "w": "One",
-   "s": 98.284,
-   "e": 98.616,
-   "shot": 22
-  },
-  {
-   "w": "quick",
-   "s": 98.616,
-   "e": 98.948,
-   "shot": 22
+   "w": "Same",
+   "s": 44.22,
+   "e": 44.48,
+   "shot": 16
   },
   {
    "w": "pose.",
-   "s": 98.948,
-   "e": 99.28,
-   "shot": 22
+   "s": 44.48,
+   "e": 44.82,
+   "shot": 16
   },
   {
-   "w": "No,",
-   "s": 100.43,
-   "e": 100.69,
-   "shot": 24
+   "w": "Every",
+   "s": 45.18,
+   "e": 45.34,
+   "shot": 16
   },
   {
-   "w": "no,",
-   "s": 100.83,
-   "e": 100.85,
-   "shot": 24
+   "w": "year.",
+   "s": 45.34,
+   "e": 45.6,
+   "shot": 16
   },
   {
-   "w": "no...",
-   "s": 100.99,
-   "e": 101.29,
-   "shot": 24
+   "w": "Same",
+   "s": 48.78,
+   "e": 49.06,
+   "shot": 18
   },
   {
-   "w": "the",
-   "s": 101.29,
-   "e": 101.39,
-   "shot": 24
+   "w": "time",
+   "s": 49.06,
+   "e": 49.34,
+   "shot": 18
   },
   {
-   "w": "sunset!",
-   "s": 101.39,
-   "e": 101.59,
-   "shot": 24
+   "w": "next",
+   "s": 49.34,
+   "e": 49.58,
+   "shot": 18
   },
   {
-   "w": "You",
-   "s": 104.33,
-   "e": 104.51,
-   "shot": 25
+   "w": "year?",
+   "s": 49.58,
+   "e": 49.86,
+   "shot": 18
   },
   {
-   "w": "promised.",
-   "s": 104.51,
-   "e": 105.05,
-   "shot": 25
+   "w": "Same",
+   "s": 50.373,
+   "e": 50.593,
+   "shot": 18
   },
   {
-   "w": "It's",
-   "s": 106.43,
-   "e": 106.67,
-   "shot": 25
+   "w": "time",
+   "s": 50.593,
+   "e": 50.773,
+   "shot": 18
   },
   {
-   "w": "just",
-   "s": 106.67,
-   "e": 106.85,
-   "shot": 25
+   "w": "next",
+   "s": 50.773,
+   "e": 50.953,
+   "shot": 18
   },
   {
-   "w": "a",
-   "s": 106.85,
-   "e": 107.05,
-   "shot": 25
+   "w": "year.",
+   "s": 50.953,
+   "e": 51.133,
+   "shot": 18
   },
   {
-   "w": "sunset!",
-   "s": 107.05,
-   "e": 107.33,
-   "shot": 25
-  },
-  {
-   "w": "It",
-   "s": 108.03,
-   "e": 108.17,
-   "shot": 25
-  },
-  {
-   "w": "was",
-   "s": 108.17,
-   "e": 108.31,
-   "shot": 25
-  },
-  {
-   "w": "our",
-   "s": 108.31,
-   "e": 108.55,
-   "shot": 25
-  },
-  {
-   "w": "LAST",
-   "s": 108.55,
-   "e": 109.05,
-   "shot": 25
-  },
-  {
-   "w": "sunset.",
-   "s": 109.05,
-   "e": 109.59,
-   "shot": 25
-  },
-  {
-   "w": "It's",
-   "s": 122.962,
-   "e": 123.382,
-   "shot": 32
-  },
-  {
-   "w": "three",
-   "s": 123.382,
-   "e": 123.702,
-   "shot": 32
-  },
-  {
-   "w": "AM",
-   "s": 123.702,
-   "e": 124.022,
-   "shot": 32
-  },
-  {
-   "w": "here!",
-   "s": 124.022,
-   "e": 124.422,
-   "shot": 32
-  },
-  {
-   "w": "Then",
-   "s": 125.149,
-   "e": 125.349,
-   "shot": 32
-  },
-  {
-   "w": "why'd",
-   "s": 125.349,
-   "e": 125.529,
-   "shot": 32
-  },
-  {
-   "w": "you",
-   "s": 125.529,
-   "e": 125.609,
-   "shot": 32
-  },
-  {
-   "w": "pick",
-   "s": 125.609,
-   "e": 125.749,
-   "shot": 32
-  },
-  {
-   "w": "up?",
-   "s": 125.749,
-   "e": 125.929,
-   "shot": 32
-  },
-  {
-   "w": "...",
-   "s": 126.534,
-   "e": 126.872,
-   "shot": 32
-  },
-  {
-   "w": "Shut",
-   "s": 126.872,
-   "e": 127.21,
-   "shot": 32
-  },
-  {
-   "w": "up.",
-   "s": 127.21,
-   "e": 127.548,
-   "shot": 32
-  },
-  {
-   "w": "Look.",
-   "s": 129.48,
-   "e": 129.7,
-   "shot": 33
-  },
-  {
-   "w": "Your",
-   "s": 130.06,
-   "e": 130.16,
-   "shot": 33
-  },
-  {
-   "w": "sunset.",
-   "s": 130.16,
-   "e": 130.42,
-   "shot": 33
-  },
-  {
-   "w": "I'm",
-   "s": 130.86,
-   "e": 131.0,
-   "shot": 33
-  },
-  {
-   "w": "on",
-   "s": 131.0,
-   "e": 131.08,
-   "shot": 33
-  },
-  {
-   "w": "time.",
-   "s": 131.08,
-   "e": 131.28,
-   "shot": 33
-  },
-  {
-   "w": "You're",
-   "s": 132.609,
-   "e": 133.069,
-   "shot": 33
-  },
-  {
-   "w": "so",
-   "s": 133.069,
-   "e": 133.269,
-   "shot": 33
-  },
-  {
-   "w": "dumb.",
-   "s": 133.269,
-   "e": 133.749,
-   "shot": 33
-  },
-  {
-   "w": "I",
-   "s": 134.167,
-   "e": 134.307,
-   "shot": 34
-  },
-  {
-   "w": "MISS",
-   "s": 134.307,
-   "e": 134.527,
-   "shot": 34
-  },
-  {
-   "w": "YOU,",
-   "s": 134.527,
-   "e": 134.747,
-   "shot": 34
-  },
-  {
-   "w": "ELLIE!",
-   "s": 134.867,
-   "e": 135.067,
-   "shot": 34
-  },
-  {
-   "w": "Zero!",
-   "s": 135.358,
-   "e": 135.718,
-   "shot": 34
+   "w": "Ellie.",
+   "s": 52.317,
+   "e": 52.717,
+   "shot": 19
   },
   {
    "w": "The",
-   "s": 135.898,
-   "e": 136.058,
-   "shot": 34
-  },
-  {
-   "w": "whole",
-   "s": 136.058,
-   "e": 136.278,
-   "shot": 34
+   "s": 53.477,
+   "e": 53.597,
+   "shot": 19
   },
   {
    "w": "town",
-   "s": 136.278,
-   "e": 136.638,
-   "shot": 34
+   "s": 53.597,
+   "e": 53.897,
+   "shot": 19
   },
   {
-   "w": "heard",
-   "s": 136.638,
-   "e": 136.998,
-   "shot": 34
-  },
-  {
-   "w": "that!",
-   "s": 136.998,
-   "e": 137.258,
-   "shot": 34
-  },
-  {
-   "w": "Good!",
-   "s": 137.626,
-   "e": 138.046,
-   "shot": 34
-  },
-  {
-   "w": "Sorry!",
-   "s": 141.8,
-   "e": 142.56,
-   "shot": 35
-  },
-  {
-   "w": "Class.",
-   "s": 142.82,
-   "e": 143.02,
-   "shot": 35
-  },
-  {
-   "w": "Tonight?",
-   "s": 143.5,
-   "e": 143.62,
-   "shot": 35
-  },
-  {
-   "w": "Sorry,",
-   "s": 144.944,
-   "e": 145.264,
-   "shot": 35
-  },
-  {
-   "w": "work",
-   "s": 145.524,
-   "e": 145.644,
-   "shot": 35
-  },
-  {
-   "w": "ran",
-   "s": 145.644,
-   "e": 145.804,
-   "shot": 35
-  },
-  {
-   "w": "late.",
-   "s": 145.804,
-   "e": 146.024,
-   "shot": 35
-  },
-  {
-   "w": "Tomorrow?",
-   "s": 146.444,
-   "e": 146.444,
-   "shot": 35
-  },
-  {
-   "w": "Tomorrow.",
-   "s": 147.509,
-   "e": 147.829,
-   "shot": 36
-  },
-  {
-   "w": "Five",
-   "s": 153.678,
-   "e": 153.918,
-   "shot": 38
-  },
-  {
-   "w": "years",
-   "s": 153.918,
-   "e": 154.058,
-   "shot": 38
-  },
-  {
-   "w": "later.",
-   "s": 154.058,
-   "e": 154.318,
-   "shot": 38
-  },
-  {
-   "w": "She",
-   "s": 155.628,
-   "e": 155.808,
-   "shot": 39
-  },
-  {
-   "w": "wants",
-   "s": 155.808,
-   "e": 156.008,
-   "shot": 39
-  },
-  {
-   "w": "to",
-   "s": 156.008,
-   "e": 156.128,
-   "shot": 39
-  },
-  {
-   "w": "get",
-   "s": 156.128,
-   "e": 156.228,
-   "shot": 39
-  },
-  {
-   "w": "back",
-   "s": 156.228,
-   "e": 156.348,
-   "shot": 39
-  },
-  {
-   "w": "together...",
-   "s": 156.348,
-   "e": 156.608,
-   "shot": 39
-  },
-  {
-   "w": "I'm",
-   "s": 157.235,
-   "e": 157.895,
-   "shot": 39
-  },
-  {
-   "w": "coming",
-   "s": 157.895,
-   "e": 158.075,
-   "shot": 39
-  },
-  {
-   "w": "an",
-   "s": 158.075,
-   "e": 158.195,
-   "shot": 39
-  },
-  {
-   "w": "hour",
-   "s": 158.195,
-   "e": 158.375,
-   "shot": 39
-  },
-  {
-   "w": "early.",
-   "s": 158.375,
-   "e": 158.675,
-   "shot": 39
-  },
-  {
-   "w": "Just",
-   "s": 158.995,
-   "e": 159.075,
-   "shot": 39
-  },
-  {
-   "w": "in",
-   "s": 159.075,
-   "e": 159.215,
-   "shot": 39
-  },
-  {
-   "w": "case.",
-   "s": 159.215,
-   "e": 159.355,
-   "shot": 39
-  },
-  {
-   "w": "Zero.",
-   "s": 163.21,
-   "e": 163.63,
-   "shot": 40
-  },
-  {
-   "w": "You're...",
-   "s": 164.13,
-   "e": 164.63,
-   "shot": 40
-  },
-  {
-   "w": "on",
-   "s": 164.63,
-   "e": 164.73,
-   "shot": 40
-  },
-  {
-   "w": "time.",
-   "s": 164.73,
-   "e": 165.09,
-   "shot": 40
-  },
-  {
-   "w": "I",
-   "s": 165.519,
-   "e": 165.679,
-   "shot": 41
-  },
-  {
-   "w": "learned.",
-   "s": 165.679,
-   "e": 165.839,
-   "shot": 41
-  },
-  {
-   "w": "I",
-   "s": 167.64,
-   "e": 167.84,
-   "shot": 42
-  },
-  {
-   "w": "wanted",
-   "s": 167.84,
-   "e": 168.08,
-   "shot": 42
-  },
-  {
-   "w": "you",
-   "s": 168.08,
-   "e": 168.38,
-   "shot": 42
-  },
-  {
-   "w": "to",
-   "s": 168.38,
-   "e": 168.54,
-   "shot": 42
-  },
-  {
-   "w": "have",
-   "s": 168.54,
-   "e": 168.68,
-   "shot": 42
+   "w": "across",
+   "s": 53.897,
+   "e": 54.257,
+   "shot": 19
   },
   {
    "w": "the",
-   "s": 168.68,
-   "e": 168.84,
-   "shot": 42
+   "s": 54.257,
+   "e": 54.577,
+   "shot": 19
   },
   {
-   "w": "first",
-   "s": 168.84,
-   "e": 169.06,
-   "shot": 42
+   "w": "ocean",
+   "s": 54.577,
+   "e": 54.917,
+   "shot": 19
   },
   {
-   "w": "one.",
-   "s": 169.06,
-   "e": 169.36,
-   "shot": 42
+   "w": "lost",
+   "s": 54.917,
+   "e": 55.357,
+   "shot": 19
   },
   {
-   "w": "Ellie",
-   "s": 171.826,
-   "e": 172.032,
-   "shot": 43
+   "w": "its",
+   "s": 55.357,
+   "e": 55.737,
+   "shot": 19
   },
   {
-   "w": "and",
-   "s": 172.032,
-   "e": 172.238,
-   "shot": 43
+   "w": "guardian.",
+   "s": 55.737,
+   "e": 56.197,
+   "shot": 19
   },
   {
-   "w": "Theo...",
-   "s": 172.238,
-   "e": 172.443,
-   "shot": 43
+   "w": "Nobody",
+   "s": 57.417,
+   "e": 57.837,
+   "shot": 20
   },
   {
-   "w": "?",
-   "s": 172.443,
-   "e": 172.649,
-   "shot": 43
+   "w": "else",
+   "s": 57.837,
+   "e": 58.157,
+   "shot": 20
   },
   {
-   "w": "He's",
-   "s": 173.926,
-   "e": 174.186,
-   "shot": 44
+   "w": "is",
+   "s": 58.157,
+   "e": 58.397,
+   "shot": 20
   },
   {
-   "w": "really",
-   "s": 174.186,
-   "e": 174.446,
-   "shot": 44
+   "w": "strong",
+   "s": 58.397,
+   "e": 58.737,
+   "shot": 20
   },
   {
-   "w": "kind.",
-   "s": 174.446,
-   "e": 174.846,
-   "shot": 44
+   "w": "enough",
+   "s": 58.737,
+   "e": 58.997,
+   "shot": 20
   },
   {
-   "w": "Will",
-   "s": 175.486,
-   "e": 175.626,
-   "shot": 44
+   "w": "to",
+   "s": 58.997,
+   "e": 59.237,
+   "shot": 20
   },
   {
-   "w": "you",
-   "s": 175.626,
-   "e": 175.766,
-   "shot": 44
-  },
-  {
-   "w": "come?",
-   "s": 175.766,
-   "e": 176.006,
-   "shot": 44
-  },
-  {
-   "w": "...",
-   "s": 176.604,
-   "e": 176.817,
-   "shot": 45
-  },
-  {
-   "w": "I",
-   "s": 176.817,
-   "e": 177.029,
-   "shot": 45
-  },
-  {
-   "w": "wouldn't",
-   "s": 177.029,
-   "e": 177.242,
-   "shot": 45
-  },
-  {
-   "w": "miss",
-   "s": 177.242,
-   "e": 177.454,
-   "shot": 45
+   "w": "protect",
+   "s": 59.237,
+   "e": 59.597,
+   "shot": 20
   },
   {
    "w": "it.",
-   "s": 177.454,
-   "e": 177.667,
-   "shot": 45
+   "s": 59.597,
+   "e": 60.037,
+   "shot": 20
   },
   {
-   "w": "She",
-   "s": 187.131,
-   "e": 187.331,
-   "shot": 49
+   "w": "We",
+   "s": 60.677,
+   "e": 60.857,
+   "shot": 20
   },
   {
-   "w": "looked",
-   "s": 187.331,
-   "e": 187.471,
-   "shot": 49
-  },
-  {
-   "w": "at",
-   "s": 187.471,
-   "e": 187.631,
-   "shot": 49
-  },
-  {
-   "w": "me.",
-   "s": 187.631,
-   "e": 187.831,
-   "shot": 49
-  },
-  {
-   "w": "And",
-   "s": 188.191,
-   "e": 188.191,
-   "shot": 49
-  },
-  {
-   "w": "smiled.",
-   "s": 188.191,
-   "e": 188.451,
-   "shot": 49
-  },
-  {
-   "w": "Sometimes",
-   "s": 201.104,
-   "e": 201.424,
-   "shot": 59
-  },
-  {
-   "w": "I",
-   "s": 201.424,
-   "e": 201.604,
-   "shot": 59
-  },
-  {
-   "w": "wonder...",
-   "s": 201.604,
-   "e": 202.244,
-   "shot": 59
-  },
-  {
-   "w": "what",
-   "s": 202.244,
-   "e": 202.304,
-   "shot": 59
-  },
-  {
-   "w": "if",
-   "s": 202.304,
-   "e": 202.424,
-   "shot": 59
-  },
-  {
-   "w": "I",
-   "s": 202.424,
-   "e": 202.544,
-   "shot": 59
-  },
-  {
-   "w": "was",
-   "s": 202.544,
-   "e": 202.704,
-   "shot": 59
+   "w": "leave",
+   "s": 60.857,
+   "e": 61.037,
+   "shot": 20
   },
   {
    "w": "on",
-   "s": 202.704,
-   "e": 202.864,
-   "shot": 59
+   "s": 61.037,
+   "e": 61.257,
+   "shot": 20
   },
   {
-   "w": "time?",
-   "s": 202.864,
-   "e": 203.064,
-   "shot": 59
+   "w": "Sunday.",
+   "s": 61.257,
+   "e": 61.657,
+   "shot": 20
   },
   {
-   "w": "You",
-   "s": 205.559,
-   "e": 205.779,
-   "shot": 60
+   "w": "But",
+   "s": 63.001,
+   "e": 63.181,
+   "shot": 21
   },
   {
-   "w": "came.",
-   "s": 205.779,
-   "e": 206.159,
-   "shot": 60
-  },
-  {
-   "w": "I'll",
-   "s": 206.847,
-   "e": 207.067,
-   "shot": 60
-  },
-  {
-   "w": "always",
-   "s": 207.067,
-   "e": 207.367,
-   "shot": 60
-  },
-  {
-   "w": "come.",
-   "s": 207.367,
-   "e": 207.647,
-   "shot": 60
-  },
-  {
-   "w": "For",
-   "s": 210.159,
-   "e": 210.319,
-   "shot": 61
-  },
-  {
-   "w": "a",
-   "s": 210.319,
-   "e": 210.439,
-   "shot": 61
-  },
-  {
-   "w": "second...",
-   "s": 210.439,
-   "e": 211.039,
-   "shot": 61
-  },
-  {
-   "w": "it",
-   "s": 211.039,
-   "e": 211.059,
-   "shot": 61
-  },
-  {
-   "w": "was",
-   "s": 211.059,
-   "e": 211.159,
-   "shot": 61
-  },
-  {
-   "w": "summer",
-   "s": 211.159,
-   "e": 211.379,
-   "shot": 61
-  },
-  {
-   "w": "again.",
-   "s": 211.379,
-   "e": 211.619,
-   "shot": 61
-  },
-  {
-   "w": "So",
-   "s": 216.179,
-   "e": 216.359,
-   "shot": 62
+   "w": "everything",
+   "s": 63.181,
+   "e": 63.661,
+   "shot": 21
   },
   {
    "w": "I",
-   "s": 216.359,
-   "e": 216.559,
-   "shot": 62
+   "s": 63.661,
+   "e": 63.921,
+   "shot": 21
   },
   {
-   "w": "smiled",
-   "s": 216.559,
-   "e": 216.819,
-   "shot": 62
+   "w": "have",
+   "s": 63.921,
+   "e": 64.221,
+   "shot": 21
   },
   {
-   "w": "back.",
-   "s": 216.819,
-   "e": 217.119,
-   "shot": 62
+   "w": "is",
+   "s": 64.221,
+   "e": 64.441,
+   "shot": 21
   },
   {
-   "w": "And",
-   "s": 217.661,
-   "e": 217.801,
-   "shot": 62
+   "w": "here.",
+   "s": 64.441,
+   "e": 64.821,
+   "shot": 21
   },
   {
-   "w": "my",
-   "s": 217.801,
-   "e": 217.941,
-   "shot": 62
+   "w": "I",
+   "s": 66.05,
+   "e": 66.27,
+   "shot": 22
   },
   {
-   "w": "aura",
-   "s": 217.941,
-   "e": 218.181,
-   "shot": 62
+   "w": "know.",
+   "s": 66.27,
+   "e": 66.51,
+   "shot": 22
   },
   {
-   "w": "went",
-   "s": 218.181,
-   "e": 218.341,
-   "shot": 62
+   "w": "I'm",
+   "s": 67.47,
+   "e": 67.61,
+   "shot": 22
   },
   {
-   "w": "higher",
-   "s": 218.341,
-   "e": 218.601,
-   "shot": 62
+   "w": "sorry,",
+   "s": 67.61,
+   "e": 68.03,
+   "shot": 22
   },
   {
-   "w": "than",
-   "s": 218.601,
-   "e": 218.821,
-   "shot": 62
+   "w": "sweetheart.",
+   "s": 68.11,
+   "e": 68.71,
+   "shot": 22
   },
   {
-   "w": "it",
-   "s": 218.821,
-   "e": 218.901,
-   "shot": 62
+   "w": "Zero...",
+   "s": 80.363,
+   "e": 80.803,
+   "shot": 26
+  },
+  {
+   "w": "I",
+   "s": 80.803,
+   "e": 81.063,
+   "shot": 26
+  },
+  {
+   "w": "have",
+   "s": 81.063,
+   "e": 81.243,
+   "shot": 26
+  },
+  {
+   "w": "to",
+   "s": 81.243,
+   "e": 81.403,
+   "shot": 26
+  },
+  {
+   "w": "tell",
+   "s": 81.403,
+   "e": 81.583,
+   "shot": 26
+  },
+  {
+   "w": "you",
+   "s": 81.583,
+   "e": 81.763,
+   "shot": 26
+  },
+  {
+   "w": "something.",
+   "s": 81.763,
+   "e": 82.043,
+   "shot": 26
+  },
+  {
+   "w": "My",
+   "s": 83.43,
+   "e": 83.63,
+   "shot": 27
+  },
+  {
+   "w": "dad",
+   "s": 83.63,
+   "e": 83.85,
+   "shot": 27
   },
   {
    "w": "has",
-   "s": 218.901,
-   "e": 219.041,
+   "s": 83.85,
+   "e": 84.09,
+   "shot": 27
+  },
+  {
+   "w": "to",
+   "s": 84.09,
+   "e": 84.27,
+   "shot": 27
+  },
+  {
+   "w": "go",
+   "s": 84.27,
+   "e": 84.41,
+   "shot": 27
+  },
+  {
+   "w": "abroad.",
+   "s": 84.41,
+   "e": 84.83,
+   "shot": 27
+  },
+  {
+   "w": "A",
+   "s": 85.51,
+   "e": 85.63,
+   "shot": 27
+  },
+  {
+   "w": "town",
+   "s": 85.63,
+   "e": 85.87,
+   "shot": 27
+  },
+  {
+   "w": "across",
+   "s": 85.87,
+   "e": 86.15,
+   "shot": 27
+  },
+  {
+   "w": "the",
+   "s": 86.15,
+   "e": 86.39,
+   "shot": 27
+  },
+  {
+   "w": "ocean",
+   "s": 86.39,
+   "e": 86.67,
+   "shot": 27
+  },
+  {
+   "w": "lost",
+   "s": 86.67,
+   "e": 86.95,
+   "shot": 27
+  },
+  {
+   "w": "its",
+   "s": 86.95,
+   "e": 87.21,
+   "shot": 27
+  },
+  {
+   "w": "guardian,",
+   "s": 87.21,
+   "e": 87.65,
+   "shot": 27
+  },
+  {
+   "w": "and",
+   "s": 88.11,
+   "e": 88.31,
+   "shot": 27
+  },
+  {
+   "w": "nobody",
+   "s": 88.31,
+   "e": 88.57,
+   "shot": 27
+  },
+  {
+   "w": "else",
+   "s": 88.57,
+   "e": 88.89,
+   "shot": 27
+  },
+  {
+   "w": "is",
+   "s": 88.89,
+   "e": 89.07,
+   "shot": 27
+  },
+  {
+   "w": "strong",
+   "s": 89.07,
+   "e": 89.35,
+   "shot": 27
+  },
+  {
+   "w": "enough",
+   "s": 89.35,
+   "e": 89.55,
+   "shot": 27
+  },
+  {
+   "w": "to",
+   "s": 89.55,
+   "e": 89.73,
+   "shot": 27
+  },
+  {
+   "w": "protect",
+   "s": 89.73,
+   "e": 90.07,
+   "shot": 27
+  },
+  {
+   "w": "it.",
+   "s": 90.07,
+   "e": 90.33,
+   "shot": 27
+  },
+  {
+   "w": "And",
+   "s": 93.408,
+   "e": 94.028,
+   "shot": 29
+  },
+  {
+   "w": "he",
+   "s": 94.028,
+   "e": 94.188,
+   "shot": 29
+  },
+  {
+   "w": "wants",
+   "s": 94.188,
+   "e": 94.368,
+   "shot": 29
+  },
+  {
+   "w": "me",
+   "s": 94.368,
+   "e": 94.628,
+   "shot": 29
+  },
+  {
+   "w": "to",
+   "s": 94.628,
+   "e": 94.808,
+   "shot": 29
+  },
+  {
+   "w": "come",
+   "s": 94.808,
+   "e": 94.948,
+   "shot": 29
+  },
+  {
+   "w": "with",
+   "s": 94.948,
+   "e": 95.128,
+   "shot": 29
+  },
+  {
+   "w": "him.",
+   "s": 95.128,
+   "e": 95.348,
+   "shot": 29
+  },
+  {
+   "w": "Wait...",
+   "s": 96.531,
+   "e": 97.271,
+   "shot": 30
+  },
+  {
+   "w": "that",
+   "s": 97.271,
+   "e": 97.291,
+   "shot": 30
+  },
+  {
+   "w": "means?",
+   "s": 97.291,
+   "e": 97.531,
+   "shot": 30
+  },
+  {
+   "w": "We",
+   "s": 98.824,
+   "e": 98.964,
+   "shot": 31
+  },
+  {
+   "w": "leave",
+   "s": 98.964,
+   "e": 99.164,
+   "shot": 31
+  },
+  {
+   "w": "on",
+   "s": 99.164,
+   "e": 99.344,
+   "shot": 31
+  },
+  {
+   "w": "Sunday.",
+   "s": 99.344,
+   "e": 99.784,
+   "shot": 31
+  },
+  {
+   "w": "Meet",
+   "s": 100.564,
+   "e": 100.664,
+   "shot": 31
+  },
+  {
+   "w": "me",
+   "s": 100.664,
+   "e": 100.824,
+   "shot": 31
+  },
+  {
+   "w": "at",
+   "s": 100.824,
+   "e": 100.944,
+   "shot": 31
+  },
+  {
+   "w": "the",
+   "s": 100.944,
+   "e": 101.044,
+   "shot": 31
+  },
+  {
+   "w": "pier",
+   "s": 101.044,
+   "e": 101.264,
+   "shot": 31
+  },
+  {
+   "w": "tomorrow.",
+   "s": 101.264,
+   "e": 101.644,
+   "shot": 31
+  },
+  {
+   "w": "Our",
+   "s": 102.264,
+   "e": 102.384,
+   "shot": 31
+  },
+  {
+   "w": "last",
+   "s": 102.384,
+   "e": 102.624,
+   "shot": 31
+  },
+  {
+   "w": "sunset.",
+   "s": 102.624,
+   "e": 103.124,
+   "shot": 31
+  },
+  {
+   "w": "Don't",
+   "s": 103.924,
+   "e": 104.084,
+   "shot": 31
+  },
+  {
+   "w": "be",
+   "s": 104.084,
+   "e": 104.204,
+   "shot": 31
+  },
+  {
+   "w": "late.",
+   "s": 104.204,
+   "e": 104.464,
+   "shot": 31
+  },
+  {
+   "w": "And",
+   "s": 105.72,
+   "e": 105.88,
+   "shot": 32
+  },
+  {
+   "w": "keep",
+   "s": 105.88,
+   "e": 106.1,
+   "shot": 32
+  },
+  {
+   "w": "my",
+   "s": 106.1,
+   "e": 106.34,
+   "shot": 32
+  },
+  {
+   "w": "bracelet.",
+   "s": 106.34,
+   "e": 106.74,
+   "shot": 32
+  },
+  {
+   "w": "So",
+   "s": 107.32,
+   "e": 107.54,
+   "shot": 32
+  },
+  {
+   "w": "you",
+   "s": 107.54,
+   "e": 107.68,
+   "shot": 32
+  },
+  {
+   "w": "don't",
+   "s": 107.68,
+   "e": 108.2,
+   "shot": 32
+  },
+  {
+   "w": "forget",
+   "s": 108.2,
+   "e": 108.2,
+   "shot": 32
+  },
+  {
+   "w": "me.",
+   "s": 108.2,
+   "e": 108.46,
+   "shot": 32
+  },
+  {
+   "w": "I",
+   "s": 109.618,
+   "e": 109.798,
+   "shot": 33
+  },
+  {
+   "w": "could",
+   "s": 109.798,
+   "e": 109.918,
+   "shot": 33
+  },
+  {
+   "w": "never.",
+   "s": 109.918,
+   "e": 110.198,
+   "shot": 33
+  },
+  {
+   "w": "I'll",
+   "s": 110.598,
+   "e": 110.698,
+   "shot": 33
+  },
+  {
+   "w": "be",
+   "s": 110.698,
+   "e": 110.818,
+   "shot": 33
+  },
+  {
+   "w": "there.",
+   "s": 110.818,
+   "e": 111.018,
+   "shot": 33
+  },
+  {
+   "w": "I",
+   "s": 111.318,
+   "e": 111.378,
+   "shot": 33
+  },
+  {
+   "w": "promise.",
+   "s": 111.378,
+   "e": 111.538,
+   "shot": 33
+  },
+  {
+   "w": "Zero!",
+   "s": 112.645,
+   "e": 113.348,
+   "shot": 34
+  },
+  {
+   "w": "Pose-off!",
+   "s": 113.348,
+   "e": 114.05,
+   "shot": 34
+  },
+  {
+   "w": "Right",
+   "s": 114.05,
+   "e": 114.753,
+   "shot": 34
+  },
+  {
+   "w": "now!",
+   "s": 114.753,
+   "e": 115.455,
+   "shot": 34
+  },
+  {
+   "w": "...",
+   "s": 116.505,
+   "e": 116.837,
+   "shot": 35
+  },
+  {
+   "w": "One",
+   "s": 116.837,
+   "e": 117.169,
+   "shot": 35
+  },
+  {
+   "w": "quick",
+   "s": 117.169,
+   "e": 117.501,
+   "shot": 35
+  },
+  {
+   "w": "pose.",
+   "s": 117.501,
+   "e": 117.833,
+   "shot": 35
+  },
+  {
+   "w": "No,",
+   "s": 122.783,
+   "e": 123.043,
+   "shot": 37
+  },
+  {
+   "w": "no,",
+   "s": 123.183,
+   "e": 123.203,
+   "shot": 37
+  },
+  {
+   "w": "no...",
+   "s": 123.343,
+   "e": 123.643,
+   "shot": 37
+  },
+  {
+   "w": "the",
+   "s": 123.643,
+   "e": 123.743,
+   "shot": 37
+  },
+  {
+   "w": "sunset!",
+   "s": 123.743,
+   "e": 123.943,
+   "shot": 37
+  },
+  {
+   "w": "You",
+   "s": 128.312,
+   "e": 128.492,
+   "shot": 39
+  },
+  {
+   "w": "promised.",
+   "s": 128.492,
+   "e": 129.032,
+   "shot": 39
+  },
+  {
+   "w": "It's",
+   "s": 130.485,
+   "e": 130.725,
+   "shot": 40
+  },
+  {
+   "w": "just",
+   "s": 130.725,
+   "e": 130.905,
+   "shot": 40
+  },
+  {
+   "w": "a",
+   "s": 130.905,
+   "e": 131.105,
+   "shot": 40
+  },
+  {
+   "w": "sunset!",
+   "s": 131.105,
+   "e": 131.385,
+   "shot": 40
+  },
+  {
+   "w": "It",
+   "s": 132.774,
+   "e": 132.914,
+   "shot": 41
+  },
+  {
+   "w": "was",
+   "s": 132.914,
+   "e": 133.054,
+   "shot": 41
+  },
+  {
+   "w": "our",
+   "s": 133.054,
+   "e": 133.294,
+   "shot": 41
+  },
+  {
+   "w": "LAST",
+   "s": 133.294,
+   "e": 133.794,
+   "shot": 41
+  },
+  {
+   "w": "sunset.",
+   "s": 133.794,
+   "e": 134.334,
+   "shot": 41
+  },
+  {
+   "w": "It's",
+   "s": 153.019,
+   "e": 153.439,
+   "shot": 47
+  },
+  {
+   "w": "three",
+   "s": 153.439,
+   "e": 153.759,
+   "shot": 47
+  },
+  {
+   "w": "AM",
+   "s": 153.759,
+   "e": 154.079,
+   "shot": 47
+  },
+  {
+   "w": "here!",
+   "s": 154.079,
+   "e": 154.479,
+   "shot": 47
+  },
+  {
+   "w": "Then",
+   "s": 155.747,
+   "e": 155.947,
+   "shot": 48
+  },
+  {
+   "w": "why'd",
+   "s": 155.947,
+   "e": 156.127,
+   "shot": 48
+  },
+  {
+   "w": "you",
+   "s": 156.127,
+   "e": 156.207,
+   "shot": 48
+  },
+  {
+   "w": "pick",
+   "s": 156.207,
+   "e": 156.347,
+   "shot": 48
+  },
+  {
+   "w": "up?",
+   "s": 156.347,
+   "e": 156.527,
+   "shot": 48
+  },
+  {
+   "w": "...",
+   "s": 157.732,
+   "e": 158.07,
+   "shot": 49
+  },
+  {
+   "w": "Shut",
+   "s": 158.07,
+   "e": 158.408,
+   "shot": 49
+  },
+  {
+   "w": "up.",
+   "s": 158.408,
+   "e": 158.746,
+   "shot": 49
+  },
+  {
+   "w": "Look.",
+   "s": 159.796,
+   "e": 160.016,
+   "shot": 50
+  },
+  {
+   "w": "Your",
+   "s": 160.376,
+   "e": 160.476,
+   "shot": 50
+  },
+  {
+   "w": "sunset.",
+   "s": 160.476,
+   "e": 160.736,
+   "shot": 50
+  },
+  {
+   "w": "I'm",
+   "s": 161.176,
+   "e": 161.316,
+   "shot": 50
+  },
+  {
+   "w": "on",
+   "s": 161.316,
+   "e": 161.396,
+   "shot": 50
+  },
+  {
+   "w": "time.",
+   "s": 161.396,
+   "e": 161.596,
+   "shot": 50
+  },
+  {
+   "w": "You're",
+   "s": 162.798,
+   "e": 163.258,
+   "shot": 51
+  },
+  {
+   "w": "so",
+   "s": 163.258,
+   "e": 163.458,
+   "shot": 51
+  },
+  {
+   "w": "dumb.",
+   "s": 163.458,
+   "e": 163.938,
+   "shot": 51
+  },
+  {
+   "w": "I",
+   "s": 165.256,
+   "e": 165.396,
+   "shot": 52
+  },
+  {
+   "w": "MISS",
+   "s": 165.396,
+   "e": 165.616,
+   "shot": 52
+  },
+  {
+   "w": "YOU,",
+   "s": 165.616,
+   "e": 165.836,
+   "shot": 52
+  },
+  {
+   "w": "ELLIE!",
+   "s": 165.956,
+   "e": 166.156,
+   "shot": 52
+  },
+  {
+   "w": "Zero!",
+   "s": 167.347,
+   "e": 167.707,
+   "shot": 53
+  },
+  {
+   "w": "The",
+   "s": 167.907,
+   "e": 168.027,
+   "shot": 53
+  },
+  {
+   "w": "whole",
+   "s": 168.027,
+   "e": 168.267,
+   "shot": 53
+  },
+  {
+   "w": "town",
+   "s": 168.267,
+   "e": 168.627,
+   "shot": 53
+  },
+  {
+   "w": "heard",
+   "s": 168.627,
+   "e": 168.987,
+   "shot": 53
+  },
+  {
+   "w": "that!",
+   "s": 168.987,
+   "e": 169.247,
+   "shot": 53
+  },
+  {
+   "w": "Good!",
+   "s": 170.365,
+   "e": 170.785,
+   "shot": 54
+  },
+  {
+   "w": "Sorry!",
+   "s": 172.113,
+   "e": 172.873,
+   "shot": 55
+  },
+  {
+   "w": "Class.",
+   "s": 173.133,
+   "e": 173.333,
+   "shot": 55
+  },
+  {
+   "w": "Tonight?",
+   "s": 173.813,
+   "e": 173.933,
+   "shot": 55
+  },
+  {
+   "w": "Sorry,",
+   "s": 175.34,
+   "e": 175.66,
+   "shot": 56
+  },
+  {
+   "w": "work",
+   "s": 175.92,
+   "e": 176.04,
+   "shot": 56
+  },
+  {
+   "w": "ran",
+   "s": 176.04,
+   "e": 176.2,
+   "shot": 56
+  },
+  {
+   "w": "late.",
+   "s": 176.2,
+   "e": 176.42,
+   "shot": 56
+  },
+  {
+   "w": "Tomorrow?",
+   "s": 176.84,
+   "e": 176.84,
+   "shot": 56
+  },
+  {
+   "w": "Tomorrow.",
+   "s": 178.101,
+   "e": 178.421,
+   "shot": 57
+  },
+  {
+   "w": "Five",
+   "s": 188.766,
+   "e": 189.006,
+   "shot": 60
+  },
+  {
+   "w": "years",
+   "s": 189.006,
+   "e": 189.146,
+   "shot": 60
+  },
+  {
+   "w": "later.",
+   "s": 189.146,
+   "e": 189.406,
+   "shot": 60
+  },
+  {
+   "w": "She",
+   "s": 190.612,
+   "e": 190.792,
+   "shot": 61
+  },
+  {
+   "w": "wants",
+   "s": 190.792,
+   "e": 190.992,
+   "shot": 61
+  },
+  {
+   "w": "to",
+   "s": 190.992,
+   "e": 191.112,
+   "shot": 61
+  },
+  {
+   "w": "get",
+   "s": 191.112,
+   "e": 191.212,
+   "shot": 61
+  },
+  {
+   "w": "back",
+   "s": 191.212,
+   "e": 191.332,
+   "shot": 61
+  },
+  {
+   "w": "together...",
+   "s": 191.332,
+   "e": 191.592,
+   "shot": 61
+  },
+  {
+   "w": "I'm",
+   "s": 192.919,
+   "e": 193.579,
    "shot": 62
+  },
+  {
+   "w": "coming",
+   "s": 193.579,
+   "e": 193.759,
+   "shot": 62
+  },
+  {
+   "w": "an",
+   "s": 193.759,
+   "e": 193.879,
+   "shot": 62
+  },
+  {
+   "w": "hour",
+   "s": 193.879,
+   "e": 194.059,
+   "shot": 62
+  },
+  {
+   "w": "early.",
+   "s": 194.059,
+   "e": 194.359,
+   "shot": 62
+  },
+  {
+   "w": "Just",
+   "s": 194.679,
+   "e": 194.759,
+   "shot": 62
+  },
+  {
+   "w": "in",
+   "s": 194.759,
+   "e": 194.899,
+   "shot": 62
+  },
+  {
+   "w": "case.",
+   "s": 194.899,
+   "e": 195.039,
+   "shot": 62
+  },
+  {
+   "w": "Zero.",
+   "s": 199.327,
+   "e": 199.747,
+   "shot": 64
+  },
+  {
+   "w": "You're...",
+   "s": 200.247,
+   "e": 200.747,
+   "shot": 64
+  },
+  {
+   "w": "on",
+   "s": 200.747,
+   "e": 200.847,
+   "shot": 64
+  },
+  {
+   "w": "time.",
+   "s": 200.847,
+   "e": 201.207,
+   "shot": 64
+  },
+  {
+   "w": "I",
+   "s": 202.536,
+   "e": 202.696,
+   "shot": 65
+  },
+  {
+   "w": "learned.",
+   "s": 202.696,
+   "e": 202.856,
+   "shot": 65
+  },
+  {
+   "w": "I",
+   "s": 204.134,
+   "e": 204.334,
+   "shot": 66
+  },
+  {
+   "w": "wanted",
+   "s": 204.334,
+   "e": 204.574,
+   "shot": 66
+  },
+  {
+   "w": "you",
+   "s": 204.574,
+   "e": 204.874,
+   "shot": 66
+  },
+  {
+   "w": "to",
+   "s": 204.874,
+   "e": 205.034,
+   "shot": 66
+  },
+  {
+   "w": "have",
+   "s": 205.034,
+   "e": 205.174,
+   "shot": 66
+  },
+  {
+   "w": "the",
+   "s": 205.174,
+   "e": 205.334,
+   "shot": 66
+  },
+  {
+   "w": "first",
+   "s": 205.334,
+   "e": 205.554,
+   "shot": 66
+  },
+  {
+   "w": "one.",
+   "s": 205.554,
+   "e": 205.854,
+   "shot": 66
+  },
+  {
+   "w": "Ellie",
+   "s": 207.043,
+   "e": 207.249,
+   "shot": 67
+  },
+  {
+   "w": "and",
+   "s": 207.249,
+   "e": 207.455,
+   "shot": 67
+  },
+  {
+   "w": "Theo...",
+   "s": 207.455,
+   "e": 207.66,
+   "shot": 67
+  },
+  {
+   "w": "?",
+   "s": 207.66,
+   "e": 207.866,
+   "shot": 67
+  },
+  {
+   "w": "He's",
+   "s": 208.916,
+   "e": 209.176,
+   "shot": 68
+  },
+  {
+   "w": "really",
+   "s": 209.176,
+   "e": 209.436,
+   "shot": 68
+  },
+  {
+   "w": "kind.",
+   "s": 209.436,
+   "e": 209.836,
+   "shot": 68
+  },
+  {
+   "w": "Will",
+   "s": 210.476,
+   "e": 210.616,
+   "shot": 68
+  },
+  {
+   "w": "you",
+   "s": 210.616,
+   "e": 210.756,
+   "shot": 68
+  },
+  {
+   "w": "come?",
+   "s": 210.756,
+   "e": 210.996,
+   "shot": 68
+  },
+  {
+   "w": "...",
+   "s": 212.194,
+   "e": 212.407,
+   "shot": 69
+  },
+  {
+   "w": "I",
+   "s": 212.407,
+   "e": 212.619,
+   "shot": 69
+  },
+  {
+   "w": "wouldn't",
+   "s": 212.619,
+   "e": 212.832,
+   "shot": 69
+  },
+  {
+   "w": "miss",
+   "s": 212.832,
+   "e": 213.044,
+   "shot": 69
+  },
+  {
+   "w": "it.",
+   "s": 213.044,
+   "e": 213.257,
+   "shot": 69
+  },
+  {
+   "w": "She",
+   "s": 221.394,
+   "e": 221.594,
+   "shot": 72
+  },
+  {
+   "w": "looked",
+   "s": 221.594,
+   "e": 221.734,
+   "shot": 72
+  },
+  {
+   "w": "at",
+   "s": 221.734,
+   "e": 221.894,
+   "shot": 72
+  },
+  {
+   "w": "me.",
+   "s": 221.894,
+   "e": 222.094,
+   "shot": 72
+  },
+  {
+   "w": "And",
+   "s": 222.454,
+   "e": 222.454,
+   "shot": 72
+  },
+  {
+   "w": "smiled.",
+   "s": 222.454,
+   "e": 222.714,
+   "shot": 72
+  },
+  {
+   "w": "Sometimes",
+   "s": 237.773,
+   "e": 238.093,
+   "shot": 83
+  },
+  {
+   "w": "I",
+   "s": 238.093,
+   "e": 238.273,
+   "shot": 83
+  },
+  {
+   "w": "wonder...",
+   "s": 238.273,
+   "e": 238.913,
+   "shot": 83
+  },
+  {
+   "w": "what",
+   "s": 238.913,
+   "e": 238.973,
+   "shot": 83
+  },
+  {
+   "w": "if",
+   "s": 238.973,
+   "e": 239.093,
+   "shot": 83
+  },
+  {
+   "w": "I",
+   "s": 239.093,
+   "e": 239.213,
+   "shot": 83
+  },
+  {
+   "w": "was",
+   "s": 239.213,
+   "e": 239.373,
+   "shot": 83
+  },
+  {
+   "w": "on",
+   "s": 239.373,
+   "e": 239.533,
+   "shot": 83
+  },
+  {
+   "w": "time?",
+   "s": 239.533,
+   "e": 239.733,
+   "shot": 83
+  },
+  {
+   "w": "You",
+   "s": 240.933,
+   "e": 241.153,
+   "shot": 84
+  },
+  {
+   "w": "came.",
+   "s": 241.153,
+   "e": 241.533,
+   "shot": 84
+  },
+  {
+   "w": "I'll",
+   "s": 242.921,
+   "e": 243.141,
+   "shot": 85
+  },
+  {
+   "w": "always",
+   "s": 243.141,
+   "e": 243.441,
+   "shot": 85
+  },
+  {
+   "w": "come.",
+   "s": 243.441,
+   "e": 243.721,
+   "shot": 85
+  },
+  {
+   "w": "For",
+   "s": 244.879,
+   "e": 245.039,
+   "shot": 86
+  },
+  {
+   "w": "a",
+   "s": 245.039,
+   "e": 245.159,
+   "shot": 86
+  },
+  {
+   "w": "second...",
+   "s": 245.159,
+   "e": 245.759,
+   "shot": 86
+  },
+  {
+   "w": "it",
+   "s": 245.759,
+   "e": 245.779,
+   "shot": 86
+  },
+  {
+   "w": "was",
+   "s": 245.779,
+   "e": 245.879,
+   "shot": 86
+  },
+  {
+   "w": "summer",
+   "s": 245.879,
+   "e": 246.099,
+   "shot": 86
+  },
+  {
+   "w": "again.",
+   "s": 246.099,
+   "e": 246.339,
+   "shot": 86
+  },
+  {
+   "w": "So",
+   "s": 251.879,
+   "e": 252.059,
+   "shot": 87
+  },
+  {
+   "w": "I",
+   "s": 252.059,
+   "e": 252.259,
+   "shot": 87
+  },
+  {
+   "w": "smiled",
+   "s": 252.259,
+   "e": 252.519,
+   "shot": 87
+  },
+  {
+   "w": "back.",
+   "s": 252.519,
+   "e": 252.819,
+   "shot": 87
+  },
+  {
+   "w": "And",
+   "s": 253.361,
+   "e": 253.501,
+   "shot": 87
+  },
+  {
+   "w": "my",
+   "s": 253.501,
+   "e": 253.641,
+   "shot": 87
+  },
+  {
+   "w": "aura",
+   "s": 253.641,
+   "e": 253.881,
+   "shot": 87
+  },
+  {
+   "w": "went",
+   "s": 253.881,
+   "e": 254.041,
+   "shot": 87
+  },
+  {
+   "w": "higher",
+   "s": 254.041,
+   "e": 254.301,
+   "shot": 87
+  },
+  {
+   "w": "than",
+   "s": 254.301,
+   "e": 254.521,
+   "shot": 87
+  },
+  {
+   "w": "it",
+   "s": 254.521,
+   "e": 254.601,
+   "shot": 87
+  },
+  {
+   "w": "has",
+   "s": 254.601,
+   "e": 254.741,
+   "shot": 87
   },
   {
    "w": "ever",
-   "s": 219.041,
-   "e": 219.381,
-   "shot": 62
+   "s": 254.741,
+   "e": 255.081,
+   "shot": 87
   },
   {
    "w": "gone.",
-   "s": 219.381,
-   "e": 219.661,
-   "shot": 62
+   "s": 255.081,
+   "e": 255.361,
+   "shot": 87
   },
   {
    "w": "Turns",
-   "s": 223.309,
-   "e": 223.489,
-   "shot": 63
+   "s": 259.002,
+   "e": 259.182,
+   "shot": 88
   },
   {
    "w": "out,",
-   "s": 223.489,
-   "e": 223.749,
-   "shot": 63
+   "s": 259.182,
+   "e": 259.442,
+   "shot": 88
   },
   {
    "w": "being",
-   "s": 223.969,
-   "e": 224.089,
-   "shot": 63
+   "s": 259.662,
+   "e": 259.782,
+   "shot": 88
   },
   {
    "w": "happy",
-   "s": 224.089,
-   "e": 224.329,
-   "shot": 63
+   "s": 259.782,
+   "e": 260.022,
+   "shot": 88
   },
   {
    "w": "for",
-   "s": 224.329,
-   "e": 224.509,
-   "shot": 63
+   "s": 260.022,
+   "e": 260.202,
+   "shot": 88
   },
   {
    "w": "someone...",
-   "s": 224.509,
-   "e": 225.169,
-   "shot": 63
+   "s": 260.202,
+   "e": 260.862,
+   "shot": 88
   },
   {
    "w": "counts",
-   "s": 225.169,
-   "e": 225.189,
-   "shot": 63
+   "s": 260.862,
+   "e": 260.882,
+   "shot": 88
   },
   {
    "w": "too.",
-   "s": 225.189,
-   "e": 225.489,
-   "shot": 63
+   "s": 260.882,
+   "e": 261.182,
+   "shot": 88
   }
  ],
  "music": {
@@ -3563,231 +4083,249 @@
     "db": -18
    },
    {
-    "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
+    "sfx": "output/sfx/ellies-wedding/splash.mp3",
     "shot": 2,
+    "at": 0.4,
+    "db": -18
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
+    "shot": 3,
     "at": 0.2,
-    "db": -20
+    "db": -22
    },
    {
     "sfx": "output/sfx/ellies-wedding/splash.mp3",
-    "shot": 4,
-    "at": 0.143,
+    "shot": 6,
+    "at": 0.0,
     "db": -14
    },
    {
-    "sfx": "output/sfx/ellies-wedding/splash.mp3",
-    "shot": 4,
-    "at": 1.864,
-    "db": -16
-   },
-   {
     "sfx": "output/sfx/ellies-wedding/waves.mp3",
-    "shot": 7,
+    "shot": 10,
     "at": 0.0,
     "db": -20
    },
    {
+    "sfx": "output/sfx/ellies-wedding/waves.mp3",
+    "shot": 13,
+    "at": 0.0,
+    "db": -22
+   },
+   {
     "sfx": "output/sfx/aura-drop/twinkle.mp3",
-    "shot": 8,
-    "at": 0.978,
+    "shot": 14,
+    "at": 2.601,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/camera_click.mp3",
-    "shot": 10,
-    "at": 0.0,
+    "shot": 16,
+    "at": 2.26,
     "db": -12
    },
    {
     "sfx": "output/sfx/ellies-wedding/waves.mp3",
-    "shot": 11,
+    "shot": 18,
     "at": 0.0,
     "db": -20
    },
    {
     "sfx": "output/sfx/new-year-dad/clock_tick.mp3",
-    "shot": 12,
-    "at": 0.2,
-    "db": -18
-   },
-   {
-    "sfx": "output/sfx/new-year-dad/clock_tick.mp3",
-    "shot": 12,
-    "at": 1.2,
-    "db": -18
+    "shot": 19,
+    "at": 0.3,
+    "db": -20
    },
    {
     "sfx": "output/sfx/aura-drop/door_creak.mp3",
-    "shot": 16,
+    "shot": 24,
     "at": 0.2,
     "db": -14
    },
    {
     "sfx": "output/sfx/aura-drop/heartbeat.mp3",
-    "shot": 19,
+    "shot": 30,
     "at": 0.0,
     "db": -16
    },
    {
     "sfx": "output/sfx/aura-drop/impact.mp3",
-    "shot": 22,
-    "at": 2.43,
+    "shot": 34,
+    "at": 0.0,
     "db": -14
+   },
+   {
+    "sfx": "output/sfx/aura-drop/rizz.mp3",
+    "shot": 36,
+    "at": 0.1,
+    "db": -16
+   },
+   {
+    "sfx": "output/sfx/aura-drop/impact.mp3",
+    "shot": 36,
+    "at": 1.6,
+    "db": -16
+   },
+   {
+    "sfx": "output/sfx/aura-drop/cheer.mp3",
+    "shot": 36,
+    "at": 0.0,
+    "db": -20
    },
    {
     "sfx": "output/sfx/aura-drop/record_scratch.mp3",
-    "shot": 23,
+    "shot": 37,
     "at": 0.0,
-    "db": -14
+    "db": -16
    },
    {
     "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
-    "shot": 24,
-    "at": 0.0,
-    "db": -16
-   },
-   {
-    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
-    "shot": 24,
-    "at": 0.4,
-    "db": -16
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/waves.mp3",
-    "shot": 25,
-    "at": 0.0,
-    "db": -18
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/car_away.mp3",
-    "shot": 29,
-    "at": 0.0,
-    "db": -14
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/phone_buzz.mp3",
-    "shot": 30,
-    "at": 0.1,
-    "db": -14
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
-    "shot": 31,
-    "at": 0.2,
-    "db": -14
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
-    "shot": 31,
-    "at": 1.2,
-    "db": -14
-   },
-   {
-    "sfx": "output/sfx/aura-drop/wind.mp3",
-    "shot": 33,
-    "at": 0.0,
-    "db": -20
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/birds.mp3",
-    "shot": 34,
-    "at": 2.549,
-    "db": -14
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/birds.mp3",
-    "shot": 34,
-    "at": 2.909,
-    "db": -16
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
-    "shot": 36,
-    "at": 0.3,
-    "db": -18
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
-    "shot": 36,
-    "at": 1.4,
-    "db": -20
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
-    "shot": 36,
-    "at": 2.5,
-    "db": -22
-   },
-   {
-    "sfx": "output/sfx/aura-drop/wind.mp3",
-    "shot": 37,
-    "at": 0.0,
-    "db": -20
-   },
-   {
-    "sfx": "output/sfx/aura-drop/point_down.mp3",
-    "shot": 37,
-    "at": 0.8,
-    "db": -24
-   },
-   {
-    "sfx": "output/sfx/ellies-wedding/phone_buzz.mp3",
     "shot": 38,
     "at": 0.0,
     "db": -16
    },
    {
-    "sfx": "output/sfx/aura-drop/ding.mp3",
+    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
+    "shot": 38,
+    "at": 0.3,
+    "db": -16
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/waves.mp3",
     "shot": 39,
-    "at": 1.35,
+    "at": 0.0,
+    "db": -20
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
+    "shot": 42,
+    "at": 0.0,
+    "db": -20
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/car_away.mp3",
+    "shot": 45,
+    "at": 0.0,
+    "db": -14
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/phone_buzz.mp3",
+    "shot": 46,
+    "at": 0.1,
+    "db": -14
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
+    "shot": 46,
+    "at": 1.0,
+    "db": -14
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
+    "shot": 46,
+    "at": 2.0,
+    "db": -14
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 50,
+    "at": 0.0,
+    "db": -22
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/birds.mp3",
+    "shot": 52,
+    "at": 1.5,
+    "db": -14
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/birds.mp3",
+    "shot": 52,
+    "at": 1.9,
+    "db": -16
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
+    "shot": 58,
+    "at": 0.3,
+    "db": -18
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
+    "shot": 58,
+    "at": 1.6,
+    "db": -20
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
+    "shot": 58,
+    "at": 2.9,
+    "db": -22
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 59,
+    "at": 0.0,
+    "db": -20
+   },
+   {
+    "sfx": "output/sfx/aura-drop/point_down.mp3",
+    "shot": 59,
+    "at": 1.5,
+    "db": -24
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/phone_buzz.mp3",
+    "shot": 60,
+    "at": 0.0,
+    "db": -16
+   },
+   {
+    "sfx": "output/sfx/aura-drop/ding.mp3",
+    "shot": 62,
+    "at": 0.6,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/ding.mp3",
-    "shot": 39,
-    "at": 2.25,
+    "shot": 62,
+    "at": 2.2,
     "db": -18
    },
    {
     "sfx": "output/sfx/ellies-wedding/cafe_bell.mp3",
-    "shot": 40,
-    "at": 2.299,
+    "shot": 63,
+    "at": 2.3,
     "db": -14
    },
    {
     "sfx": "output/sfx/ellies-wedding/paper.mp3",
-    "shot": 43,
-    "at": 0.2,
+    "shot": 66,
+    "at": 0.3,
     "db": -14
    },
    {
     "sfx": "output/sfx/aura-drop/heartbeat.mp3",
-    "shot": 51,
+    "shot": 74,
     "at": 0.0,
     "db": -14
    },
    {
     "sfx": "output/sfx/aura-drop/whoosh.mp3",
-    "shot": 51,
-    "at": 0.1,
+    "shot": 74,
+    "at": 0.2,
     "db": -16
    },
    {
-    "sfx": "output/sfx/aura-drop/camera_click.mp3",
-    "shot": 60,
-    "at": 4.65,
-    "db": -14
-   },
-   {
     "sfx": "output/sfx/aura-drop/twinkle.mp3",
-    "shot": 61,
+    "shot": 86,
     "at": 0.5,
     "db": -18
    },
    {
     "sfx": "output/sfx/aura-drop/slot_win.mp3",
-    "shot": 62,
-    "at": 1.63,
+    "shot": 87,
+    "at": 2.0,
     "db": -20
    }
   ]

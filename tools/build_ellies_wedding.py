@@ -10,81 +10,128 @@ sys.path.insert(0, str(ROOT / "tools"))
 from build_new_year_dad import run, decode, SR   # same helpers as the last episode
 
 SLUG = "ellies-wedding"
-REC = "/mnt/user-data/uploads/111d8309-ec6e-473c-b110-af3c74206b9c/Screen Recording 2027-01-01 at 2.55.06 PM.mov"
+REC = "/mnt/user-data/uploads/377896ee-dfef-466b-93c8-246843b74ea1/Screen Recording 2027-01-01 at 7.18.30 PM.mov"   # re-shoot
 CD = ROOT / "output" / "cache" / SLUG
-POL = {36.3: CD / "polaroid_36.3.mp4", 186.0: CD / "polaroid_186.0.mp4"}   # made by tools/ew_polaroid.py
+POL = {68.9: CD / "polaroid_68.9.mp4", 305.8: CD / "polaroid_305.8.mp4"}   # made by tools/ew_polaroid.py
 A, N, E = "output/sfx/aura-drop/", "output/sfx/new-year-dad/", "output/sfx/ellies-wedding/"
-GAP, LEAD, MIN_SP = 0.35, 0.15, 0.6
-CROP = "crop=752:1336:18:28"        # the Studio viewport inside the 798x1384 recording
+GAP, LEAD, MIN_SP = 0.35, 0.15, 0.0   # MIN_SP 0: never loop/reverse footage (user rule)
+CROP = "crop=726:1290:31:76"        # the Studio viewport inside the 798x1384 re-shoot (measured)
 
 # (footage start, end, [line ids], [(sfx, at, db)], opts)   at: seconds into the beat, or "f<footage time>"
 # opts: at=[footage time per line], flash (TV static, no icon), pol (green polaroid filled), song (TEMPOREX -> Sailor Song),
 #       mute (music out for this beat), echo (shout echo on that line), end (fade to white after)
 BEATS = [
-    (5.65, 9.80, [0, 1], [(E + "waves", 0.0, -24)], {}),
-    (9.80, 12.10, [2, 3], [(E + "footsteps_wood", 0.2, -26)], {"at": ["f9.9"]}),
-    (12.10, 15.70, [4], [], {"song": True}),                       # POV: she looks back - the numbers fade into Sailor Song
-    (15.70, 18.63, [5, 6], [(E + "splash", 0.1, -20), (E + "splash", 1.3, -22)], {}),
-    (18.63, 21.73, [7], [], {"at": ["f19.6"]}),
-    (21.73, 23.67, [8], [], {}),
-    (23.67, 32.42, [9, 10], [(E + "waves", 0.0, -26)], {"at": ["f26.6"]}),
-    (32.42, 35.15, [11, 12], [(A + "twinkle", 0.6, -24)], {}),
-    (35.15, 36.30, [13], [], {}),
-    (36.30, 38.00, [14], [(A + "camera_click", 0.0, -18)], {"pol": 36.3}),
-    (38.00, 41.17, [15, 16], [(E + "waves", 0.0, -26)], {}),
-    (41.17, 43.47, [17], [(N + "clock_tick", 0.2, -24), (N + "clock_tick", 1.2, -24)], {}),
-    (43.47, 46.08, [18], [], {}),
-    (46.08, 51.17, [19, 20], [], {}),
-    (51.17, 54.67, [], [], {}),                                      # Ellie crying in her room
-    (54.67, 58.68, [], [(A + "door_creak", 0.2, -20)], {}),          # dad peeks in
-    (58.68, 61.97, [21], [], {"at": ["f60.1"]}),
-    (61.97, 65.37, [22, 23], [], {}),
-    (65.37, 66.95, [24], [(A + "heartbeat", 0.0, -22)], {}),
-    (66.95, 71.45, [25, 26], [], {}),                                # Zero's POV: the nod, the bracelet
-    (71.45, 74.72, [27], [], {}),
-    (74.72, 77.55, [28, 29], [(A + "impact", -0.4, -20)], {}),
-    (77.55, 78.25, [], [(A + "record_scratch", 0.0, -20)], {}),
-    (78.25, 81.50, [30], [(E + "footsteps_wood", 0.0, -22), (A + "heartbeat", 0.4, -22)], {}),
-    (81.50, 88.67, [31, 32, 33], [(E + "waves", 0.0, -24)], {"at": ["f82.3", "f84.4", "f86.0"], "mute": True}),
-    (88.67, 90.65, [], [], {"mute": True}),
-    (90.65, 93.58, [], [], {}),                                      # the last hug
-    (93.58, 94.98, [], [], {}),
-    (94.98, 97.67, [], [(E + "car_away", 0.0, -20)], {}),
-    (97.67, 98.67, [], [(E + "phone_buzz", 0.1, -20)], {}),
-    (98.67, 100.77, [], [(E + "text_ping", 0.2, -20), (E + "text_ping", 1.2, -20)], {}),
-    (100.77, 105.20, [34, 35, 36], [], {}),
-    (105.20, 109.18, [37, 38], [(A + "wind", 0.0, -26)], {"at": ["f106.6"]}),
-    (109.18, 113.22, [39, 40, 41], [(E + "birds", "f111.3", -20), (E + "birds", "f111.6", -22)], {"echo": 39}),
-    (113.22, 120.20, [42, 43, 44], [], {"at": ["f116.4"]}),
-    (120.20, 123.38, [], [(E + "text_ping", 0.3, -24), (E + "text_ping", 1.4, -26), (E + "text_ping", 2.5, -28)], {}),
-    (123.38, 127.20, [], [(A + "wind", 0.0, -26), (A + "point_down", 0.8, -30)], {}),
-    (127.20, 129.15, [45], [(E + "phone_buzz", 0.0, -22)], {}),
-    (129.15, 134.20, [46, 47], [(A + "ding", "f130.5", -24), (A + "ding", "f131.4", -24)], {}),
-    (134.20, 137.77, [48], [(E + "cafe_bell", "f136.0", -20)], {"at": ["f136.3"]}),
-    (137.77, 140.15, [49], [], {}),
-    (140.15, 142.15, [50], [], {}),
-    (142.15, 146.15, [51], [(E + "paper", 0.2, -20)], {"mute": True, "at": ["f144.2"]}),
-    (146.15, 147.25, [52], [], {"mute": True}),
-    (147.25, 150.35, [53], [], {}),
-    (150.35, 152.22, [], [], {}),
-    (152.22, 155.00, [], [], {}),
-    (155.00, 157.25, [], [], {}),
-    (157.25, 159.67, [54], [], {"at": ["f157.9"]}),
-    (159.67, 163.38, [], [], {}),                                    # they smile at each other - the pans
-    (163.38, 163.88, [], [(A + "heartbeat", 0.0, -20), (A + "whoosh", 0.1, -22)], {}),   # push into his eye
-    # the flashback montage: TV static, no icon - includes the first-person run where she looks back
-    (12.30, 13.60, [], [], {"flash": True}),
-    (16.00, 16.90, [], [], {"flash": True}),
-    (20.00, 20.90, [], [], {"flash": True}),
-    (27.40, 28.30, [], [], {"flash": True}),
-    (33.00, 33.90, [], [], {"flash": True}),
-    (35.20, 36.10, [], [], {"flash": True}),
-    (109.20, 110.00, [], [], {"flash": True}),
-    (163.88, 166.35, [55], [], {}),                                  # what if I was on time
-    (166.35, 171.88, [56, 57], [(A + "camera_click", "f171.0", -20)], {"at": ["f168.4"]}),
-    (171.88, 178.87, [58], [(A + "twinkle", 0.5, -24)], {"at": ["f173.0"]}),   # the orbit
-    (178.87, 186.00, [59, 60], [(A + "slot_win", "f180.5", -26)], {}),
-    (186.00, 188.80, [61], [], {"pol": 186.0, "end": True}),
+    # 1 beach
+    (2.60, 8.50, [0], [(E + "waves", 0.0, -24)], {}),
+    (8.50, 12.60, [1], [(E + "splash", 0.4, -24)], {}),
+    # 2 race
+    (12.60, 16.40, [2], [(E + "footsteps_wood", 0.2, -28)], {}),
+    (16.40, 20.20, [3], [], {}),
+    (20.20, 25.20, [4], [], {"song": True}),                          # Zero POV: she looks back - numbers fade into Sailor Song
+    # 3 sea + towels
+    (25.20, 28.20, [5], [(E + "splash", 0.0, -20)], {}),
+    (28.20, 32.80, [6], [], {}),
+    (32.80, 36.60, [7], [], {}),
+    (36.60, 39.80, [8], [], {}),
+    # 4 Z+E + cones
+    (39.80, 43.00, [], [(E + "waves", 0.0, -26)], {}),
+    (43.00, 47.50, [9], [], {}),
+    (47.50, 51.10, [10], [], {}),
+    # 5 pier night
+    (51.10, 56.10, [11], [(E + "waves", 0.0, -28)], {}),
+    (56.10, 61.20, [12], [(A + "twinkle", 2.6, -24)], {}),
+    # 6 photo
+    (61.20, 65.20, [13], [], {}),
+    (65.20, 68.90, [14], [(A + "camera_click", -0.3, -18)], {}),
+    (68.90, 70.90, [], [], {"pol": 68.9}),
+    (70.90, 75.90, [15, 16], [(E + "waves", 0.0, -26)], {}),
+    # 7 kitchen
+    (75.90, 81.00, [17], [(N + "clock_tick", 0.3, -26)], {}),
+    (81.00, 86.60, [18], [], {}),
+    (86.60, 90.70, [19], [], {}),
+    (90.70, 94.80, [20], [], {}),
+    # 8 bedroom
+    (94.80, 98.40, [], [], {}),
+    (98.40, 102.40, [], [(A + "door_creak", 0.2, -20)], {}),
+    # 9 porch
+    (102.40, 104.70, [], [], {}),
+    (104.70, 108.60, [21], [], {}),
+    (108.60, 117.60, [22], [], {}),
+    (117.60, 119.60, [], [], {}),                                     # Zero listening
+    (119.60, 123.80, [23], [], {}),
+    (123.80, 126.80, [24], [(A + "heartbeat", 0.0, -22)], {}),
+    (126.80, 134.40, [25], [], {}),                                   # Zero POV: the nod
+    (134.40, 139.10, [26], [], {}),                                   # Zero POV: the bracelet
+    (139.10, 143.80, [27], [], {}),
+    # 10 pose-off -> sunset
+    (143.80, 148.50, [28], [(A + "impact", 0.0, -20)], {}),
+    (148.50, 151.10, [29], [], {}),
+    (151.10, 155.00, [], [(A + "rizz", 0.1, -22), (A + "impact", 1.6, -22), (A + "cheer", 0.0, -26)], {}),
+    (155.00, 158.40, [30], [(A + "record_scratch", 0.0, -22)], {}),
+    (158.40, 161.40, [], [(E + "footsteps_wood", 0.0, -22), (A + "heartbeat", 0.3, -22)], {}),
+    # 11 the fight
+    (161.40, 164.20, [31], [(E + "waves", 0.0, -26)], {"mute": True}),
+    (164.20, 167.50, [32], [], {"mute": True}),
+    (167.50, 171.50, [33], [], {"mute": True}),
+    # 12 dawn goodbye
+    (171.50, 174.50, [], [(E + "footsteps_wood", 0.0, -26)], {}),
+    (174.50, 178.50, [], [], {}),
+    (178.50, 181.50, [], [], {}),
+    (181.50, 185.60, [], [(E + "car_away", 0.0, -20)], {}),
+    # 13 the call
+    (185.60, 188.60, [], [(E + "phone_buzz", 0.1, -20), (E + "text_ping", 1.0, -20), (E + "text_ping", 2.0, -20)], {}),
+    (188.60, 192.10, [34], [], {}),
+    (192.10, 195.20, [35], [], {}),
+    (195.20, 197.90, [36], [], {}),
+    # 14 the cliff
+    (197.90, 202.40, [37], [(A + "wind", 0.0, -28)], {}),
+    (202.40, 205.60, [38], [], {}),
+    (205.60, 208.80, [39], [(E + "birds", 1.5, -20), (E + "birds", 1.9, -22)], {"echo": 39}),
+    (208.80, 212.40, [40], [], {}),
+    (212.40, 215.10, [41], [], {}),
+    # 15 busy
+    (215.10, 219.00, [42], [], {}),
+    (219.00, 223.00, [43], [], {}),
+    (223.00, 225.20, [44], [], {}),
+    # 16 losing touch
+    (225.20, 229.20, [], [(E + "text_ping", 0.3, -24), (E + "text_ping", 1.6, -26), (E + "text_ping", 2.9, -28)], {}),
+    (229.20, 234.20, [], [(A + "wind", 0.0, -26), (A + "point_down", 1.5, -30)], {}),
+    # 17 five years later
+    (234.20, 237.20, [45], [(E + "phone_buzz", 0.0, -22)], {}),
+    (237.20, 240.50, [46], [], {}),
+    (240.50, 245.20, [47], [(A + "ding", 0.6, -24), (A + "ding", 2.2, -24)], {}),
+    # 18-20 cafe
+    (245.20, 248.20, [], [(E + "cafe_bell", 2.3, -20)], {}),
+    (248.20, 251.90, [48], [], {}),
+    (251.90, 254.30, [49], [], {}),
+    (254.30, 258.10, [50], [(E + "paper", 0.3, -20)], {"mute": True}),
+    (258.10, 261.60, [51], [], {"mute": True}),
+    (261.60, 265.70, [52], [], {}),
+    (265.70, 269.80, [53], [], {"keep": True}),
+    # 21-22 wedding
+    (269.80, 272.60, [], [], {}),
+    (272.60, 274.90, [], [], {}),
+    (274.90, 277.20, [54], [], {}),
+    (277.20, 280.60, [], [], {}),                                     # pans Ellie <-> Zero
+    (280.60, 281.40, [], [(A + "heartbeat", 0.0, -20), (A + "whoosh", 0.2, -22)], {}),   # push into his eye
+    # 23 montage: white flash out of the eye, TV static, no icon
+    (21.00, 22.40, [], [], {"flash": True, "trans": "flash"}),
+    (25.40, 26.40, [], [], {"flash": True}),
+    (33.20, 34.20, [], [], {"flash": True}),
+    (44.00, 45.00, [], [], {"flash": True}),
+    (59.00, 60.00, [], [], {"flash": True}),
+    (62.00, 63.00, [], [], {"flash": True}),
+    (152.00, 153.00, [], [], {"flash": True}),
+    (206.00, 207.00, [], [], {"flash": True}),
+    # 24 what if
+    (281.40, 286.10, [55], [], {"trans": "flash"}),
+    (286.10, 288.60, [56], [], {}),
+    (288.60, 291.70, [57], [], {}),
+    # 25 orbit
+    (291.70, 298.70, [58], [(A + "twinkle", 0.5, -24)], {"keep": True}),
+    # 26 ending
+    (298.70, 305.80, [59, 60], [(A + "slot_win", 2.0, -26)], {"keep": True}),
+    (305.80, 308.20, [61], [], {"pol": 305.8, "end": True}),
 ]
 
 
@@ -131,6 +178,8 @@ def main():
             s = max(cur, want[k] if k < len(want) else cur)
             pos.append(s); cur = s + len(segs[li][1]) / SR + GAP
         need = (cur - GAP + 0.3) if lines else 0
+        if lines and "pol" not in op and not op.get("keep"):
+            F = min(F, need + 0.6)              # cut dead air after the last word (keep a short reaction beat)
         d = max(F, need) if not op.get("flash") else F / 0.85
         k_loop = 1 if F / d >= MIN_SP else min(3, int(np.ceil(MIN_SP * d / F)))     # boomerang short shots under long lines
         sp = k_loop * F / d
@@ -160,8 +209,8 @@ def main():
         flash_edge = op.get("flash") or (i and BEATS[i - 1][4].get("flash"))
         shots.append({"n": n, "text": " ".join(segs[li][0] for li in lines), "start": round(t, 3), "end": round(t + d, 3),
                       "dur": d, "src": str(out.relative_to(ROOT)), "src_dur": d, "motion": "none",
-                      "transition": "cut", "grade": "none", "placeholder": None,
-                      "override": {"motion": "none", "grade": "none", "transition": "cut"},
+                      "transition": op.get("trans", "cut"), "grade": "none", "placeholder": None,
+                      "override": {"motion": "none", "grade": "none", "transition": op.get("trans", "cut")},
                       "line": lines[0] if lines else None, "line_ids": lines})
         for li, p in zip(lines, pos):
             places.append((li, t + p * (d / F if k_loop == 1 else 1) if not op.get("at") else t + p * (d / F if k_loop == 1 else 1)))

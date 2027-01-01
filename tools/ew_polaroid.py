@@ -6,15 +6,16 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-REC = "/mnt/user-data/uploads/111d8309-ec6e-473c-b110-af3c74206b9c/Screen Recording 2027-01-01 at 2.55.06 PM.mov"
+POSE_REC = "/mnt/user-data/uploads/111d8309-ec6e-473c-b110-af3c74206b9c/Screen Recording 2027-01-01 at 2.55.06 PM.mov"  # first take: both posing
+REC = "/mnt/user-data/uploads/377896ee-dfef-466b-93c8-246843b74ea1/Screen Recording 2027-01-01 at 7.18.30 PM.mov"    # re-shoot
 W, H, FPS = 798, 1384, 60
 POSE_T, POSE_BOX = 35.8, (40, 380, 740, 1080)      # the POV photo pose, cropped square around both of them
-SEGS = [(36.3, 38.0), (186.0, 188.8)]              # recording ranges that show a green polaroid
+SEGS = [(68.9, 70.9), (305.8, 308.2)]              # recording ranges that show a green polaroid
 OUT = ROOT / "output" / "cache" / "ellies-wedding"
 
 
-def frames(t0, dur):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(dur), "-i", REC, "-an", "-r", str(FPS),
+def frames(t0, dur, src=REC):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(dur), "-i", src, "-an", "-r", str(FPS),
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 
@@ -40,7 +41,7 @@ def composite(f, pose):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    pose = Image.fromarray(frames(POSE_T, 0.02)[0]).crop(POSE_BOX)
+    pose = Image.fromarray(frames(POSE_T, 0.02, POSE_REC)[0]).crop(POSE_BOX)
     for a, b in SEGS:
         fs = frames(a, b - a)
         dst = OUT / f"polaroid_{a:.1f}.mp4"
