@@ -19,4 +19,4 @@ Tell laptop Claude: **"record <slug>"**. Each script is `scripts/<slug>.md`.
 | zero-1 | ZERO (Ep 1 of 7) — Zero | done (Roger voice by Claude, cinematic look, preview quality, 1:08 with choice card) |
 | aura-drop | Aura Drop (aura rule, Ace + Ellie) | edited - ElevenLabs voices + Studio footage |
 | new-year-dad | New Year with Ellie's Dad (Aura Drop 2, resolution rule, Zero MC) | edited - ElevenLabs voices + Studio footage |
-| ellies-wedding | Ellie's Wedding (Aura Drop 3, sad ending, Zero MC) | script draft - waiting for approval |
+| ellies-wedding | Ellie's Wedding (Aura Drop 3, sad ending, Zero MC) | script approved - ready to record (prompt: tools/laptop/prompts/ellies-wedding.md) |
