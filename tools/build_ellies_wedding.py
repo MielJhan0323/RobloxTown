@@ -68,7 +68,7 @@ BEATS = [
     (148.50, 151.10, [29], [], {}),
     (151.10, 155.00, [], [(A + "rizz", 0.1, -22), (A + "impact", 1.6, -22), (A + "cheer", 0.0, -26)], {}),
     (155.00, 158.40, [30], [(A + "record_scratch", 0.0, -22)], {}),
-    (158.40, 161.40, [], [], {}),
+    (158.40, 161.40, [], [(E + "footsteps_wood", 0.0, -12), (A + "heartbeat", 0.0, -10)], {}),
     # 11 the fight
     (161.40, 164.20, [31], [(E + "waves", 0.0, -26)], {"mute": True}),
     (164.20, 167.50, [32], [], {"mute": True}),
@@ -143,6 +143,7 @@ SAILOR_BEATS = {20.20, 25.20, 28.20, 32.80, 36.60,          # the "ahh" on her t
 TEMPOREX_BEATS = set()                                      # TEMPOREX only at the start
 PICC_BEATS = {143.80, 148.50, 151.10}                       # Piccolo theme on the pose-off, stops at "the sunset!"
 LETDOWN_BEATS = {75.90, 81.00, 86.60, 90.70, 94.80, 98.40}  # "Let Down": dad breaks the news -> Ellie crying in her room
+RUN_BEATS = {158.40, 2.30}                                  # Zero runs to the pier (3rd person + POV)
 SAD_BEATS = {102.40, 104.70, 108.60, 117.60, 119.60, 123.80, 126.80}   # porch: sad piano low + crickets
 
 # --part1: a Short that stops on Zero's run to the pier (before the fight) and ends on his POV run down the pier
@@ -335,8 +336,9 @@ def main():
         run(["ffmpeg", "-v", "error", "-y", "-i", sl, "-af", f"volume='{g_s}':eval=frame", "-ac", "2", CD / "m_sailor_g.wav"])
         sl = CD / "m_sailor_g.wav"
         g_p, w_p = gate(SAD_BEATS)
-        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/heavenly_piano.mp3", "-af",
-             f"aresample=48000,atrim=0:{D:.3f},volume='0.35*{g_p}':eval=frame", "-ac", "2", pn])   # quiet, in the bg
+        g_r, w_r = gate(RUN_BEATS)            # same sad song under the run, quieter
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/sad_piano_violin.mp3", "-af",
+             f"aresample=48000,atrim=0:{D:.3f},volume='0.35*{g_p}+0.2*{g_r}':eval=frame", "-ac", "2", pn])   # quiet, in the bg
         for sh, bt in zip(shots, BEATS):          # crickets under the porch talk
             if bt[0] in SAD_BEATS: sfx_extra.append({"shot": sh["n"], "at": 0.0, "sfx": A + "crickets.mp3", "db": -26})
         print("Sad piano windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_p])

@@ -2257,6 +2257,18 @@
    },
    {
     "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
+    "shot": 38,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
+    "shot": 38,
+    "at": 0.0,
+    "db": -4
+   },
+   {
+    "sfx": "output/sfx/ellies-wedding/footsteps_wood.mp3",
     "shot": 39,
     "at": 0.0,
     "db": -6
