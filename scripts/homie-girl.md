@@ -87,17 +87,17 @@ from the shoulder, plus fast camera punch-ins / whip pans / shake. Every shot ha
 | 13 | and started kiss- | School hallway | Rina | Rina at her locker snaps her head round, SHOCKED face, books drop | whip pan + punch-in on Rina | books, locker | - | - | record scratch, books thud | 1.2 |
 | 14 | OK OK! You can stop now. | School hallway | Zero, Jay | Zero lunges in front of Jay, both arms straight out covering her mouth-area, panic face | medium two-shot, shake | - | - | - | whoosh | 1.8 |
 | 15 | (no line) | School hallway | Zero | Zero finally LOOKS at her. freezes. face goes blank -> stunned | slow push-in on Zero | - | - | - | silence, heartbeat | 1.2 |
-| 16 | ...Bro. You kinda bad. | School hallway | Zero | stunned, quiet, slight head tilt | close, centred on Zero | - | warm | - | - | 2.0 |
+| 16 | ...Bro. You kinda bad. | School hallway | Zero | stunned, quiet, slight head tilt | close, centred on Zero | - | warm | - | rizz (output/sfx/homie-girl/rizz.mp3) | 2.0 |
 | 17 | BRO! | School hallway | Jay (girl) | blush decal, whole body turns away fast with overshoot, arm swings up hiding face | close, punch-in | - | warm | - | boing | 1.2 |
 | 18 | Will you go out with me? | Street, after school | 5 guys, Jay, Zero | guy 1 slides in from the left, stops with a hop, straight arm holding out a rose | medium, whip pan | rose | warm | fog | pop | 1.4 |
 | 19 | Go out with me? / Me too! / Please? / Pick me! | Street | guys 2-5 | each one slides in from a different side, faster and faster, lining up | fast cuts, one per guy, punch-ins | flowers, chocolates, skateboard, gym towel | warm | - | pop x4 (higher each time) | 2.2 |
 | 20 | (no line) | Street | Jay | Jay looks at Zero, panicking, arms up | close on Jay | - | - | - | - | 0.8 |
-| 21 | Sorry. She's taken. | Street | Zero | Zero steps between her and the guys, one arm slides round her shoulder; EVIL GRIN close-up, eyes shadowed, one eye glint | slow push-in to close-up, everything else blurs | - | night | - | deep bass hit, rizz sting | 2.6 |
+| 21 | Sorry. She's taken. | Street | Zero | Zero steps between her and the guys, one arm slides round her shoulder; EVIL GRIN close-up, eyes shadowed, one eye glint | slow push-in to close-up, everything else blurs | - | night | - | deep bass hit, rizz (output/sfx/homie-girl/rizz.mp3, on the grin) | 2.6 |
 
 ## Sound effects to find
 
 boom, record scratch, sparkle, tick, poof, party horn, whisper hush, heartbeat,
-skid (sneaker squeak), record scratch, books thud, whoosh, boing, pop x5 (rising pitch), deep bass hit, rizz sting.
+skid (sneaker squeak), record scratch, books thud, whoosh, boing, pop x5 (rising pitch), deep bass hit. Rizz: HAVE IT (output/sfx/homie-girl/rizz.mp3, 1.9 s) - on "You kinda bad" (16) and the evil grin (21).
 
 ## ElevenLabs prompt
 
