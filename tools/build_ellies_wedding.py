@@ -157,14 +157,21 @@ if PART1:
 
 # --part2: picks up at the pier fight (where part 1 cut) to the end. Sailor Song only on the wedding climax, sad piano elsewhere
 PART2 = "--part2" in sys.argv
-SAILOR2_BEATS = {277.20, 280.60, 21.00, 25.40, 33.20, 44.00, 59.00, 62.00, 152.00, 206.00,   # smile -> eye push -> montage
-                 281.40, 286.10, 288.60, 291.70, 298.70, 305.80}                              # what-if, orbit, ending
-SAD2_BEATS = {171.50, 174.50, 178.50, 181.50, 185.60, 188.60, 192.10, 195.20, 197.90, 202.40, 205.60, 208.80, 212.40,
+SAILOR2_BEATS = {167.50, 171.50, 174.50, 178.50, 181.50,     # "our LAST sunset" -> she leaves in the van
+                 291.70}                                     # the orbit (revolving shot)
+SAD2_BEATS = {185.60, 188.60, 192.10, 195.20, 197.90, 202.40, 205.60, 208.80, 212.40,
               215.10, 219.00, 223.00, 225.20, 229.20,                                           # time apart
-              245.20, 248.20, 251.90, 261.60, 265.70, 269.80, 272.60, 274.90}                  # cafe + wedding before the smile
+              245.20, 248.20, 251.90, 261.60, 265.70, 269.80, 272.60, 274.90,                  # cafe + wedding
+              277.20, 280.60, 21.00, 25.40, 33.20, 44.00, 59.00, 62.00, 152.00, 206.00,        # smile, eye push, montage
+              281.40, 286.10, 288.60, 298.70, 305.80}                                           # what-if, ending
 if PART2:
     SLUG = "ellies-wedding-2"
-    BEATS = BEATS[[b[:2] for b in BEATS].index((161.40, 164.20)):]
+    rest = BEATS[[b[:2] for b in BEATS].index((167.50, 171.50)):]
+    BEATS = [(0.0, 118.7, [], [], {"src": str(ROOT / "output/ellies-wedding-1.mp4"), "crop": "null", "ff": 2.5}),   # recap of part 1
+             (2.30, 4.30, [], [(E + "footsteps_wood", 0.0, -12), (A + "heartbeat", 0.0, -10)],
+              {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
+               "crop": "crop=752:1336:18:28"})] + \
+            [(a, b, ln, fx, {k: v for k, v in op.items() if k != "mute"}) for a, b, ln, fx, op in rest]   # music plays in the fight
 
 
 def cut_lines(cfg):
@@ -213,6 +220,8 @@ def main():
         if lines and "pol" not in op and not op.get("keep"):
             F = min(F, need + 0.1)              # cut ~0.4 s after the last word: fast replies, but the sentence lands
         d = max(F, need) if not op.get("flash") else F / 0.85
+        if op.get("ff"):
+            d = op["ff"]                        # fast-forward recap: whole source squeezed into ff seconds
         k_loop = 1 if F / d >= MIN_SP else min(3, int(np.ceil(MIN_SP * d / F)))     # boomerang short shots under long lines
         sp = k_loop * F / d
         stretch = d / F if k_loop == 1 else 1 / sp        # 1x footage time -> beat time (line positions)
@@ -226,6 +235,10 @@ def main():
         if op.get("flash"):
             look = ("hue=s=0.35,eq=brightness='0.03+0.04*sin(t*37)':contrast=0.92:eval=frame,noise=alls=34:allf=t+u,"
                     "drawgrid=w=iw:h=6:t=2:c=black@0.18,vignette=PI/4,")
+        if op.get("ff"):                   # >> icon bottom-left, light static
+            look = ("noise=alls=18:allf=t+u,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
+                    "text='>>':fontsize=110:fontcolor=white:borderw=6:bordercolor=black:x=60:y=h-260:"
+                    "alpha='if(lt(mod(t,0.6),0.42),1,0.25)',")
         if op.get("card"):                 # flashing white serif text on black, the footage fully covered
             look = ("drawbox=x=0:y=0:w=iw:h=ih:c=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf:"
                     f"text='{op['card']}':fontsize=104:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-120:"
