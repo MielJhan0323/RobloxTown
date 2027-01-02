@@ -155,6 +155,17 @@ if PART1:
          {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
           "crop": "crop=752:1336:18:28"})]   # POV pier run, cut before he reaches Ellie
 
+# --part2: picks up at the pier fight (where part 1 cut) to the end. Sailor Song only on the wedding climax, sad piano elsewhere
+PART2 = "--part2" in sys.argv
+SAILOR2_BEATS = {277.20, 280.60, 21.00, 25.40, 33.20, 44.00, 59.00, 62.00, 152.00, 206.00,   # smile -> eye push -> montage
+                 281.40, 286.10, 288.60, 291.70, 298.70, 305.80}                              # what-if, orbit, ending
+SAD2_BEATS = {171.50, 174.50, 178.50, 181.50, 185.60, 188.60, 192.10, 195.20, 197.90, 202.40, 205.60, 208.80, 212.40,
+              215.10, 219.00, 223.00, 225.20, 229.20,                                           # time apart
+              245.20, 248.20, 251.90, 261.60, 265.70, 269.80, 272.60, 274.90}                  # cafe + wedding before the smile
+if PART2:
+    SLUG = "ellies-wedding-2"
+    BEATS = BEATS[[b[:2] for b in BEATS].index((161.40, 164.20)):]
+
 
 def cut_lines(cfg):
     from assemble_dialogue import load
@@ -296,6 +307,8 @@ def main():
                 s0, e0 = s + (e - s) * j / len(ref), s + (e - s) * (j + 1) / len(ref)
             words.append({"w": rw.replace("…", "..."), "s": round(s0, 3), "e": round(e0, 3), "shot": shot})
 
+    if song_at is None:                 # part 2 has no Sailor cue beat: park the part-1 music code at the end
+        song_at = D
     # music: TEMPOREX from the start, crossfade into Sailor Song so its first "ahh" lands as she turns back to Zero
     X, AHH = 1.0, 5.03                  # AHH: first vocal onset in sailor_song.mp3 (measured)
     t0 = song_at - X
@@ -353,8 +366,20 @@ def main():
         print("Let Down windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_l])
         print("Sailor Song windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_s], "=", round(sum(b_ - a_ for a_, b_ in w_s), 1), "s")
         print("TEMPOREX windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_t])
+    if PART2:
+        g_s, w_s = gate(SAILOR2_BEATS)
+        s0 = w_s[0][0] - 0.3
+        sl = CD / "m_sailor2.wav"      # song starts on its first "ahh" as the smile lands
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{AHH - 0.5:.3f}", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
+             f"aresample=48000,adelay={int(s0 * 1000)}|{int(s0 * 1000)},atrim=0:{D:.3f},volume='{g_s}':eval=frame,"
+             f"afade=t=out:st={max(0, D - 3):.3f}:d=3", "-ac", "2", sl])
+        g_p, w_p = gate(SAD2_BEATS); pn = CD / "m_sad2.wav"
+        run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/sad_piano_violin.mp3", "-af",
+             f"aresample=48000,atrim=0:{D:.3f},volume='0.35*{g_p}':eval=frame", "-ac", "2", pn])
+        print("Sailor Song windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_s], "=", round(sum(b_ - a_ for a_, b_ in w_s), 1), "s")
+        print("Sad piano windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_p])
     bed = CD / "music_bed.wav"
-    ins = ["-i", tp, "-i", sl] + (["-i", pn] if p_at < D or PART1 else []) + (["-i", ld, "-i", pc] if PART1 else [])
+    ins = ["-i", sl, "-i", pn] if PART2 else ["-i", tp, "-i", sl] + (["-i", pn] if p_at < D or PART1 else []) + (["-i", ld, "-i", pc] if PART1 else [])
     run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex",
          f"amix=inputs={len(ins) // 2}:normalize=0:duration=longest,atrim=0:{D:.3f},volume='{gain}':eval=frame[m]", "-map", "[m]",
          "-ar", "48000", bed])
