@@ -15,11 +15,11 @@ The hook shows the result first, then the rule, then how it happened.
 |---|---|---|
 | **Zero** (me, narrator) | ZERO model: white spiky hair, black coat with cyan trim, cyan eyes | Clamon +5.5 |
 | **Jay (boy)** | backwards red cap, messy brown hair, oversized yellow hoodie, grey joggers, white sneakers | - (only seen) |
-| **Jay (girl)** | SAME red backwards cap + SAME yellow hoodie (now baggy, sleeves over hands), long wavy brown hair, lashes decal | new girl voice |
+| **Jay (girl)** | detailed anime-style girl avatar (like your reference, not a copy of it): long soft PINK layered catalog hair with side strands + an ahoge, big purple eyes with lashes, blush and shading (HD face decal, not the classic face); school uniform: black blazer, white shirt, thin black tie, grey button vest, grey plaid skirt, black shoes. Keeps Jay's SAME yellow hoodie tied round the waist + his red backwards cap hanging on her wrist | new girl voice |
 | **Rina** (Zero's crush) | black bob + clip, purple cardigan | no lines, only reacts |
 | **5 guys** | 5 different catalog avatars (letterman jacket, skater, emo bangs, gym tee, nerd glasses) | one voice each, or 2 voices pitched |
 
-The cap + hoodie are how the viewer (and Zero) can tell girl Jay is Jay.
+The yellow hoodie + red cap (from the boy look) are how the viewer (and Zero) can tell girl Jay is Jay.
 
 ## Narration / dialogue
 
@@ -81,7 +81,7 @@ from the shoulder, plus fast camera punch-ins / whip pans / shake. Every shot ha
 | 7 | "prettiest girl." | Kitchen | Jay (boy) | POOF of pink sparkles hides him completely | medium, camera shake | pink sparkle cloud | - | flash | poof, boom | 1.4 |
 | 8 | BRO! | School hallway | Jay (girl) | Jay sprints in from frame right, skids, both arms up from shoulders, huge smile | low wide, whip pan onto her | lockers | - | fog | skid | 1.2 |
 | 9 | Uhh... do I know you? | School hallway | Zero | Zero leans back (whole body, from the root), one arm raised defensively | close on Zero, speaker off-centre | backpack | - | - | - | 1.8 |
-| 10 | Bro, it's me! Jay! | School hallway | Jay (girl) | points at the cap with a straight arm, then the hoodie, hops | close on Jay | red cap, yellow hoodie | - | - | - | 1.8 |
+| 10 | Bro, it's me! Jay! | School hallway | Jay (girl) | holds up the red cap on her wrist with a straight arm, then points at the hoodie round her waist, hops | close on Jay | red cap, yellow hoodie | - | - | - | 1.8 |
 | 11 | Nah. Prove it. | School hallway | Zero | arms folded pose (arms swung in front, no elbows), squint face | close, slow push | - | - | - | - | 1.6 |
 | 12 | Remember that time you drew Rina | School hallway | Jay (girl) | evil grin, leans in, one arm swings up like telling a secret | close, push-in | - | - | - | - | 1.8 |
 | 13 | and started kiss- | School hallway | Rina | Rina at her locker snaps her head round, SHOCKED face, books drop | whip pan + punch-in on Rina | books, locker | - | - | record scratch, books thud | 1.2 |

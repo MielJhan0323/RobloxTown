@@ -26,7 +26,7 @@ B late-afternoon sun, darker + rim light on Zero for shot 21.
 |---|---|---|
 | **Zero** | ZERO model: white spiky hair, black coat with cyan trim, cyan eyes | jaw-drop decal in 1, evil grin decal + shadowed eyes for shot 21 |
 | **Jay (boy)** | red backwards cap, messy brown catalog hair, oversized yellow hoodie, grey joggers | party hat in 4-5 |
-| **Jay (girl)** | SAME cap + SAME yellow hoodie (sleeves over the hands), long wavy brown catalog hair, lashes decal | blush decal in 17 |
+| **Jay (girl)** | detailed anime-style girl avatar (like your reference, not a copy of it): long soft PINK layered catalog hair with side strands + an ahoge, big purple eyes with lashes, blush and shading (HD face decal, not the classic face); school uniform: black blazer, white shirt, thin black tie, grey button vest, grey plaid skirt, black shoes. Keeps Jay's SAME yellow hoodie tied round the waist + his red backwards cap hanging on her wrist | blush decal in 17 |
 | **Rina** | black bob catalog hair + clip, purple cardigan | shocked decal in 13 |
 | **5 guys** | letterman jacket, skater, emo bangs, gym tee, nerd glasses (catalog hair each) | props: rose, flowers, chocolates, skateboard, gym towel |
 
@@ -43,7 +43,7 @@ B late-afternoon sun, darker + rim light on Zero for shot 21.
 | 7 | A | - | pink sparkle poof hides Jay | medium, shake |
 | 8 | C | Jay girl: huge smile | - | low wide whip pan |
 | 9 | C | Zero: confused | - | close, speaker off-centre |
-| 10 | C | Jay girl: frantic | points at cap, then hoodie | close |
+| 10 | C | Jay girl: frantic | holds up cap on wrist, points at hoodie round waist | close |
 | 11 | C | Zero: squint | arms folded (no elbows) | close push |
 | 12 | C | Jay girl: evil grin | - | close push |
 | 13 | C | Rina: shocked @0.2 | books drop | whip pan + punch |
