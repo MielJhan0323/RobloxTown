@@ -157,13 +157,14 @@ if PART1:
 
 # --part2: picks up at the pier fight (where part 1 cut) to the end. Sailor Song only on the wedding climax, sad piano elsewhere
 PART2 = "--part2" in sys.argv
+CLIFF2_BEATS = {197.90, 202.40, 205.60, 208.80, 212.40}    # cliff video call: no music, wind only
 SAILOR2_BEATS = {167.50, 171.50, 174.50, 178.50, 181.50,     # "our LAST sunset" -> she leaves in the van
-                 291.70}                                     # the orbit (revolving shot)
-SAD2_BEATS = {185.60, 188.60, 192.10, 195.20, 197.90, 202.40, 205.60, 208.80, 212.40,
-              215.10, 219.00, 223.00, 225.20, 229.20,                                           # time apart
-              245.20, 248.20, 251.90, 261.60, 265.70, 269.80, 272.60, 274.90,                  # cafe + wedding
-              277.20, 280.60, 21.00, 25.40, 33.20, 44.00, 59.00, 62.00, 152.00, 206.00,        # smile, eye push, montage
-              281.40, 286.10, 288.60, 298.70, 305.80}                                           # what-if, ending
+                 269.80, 272.60, 274.90, 277.20, 280.60,     # the wedding
+                 21.00, 25.40, 33.20, 44.00, 59.00, 62.00, 152.00, 206.00,   # montage
+                 281.40, 286.10, 288.60, 291.70, 298.70, 305.80}            # what-if, orbit, ending
+SAD2_BEATS = {185.60, 188.60, 192.10, 195.20,                # apart, before the cliff
+              215.10, 219.00, 223.00, 225.20, 229.20,        # after the cliff
+              245.20, 248.20, 251.90, 261.60, 265.70}        # cafe
 if PART2:
     SLUG = "ellies-wedding-2"
     rest = BEATS[[b[:2] for b in BEATS].index((161.40, 164.20)):]
@@ -171,7 +172,8 @@ if PART2:
              (2.30, 4.30, [], [(E + "footsteps_wood", 0.0, -12), (A + "heartbeat", 0.0, -10)],
               {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
                "crop": "crop=752:1336:18:28"})] + \
-            [(a, b, ln, fx, {k: v for k, v in op.items() if k != "mute"}) for a, b, ln, fx, op in rest]   # music plays in the fight
+            [(a, b, ln, [f for f in fx if "wind" not in f[0]] + ([(A + "wind", 0.0, -16)] if a in CLIFF2_BEATS else []),
+              {k: v for k, v in op.items() if k != "mute"}) for a, b, ln, fx, op in rest]   # music plays in the fight; wind on the cliff
 
 
 def cut_lines(cfg):

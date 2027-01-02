@@ -2148,7 +2148,13 @@
     "sfx": "output/sfx/aura-drop/wind.mp3",
     "shot": 14,
     "at": 0.0,
-    "db": -22
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 15,
+    "at": 0.0,
+    "db": -10
    },
    {
     "sfx": "output/sfx/ellies-wedding/birds.mp3",
@@ -2161,6 +2167,24 @@
     "shot": 16,
     "at": 1.9,
     "db": -16
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 16,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 17,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/wind.mp3",
+    "shot": 18,
+    "at": 0.0,
+    "db": -10
    },
    {
     "sfx": "output/sfx/ellies-wedding/text_ping.mp3",
@@ -2179,12 +2203,6 @@
     "shot": 22,
     "at": 2.9,
     "db": -22
-   },
-   {
-    "sfx": "output/sfx/aura-drop/wind.mp3",
-    "shot": 23,
-    "at": 0.0,
-    "db": -20
    },
    {
     "sfx": "output/sfx/aura-drop/point_down.mp3",
