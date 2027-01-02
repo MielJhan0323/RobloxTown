@@ -4,7 +4,7 @@ Rule: In this town, everybody plays video games... and if you quit mid-level, wh
 Music: TEMPOREX - Numbers at the start, cut to silence + TV static when the screen glitches, creepy low drone under
 the crawl, goofy sting on each throw, back to TEMPOREX after "Help!"; silence before the last line.
 Voice: Zero = Clamon (`cdnpdcqt2HW1XtKv2f3V`, +5.5 st). Mira = Hope (`OYTbf65OHHFELVut7v2H`, the clear girl voice from homie-girl).
-Length: ~60 s, 38 shots. One set (Zero's living room) + inserts of the game on the TV.
+Length: ~60 s, 39 shots. One set (Zero's living room) + inserts of the game on the TV.
 
 Original character: Mira is a horror-game NPC we made up (not from any film or game). She only LOOKS like the
 classic "ghost girl" trope for the first half; the reveal shows she's just a normal kid stuck in a game.
@@ -110,15 +110,16 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 | 34 | GG. Too easy. | living room | Zero | slips headset off, smug grin, leans back | close, drift | 1.5 |
 | 35 | ...I changed my mind. | living room | Mira | head slowly turns to him, hair falls over her face again, eyes glow, lights flicker | slow push-in, drone | 2.0 |
 | 36 | ...About what? | living room | Zero | grin drops | close | 1.0 |
-| 37 | (CHOMP) | living room | Mira + Zero | she lunges at the camera, mouth wide (cartoon), CHOMP - hard cut to black | POV from Zero, then black | 1.0 |
-| 38 | (black) | - | - | headset on the floor; TV shows `PLAYER 1 ELIMINATED`. End | close on TV, hold | 1.5 |
+| 37 | (GULP) | living room | Mira + Zero | her HEAD balloons up huge (scale the head 4-5x, cartoon stretch), mouth opens wide, she swallows Zero whole in one GULP | wide so the giant head fits, shake | 1.5 |
+| 38 | (BURP) | living room | Mira | head pops back to normal size, she pats her tummy and lets out a big BURP, Zero's headset drops out of her mouth onto the floor | medium, punch-in on the burp | 1.5 |
+| 39 | (end) | TV insert | - | TV shows `PLAYER 1 ELIMINATED`. End | close on TV, hold | 1.0 |
 
 ## Sound effects to find
 
 TV static, lights flicker/buzz, creepy low drone, crawl/knock on floor, bonk (shoe), metal CLANG (pan), glass shatter
 (lamp), big wall crash + debris (couch), heartbeat under 16-18, record scratch on "I'm eleven.", game jump/hit blips,
-level complete jingle, game countdown beeps, pixel "poof" + defeat sound, cartoon CHOMP (big, comedic, no gore) on the
-hard cut, game over jingle on the last frame.
+level complete jingle, game countdown beeps, pixel "poof" + defeat sound, cartoon balloon stretch/inflate on her head, big GULP
+(comedic, no gore), giant BURP, headset clatter, game over jingle on the last frame.
 
 ## ElevenLabs prompt
 
