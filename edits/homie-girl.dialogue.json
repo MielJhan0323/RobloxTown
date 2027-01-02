@@ -1,0 +1,143 @@
+{
+ "takes": {
+  "ZERO": "output/voice_takes/homie-girl/zero.mp3",
+  "JAY": "output/voice_takes/homie-girl/jay.mp3",
+  "G1": "output/voice_takes/homie-girl/g1.mp3",
+  "G2": "output/voice_takes/homie-girl/g2.mp3",
+  "G3": "output/voice_takes/homie-girl/g3.mp3",
+  "G4": "output/voice_takes/homie-girl/g4.mp3",
+  "G5": "output/voice_takes/homie-girl/g5.mp3"
+ },
+ "pitch": {
+  "ZERO": 5.5
+ },
+ "gap": 0.3,
+ "lines": [
+  [
+   "ZERO",
+   0.08,
+   1.88,
+   "My best friend became a GIRL?!"
+  ],
+  [
+   "ZERO",
+   2.48,
+   5.85,
+   "In this town, your birthday wish always comes true..."
+  ],
+  [
+   "ZERO",
+   5.92,
+   8.48,
+   "but the candle only hears the last two words."
+  ],
+  [
+   "ZERO",
+   8.8,
+   11.2,
+   "Last night, my homie Jay turned thirteen."
+  ],
+  [
+   "ZERO",
+   11.58,
+   12.72,
+   "The candle heard..."
+  ],
+  [
+   "ZERO",
+   12.96,
+   14.2,
+   "prettiest girl."
+  ],
+  [
+   "JAY",
+   0.08,
+   0.84,
+   "BRO!"
+  ],
+  [
+   "ZERO",
+   14.64,
+   16.72,
+   "Uhh... do I know you?"
+  ],
+  [
+   "JAY",
+   1.12,
+   2.92,
+   "Bro, it's me! Jay!"
+  ],
+  [
+   "ZERO",
+   17.04,
+   18.41,
+   "Nah. Prove it."
+  ],
+  [
+   "JAY",
+   3.2,
+   4.8,
+   "Remember that time you drew Rina"
+  ],
+  [
+   "JAY",
+   4.88,
+   5.84,
+   "and started kiss-"
+  ],
+  [
+   "ZERO",
+   18.48,
+   20.36,
+   "OK OK! You can stop now."
+  ],
+  [
+   "ZERO",
+   21.38,
+   23.13,
+   "...Bro. You kinda bad."
+  ],
+  [
+   "JAY",
+   6.08,
+   6.96,
+   "BRO!"
+  ],
+  [
+   "ZERO",
+   23.28,
+   24.88,
+   "Sorry. She's taken."
+  ],
+  [
+   "G1",
+   0.0,
+   1.64,
+   "Will you go out with me?"
+  ],
+  [
+   "G2",
+   0.0,
+   1.14,
+   "Go out with me?"
+  ],
+  [
+   "G3",
+   0.0,
+   1.22,
+   "Me too!"
+  ],
+  [
+   "G4",
+   0.0,
+   1.48,
+   "Please?"
+  ],
+  [
+   "G5",
+   0.0,
+   1.3,
+   "Pick me!"
+  ]
+ ]
+}

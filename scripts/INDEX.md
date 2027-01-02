@@ -20,4 +20,4 @@ Tell laptop Claude: **"record <slug>"**. Each script is `scripts/<slug>.md`.
 | aura-drop | Aura Drop (aura rule, Ace + Ellie) | edited - ElevenLabs voices + Studio footage |
 | new-year-dad | New Year with Ellie's Dad (Aura Drop 2, resolution rule, Zero MC) | edited - ElevenLabs voices + Studio footage |
 | ellies-wedding | Ellie's Wedding (Aura Drop 3, sad ending, Zero MC) | edited from re-shoot - output/ellies-wedding.mp4 (4:00) |
-| homie-girl | My Best Friend Became a Girl?! (birthday-candle rule, Zero MC) | script approved - waiting for Studio footage |
+| homie-girl | My Best Friend Became a Girl?! (birthday-candle rule, Zero MC) | edited - ElevenLabs voices + Studio footage, output/homie-girl.mp4 (0:41) |

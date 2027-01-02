@@ -1,0 +1,1153 @@
+{
+ "slug": "homie-girl",
+ "title": "My Best Friend Became a Girl?!",
+ "timing": "voice",
+ "voice": "output/cache/homie-girl/voice_timeline.wav",
+ "duration": 40.589,
+ "shots": [
+  {
+   "n": 1,
+   "text": "My best friend became a GIRL?!",
+   "start": 0.0,
+   "end": 2.0,
+   "dur": 2.0,
+   "src": "output/anim/homie-girl/shot_01.mp4",
+   "src_dur": 2.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 0,
+   "line_ids": [
+    0
+   ]
+  },
+  {
+   "n": 2,
+   "text": "In this town, your birthday wish always comes true...",
+   "start": 2.0,
+   "end": 4.908,
+   "dur": 2.908,
+   "src": "output/anim/homie-girl/shot_02.mp4",
+   "src_dur": 2.908,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 1,
+   "line_ids": [
+    1
+   ]
+  },
+  {
+   "n": 3,
+   "text": "but the candle only hears the last two words.",
+   "start": 4.908,
+   "end": 7.176,
+   "dur": 2.268,
+   "src": "output/anim/homie-girl/shot_03.mp4",
+   "src_dur": 2.268,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 2,
+   "line_ids": [
+    2
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Last night, my homie Jay turned thirteen.",
+   "start": 7.176,
+   "end": 9.232,
+   "dur": 2.056,
+   "src": "output/anim/homie-girl/shot_04.mp4",
+   "src_dur": 2.056,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 3,
+   "line_ids": [
+    3
+   ]
+  },
+  {
+   "n": 5,
+   "text": "",
+   "start": 9.232,
+   "end": 11.632,
+   "dur": 2.4,
+   "src": "output/anim/homie-girl/shot_05.mp4",
+   "src_dur": 2.4,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 6,
+   "text": "The candle heard...",
+   "start": 11.632,
+   "end": 13.019,
+   "dur": 1.387,
+   "src": "output/anim/homie-girl/shot_06.mp4",
+   "src_dur": 1.387,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 4,
+   "line_ids": [
+    4
+   ]
+  },
+  {
+   "n": 7,
+   "text": "prettiest girl.",
+   "start": 13.019,
+   "end": 14.419,
+   "dur": 1.4,
+   "src": "output/anim/homie-girl/shot_07.mp4",
+   "src_dur": 1.4,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 5,
+   "line_ids": [
+    5
+   ]
+  },
+  {
+   "n": 8,
+   "text": "BRO!",
+   "start": 14.419,
+   "end": 15.619,
+   "dur": 1.2,
+   "src": "output/anim/homie-girl/shot_08.mp4",
+   "src_dur": 1.2,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 6,
+   "line_ids": [
+    6
+   ]
+  },
+  {
+   "n": 9,
+   "text": "Uhh... do I know you?",
+   "start": 15.619,
+   "end": 17.525,
+   "dur": 1.906,
+   "src": "output/anim/homie-girl/shot_09.mp4",
+   "src_dur": 1.906,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 7,
+   "line_ids": [
+    7
+   ]
+  },
+  {
+   "n": 10,
+   "text": "Bro, it's me! Jay!",
+   "start": 17.525,
+   "end": 19.955,
+   "dur": 2.43,
+   "src": "output/anim/homie-girl/shot_10.mp4",
+   "src_dur": 2.43,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 8,
+   "line_ids": [
+    8
+   ]
+  },
+  {
+   "n": 11,
+   "text": "Nah. Prove it.",
+   "start": 19.955,
+   "end": 21.274,
+   "dur": 1.319,
+   "src": "output/anim/homie-girl/shot_11.mp4",
+   "src_dur": 1.319,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 9,
+   "line_ids": [
+    9
+   ]
+  },
+  {
+   "n": 12,
+   "text": "Remember that time you drew Rina",
+   "start": 21.274,
+   "end": 23.527,
+   "dur": 2.253,
+   "src": "output/anim/homie-girl/shot_12.mp4",
+   "src_dur": 2.253,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 10,
+   "line_ids": [
+    10
+   ]
+  },
+  {
+   "n": 13,
+   "text": "and started kiss-",
+   "start": 23.527,
+   "end": 25.058,
+   "dur": 1.531,
+   "src": "output/anim/homie-girl/shot_13.mp4",
+   "src_dur": 1.531,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 11,
+   "line_ids": [
+    11
+   ]
+  },
+  {
+   "n": 14,
+   "text": "OK OK! You can stop now.",
+   "start": 25.058,
+   "end": 26.805,
+   "dur": 1.747,
+   "src": "output/anim/homie-girl/shot_14.mp4",
+   "src_dur": 1.747,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 12,
+   "line_ids": [
+    12
+   ]
+  },
+  {
+   "n": 15,
+   "text": "...Bro. You kinda bad.",
+   "start": 26.805,
+   "end": 30.005,
+   "dur": 3.2,
+   "src": "output/anim/homie-girl/shot_15.mp4",
+   "src_dur": 3.2,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 13,
+   "line_ids": [
+    13
+   ]
+  },
+  {
+   "n": 16,
+   "text": "BRO!",
+   "start": 30.005,
+   "end": 31.205,
+   "dur": 1.2,
+   "src": "output/anim/homie-girl/shot_16.mp4",
+   "src_dur": 1.2,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 14,
+   "line_ids": [
+    14
+   ]
+  },
+  {
+   "n": 17,
+   "text": "Will you go out with me?",
+   "start": 31.205,
+   "end": 32.895,
+   "dur": 1.69,
+   "src": "output/anim/homie-girl/shot_17.mp4",
+   "src_dur": 1.69,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 16,
+   "line_ids": [
+    16
+   ]
+  },
+  {
+   "n": 18,
+   "text": "Go out with me? Me too! Please? Pick me!",
+   "start": 32.895,
+   "end": 35.789,
+   "dur": 2.894,
+   "src": "output/anim/homie-girl/shot_18.mp4",
+   "src_dur": 2.894,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 17,
+   "line_ids": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "n": 19,
+   "text": "",
+   "start": 35.789,
+   "end": 36.589,
+   "dur": 0.8,
+   "src": "output/anim/homie-girl/shot_19.mp4",
+   "src_dur": 0.8,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": null,
+   "line_ids": []
+  },
+  {
+   "n": 20,
+   "text": "Sorry. She's taken.",
+   "start": 36.589,
+   "end": 40.589,
+   "dur": 4.0,
+   "src": "output/anim/homie-girl/shot_20.mp4",
+   "src_dur": 4.0,
+   "motion": "none",
+   "transition": "cut",
+   "grade": "none",
+   "placeholder": null,
+   "override": {
+    "motion": "none",
+    "grade": "none",
+    "transition": "cut"
+   },
+   "line": 15,
+   "line_ids": [
+    15
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "My",
+   "s": 0.05,
+   "e": 0.23,
+   "shot": 1
+  },
+  {
+   "w": "best",
+   "s": 0.23,
+   "e": 0.43,
+   "shot": 1
+  },
+  {
+   "w": "friend",
+   "s": 0.43,
+   "e": 0.65,
+   "shot": 1
+  },
+  {
+   "w": "became",
+   "s": 0.65,
+   "e": 0.87,
+   "shot": 1
+  },
+  {
+   "w": "a",
+   "s": 0.87,
+   "e": 1.03,
+   "shot": 1
+  },
+  {
+   "w": "GIRL?!",
+   "s": 1.03,
+   "e": 1.59,
+   "shot": 1
+  },
+  {
+   "w": "In",
+   "s": 2.06,
+   "e": 2.18,
+   "shot": 2
+  },
+  {
+   "w": "this",
+   "s": 2.18,
+   "e": 2.32,
+   "shot": 2
+  },
+  {
+   "w": "town,",
+   "s": 2.32,
+   "e": 2.58,
+   "shot": 2
+  },
+  {
+   "w": "your",
+   "s": 2.82,
+   "e": 2.88,
+   "shot": 2
+  },
+  {
+   "w": "birthday",
+   "s": 2.88,
+   "e": 3.1,
+   "shot": 2
+  },
+  {
+   "w": "wish",
+   "s": 3.1,
+   "e": 3.38,
+   "shot": 2
+  },
+  {
+   "w": "always",
+   "s": 3.38,
+   "e": 3.7,
+   "shot": 2
+  },
+  {
+   "w": "comes",
+   "s": 3.7,
+   "e": 3.94,
+   "shot": 2
+  },
+  {
+   "w": "true...",
+   "s": 3.94,
+   "e": 4.26,
+   "shot": 2
+  },
+  {
+   "w": "but",
+   "s": 4.958,
+   "e": 5.038,
+   "shot": 3
+  },
+  {
+   "w": "the",
+   "s": 5.038,
+   "e": 5.158,
+   "shot": 3
+  },
+  {
+   "w": "candle",
+   "s": 5.158,
+   "e": 5.378,
+   "shot": 3
+  },
+  {
+   "w": "only",
+   "s": 5.378,
+   "e": 5.618,
+   "shot": 3
+  },
+  {
+   "w": "hears",
+   "s": 5.618,
+   "e": 5.778,
+   "shot": 3
+  },
+  {
+   "w": "the",
+   "s": 5.778,
+   "e": 5.938,
+   "shot": 3
+  },
+  {
+   "w": "last",
+   "s": 5.938,
+   "e": 6.138,
+   "shot": 3
+  },
+  {
+   "w": "two",
+   "s": 6.138,
+   "e": 6.298,
+   "shot": 3
+  },
+  {
+   "w": "words.",
+   "s": 6.298,
+   "e": 6.538,
+   "shot": 3
+  },
+  {
+   "w": "Last",
+   "s": 7.227,
+   "e": 7.407,
+   "shot": 4
+  },
+  {
+   "w": "night,",
+   "s": 7.407,
+   "e": 7.647,
+   "shot": 4
+  },
+  {
+   "w": "my",
+   "s": 7.787,
+   "e": 7.867,
+   "shot": 4
+  },
+  {
+   "w": "homie",
+   "s": 7.867,
+   "e": 8.107,
+   "shot": 4
+  },
+  {
+   "w": "Jay",
+   "s": 8.107,
+   "e": 8.207,
+   "shot": 4
+  },
+  {
+   "w": "turned",
+   "s": 8.207,
+   "e": 8.407,
+   "shot": 4
+  },
+  {
+   "w": "thirteen.",
+   "s": 8.407,
+   "e": 8.747,
+   "shot": 4
+  },
+  {
+   "w": "The",
+   "s": 11.682,
+   "e": 11.802,
+   "shot": 6
+  },
+  {
+   "w": "candle",
+   "s": 11.802,
+   "e": 12.062,
+   "shot": 6
+  },
+  {
+   "w": "heard...",
+   "s": 12.062,
+   "e": 12.622,
+   "shot": 6
+  },
+  {
+   "w": "prettiest",
+   "s": 13.069,
+   "e": 13.509,
+   "shot": 7
+  },
+  {
+   "w": "girl.",
+   "s": 13.509,
+   "e": 13.709,
+   "shot": 7
+  },
+  {
+   "w": "BRO!",
+   "s": 14.469,
+   "e": 14.989,
+   "shot": 8
+  },
+  {
+   "w": "Uhh...",
+   "s": 16.252,
+   "e": 16.572,
+   "shot": 9
+  },
+  {
+   "w": "do",
+   "s": 16.572,
+   "e": 16.672,
+   "shot": 9
+  },
+  {
+   "w": "I",
+   "s": 16.672,
+   "e": 16.792,
+   "shot": 9
+  },
+  {
+   "w": "know",
+   "s": 16.792,
+   "e": 16.952,
+   "shot": 9
+  },
+  {
+   "w": "you?",
+   "s": 16.952,
+   "e": 17.112,
+   "shot": 9
+  },
+  {
+   "w": "Bro,",
+   "s": 17.592,
+   "e": 18.072,
+   "shot": 10
+  },
+  {
+   "w": "it's",
+   "s": 18.292,
+   "e": 18.492,
+   "shot": 10
+  },
+  {
+   "w": "me!",
+   "s": 18.492,
+   "e": 18.772,
+   "shot": 10
+  },
+  {
+   "w": "Jay!",
+   "s": 19.012,
+   "e": 19.272,
+   "shot": 10
+  },
+  {
+   "w": "Nah.",
+   "s": 20.005,
+   "e": 20.245,
+   "shot": 11
+  },
+  {
+   "w": "Prove",
+   "s": 20.505,
+   "e": 20.725,
+   "shot": 11
+  },
+  {
+   "w": "it.",
+   "s": 20.725,
+   "e": 20.825,
+   "shot": 11
+  },
+  {
+   "w": "Remember",
+   "s": 21.337,
+   "e": 21.817,
+   "shot": 12
+  },
+  {
+   "w": "that",
+   "s": 21.817,
+   "e": 22.077,
+   "shot": 12
+  },
+  {
+   "w": "time",
+   "s": 22.077,
+   "e": 22.377,
+   "shot": 12
+  },
+  {
+   "w": "you",
+   "s": 22.377,
+   "e": 22.577,
+   "shot": 12
+  },
+  {
+   "w": "drew",
+   "s": 22.577,
+   "e": 22.837,
+   "shot": 12
+  },
+  {
+   "w": "Rina",
+   "s": 22.837,
+   "e": 23.117,
+   "shot": 12
+  },
+  {
+   "w": "and",
+   "s": 23.591,
+   "e": 23.984,
+   "shot": 13
+  },
+  {
+   "w": "started",
+   "s": 23.984,
+   "e": 24.378,
+   "shot": 13
+  },
+  {
+   "w": "kiss-",
+   "s": 24.378,
+   "e": 24.772,
+   "shot": 13
+  },
+  {
+   "w": "OK",
+   "s": 25.108,
+   "e": 25.288,
+   "shot": 14
+  },
+  {
+   "w": "OK!",
+   "s": 25.288,
+   "e": 25.448,
+   "shot": 14
+  },
+  {
+   "w": "You",
+   "s": 25.648,
+   "e": 25.848,
+   "shot": 14
+  },
+  {
+   "w": "can",
+   "s": 25.848,
+   "e": 25.948,
+   "shot": 14
+  },
+  {
+   "w": "stop",
+   "s": 25.948,
+   "e": 26.108,
+   "shot": 14
+  },
+  {
+   "w": "now.",
+   "s": 26.108,
+   "e": 26.308,
+   "shot": 14
+  },
+  {
+   "w": "...",
+   "s": 27.805,
+   "e": 27.986,
+   "shot": 15
+  },
+  {
+   "w": "Bro.",
+   "s": 27.986,
+   "e": 28.167,
+   "shot": 15
+  },
+  {
+   "w": "You",
+   "s": 28.167,
+   "e": 28.347,
+   "shot": 15
+  },
+  {
+   "w": "kinda",
+   "s": 28.347,
+   "e": 28.528,
+   "shot": 15
+  },
+  {
+   "w": "bad.",
+   "s": 28.528,
+   "e": 28.709,
+   "shot": 15
+  },
+  {
+   "w": "BRO!",
+   "s": 30.055,
+   "e": 30.575,
+   "shot": 16
+  },
+  {
+   "w": "Will",
+   "s": 31.265,
+   "e": 31.445,
+   "shot": 17
+  },
+  {
+   "w": "you",
+   "s": 31.445,
+   "e": 31.625,
+   "shot": 17
+  },
+  {
+   "w": "go",
+   "s": 31.625,
+   "e": 31.805,
+   "shot": 17
+  },
+  {
+   "w": "out",
+   "s": 31.805,
+   "e": 31.985,
+   "shot": 17
+  },
+  {
+   "w": "with",
+   "s": 31.985,
+   "e": 32.145,
+   "shot": 17
+  },
+  {
+   "w": "me?",
+   "s": 32.145,
+   "e": 32.345,
+   "shot": 17
+  },
+  {
+   "w": "Go",
+   "s": 32.895,
+   "e": 33.135,
+   "shot": 17
+  },
+  {
+   "w": "out",
+   "s": 33.135,
+   "e": 33.335,
+   "shot": 17
+  },
+  {
+   "w": "with",
+   "s": 33.335,
+   "e": 33.495,
+   "shot": 17
+  },
+  {
+   "w": "me?",
+   "s": 33.495,
+   "e": 33.715,
+   "shot": 17
+  },
+  {
+   "w": "Me",
+   "s": 33.618,
+   "e": 33.918,
+   "shot": 18
+  },
+  {
+   "w": "too!",
+   "s": 33.918,
+   "e": 34.318,
+   "shot": 18
+  },
+  {
+   "w": "Please?",
+   "s": 34.408,
+   "e": 35.643,
+   "shot": 18
+  },
+  {
+   "w": "Pick",
+   "s": 34.868,
+   "e": 35.128,
+   "shot": 18
+  },
+  {
+   "w": "me!",
+   "s": 35.128,
+   "e": 35.588,
+   "shot": 18
+  },
+  {
+   "w": "Sorry.",
+   "s": 37.389,
+   "e": 37.689,
+   "shot": 20
+  },
+  {
+   "w": "She's",
+   "s": 37.989,
+   "e": 38.169,
+   "shot": 20
+  },
+  {
+   "w": "taken.",
+   "s": 38.169,
+   "e": 38.349,
+   "shot": 20
+  }
+ ],
+ "music": {
+  "file": "output/cache/homie-girl/music_bed.wav",
+  "db": -20
+ },
+ "ambience": [],
+ "sfx": [],
+ "override": {
+  "captions": {
+   "style": "phrase",
+   "font": "Montserrat ExtraBold",
+   "size": 80,
+   "y_pct": 0.74,
+   "max_words": 3,
+   "max_chars": 18,
+   "emphasis": [
+    "girl",
+    "bro",
+    "jay",
+    "rina",
+    "bad",
+    "taken",
+    "prettiest"
+   ]
+  },
+  "audio": {
+   "voice_db": 3,
+   "duck_ratio": 6,
+   "ending_swell_db": 0
+  },
+  "music": {
+   "file": "output/cache/homie-girl/music_bed.wav",
+   "db": -20
+  },
+  "sfx_auto": false,
+  "sfx_extra": [
+   {
+    "sfx": "output/sfx/aura-drop/record_scratch.mp3",
+    "shot": 1,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/vine_boom.mp3",
+    "shot": 1,
+    "at": 1.3,
+    "db": -2
+   },
+   {
+    "sfx": "output/sfx/aura-drop/twinkle.mp3",
+    "shot": 2,
+    "at": 0.241,
+    "db": -8
+   },
+   {
+    "sfx": "output/sfx/new-year-dad/clock_tick.mp3",
+    "shot": 3,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/new-year-dad/party_popper.mp3",
+    "shot": 4,
+    "at": 0.102,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
+    "shot": 6,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/new-year-dad/teleport.mp3",
+    "shot": 7,
+    "at": 0.0,
+    "db": -2
+   },
+   {
+    "sfx": "output/sfx/aura-drop/vine_boom.mp3",
+    "shot": 7,
+    "at": 0.1,
+    "db": -4
+   },
+   {
+    "sfx": "output/sfx/aura-drop/whoosh.mp3",
+    "shot": 8,
+    "at": 0.0,
+    "db": -8
+   },
+   {
+    "sfx": "output/sfx/aura-drop/record_scratch.mp3",
+    "shot": 13,
+    "at": 0.0,
+    "db": -4
+   },
+   {
+    "sfx": "output/sfx/aura-drop/thud.mp3",
+    "shot": 13,
+    "at": 0.638,
+    "db": -4
+   },
+   {
+    "sfx": "output/sfx/aura-drop/whoosh.mp3",
+    "shot": 14,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heartbeat.mp3",
+    "shot": 15,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/homie-girl/rizz.mp3",
+    "shot": 15,
+    "at": 2.75,
+    "db": -2
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 16,
+    "at": 0.1,
+    "db": -4
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 17,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 18,
+    "at": 0.0,
+    "db": -10
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 18,
+    "at": 0.723,
+    "db": -9
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 18,
+    "at": 1.513,
+    "db": -8
+   },
+   {
+    "sfx": "output/sfx/aura-drop/heart_pop.mp3",
+    "shot": 18,
+    "at": 1.973,
+    "db": -7
+   },
+   {
+    "sfx": "output/sfx/aura-drop/ominous_hit.mp3",
+    "shot": 20,
+    "at": 0.0,
+    "db": -6
+   },
+   {
+    "sfx": "output/sfx/homie-girl/rizz.mp3",
+    "shot": 20,
+    "at": 2.7,
+    "db": 0
+   },
+   {
+    "sfx": "output/sfx/aura-drop/glint.mp3",
+    "shot": 20,
+    "at": 2.8,
+    "db": -4
+   }
+  ]
+ }
+}
