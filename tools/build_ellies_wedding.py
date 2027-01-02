@@ -384,11 +384,16 @@ def main():
         print("TEMPOREX windows:", [(round(a_, 1), round(b_, 1)) for a_, b_ in w_t])
     if PART2:
         g_s, w_s = gate(SAILOR2_BEATS)
-        s0 = w_s[0][0] - 0.3
-        sl = CD / "m_sailor2.wav"      # song starts on its first "ahh" as the smile lands
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{AHH - 0.5:.3f}", "-i", ROOT / "output/music/sailor_song.mp3", "-af",
-             f"aresample=48000,adelay={int(s0 * 1000)}|{int(s0 * 1000)},atrim=0:{D:.3f},volume='{g_s}':eval=frame,"
-             f"afade=t=out:st={max(0, D - 3):.3f}:d=3", "-ac", "2", sl])
+        sl = CD / "m_sailor2.wav"      # each window restarts the song from its first "ahh" (less of the lyrics = fewer claims)
+        parts = []
+        for k, (w0, w1) in enumerate(w_s):
+            s0, L = max(0.0, w0 - 0.3), w1 - w0 + 0.6
+            pk = CD / f"m_sailor2_{k}.wav"; parts += ["-i", pk]
+            run(["ffmpeg", "-v", "error", "-y", "-ss", f"{AHH - 0.5:.3f}", "-t", f"{L:.3f}", "-i", ROOT / "output/music/sailor_song.mp3",
+                 "-af", f"aresample=48000,afade=t=in:d=0.6,afade=t=out:st={max(0, L - 0.8):.3f}:d=0.8,"
+                 f"adelay={int(s0 * 1000)}|{int(s0 * 1000)},apad=whole_dur={D:.3f},atrim=0:{D:.3f}", "-ac", "2", pk])
+        run(["ffmpeg", "-v", "error", "-y", *parts, "-filter_complex",
+             f"amix=inputs={len(w_s)}:normalize=0,atrim=0:{D:.3f},afade=t=out:st={max(0, D - 3):.3f}:d=3[m]", "-map", "[m]", sl])
         g_p, w_p = gate(SAD2_BEATS); pn = CD / "m_sad2.wav"
         run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", ROOT / "output/music/sad_piano_violin.mp3", "-af",
              f"aresample=48000,atrim=0:{D:.3f},volume='0.35*{g_p}':eval=frame", "-ac", "2", pn])
