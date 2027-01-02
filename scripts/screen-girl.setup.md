@@ -33,7 +33,7 @@ Shot 17 on: warm normal light again. Shots 32-34: flicker + dark again.
 
 | # | Face (change @ time) | Prop / state | Camera |
 |---|---|---|---|
-| 1 | Zero: excited -> freeze/sweat on "climbs OUT" | controller, on couch | wide, fast push-in, then slow push to face |
+| 1 | Zero: excited | controller, on couch | wide, fast push-in |
 | 2 | - | TV static, lamp flicker | close TV, shake |
 | 3 | - | Mira's arm + hair out of the screen | floor-level low angle, push-in |
 | 4 | - | Mira on the rug, crawling | wide, Zero small in back |
