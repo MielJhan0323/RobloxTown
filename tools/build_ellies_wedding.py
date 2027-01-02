@@ -166,8 +166,8 @@ SAD2_BEATS = {185.60, 188.60, 192.10, 195.20, 197.90, 202.40, 205.60, 208.80, 21
               281.40, 286.10, 288.60, 298.70, 305.80}                                           # what-if, ending
 if PART2:
     SLUG = "ellies-wedding-2"
-    rest = BEATS[[b[:2] for b in BEATS].index((167.50, 171.50)):]
-    BEATS = [(0.0, 118.7, [], [], {"src": str(ROOT / "output/ellies-wedding-1.mp4"), "crop": "null", "ff": 2.5}),   # recap of part 1
+    rest = BEATS[[b[:2] for b in BEATS].index((161.40, 164.20)):]
+    BEATS = [(0.0, 118.7, [], [(A + "glitch", 0.0, -16), (N + "rewind", 0.1, -18)], {"src": str(ROOT / "output/ellies-wedding-1.mp4"), "crop": "null", "ff": 2.5}),   # recap of part 1
              (2.30, 4.30, [], [(E + "footsteps_wood", 0.0, -12), (A + "heartbeat", 0.0, -10)],
               {"src": "/root/.claude/uploads/fbd1fbbe-288c-551a-88a0-774ab5fc10dc/07761fe8-Screen_Recording_2027-01-01_at_10.48.19_PM.mov",
                "crop": "crop=752:1336:18:28"})] + \
@@ -236,7 +236,8 @@ def main():
             look = ("hue=s=0.35,eq=brightness='0.03+0.04*sin(t*37)':contrast=0.92:eval=frame,noise=alls=34:allf=t+u,"
                     "drawgrid=w=iw:h=6:t=2:c=black@0.18,vignette=PI/4,")
         if op.get("ff"):                   # >> icon bottom-left, light static
-            look = ("noise=alls=18:allf=t+u,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
+            look = ("hue=s=0.35,eq=brightness='0.03+0.04*sin(t*37)':contrast=0.92:eval=frame,noise=alls=40:allf=t+u,"
+                    "drawgrid=w=iw:h=6:t=2:c=black@0.2,vignette=PI/4,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
                     "text='>>':fontsize=110:fontcolor=white:borderw=6:bordercolor=black:x=60:y=h-260:"
                     "alpha='if(lt(mod(t,0.6),0.42),1,0.25)',")
         if op.get("card"):                 # flashing white serif text on black, the footage fully covered
