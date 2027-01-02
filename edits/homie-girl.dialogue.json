@@ -1,12 +1,13 @@
 {
  "takes": {
-  "ZERO": "output/voice_takes/homie-girl/zero.mp3",
-  "JAY": "output/voice_takes/homie-girl/jay.mp3",
+  "ZERO": "output/voice_takes/homie-girl/zero_v2.mp3",
+  "JAY": "output/voice_takes/homie-girl/jay_v2.mp3",
   "G1": "output/voice_takes/homie-girl/g1.mp3",
   "G2": "output/voice_takes/homie-girl/g2.mp3",
   "G3": "output/voice_takes/homie-girl/g3.mp3",
   "G4": "output/voice_takes/homie-girl/g4.mp3",
-  "G5": "output/voice_takes/homie-girl/g5.mp3"
+  "G5": "output/voice_takes/homie-girl/g5.mp3",
+  "JAYB": "output/voice_takes/homie-girl/jayb.mp3"
  },
  "pitch": {
   "ZERO": 5.5
@@ -15,98 +16,98 @@
  "lines": [
   [
    "ZERO",
-   0.08,
-   1.88,
+   0.25,
+   1.98,
    "My best friend became a GIRL?!"
   ],
   [
    "ZERO",
-   2.48,
-   5.85,
-   "In this town, your birthday wish always comes true..."
+   2.45,
+   5.98,
+   "In this town, your birthday wish ALWAYS comes true..."
   ],
   [
    "ZERO",
-   5.92,
-   8.48,
-   "but the candle only hears the last two words."
+   6.05,
+   9.3,
+   "buuut the candle only hears the last two words!"
   ],
   [
    "ZERO",
-   8.8,
-   11.2,
-   "Last night, my homie Jay turned thirteen."
+   9.5,
+   12.1,
+   "Last night, my homie Jay turned thirteen!"
   ],
   [
    "ZERO",
-   11.58,
-   12.72,
+   12.44,
+   13.7,
    "The candle heard..."
   ],
   [
    "ZERO",
-   12.96,
-   14.2,
-   "prettiest girl."
+   13.9,
+   15.7,
+   "prettiest... girl."
   ],
   [
    "JAY",
-   0.08,
-   0.84,
-   "BRO!"
+   0.05,
+   1.2,
+   "BROOOO!"
   ],
   [
    "ZERO",
-   14.64,
    16.72,
-   "Uhh... do I know you?"
+   17.95,
+   "Uhhh... do I know you?"
   ],
   [
    "JAY",
-   1.12,
-   2.92,
-   "Bro, it's me! Jay!"
+   1.42,
+   3.55,
+   "Bro, it's me! JAY!"
   ],
   [
    "ZERO",
-   17.04,
-   18.41,
-   "Nah. Prove it."
+   18.22,
+   19.95,
+   "Nahhhhh. Prove it."
   ],
   [
    "JAY",
-   3.2,
-   4.8,
-   "Remember that time you drew Rina"
+   3.74,
+   6.68,
+   "Ok ok, remember that one time you drew Rina"
   ],
   [
    "JAY",
-   4.88,
-   5.84,
-   "and started kiss-"
+   6.7,
+   7.95,
+   "and started kisss-"
   ],
   [
    "ZERO",
-   18.48,
-   20.36,
-   "OK OK! You can stop now."
+   20.14,
+   22.4,
+   "OK OK OK! You can stop now!"
   ],
   [
    "ZERO",
-   21.38,
-   23.13,
-   "...Bro. You kinda bad."
+   22.75,
+   25.24,
+   "...BRO. You kinda BAD."
   ],
   [
    "JAY",
-   6.08,
-   6.96,
+   8.13,
+   8.96,
    "BRO!"
   ],
   [
    "ZERO",
-   23.28,
-   24.88,
+   25.3,
+   26.8,
    "Sorry. She's taken."
   ],
   [
@@ -138,6 +139,12 @@
    0.0,
    1.3,
    "Pick me!"
+  ],
+  [
+   "JAYB",
+   0.0,
+   3.76,
+   "I wish I could finally talk to the prettiest girl..."
   ]
  ]
 }

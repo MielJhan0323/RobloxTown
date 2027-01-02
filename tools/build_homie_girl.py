@@ -22,27 +22,27 @@ CROWD = {17, 18, 19, 20}            # the guys talk over each other (allowed to 
 # line ids -> edits/homie-girl.dialogue.json
 # (footage start, end, [line ids], [(sfx, at, db)], opts)   opts: at=[footage time per line], keep, cap (on-screen text), mute
 BEATS = [
-    (5.27, 7.27, [0], [(A + "record_scratch", 0.0, -16), (A + "vine_boom", 1.3, -8)], {"keep": True}),
-    (7.27, 9.68, [1], [(A + "twinkle", 0.2, -14)], {}),
-    (9.68, 12.08, [2], [(N + "clock_tick", 0.0, -16)], {}),
-    (12.08, 14.10, [3], [(N + "party_popper", 0.1, -12)], {}),
-    (14.10, 16.50, [], [], {"cap": "I wish I could finally|talk to the prettiest girl..."}),
-    (16.50, 18.10, [4], [(A + "heartbeat", 0.0, -12)], {}),
-    (18.10, 19.50, [5], [(N + "teleport", 0.0, -8), (A + "vine_boom", 0.1, -10)], {"keep": True}),
-    (19.50, 20.70, [6], [(A + "whoosh", 0.0, -14)], {}),
-    (20.70, 22.50, [7], [], {}),
-    (22.50, 24.30, [8], [], {}),
-    (24.30, 25.90, [9], [], {}),
-    (25.90, 27.70, [10], [], {}),
-    (27.70, 28.90, [11], [(A + "record_scratch", 0.0, -10), (A + "thud", 0.5, -10)], {"keep": True}),
-    (28.90, 30.70, [12], [(A + "whoosh", 0.0, -12)], {}),
+    (5.27, 7.27, [0], [(A + "vine_boom", 1.3, -8), (A + "record_scratch", 1.5, -16)], {"keep": True}),
+    (7.27, 9.68, [1], [(A + "twinkle", 0.2, -14), (A + "candle_out", 1.6, -18)], {}),
+    (9.68, 12.08, [2], [(N + "clock_tick", 0.0, -16), (A + "ding", 1.8, -16)], {}),
+    (12.08, 14.10, [3], [(N + "party_popper", 0.1, -12), (N + "crowd_cheer", 0.2, -22)], {}),
+    (14.10, 16.50, [21], [(A + "candle_out", 2.0, -14)], {"keep": True}),     # Jay (boy) whispers the wish
+    (16.50, 18.10, [4], [(A + "heartbeat", 0.0, -12), (A + "drone", 0.0, -22)], {}),
+    (18.10, 19.50, [5], [(N + "teleport", 0.0, -20), (A + "glitch", 0.2, -16), (A + "boom", 0.9, -10)], {"keep": True}),
+    (19.50, 20.70, [6], [(A + "whoosh", 0.0, -14), (A + "impact", 0.1, -14)], {}),
+    (20.70, 22.50, [7], [(A + "point_down", 0.0, -18)], {}),
+    (22.50, 24.30, [8], [(A + "trip_whoosh", 0.0, -16)], {}),
+    (24.30, 25.90, [9], [(A + "glint", 1.2, -14)], {}),
+    (25.90, 27.70, [10], [(A + "crowd_ooh", 0.3, -20)], {}),
+    (27.70, 28.90, [11], [(A + "record_scratch", 0.0, -10), (A + "gasp", 0.3, -14), (A + "thud", 0.5, -10)], {"keep": True}),
+    (28.90, 30.70, [12], [(A + "whoosh", 0.0, -12), (A + "splat", 0.2, -16)], {}),
     (30.70, 33.90, [13], [(A + "heartbeat", 0.0, -12), (H + "rizz", 2.75, -8)], {"at": [31.7], "keep": True, "mute": True}),
-    (33.90, 35.10, [14], [(A + "heart_pop", 0.1, -10)], {"keep": True}),
-    (35.10, 36.50, [16], [(A + "heart_pop", 0.0, -12)], {}),
+    (33.90, 35.10, [14], [(A + "heart_pop", 0.1, -10), (N + "balloon", 0.3, -18)], {"keep": True}),
+    (35.10, 36.50, [16], [(A + "heart_pop", 0.0, -12), (A + "crowd_ooh", 0.2, -22)], {}),
     (36.50, 38.70, [17, 18, 19, 20], [(A + "heart_pop", 0.0, -16), (A + "heart_pop", 0.55, -15), (A + "heart_pop", 1.15, -14),
                                       (A + "heart_pop", 1.5, -13)], {"at": [36.5, 37.05, 37.65, 38.0], "keep": True}),
-    (38.70, 39.50, [], [], {"keep": True}),
-    (39.50, 43.50, [15], [(A + "ominous_hit", 0.0, -12), (H + "rizz", 2.7, -6), (A + "glint", 2.8, -10)],
+    (38.70, 39.50, [], [(A + "gasp", 0.0, -14), (A + "vine_boom", 0.3, -12)], {"keep": True}),
+    (39.50, 43.50, [15], [(A + "ominous_hit", 0.0, -12), (A + "thunder", 0.1, -22), (H + "rizz", 2.7, -6), (A + "glint", 2.8, -10)],
      {"at": [40.3], "keep": True, "mute": True}),
 ]
 
@@ -50,6 +50,10 @@ BEATS = [
 def main():
     cfg = json.loads((ROOT / "edits" / f"{SLUG}.dialogue.json").read_text())
     segs = cut_lines(cfg)
+    for k, (txt, y) in enumerate(segs):            # same loudness for every line (no quiet Zero), whisper a bit lower
+        rms = np.sqrt(np.mean(y ** 2)) + 1e-9
+        g = min(10 ** (-18 / 20) / rms, 0.95 / (np.abs(y).max() + 1e-9))
+        segs[k] = (txt, y * g * (0.7 if cfg["lines"][k][0] == "JAYB" else 1.0))
     clipdir = ROOT / "output" / "anim" / SLUG; clipdir.mkdir(parents=True, exist_ok=True)
     CD.mkdir(parents=True, exist_ok=True)
     shots, sfx_extra, places, mutes, t = [], [], [], [], 0.0
@@ -133,7 +137,7 @@ def main():
             "override": {"captions": {"style": "phrase", "font": "Montserrat ExtraBold", "size": 80, "y_pct": 0.74,
                                       "max_words": 3, "max_chars": 18,
                                       "emphasis": ["girl", "bro", "jay", "rina", "bad", "taken", "prettiest"]},
-                         "audio": {"voice_db": 3, "duck_ratio": 6, "ending_swell_db": 0},
+                         "audio": {"voice_db": 3, "duck_ratio": 3, "ending_swell_db": 0, "voice_clarity": True},
                          "music": {"file": str(bed.relative_to(ROOT)), "db": -20}, "sfx_auto": False, "sfx_extra": sfx_extra}}
     (ROOT / "edits" / f"{SLUG}.json").write_text(json.dumps(data, indent=1))
     print(f"{len(shots)} shots, {D:.1f}s, {len(words)} words, {len(sfx_extra)} sfx")
