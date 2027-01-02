@@ -1164,12 +1164,6 @@
     "db": -16
    },
    {
-    "sfx": "output/sfx/new-year-dad/teleport.mp3",
-    "shot": 7,
-    "at": 0.0,
-    "db": -14
-   },
-   {
     "sfx": "output/sfx/aura-drop/glitch.mp3",
     "shot": 7,
     "at": 0.235,
@@ -1218,22 +1212,16 @@
     "db": -14
    },
    {
-    "sfx": "output/sfx/aura-drop/record_scratch.mp3",
-    "shot": 13,
-    "at": 0.0,
-    "db": -4
-   },
-   {
     "sfx": "output/sfx/aura-drop/gasp.mp3",
     "shot": 13,
     "at": 0.408,
-    "db": -8
+    "db": -12
    },
    {
-    "sfx": "output/sfx/aura-drop/thud.mp3",
+    "sfx": "output/sfx/aura-drop/reverse_short.mp3",
     "shot": 13,
-    "at": 0.68,
-    "db": -4
+    "at": 1.769,
+    "db": -8
    },
    {
     "sfx": "output/sfx/aura-drop/whoosh.mp3",
