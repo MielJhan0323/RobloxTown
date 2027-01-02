@@ -4,6 +4,8 @@ Rule: In this town, everybody plays video games! (that's the whole hook - no oth
 Music: TEMPOREX - Numbers at the start, cut to silence + TV static when the screen glitches, creepy low drone under
 the crawl, goofy sting on each throw, back to TEMPOREX after "Help!"; silence before the last line.
 Voice: Zero = Clamon (`cdnpdcqt2HW1XtKv2f3V`, +5.5 st). Mira = Hope (`OYTbf65OHHFELVut7v2H`, the clear girl voice from homie-girl).
+Games: NEON ARENA = Zero's shooter (shots 1, 60-62, 68). The haunted-house horror game = Mira's game.
+TV screens: plain GREEN in Studio, filled in the edit (Neon Arena footage, static, LEVEL COMPLETE, ELIMINATED text).
 Length: ~120 s, 68 shots (each 1.5-3.5 s: long enough to read, never dragging). Sets: Zero's living room + inside the horror game (library maze, hallway, elevator, vents, exit room), plus TV inserts.
 
 Original character: Mira is a horror-game NPC we made up (not from any film or game). She only LOOKS like the
@@ -50,7 +52,7 @@ ZERO (whispering): ...I lost her?
 MIRA (cheerful): Congrats!
 ZERO (dizzy, face down): ...Never. Again.
 MIRA (soft, happy): Thanks, Zero.
-ZERO (hopeful): Wait! Wanna play a game before you go?
+ZERO (hopeful): Wait! Wanna play Neon Arena before you go?
 MIRA (shy): ...Okay.
 ZERO (smug): GG. Too easy.
 MIRA (dark, quiet): ...I changed my mind.
@@ -89,7 +91,7 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 | Congrats! | [cheerfully] |
 | ...Never. Again. | [dazed] |
 | Thanks, Zero. | [warmly] |
-| Wanna play a game...? | [hopeful] |
+| Wanna play Neon Arena...? | [hopeful] |
 | ...Okay. | [shy] |
 | GG. Too easy. | [smugly] |
 | ...I changed my mind. | [darkly] [whispering] |
@@ -99,8 +101,8 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 
 | # | Line | Set | Who | Action (R6 only: no elbows/knees, snap poses with overshoot, hops, spins, leans) | Camera | s |
 |---|---|---|---|---|---|---|
-| 1 | In this town, everybody plays video games! | living room | Zero | on the couch, controller up, playing a SHOOTER game (blaster sounds, the TV shows his arena game), leans hard side to side with the game, hop on the cushion | wide, fast push-in | 3 |
-| 2 | (static) | TV insert | - | the shooter game glitches, then flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake | 1.5 |
+| 1 | In this town, everybody plays video games! | living room | Zero | on the couch, controller up, playing his shooter game NEON ARENA (blaster sounds, the TV shows his arena game), leans hard side to side with the game, hop on the cushion | wide, fast push-in | 3 |
+| 2 | (static) | TV insert | - | Neon Arena glitches, then flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake | 1.5 |
 | 3 | (silence) | living room | Mira creepy | a white arm flops out of the screen, then the hair, head down | low angle from the floor, slow push-in | 2 |
 | 4 | (silence) | living room | Mira creepy | she drops onto the carpet and starts crawling (body low, jerky snaps) | wide, Zero tiny in the back | 1.5 |
 | 5 | AHHH! STAY AWAY! | living room | Zero | jumps over the couch back, hits the wall | punch-in on face | 1.5 |
@@ -156,9 +158,9 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 | 55 | (LEVEL COMPLETE) | living room | Zero | TV shows LEVEL COMPLETE, Zero shoots out of the screen onto the rug | wide, shake | 1.5 |
 | 56 | ...Never. Again. | living room | Zero + Mira | face down on the rug, Mira claps behind him | top-down, hold | 1.5 |
 | 57 | Thanks, Zero. | living room | Mira | at the TV, about to climb back in, waves | medium, warm glow | 1.5 |
-| 58 | Wait! Wanna play a game before you go? | living room | Zero | hops in front of the TV, holds up the game case from shot 1 | punch-in | 3 |
+| 58 | Wait! Wanna play Neon Arena before you go? | living room | Zero | hops in front of the TV, holds up the game case from shot 1 | punch-in | 3 |
 | 59 | ...Okay. | living room | Mira | small shy nod | close | 1.5 |
-| 60 | (game) | TV insert | - | the SAME shooter game from shot 1: two blocky players in an arena, countdown 3-2-1 | close on TV, push-in | 1.5 |
+| 60 | (game) | TV insert | - | NEON ARENA (same as shot 1): two blocky players in an arena, countdown 3-2-1 | close on TV, push-in | 1.5 |
 | 61 | (gaming) | living room | Zero + Mira | camera pans across them side by side on the floor: controllers + HEADSETS on, leaning, button-mashing | slow pan left to right | 2 |
 | 62 | (game) | TV insert | - | Zero's player wins the duel, Mira's player poofs into pixels: PLAYER 2 ELIMINATED | close on TV, shake | 1.5 |
 | 63 | GG. Too easy. | living room | Zero | slips headset off, smug grin, leans back | close, drift | 1.5 |
@@ -179,5 +181,5 @@ clanks + crawling, spider-leg skitter, jump-scare sting, vent panel crash, door 
 
 ## ElevenLabs prompt
 
-ZERO: [excited] In this town, everybody plays video games! [screaming] AHHH! STAY AWAY! [panicking] Shoe! ... Frying pan! ... LAMP! [yelling] COUCH! [softly] ...Mom's gonna kill me. [whispering] This is it. This is how I go. [confused] ...Huh? [awkward] ...So you're not here to eat me? [determined] OK, OK. Gimme the controller. [panicking] WAIT WAIT WAIT- [whispering] ...I'm IN the game. [panicking, fast] Left... no- RIGHT! [screaming] NOPE! [screaming] WHY IS IT SO FAST?! [panting] ...Made it. [screaming] AHH! Why are YOU here?! [shocked] ...WHAT?! [panicking] NONONONO! [whispering] ...I lost her? [dazed] ...Never. Again. [hopeful] Wait! Wanna play a game before you go? [smugly] GG. Too easy. [softly] ...About what?
+ZERO: [excited] In this town, everybody plays video games! [screaming] AHHH! STAY AWAY! [panicking] Shoe! ... Frying pan! ... LAMP! [yelling] COUCH! [softly] ...Mom's gonna kill me. [whispering] This is it. This is how I go. [confused] ...Huh? [awkward] ...So you're not here to eat me? [determined] OK, OK. Gimme the controller. [panicking] WAIT WAIT WAIT- [whispering] ...I'm IN the game. [panicking, fast] Left... no- RIGHT! [screaming] NOPE! [screaming] WHY IS IT SO FAST?! [panting] ...Made it. [screaming] AHH! Why are YOU here?! [shocked] ...WHAT?! [panicking] NONONONO! [whispering] ...I lost her? [dazed] ...Never. Again. [hopeful] Wait! Wanna play Neon Arena before you go? [smugly] GG. Too easy. [softly] ...About what?
 MIRA: [crying] HELP! [whiny, fast] You never beat my game! The haunted house one? You ditched it on the final room LAST WEEK... and now I'm locked out! [deadpan] I'm eleven. [mischievously] Oh... you're not PLAYING it. [casually] Hey, Zero. [casually, bored] Oh, I'm the next part. I'm supposed to chase you. [cheerfully] Congrats! [warmly] Thanks, Zero. [shy] ...Okay. [darkly, whispering] ...I changed my mind.

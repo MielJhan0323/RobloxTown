@@ -21,7 +21,7 @@ R6 rigs with CLASSIC ROUND HEADS, real catalog hair, face decals that change on 
 | **D. Elevator** (in the game) | old elevator: sliding doors, button panel, dim light, DING light above the door | 33-42 |
 | **E. Vents** (in the game) | tight metal vent tunnels with corners, a panel that breaks open | 45-51 |
 | **F. Exit room** (in the game) | small room with a big glowing EXIT door | 52-54 |
-| **G. TV screen** | Zero's SHOOTER arena game (shot 1) glitching into static; `LEVEL COMPLETE`; the same shooter arena game with 3-2-1, `PLAYER 2 ELIMINATED`, `PLAYER 1 ELIMINATED` | TV inserts |
+| **G. TV screen** | SOLID GREEN (#00FF00, Neon material or a SurfaceGui frame, no glare) on every TV shot - I fill in Neon Arena, static, `LEVEL COMPLETE`, `PLAYER 2/1 ELIMINATED` in the edit. Keep the TV glow light on the room. For the portal shots (Mira crawls out, Zero is pulled in / shot out) the screen stays green too | all TV shots |
 
 Lighting: living room evening, warm lamp + blue TV glow; flicker + dark green TV glow while Mira is creepy; warm again after
 "HELP!". Inside the game: dark blue-green haunted light, candles; red emergency light in the hallway chase. Flicker + dark
@@ -44,8 +44,8 @@ again before the gulp.
 
 | # | Set | Who | Action / props / face | Camera |
 |---|---|---|---|---|
-| 1 | living room | Zero | on the couch, controller up, playing a SHOOTER game (blaster sounds, the TV shows his arena game), leans hard side to side with the game, hop on the cushion | wide, fast push-in |
-| 2 | TV insert | - | the shooter game glitches, then flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake |
+| 1 | living room | Zero | on the couch, controller up, playing his shooter game NEON ARENA (blaster sounds, the TV shows his arena game), leans hard side to side with the game, hop on the cushion | wide, fast push-in |
+| 2 | TV insert | - | Neon Arena glitches, then flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake |
 | 3 | living room | Mira creepy | a white arm flops out of the screen, then the hair, head down | low angle from the floor, slow push-in |
 | 4 | living room | Mira creepy | she drops onto the carpet and starts crawling (body low, jerky snaps) | wide, Zero tiny in the back |
 | 5 | living room | Zero | jumps over the couch back, hits the wall | punch-in on face |
@@ -103,7 +103,7 @@ again before the gulp.
 | 57 | living room | Mira | at the TV, about to climb back in, waves | medium, warm glow |
 | 58 | living room | Zero | hops in front of the TV, holds up the game case from shot 1 | punch-in |
 | 59 | living room | Mira | small shy nod | close |
-| 60 | TV insert | - | the SAME shooter game from shot 1: two blocky players in an arena, countdown 3-2-1 | close on TV, push-in |
+| 60 | TV insert | - | NEON ARENA (same as shot 1): two blocky players in an arena, countdown 3-2-1 | close on TV, push-in |
 | 61 | living room | Zero + Mira | camera pans across them side by side on the floor: controllers + HEADSETS on, leaning, button-mashing | slow pan left to right |
 | 62 | TV insert | - | Zero's player wins the duel, Mira's player poofs into pixels: PLAYER 2 ELIMINATED | close on TV, shake |
 | 63 | living room | Zero | slips headset off, smug grin, leans back | close, drift |
