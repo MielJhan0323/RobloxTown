@@ -1,7 +1,7 @@
 {
  "takes": {
   "ZERO": "output/voice_takes/homie-girl/zero_v2.mp3",
-  "JAY": "output/voice_takes/homie-girl/jay_v2.mp3",
+  "JAY": "output/voice_takes/homie-girl/jay_v3.mp3",
   "G1": "output/voice_takes/homie-girl/g1.mp3",
   "G2": "output/voice_takes/homie-girl/g2.mp3",
   "G3": "output/voice_takes/homie-girl/g3.mp3",
@@ -52,8 +52,8 @@
   ],
   [
    "JAY",
-   0.05,
-   1.2,
+   0.1,
+   1.35,
    "BROOOO!"
   ],
   [
@@ -64,8 +64,8 @@
   ],
   [
    "JAY",
-   1.42,
-   3.55,
+   1.6,
+   3.65,
    "Bro, it's me! JAY!"
   ],
   [
@@ -76,14 +76,14 @@
   ],
   [
    "JAY",
-   3.74,
-   6.68,
+   3.8,
+   6.6,
    "Ok ok, remember that one time you drew Rina"
   ],
   [
    "JAY",
-   6.7,
-   7.95,
+   6.62,
+   7.85,
    "and started kisss-"
   ],
   [
@@ -100,8 +100,8 @@
   ],
   [
    "JAY",
-   8.13,
-   8.96,
+   7.95,
+   8.88,
    "BRO!"
   ],
   [
