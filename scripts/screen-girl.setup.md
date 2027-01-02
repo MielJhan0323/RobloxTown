@@ -16,7 +16,7 @@ R6 rigs with CLASSIC ROUND HEADS, real catalog hair, face decals that change on 
 | Set | What to build | Shots |
 |---|---|---|
 | **A. Zero's living room** (REUSE a house interior from Sets if there is one) | big CRT-style TV on a low stand, couch, floor lamp, shoe on the floor, frying pan on a side table, rug, back wall that can show a couch-shaped HOLE (swap in a broken wall part with daylight behind) | all room shots |
-| **B. TV screen** (SurfaceGui / image on the TV, or film the game scene straight on) | 1) static, 3) boss fight + `LEVEL COMPLETE`, 4) Zero's arena game: two blocky players, 3-2-1 countdown, `PLAYER 2 ELIMINATED`, `PLAYER 1 ELIMINATED` | 2, 23, 24, 28, 30, 36 |
+| **B. TV screen** (SurfaceGui / image on the TV, or film the game scene straight on) | 1) Zero's SHOOTER arena game (shot 1) glitching into static, 2) the horror game's final room + ghost boss + `LEVEL COMPLETE`, 3) the same shooter arena game: two blocky players, 3-2-1 countdown, `PLAYER 2 ELIMINATED`, `PLAYER 1 ELIMINATED` | 2, 23, 24, 28, 30, 36 |
 
 Lighting: evening, one warm lamp + blue TV glow. Shots 2-16: lamp flickers, then dark with green TV glow on Mira.
 Shot 17 on: warm normal light again. Shots 32-34: flicker + dark again.
@@ -33,7 +33,7 @@ Shot 17 on: warm normal light again. Shots 32-34: flicker + dark again.
 
 | # | Face (change @ time) | Prop / state | Camera |
 |---|---|---|---|
-| 1 | Zero: excited | controller, on couch | wide, fast push-in |
+| 1 | Zero: excited | controller, on couch, shooter game on TV | wide, fast push-in |
 | 2 | - | TV static, lamp flicker | close TV, shake |
 | 3 | - | Mira's arm + hair out of the screen | floor-level low angle, push-in |
 | 4 | - | Mira on the rug, crawling | wide, Zero small in back |
@@ -55,12 +55,12 @@ Shot 17 on: warm normal light again. Shots 32-34: flicker + dark again.
 | 20 | Zero: awkward | slides down the wall | close |
 | 21 | Mira: flat stare | arms crossed (no elbows: arms forward together) | punch-in |
 | 22 | Zero: determined | two controllers, tosses one | medium push-in |
-| 23 | both hyped | TV boss fight | fast cuts TV <-> them |
+| 23 | both hyped | TV horror game final room, ghost boss | fast cuts TV <-> them |
 | 24 | both hyped | TV `LEVEL COMPLETE` | wide, shake |
 | 25 | Mira: smile | at the TV, waves | medium |
 | 26 | Zero: hopeful | holds up game case | punch-in |
 | 27 | Mira: shy | nod | close |
-| 28 | - | TV arena game, 3-2-1 | close TV, push-in |
+| 28 | - | TV shooter arena game (same as shot 1), 3-2-1 | close TV, push-in |
 | 29 | both focused | headsets on, controllers, side by side on the floor | slow pan left -> right |
 | 30 | - | TV `PLAYER 2 ELIMINATED`, pixel poof | close TV, shake |
 | 31 | Zero: smug grin | headset off | close, drift |

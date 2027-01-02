@@ -1,6 +1,6 @@
 # The Girl in My TV
 
-Rule: In this town, everybody plays video games! (that's the whole hook - no other explaining; Mira's "you paused me" line shows the rest)
+Rule: In this town, everybody plays video games! (that's the whole hook - no other explaining; Mira's line shows the rest: Zero left a horror game unfinished last week, so she can't get home)
 Music: TEMPOREX - Numbers at the start, cut to silence + TV static when the screen glitches, creepy low drone under
 the crawl, goofy sting on each throw, back to TEMPOREX after "Help!"; silence before the last line.
 Voice: Zero = Clamon (`cdnpdcqt2HW1XtKv2f3V`, +5.5 st). Mira = Hope (`OYTbf65OHHFELVut7v2H`, the clear girl voice from homie-girl).
@@ -27,7 +27,7 @@ ZERO (tiny, scared): ...Mom's gonna kill me.
 ZERO (whispering, eyes shut): This is it. This is how I go.
 MIRA (crying, loud): HELP!
 ZERO (confused): ...Huh?
-MIRA (whiny, fast): You paused me on the LAST level! For three WEEKS! I can't get home!
+MIRA (whiny, fast): You never beat my game! The haunted house one? You ditched it on the final room LAST WEEK... and now I'm locked out!
 ZERO (awkward): ...So you're not here to eat me?
 MIRA (flat): I'm eleven.
 ZERO (determined): OK. Player two. Let's go.
@@ -53,7 +53,7 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 | Mom's gonna kill me. | [softly], tiny |
 | This is how I go. | [whispering] |
 | HELP! | [crying] loud |
-| You paused me... | [whiny] fast |
+| You never beat my game!... | [whiny] fast |
 | So you're not here to eat me? | [awkward] |
 | I'm eleven. | [deadpan] |
 | Player two. Let's go. | [determined] |
@@ -70,8 +70,8 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 
 | # | Line | Set | Who | Action (R6 only: no elbows/knees, snap poses with overshoot, hops, spins, leans) | Camera | s |
 |---|---|---|---|---|---|---|
-| 1 | In this town, everybody plays video games! | living room | Zero | on the couch, controller up, leans hard side to side with the game, hop on the cushion | wide, fast push-in | 2.5 |
-| 2 | (static) | TV insert | - | TV flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake | 1.5 |
+| 1 | In this town, everybody plays video games! | living room | Zero | on the couch, controller up, playing a SHOOTER game (blaster sounds, the TV shows his arena game), leans hard side to side with the game, hop on the cushion | wide, fast push-in | 2.5 |
+| 2 | (static) | TV insert | - | the shooter game glitches, then flickers to static, lights flicker, TEMPOREX cuts out | close on TV, shake | 1.5 |
 | 3 | (silence) | living room | Mira creepy | a white arm flops out of the screen, then the hair, head down | low angle from the floor, slow push-in | 2.0 |
 | 4 | (silence) | living room | Mira creepy | she drops onto the carpet and starts crawling (body low, jerky snaps) | wide, Zero tiny in the back | 1.5 |
 | 5 | AHHH! STAY AWAY! | living room | Zero | jumps over the couch back, hits the wall | punch-in on face | 1.5 |
@@ -88,16 +88,16 @@ Caption only (no voice): `LEVEL COMPLETE`, then `PLAYER 2 ELIMINATED` (on the TV
 | 16 | (beat) | living room | Zero | one eye opens | extreme close on eye | 1.0 |
 | 17 | HELP! | living room | Mira reveal | CUT: hair tucked back, she's a crying cute kid, holding his coat | close, bright warm light, TEMPOREX back | 1.5 |
 | 18 | ...Huh? | living room | Zero | blank face, head tilt | close | 1.0 |
-| 19 | You paused me on the LAST level! For three WEEKS! I can't get home! | living room | Mira | stomps, points at the TV, arms flailing (straight) | medium two-shot | 3.0 |
+| 19 | You never beat my game! The haunted house one? You ditched it on the final room LAST WEEK... and now I'm locked out! | living room | Mira | stomps, points at the TV, arms flailing (straight) | medium two-shot | 3.0 |
 | 20 | ...So you're not here to eat me? | living room | Zero | slides down the wall a bit | close | 1.5 |
 | 21 | I'm eleven. | living room | Mira | arms crossed, flat stare | punch-in | 1.0 |
 | 22 | OK. Player two. Let's go. | living room | Zero + Mira | Zero grabs two controllers, tosses her one, both hop onto the floor (no couch) | medium, push-in | 2.0 |
-| 23 | Jump! JUMP! Left! Now hit him! | TV insert + room | both | cut between the game (boss fight) and them leaning wildly together | fast cuts, whip pans | 3.0 |
+| 23 | Jump! JUMP! Left! Now hit him! | TV insert + room | both | cut between the horror game (final room, ghost boss) and them leaning wildly together | fast cuts, whip pans | 3.0 |
 | 24 | LET'S GOOO! / LEVEL COMPLETE (text) | living room | both | both jump up, spin; TV shows LEVEL COMPLETE | wide, shake | 2.0 |
 | 25 | Thanks, Zero. | living room | Mira | at the TV, about to climb back in, waves | medium, warm glow | 1.5 |
 | 26 | Wait! Wanna play MY game before you go? | living room | Zero | hops in front of the TV, holds up the game case from shot 1 | punch-in | 2.0 |
 | 27 | ...Okay. | living room | Mira | small shy nod | close | 1.0 |
-| 28 | (game) | TV insert | - | the SAME game from shot 1: two blocky players face off in an arena, countdown 3-2-1 | close on TV, push-in | 1.5 |
+| 28 | (game) | TV insert | - | the SAME shooter game from shot 1: two blocky players in an arena, countdown 3-2-1 | close on TV, push-in | 1.5 |
 | 29 | (gaming) | living room | Zero + Mira | camera pans across them side by side on the floor: controllers + HEADSETS on, leaning, button-mashing | slow pan left to right | 2.0 |
 | 30 | (game) | TV insert | - | Zero's player wins the duel, Mira's player poofs into pixels: PLAYER 2 ELIMINATED | close on TV, shake | 1.5 |
 | 31 | GG. Too easy. | living room | Zero | slips headset off, smug grin, leans back | close, drift | 1.5 |
@@ -117,4 +117,4 @@ level complete jingle, game countdown beeps, pixel "poof" + defeat sound, cartoo
 ## ElevenLabs prompt
 
 ZERO: [excited] In this town, everybody plays video games! [screaming] AHHH! STAY AWAY! [panicking] Shoe! ... Frying pan! ... LAMP! [yelling] COUCH! [softly] ...Mom's gonna kill me. [whispering] This is it. This is how I go. [confused] ...Huh? [awkward] ...So you're not here to eat me? [determined] OK. Player two. Let's go. [yelling] LET'S GOOO! [hopeful] Wait! Wanna play MY game before you go? [smugly] GG. Too easy. [softly] ...About what?
-MIRA: [crying] HELP! [whiny, fast] You paused me on the LAST level! For three WEEKS! I can't get home! [deadpan] I'm eleven. [excited, fast] Jump! JUMP! Left! Now hit him! [warmly] Thanks, Zero. [shy] ...Okay. [darkly, whispering] ...I changed my mind.
+MIRA: [crying] HELP! [whiny, fast] You never beat my game! The haunted house one? You ditched it on the final room LAST WEEK... and now I'm locked out! [deadpan] I'm eleven. [excited, fast] Jump! JUMP! Left! Now hit him! [warmly] Thanks, Zero. [shy] ...Okay. [darkly, whispering] ...I changed my mind.
